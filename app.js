@@ -48,16 +48,24 @@ function friendlyAuthError(error) {
   const code = String((error && (error.code || error.error_code)) || "");
   const msg = String((error && error.message) || "").toLowerCase();
   if (code === "invalid_credentials" || msg.includes("invalid login credentials")) {
-    return "Email or password is incorrect. If you just signed up, confirm your email first — check your inbox.";
+    return "Email or password is incorrect. If you just signed up, confirm your email first — check your inbox, or use \"Resend confirmation email\" below.";
   }
   if (code === "email_not_confirmed" || msg.includes("email not confirmed")) {
-    return "Please confirm your email first — we sent you a link when you signed up. Check your spam folder if you can't find it.";
+    return "Please confirm your email first — check your inbox and spam folder for the link. Still nothing? Use \"Resend confirmation email\" below, or ask the app owner to confirm your account.";
   }
   if (code === "user_already_exists" || code === "email_exists" || msg.includes("already registered")) {
     return "That email already has an account. Try signing in instead.";
   }
-  if (code === "over_email_send_rate_limit" || code === "over_request_rate_limit" || msg.includes("rate limit") || msg.includes("too many")) {
-    return "Too many attempts for now — wait a few minutes and try again.";
+  if (code === "over_email_send_rate_limit" || msg.includes("email rate limit")) {
+    // Supabase's built-in sender: 2 emails an hour for the whole project, until a custom SMTP is connected.
+    return "Supabase can't send the confirmation email right now: its built-in sender allows only 2 emails an hour for the whole project. Wait up to an hour before trying again, or ask the app owner to confirm your account in the Supabase dashboard (Authentication → Users).";
+  }
+  if (code === "email_address_not_authorized" || msg.includes("email address not authorized")) {
+    // Built-in sender only delivers to the project owner's team members.
+    return "Confirmation emails can't reach this address yet: Supabase's built-in sender only delivers to the project owner's team. Ask the app owner to confirm your account in the Supabase dashboard (Authentication → Users), or to connect a custom email sender.";
+  }
+  if (code === "over_request_rate_limit" || msg.includes("request rate limit") || msg.includes("too many")) {
+    return "Too many attempts in a short time — wait a few minutes and try again.";
   }
   if (code === "weak_password" || msg.includes("password should be")) {
     return "That password is too weak — use at least 6 characters.";
@@ -264,7 +272,8 @@ window.MealMatch = {
           // Supabase hides "email already registered" behind a user with no identities.
           return {
             ok: false,
-            error: "That email already has an account. Try signing in instead — if you never confirmed it, signing in sends a fresh link."
+            error: "That email already has an account. Try signing in instead — if it says the email isn't confirmed, use \"Resend confirmation email\" under the form.",
+            unconfirmed: true
           };
         }
         return { ok: true, signedIn: false, needsEmailConfirmation: true };
@@ -278,10 +287,33 @@ window.MealMatch = {
       if (!client) return { ok: false, error: this.unavailableMessage() };
       try {
         const { data, error } = await client.auth.signInWithPassword({ email, password });
-        if (error) return { ok: false, error: friendlyAuthError(error) };
+        if (error) {
+          // Signing in never sends an email, so a failed attempt on an account that was
+          // never confirmed (or has the wrong password) is where "resend" helps.
+          const code = String((error && (error.code || error.error_code)) || "");
+          const msg = String((error && error.message) || "").toLowerCase();
+          const maybeUnconfirmed = code === "invalid_credentials" || code === "email_not_confirmed" ||
+            code === "email_address_not_authorized" || msg.includes("invalid login credentials") ||
+            msg.includes("email not confirmed") || msg.includes("email address not authorized");
+          return { ok: false, error: friendlyAuthError(error), unconfirmed: maybeUnconfirmed };
+        }
         if (!data || !data.session) return { ok: false, error: "Sign-in didn't complete. Please try again." };
         await this.adoptSession(data.session);
         return { ok: true, signedIn: true };
+      } catch (err) {
+        return { ok: false, error: "Couldn't reach the account service. Check your connection and try again." };
+      }
+    },
+
+    // Sends a fresh "confirm your email" link for an account that was never confirmed.
+    // -> { ok: true } | { ok: false, error: "message for the user" }
+    async resendConfirmation(email) {
+      const client = this.ensureClient();
+      if (!client) return { ok: false, error: this.unavailableMessage() };
+      try {
+        const { error } = await client.auth.resend({ type: "signup", email });
+        if (error) return { ok: false, error: friendlyAuthError(error) };
+        return { ok: true };
       } catch (err) {
         return { ok: false, error: "Couldn't reach the account service. Check your connection and try again." };
       }

@@ -75,6 +75,9 @@
           <button class="btn btn-primary btn-lg btn-block" id="auth-submit" type="submit">
             Continue to Preferences →
           </button>
+          <button class="auth-resend" id="auth-resend" type="button" hidden>
+            Resend confirmation email
+          </button>
         </form>
 
         <div class="divider">Connect Delivery Apps</div>
@@ -119,10 +122,12 @@
 
     let mode = "signin";
     let signedIn = false;
+    let resendEmail = "";
 
     const emailInput = document.getElementById("email");
     const passwordInput = document.getElementById("password");
     const submitBtn = document.getElementById("auth-submit");
+    const resendBtn = document.getElementById("auth-resend");
     const messageEl = document.getElementById("auth-message");
     const authForm = document.getElementById("auth-form");
     const deliveryButtons = [
@@ -143,6 +148,32 @@
       messageEl.textContent = text;
     }
 
+    // "Resend confirmation email" only makes sense after a sign-in attempt that failed on an
+    // account that may never have been confirmed (signing in itself never sends an email).
+    function showResend(show) {
+      resendBtn.hidden = !show;
+      if (!show) resendEmail = "";
+    }
+
+    resendBtn.addEventListener("click", async () => {
+      const email = resendEmail;
+      if (!email || resendBtn.disabled) return;
+      resendBtn.disabled = true;
+      resendBtn.textContent = "Sending…";
+      const result = await MealMatch.auth.resendConfirmation(email);
+      resendBtn.disabled = false;
+      resendBtn.textContent = "Resend confirmation email";
+      if (!result.ok) {
+        showMessage(result.error || "Couldn't send the email. Please try again.", "error");
+        return;
+      }
+      showResend(false);
+      showMessage(
+        `If ${email} has an account waiting for confirmation, a new link is on its way. Check your inbox and spam folder, then sign in here.`,
+        "success"
+      );
+    });
+
     function submitLabel() {
       if (signedIn) return "Continue to Preferences →";
       return mode === "signup" ? "Create Account & Continue →" : "Sign In & Continue →";
@@ -157,6 +188,7 @@
       mode = next;
       document.querySelectorAll(".auth-tab").forEach((t) => t.classList.toggle("active", t.dataset.mode === mode));
       passwordInput.setAttribute("autocomplete", mode === "signup" ? "new-password" : "current-password");
+      showResend(false);
       refreshButton();
     }
 
@@ -188,6 +220,7 @@
     function onSignedIn(email, opts = {}) {
       signedIn = true;
       if (email) emailInput.value = email;
+      showResend(false);
       syncDeliveryButtons();
       showMessage(opts.message || `You're signed in as ${email || "your account"}. Continue to Preferences, or sign out from the header to switch accounts.`, opts.kind || "success");
       refreshButton();
@@ -248,6 +281,7 @@
         return;
       }
       showMessage("");
+      showResend(false);
 
       if (authMode === "demo") {
         // Local-only fallback (no Supabase settings on the page): nothing leaves this browser.
@@ -270,6 +304,10 @@
 
       if (!result.ok) {
         showMessage(result.error || "Something went wrong. Please try again.", "error");
+        if (result.unconfirmed) {
+          resendEmail = email;
+          resendBtn.hidden = false;
+        }
         refreshButton();
         return;
       }
