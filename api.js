@@ -10,6 +10,11 @@
   const OFF_SEARCH = "https://search.openfoodfacts.org/search";
   const OFF_FIELDS = "product_name,brands,nutriments,serving_size,quantity,ingredients_text,code";
 
+  // Bump this whenever chain matching changes: cached menus from an older matcher
+  // (e.g. a nearby spot that used to be matched to the wrong chain) are then ignored
+  // and looked up again instead of being shown.
+  const MENU_CACHE_VERSION = 2;
+
   // All supported chain labels with normalized name match keys
   const CHAIN_DEFS = [
     { label: "McDonald's", keys: ["mcdonalds", "mcdonald"] },
@@ -59,7 +64,7 @@
     { label: "Hardee's", keys: ["hardees", "hardee"] },
     { label: "Carl's Jr.", keys: ["carls jr"] },
     { label: "Del Taco", keys: ["del taco"] },
-    { label: "Potbelly", keys: ["potbelly"] },
+    { label: "Potbelly", keys: ["potbelly", "potbelly sandwich work", "potbelly sandwich works"] },
     { label: "Schlotzsky's", keys: ["schlotzskys", "schlotzsky"] },
     { label: "McAlister's Deli", keys: ["mcalisters", "mcalister", "mcalisters deli"] },
     { label: "White Castle", keys: ["white castle"] },
@@ -350,7 +355,7 @@
     { label: "Which Wich?", keys: ["which wich"] },
     { label: "Ike's Love & Sandwiches", keys: ["ikes love and sandwiche", "ikes love and sandwiches", "ikes love sandwiche", "ikes love sandwiches"] },
     { label: "Arthur Treacher's", keys: ["arthur treacher", "arthur treachers"] },
-    { label: "Captain D's", keys: ["captain ds"] },
+    { label: "Captain D's", keys: ["captain ds", "captain ds seafood kitchen"] },
     { label: "H. Salt Esq. Fish & Chips", keys: ["h salt esq fish and chip", "h salt esq fish and chips", "h salt esq fish chip", "h salt esq fish chips"] },
     { label: "Long John Silver's", keys: ["long john silver", "long john silvers"] },
     { label: "Bakers Square", keys: ["bakers square"] },
@@ -438,7 +443,7 @@
     { label: "Mimi's Cafe", keys: ["mimis cafe"] },
     { label: "Olga's Kitchen", keys: ["olgas kitchen"] },
     { label: "Ford's Garage", keys: ["fords garage"] },
-    { label: "Islands", keys: ["island", "islands"] },
+    { label: "Islands", keys: ["islands", "islands restaurant", "islands fine burgers"] },
     { label: "Johnny Rockets", keys: ["johnny rocket", "johnny rockets"] },
     { label: "Red Robin", keys: ["red robin"] },
     { label: "Wahlburgers", keys: ["wahlburger", "wahlburgers"] },
@@ -790,17 +795,58 @@
       .trim();
   }
 
+  // Matches a restaurant name to a known chain. The LONGEST matching key wins, so a
+  // specific name beats a generic one: "Skyline Chili" is Skyline Chili (not Chili's),
+  // "Jack in the Box" is Jack in the Box (not Jack's), "James Coney Island" is James
+  // Coney Island (not Islands). Equal-length ties keep the earlier CHAIN_DEFS entry.
+  // Keys only ever match whole words.
   function matchKnownChain(restaurantName) {
     const norm = normText(restaurantName);
     if (!norm) return null;
     const padded = ` ${norm} `;
+    let best = null;
+    let bestLength = 0;
     for (const def of CHAIN_DEFS) {
       for (const key of def.keys) {
         const nk = normText(key);
-        if (padded.includes(` ${nk} `)) return def.label;
+        if (nk.length > bestLength && padded.includes(` ${nk} `)) {
+          best = def.label;
+          bestLength = nk.length;
+        }
       }
     }
-    return null;
+    return best;
+  }
+
+  /* ============ Delivery-app hand-off ============ */
+
+  // DoorDash, Grubhub and Uber Eats only offer a public *search* URL. A link straight to
+  // a dish's own page on those apps needs the store ID + item ID their partner APIs issue
+  // for a given address, which MealMatch does not have — so the hand-off opens the app's
+  // search for the exact dish ("Chain Dish Name") and the item is what the results show.
+  const HANDOFF_PROVIDERS = {
+    doordash: { name: "DoorDash", searchUrl: (q) => `https://www.doordash.com/search/store/${encodeURIComponent(q)}/` },
+    grubhub: { name: "Grubhub", searchUrl: (q) => `https://www.grubhub.com/search?query=${encodeURIComponent(q)}` },
+    ubereats: { name: "Uber Eats", searchUrl: (q) => `https://www.ubereats.com/search?q=${encodeURIComponent(q)}` }
+  };
+  const GENERIC_BRANDS = /^(open food facts|usda fooddata central)$/i;
+
+  // "McDonald's Big Mac" — chain first, then the dish. The chain is skipped when it is
+  // missing, a data-source label, or already the start of the dish name.
+  function handoffQuery(meal) {
+    const chain = String((meal && meal.chain) || "").trim();
+    const name = String((meal && meal.name) || "").trim();
+    if (!chain || GENERIC_BRANDS.test(chain)) return name;
+    const c = normText(chain);
+    const n = normText(name);
+    if (c && (n === c || n.startsWith(c + " "))) return name;
+    return `${chain} ${name}`.trim();
+  }
+
+  function handoffUrl(provider, meal) {
+    const p = HANDOFF_PROVIDERS[String(provider || "").toLowerCase()];
+    if (!p) return "";
+    return p.searchUrl(handoffQuery(meal));
   }
 
   function haversineMiles(lat1, lon1, lat2, lon2) {
@@ -1117,6 +1163,10 @@
 
   window.MealMatchAPI = {
     matchKnownChain,
+    handoffUrl,
+    handoffQuery,
+    HANDOFF_PROVIDERS,
+    MENU_CACHE_VERSION,
     CHAIN_DEFS,
     CHAIN_CATEGORIES,
     getAllChainLabels,
@@ -1208,10 +1258,15 @@
         return { items: [], sourceLabel: "No restaurant selected", found: false };
       }
       const key = String(restaurant.id || restaurant.name).toLowerCase();
-      const chain = restaurant.chainMatch || matchKnownChain(restaurant.name);
+      // A chain card from the search bar carries an explicit chain label. A real-world
+      // place (an OpenStreetMap nearby spot, or a selection saved by an older version)
+      // is always matched again with the current matcher, so a stale wrong match can't stick.
+      const chain = restaurant.fromSearch
+        ? restaurant.chainMatch || matchKnownChain(restaurant.name)
+        : matchKnownChain(restaurant.name);
 
       const cached = window.MealMatch?.loadState().localMenus?.[key];
-      if (cached && cached.found && cached.items?.length) {
+      if (cached && cached.found && cached.items?.length && cached.cacheVersion === MENU_CACHE_VERSION) {
         return { items: cached.items, sourceLabel: cached.sourceLabel, found: true };
       }
 
@@ -1257,6 +1312,7 @@
             items: combined,
             sourceLabel,
             found: true,
+            cacheVersion: MENU_CACHE_VERSION,
             checkedAt: new Date().toISOString()
           };
         });

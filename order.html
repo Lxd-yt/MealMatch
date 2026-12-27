@@ -152,26 +152,17 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
   <script src="supabase-config.js"></script>
+  <script src="api.js"></script>
   <script src="app.js"></script>
   <script>
     MealMatch.renderHeader("meals");
 
+    // Search links come from MealMatchAPI.handoffUrl so this page and the meals page
+    // always open the same dish-focused search in each delivery app.
     const PROVIDERS = {
-      doordash: {
-        key: "doordash",
-        name: "DoorDash",
-        searchUrl: (q) => `https://www.doordash.com/search/store/${encodeURIComponent(q)}/`
-      },
-      grubhub: {
-        key: "grubhub",
-        name: "Grubhub",
-        searchUrl: (q) => `https://www.grubhub.com/search?query=${encodeURIComponent(q)}`
-      },
-      ubereats: {
-        key: "ubereats",
-        name: "Uber Eats",
-        searchUrl: (q) => `https://www.ubereats.com/search?q=${encodeURIComponent(q)}`
-      }
+      doordash: { key: "doordash", name: "DoorDash" },
+      grubhub: { key: "grubhub", name: "Grubhub" },
+      ubereats: { key: "ubereats", name: "Uber Eats" }
     };
     const PROVIDER_ORDER = ["doordash", "grubhub", "ubereats"];
 
@@ -385,13 +376,12 @@
       });
 
       const provider = PROVIDERS[selectedProvider];
-      const queryText = `${order.chain && order.chain !== "USDA FoodData Central" ? order.chain + " " : ""}${order.name}`.trim();
       pendingHandoff = {
         ...order,
         provider: provider.key,
         providerName: provider.name,
         address: addr,
-        handoffUrl: provider.searchUrl(queryText)
+        handoffUrl: MealMatchAPI.handoffUrl(provider.key, order)
       };
 
       document.getElementById("confirm-details").innerHTML = `

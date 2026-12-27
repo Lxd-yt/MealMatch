@@ -444,7 +444,9 @@
 {
 "label": "Potbelly",
 "keys": [
-"potbelly"
+"potbelly",
+"potbelly sandwich work",
+"potbelly sandwich works"
 ],
 "origin": "legacy",
 "category": "Sandwiches & wraps",
@@ -3188,7 +3190,8 @@
 {
 "label": "Captain D's",
 "keys": [
-"captain ds"
+"captain ds",
+"captain ds seafood kitchen"
 ],
 "origin": "wikipedia:Seafood",
 "category": "",
@@ -4024,8 +4027,9 @@
 {
 "label": "Islands",
 "keys": [
-"island",
-"islands"
+"islands",
+"islands restaurant",
+"islands fine burgers"
 ],
 "origin": "wikipedia:Hamburgers",
 "category": "",

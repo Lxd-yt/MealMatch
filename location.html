@@ -311,7 +311,9 @@
     }
 
     function getCachedMenu(r) {
-      return MealMatch.loadState().localMenus?.[menuKey(r)] || null;
+      const hit = MealMatch.loadState().localMenus?.[menuKey(r)];
+      // Menus cached by an older chain matcher are ignored so a wrong match can't stick.
+      return hit && hit.cacheVersion === MealMatchAPI.MENU_CACHE_VERSION ? hit : null;
     }
 
     function renderBanner(loc, live, error) {

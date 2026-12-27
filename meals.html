@@ -477,25 +477,30 @@
         });
       });
 
-      const query = encodeURIComponent(`${meal.chain && meal.chain !== "USDA FoodData Central" ? meal.chain + " " : ""}${meal.name}`.trim());
+      // Each delivery app opens its own search for this exact dish ("Chain Dish Name") —
+      // the most direct link those apps allow without a partner API.
       const connections = MealMatch.loadState().connections;
+      const appLinks = [
+        { key: "doordash", name: "DoorDash" },
+        { key: "grubhub", name: "Grubhub" },
+        { key: "ubereats", name: "Uber Eats" }
+      ]
+        .map(
+          (app) => `
+          <a class="btn btn-soft btn-sm" href="${MealMatch.escapeHtml(MealMatchAPI.handoffUrl(app.key, meal))}" target="_blank" rel="noopener">
+            <span class="dot-badge dot-${app.key}"></span> ${app.name}${connections[app.key] ? " ✓" : ""}
+          </a>`
+        )
+        .join("");
       document.getElementById("modal-actions").innerHTML = `
         <button class="btn btn-accent btn-lg btn-block" id="order-meal-btn" type="button">
           Order This Meal — Confirm &amp; Choose App →
         </button>
-        <div class="order-link-row">
-          <a class="btn btn-soft btn-sm" href="https://www.doordash.com/search/store/${query}/" target="_blank" rel="noopener">
-            <span class="dot-badge dot-doordash"></span> DoorDash${connections.doordash ? " ✓" : ""}
-          </a>
-          <a class="btn btn-soft btn-sm" href="https://www.grubhub.com/search?query=${query}" target="_blank" rel="noopener">
-            <span class="dot-badge dot-grubhub"></span> Grubhub${connections.grubhub ? " ✓" : ""}
-          </a>
-          <a class="btn btn-soft btn-sm" href="https://www.ubereats.com/search?q=${query}" target="_blank" rel="noopener">
-            <span class="dot-badge dot-ubereats"></span> Uber Eats${connections.ubereats ? " ✓" : ""}
-          </a>
+        <div class="order-link-row">${appLinks}
         </div>
         <p class="helper-note" style="margin:0;flex-basis:100%">
           “Order This Meal” opens a confirmation page where you pick the delivery app and confirm your address.
+          The app buttons open DoorDash, Grubhub or Uber Eats already searching for this dish.
           You finish and pay in the app with the card already on file there — MealMatch never sees card numbers.
         </p>
       `;
