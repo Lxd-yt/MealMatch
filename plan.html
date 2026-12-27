@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MealMatch Pro — Meal Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="page-shell">
+    <section class="page-intro reveal">
+      <div class="eyebrow">MealMatch Pro · Meal Planner</div>
+      <h1>Your week of real meals, planned in one click.</h1>
+      <p class="lead">
+        Build a multi-day plan from real menu items that fit your calorie and protein targets. Disliked ingredients are
+        always left out, diet tags are always respected, and every number comes from the item's published nutrition.
+      </p>
+    </section>
+
+    <!-- Paywall for non-Pro visitors -->
+    <section class="card pro-gate reveal" id="plan-gate" hidden>
+      <div class="pro-gate-icon">🔒</div>
+      <h2>The meal planner is a MealMatch Pro feature</h2>
+      <p class="lead" style="max-width:62ch;margin-left:auto;margin-right:auto">
+        Pro builds a 7-day plan around your goals from real menu items, swaps any meal that doesn't appeal, saves up to
+        five plans to your account, and copies or prints the whole thing.
+      </p>
+      <div class="pill-group" style="justify-content:center;margin-top:22px">
+        <a class="btn btn-go-pro btn-lg" href="upgrade.html">See MealMatch Pro ✨</a>
+        <a class="btn btn-ghost" href="meals.html">Back to meals</a>
+      </div>
+      <p class="helper-note" id="plan-gate-note" style="margin-top:16px"></p>
+    </section>
+
+    <!-- Planner (Pro only) -->
+    <div id="planner-app" hidden>
+      <section class="card reveal" id="planner-controls">
+        <div class="section-head">
+          <div>
+            <h2>Plan settings</h2>
+            <p class="section-sub">Based on your Preferences (likes, dislikes, diets). Your goals here are for the whole day.</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="preferences.html">Edit tastes</a>
+        </div>
+        <div class="planner-form">
+          <label class="field"><span>Days</span>
+            <select class="input" id="plan-days">
+              <option value="3">3 days</option>
+              <option value="5">5 days</option>
+              <option value="7">7 days</option>
+              <option value="14">14 days</option>
+            </select>
+          </label>
+          <label class="field"><span>Meals per day</span>
+            <select class="input" id="plan-meals">
+              <option value="2">2 — Lunch, Dinner</option>
+              <option value="3">3 — Breakfast, Lunch, Dinner</option>
+              <option value="4">4 — + Snack</option>
+              <option value="5">5 — + 2 snacks</option>
+            </select>
+          </label>
+          <label class="field"><span>Daily calories</span>
+            <input class="input" id="plan-kcal" type="number" min="800" max="6000" step="50" value="2000" />
+          </label>
+          <label class="field"><span>Daily protein (g)</span>
+            <input class="input" id="plan-protein" type="number" min="30" max="400" step="5" value="150" />
+          </label>
+        </div>
+        <div class="planner-actions">
+          <button class="btn btn-accent" id="generate-btn" type="button">Generate plan</button>
+          <button class="btn btn-ghost btn-sm" id="regenerate-btn" type="button">🎲 New picks</button>
+          <button class="btn btn-soft btn-sm" id="save-plan-btn" type="button">💾 Save plan</button>
+          <button class="btn btn-soft btn-sm" id="copy-plan-btn" type="button">📋 Copy as text</button>
+          <button class="btn btn-soft btn-sm" id="print-plan-btn" type="button">🖨️ Print</button>
+        </div>
+        <div class="planner-message" id="planner-message" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <section id="plan-output"></section>
+
+      <section class="card reveal" id="saved-plans-card" style="margin-top:24px">
+        <div class="section-head">
+          <div>
+            <h2>Saved plans</h2>
+            <p class="section-sub">Up to 5 plans, synced to your account so they follow you to other devices.</p>
+          </div>
+          <span class="count-badge" id="saved-plans-count">0 / 5</span>
+        </div>
+        <div id="saved-plans-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="menus-data.js"></script>
+  <script src="api.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+  <script src="billing.js"></script>
+  <script src="compare.js"></script>
+  <script src="planner.js"></script>
+  <script>
+    MealMatch.renderHeader("plan");
+
+    const gate = document.getElementById("plan-gate");
+    const gateNote = document.getElementById("plan-gate-note");
+    const app = document.getElementById("planner-app");
+    const messageEl = document.getElementById("planner-message");
+    const output = document.getElementById("plan-output");
+    const savedList = document.getElementById("saved-plans-list");
+    const savedCount = document.getElementById("saved-plans-count");
+
+    const ALL_ITEMS = MealMatchAPI.getAllChainMenuItems();
+    let currentPlan = null;
+
+    function showMessage(text, kind) {
+      if (!messageEl) return;
+      if (!text) {
+        messageEl.hidden = true;
+        messageEl.textContent = "";
+        return;
+      }
+      messageEl.hidden = false;
+      messageEl.className = "planner-message " + (kind || "info");
+      messageEl.textContent = text;
+    }
+
+    function fmt(n) {
+      return Math.round(Number(n) || 0);
+    }
+
+    function esc(s) {
+      return MealMatch.escapeHtml(s);
+    }
+
+    // ---------- gate ----------
+    function renderGate() {
+      const isPro = MealMatch.pro.isPro();
+      gate.hidden = isPro;
+      app.hidden = !isPro;
+      if (!isPro) {
+        const st = MealMatch.loadState();
+        gateNote.textContent = !st.user
+          ? "Sign in with a MealMatch account, then upgrade to Pro to use the planner."
+          : st.user.mode !== "supabase"
+            ? "You're signed in with demo mode (local only). Create a real MealMatch account to go Pro."
+            : "The planner unlocks as soon as your account has MealMatch Pro.";
+      }
+    }
+
+    // ---------- saved plans ----------
+    function renderSavedPlans() {
+      const plans = MealMatch.loadState().mealPlans || [];
+      savedCount.textContent = `${plans.length} / ${MealPlanner.MAX_SAVED_PLANS}`;
+      if (!plans.length) {
+        savedList.innerHTML = `<p class="section-sub" style="margin:0">No saved plans yet. Generate one above and press <strong>Save plan</strong>.</p>`;
+        return;
+      }
+      savedList.innerHTML = plans
+        .map((p, i) => {
+          const when = p.createdAt ? new Date(p.createdAt).toLocaleDateString() : "";
+          return `
+            <div class="saved-plan-row">
+              <div>
+                <strong>${esc(p.name || "Untitled plan")}</strong>
+                <div class="section-sub" style="font-size:0.82rem">${p.days} days · ${p.mealsPerDay} meals/day · ${fmt(p.dailyKcal)} kcal · ${fmt(p.dailyProtein)}g protein${when ? ` · saved ${esc(when)}` : ""}</div>
+              </div>
+              <div class="pill-group">
+                <button class="btn btn-soft btn-sm" type="button" data-load-plan="${i}">Load</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-delete-plan="${i}">Delete</button>
+              </div>
+            </div>`;
+        })
+        .join("");
+
+      savedList.querySelectorAll("[data-load-plan]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const plansNow = MealMatch.loadState().mealPlans || [];
+          const plan = plansNow[Number(btn.dataset.loadPlan)];
+          if (!plan) return;
+          currentPlan = JSON.parse(JSON.stringify(plan));
+          renderPlan();
+          showMessage(`Loaded “${plan.name || "Untitled plan"}”.`, "success");
+          if (output && typeof output.scrollIntoView === "function") output.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+      savedList.querySelectorAll("[data-delete-plan]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.deletePlan);
+          MealMatch.updateState((s) => {
+            s.mealPlans = (s.mealPlans || []).filter((_, i) => i !== idx);
+          });
+          renderSavedPlans();
+          MealMatch.toast("Plan deleted");
+        });
+      });
+    }
+
+    // ---------- plan output ----------
+    function renderPlan() {
+      if (!currentPlan) {
+        output.innerHTML = `
+          <div class="empty-state">
+            <div class="oops-emoji">🗓️</div>
+            <h3>No plan yet</h3>
+            <p style="margin-top:8px">Pick your days, meals per day and daily goals above, then press <strong>Generate plan</strong>.</p>
+          </div>`;
+        return;
+      }
+      const plan = currentPlan;
+      const names = MealPlanner.slotNames(plan.mealsPerDay);
+      const cards = plan.slots
+        .map((day, d) => {
+          const t = MealPlanner.dayTotals(day);
+          const kcalPct = Math.min(100, Math.round((t.kcal / Math.max(1, plan.dailyKcal)) * 100));
+          const proteinPct = Math.min(100, Math.round((t.protein / Math.max(1, plan.dailyProtein)) * 100));
+          const slots = day
+            .map((meal, s) => {
+              const slotName = names[s] || "Meal";
+              if (!meal) {
+                return `
+                  <div class="plan-slot empty">
+                    <div class="plan-slot-info"><span class="plan-slot-name">${esc(slotName)}</span><span class="section-sub">Empty — add a meal with Swap.</span></div>
+                    <div class="plan-slot-actions"><button class="btn btn-soft btn-sm" type="button" data-swap="${d}:${s}">Find a meal</button></div>
+                  </div>`;
+              }
+              return `
+                <div class="plan-slot">
+                  <div class="plan-slot-info">
+                    <span class="plan-slot-name">${esc(slotName)}</span>
+                    <strong class="plan-slot-title">${esc(meal.name)}</strong>
+                    <span class="section-sub" style="font-size:0.8rem">${esc(meal.chain || meal.source || "")}${meal.serving ? ` · ${esc(meal.serving)}` : ""}</span>
+                    <span class="plan-slot-macros">🔥 ${fmt(meal.kcal)} kcal · 💪 ${Math.round(meal.protein * 10) / 10}g protein · ${Math.round(meal.carbs * 10) / 10}g carbs · ${Math.round(meal.fat * 10) / 10}g fat</span>
+                  </div>
+                  <div class="plan-slot-actions">
+                    <button class="btn btn-soft btn-sm" type="button" data-swap="${d}:${s}">🔄 Swap</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-compare-plan="${d}:${s}">⚖️ Compare</button>
+                  </div>
+                </div>`;
+            })
+            .join("");
+          return `
+            <article class="card plan-day">
+              <div class="plan-day-head">
+                <h3>Day ${d + 1}</h3>
+                <div class="plan-day-totals">
+                  <span class="tag kcal">${fmt(t.kcal)} / ${fmt(plan.dailyKcal)} kcal</span>
+                  <span class="tag protein">${Math.round(t.protein * 10) / 10} / ${fmt(plan.dailyProtein)}g protein</span>
+                </div>
+              </div>
+              <div class="meter-row">
+                <div class="meter"><div class="meter-fill kcal" style="width:${kcalPct}%"></div></div>
+                <div class="meter"><div class="meter-fill protein" style="width:${proteinPct}%"></div></div>
+              </div>
+              <div class="plan-slots">${slots}</div>
+            </article>`;
+        })
+        .join("");
+
+      output.innerHTML = `
+        <div class="plan-head card reveal">
+          <div class="plan-title-row">
+            <input class="input plan-name-input" id="plan-name-input" type="text" maxlength="48" placeholder="Name this plan (e.g. High-protein week)" value="${esc(plan.name || "")}" />
+            <span class="section-sub" style="font-size:0.82rem">Built from your Preferences · seed ${esc(String(plan.seed || ""))}</span>
+          </div>
+        </div>
+        <div class="plan-days">${cards}</div>`;
+
+      const nameEl = document.getElementById("plan-name-input");
+      if (nameEl) {
+        nameEl.addEventListener("input", () => {
+          if (currentPlan) currentPlan.name = nameEl.value;
+        });
+      }
+      output.querySelectorAll("[data-swap]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [d, s] = btn.dataset.swap.split(":").map(Number);
+          handleSwap(d, s);
+        });
+      });
+      output.querySelectorAll("[data-compare-plan]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [d, s] = btn.dataset.comparePlan.split(":").map(Number);
+          const meal = currentPlan && currentPlan.slots[d] && currentPlan.slots[d][s];
+          if (!meal || !window.MealCompare) return;
+          const res = MealCompare.toggle(meal.mealId);
+          if (!res.ok) {
+            MealMatch.toast(`You can compare up to ${MealCompare.MAX} meals — remove one on the compare page first.`);
+            return;
+          }
+          MealMatch.toast(res.added ? `Added ${meal.name} to compare (${res.ids.length}/${MealCompare.MAX})` : "Removed from compare");
+        });
+      });
+    }
+
+    // ---------- settings <-> state ----------
+    function readSettings() {
+      const daysEl = document.getElementById("plan-days");
+      const mealsEl = document.getElementById("plan-meals");
+      const kcalEl = document.getElementById("plan-kcal");
+      const proteinEl = document.getElementById("plan-protein");
+      const clamp = (v, lo, hi, fallback) => {
+        const n = Number(v);
+        if (!Number.isFinite(n)) return fallback;
+        return Math.max(lo, Math.min(hi, Math.round(n)));
+      };
+      return {
+        days: clamp(daysEl.value, 1, 14, 7),
+        mealsPerDay: [2, 3, 4, 5].includes(Number(mealsEl.value)) ? Number(mealsEl.value) : 3,
+        dailyKcal: clamp(kcalEl.value, 800, 6000, 2000),
+        dailyProtein: clamp(proteinEl.value, 30, 400, 150)
+      };
+    }
+
+    function writeSettings(settings) {
+      document.getElementById("plan-days").value = String(settings.days);
+      document.getElementById("plan-meals").value = String(settings.mealsPerDay);
+      document.getElementById("plan-kcal").value = String(settings.dailyKcal);
+      document.getElementById("plan-protein").value = String(settings.dailyProtein);
+    }
+
+    function applySettingsFromState() {
+      const st = MealMatch.loadState();
+      const p = { ...MealPlanner.DEFAULT_SETTINGS, ...(st.planner || {}) };
+      writeSettings({
+        days: [3, 5, 7, 14].includes(Number(p.days)) ? Number(p.days) : 7,
+        mealsPerDay: [2, 3, 4, 5].includes(Number(p.mealsPerDay)) ? Number(p.mealsPerDay) : 3,
+        dailyKcal: Number(p.dailyKcal) || 2000,
+        dailyProtein: Number(p.dailyProtein) || 150
+      });
+    }
+
+    function persistSettings(settings) {
+      MealMatch.updateState((s) => {
+        s.planner = { ...s.planner, ...settings };
+      });
+    }
+
+    // ---------- actions ----------
+    function generate(seed) {
+      if (!MealMatch.pro.isPro()) {
+        renderGate();
+        return null;
+      }
+      const settings = readSettings();
+      persistSettings(settings);
+      const prefs = MealMatch.loadState().preferences;
+      const res = MealPlanner.generatePlan({
+        items: ALL_ITEMS,
+        preferences: prefs,
+        days: settings.days,
+        mealsPerDay: settings.mealsPerDay,
+        dailyKcal: settings.dailyKcal,
+        dailyProtein: settings.dailyProtein,
+        seed: seed == null ? Math.floor(Math.random() * 2147483647) : seed
+      });
+      if (!res.ok) {
+        showMessage(res.error, "error");
+        return null;
+      }
+      currentPlan = res.plan;
+      showMessage(`Built ${res.plan.days} day${res.plan.days === 1 ? "" : "s"} from ${res.poolSize} real items that fit all your rules.`, "success");
+      renderPlan();
+      return currentPlan;
+    }
+
+    function handleSwap(dayIdx, slotIdx) {
+      if (!currentPlan) return;
+      const res = MealPlanner.swapSlot(currentPlan, dayIdx, slotIdx, {
+        items: ALL_ITEMS,
+        preferences: {
+          likes: (currentPlan.prefs && currentPlan.prefs.likes) || [],
+          dislikes: (currentPlan.prefs && currentPlan.prefs.dislikes) || [],
+          diets: (currentPlan.prefs && currentPlan.prefs.diets) || []
+        },
+        seed: Math.floor(Math.random() * 2147483647)
+      });
+      if (!res.ok) {
+        showMessage(res.error, "error");
+        return;
+      }
+      currentPlan = res.plan;
+      renderPlan();
+      MealMatch.toast(res.replaced ? "Swapped " + res.replaced : "Meal added");
+    }
+
+    function savePlan() {
+      if (!MealMatch.pro.isPro()) return;
+      if (!currentPlan) {
+        showMessage("Generate a plan first, then save it.", "error");
+        return;
+      }
+      const nameEl = document.getElementById("plan-name-input");
+      const name = ((nameEl && nameEl.value) || currentPlan.name || "").trim() || `Plan ${new Date().toLocaleDateString()}`;
+      currentPlan.name = name;
+      const existing = MealMatch.loadState().mealPlans || [];
+      const idx = existing.findIndex((p) => p && p.id === currentPlan.id);
+      let saved = false;
+      if (idx >= 0) {
+        MealMatch.updateState((s) => {
+          s.mealPlans = s.mealPlans.map((p, i) => (i === idx ? JSON.parse(JSON.stringify(currentPlan)) : p));
+        });
+        saved = true;
+        showMessage(`Updated “${name}”.`, "success");
+      } else if (existing.length >= MealPlanner.MAX_SAVED_PLANS) {
+        showMessage(`You already have ${MealPlanner.MAX_SAVED_PLANS} saved plans — delete one below to make room.`, "error");
+        return;
+      } else {
+        MealMatch.updateState((s) => {
+          s.mealPlans = [...(s.mealPlans || []), JSON.parse(JSON.stringify(currentPlan))];
+        });
+        saved = true;
+        showMessage(`Saved “${name}” to your account.`, "success");
+      }
+      if (saved) {
+        renderSavedPlans();
+        renderPlan();
+        MealMatch.toast("Plan saved");
+      }
+    }
+
+    function copyText() {
+      if (!currentPlan) {
+        showMessage("Generate a plan first, then copy it.", "error");
+        return;
+      }
+      const text = MealPlanner.planSummaryText(currentPlan);
+      const done = () => MealMatch.toast("Plan copied as text");
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      } catch (_) {
+        showMessage("Couldn't copy automatically on this browser — select the plan text and copy it manually.", "error");
+      }
+    }
+
+    // ---------- bindings ----------
+    document.getElementById("generate-btn").addEventListener("click", () => {
+      const plan = generate();
+      if (plan) MealMatch.toast("Plan generated");
+    });
+    document.getElementById("regenerate-btn").addEventListener("click", () => {
+      const plan = generate();
+      if (plan) MealMatch.toast("New picks ready");
+    });
+    document.getElementById("save-plan-btn").addEventListener("click", savePlan);
+    document.getElementById("copy-plan-btn").addEventListener("click", copyText);
+    document.getElementById("print-plan-btn").addEventListener("click", () => {
+      if (!currentPlan) {
+        showMessage("Generate a plan first, then print it.", "error");
+        return;
+      }
+      renderPlan();
+      window.print();
+    });
+
+    renderGate();
+    // Wait briefly for the account's Pro row before asking the planner to draw.
+    MealMatch.auth.init()
+      .catch(() => null)
+      .then(() => {
+        renderGate();
+        if (MealMatch.pro.isPro()) {
+          applySettingsFromState();
+          if (!currentPlan) renderPlan();
+          renderSavedPlans();
+        }
+      });
+    if (typeof document.addEventListener === "function") {
+      document.addEventListener("mealmatch:plan", () => {
+        renderGate();
+        if (MealMatch.pro.isPro()) {
+          applySettingsFromState();
+          if (!currentPlan) renderPlan();
+          renderSavedPlans();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

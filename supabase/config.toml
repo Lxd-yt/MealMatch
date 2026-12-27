@@ -1,0 +1,9 @@
+# Supabase CLI config for the `billing` Edge Function.
+#
+# The function checks the Supabase session itself for "checkout"/"portal" calls and checks
+# Stripe's signature for webhooks, so the platform-level JWT check is off.
+# (Deploying from the Dashboard editor: turn "Verify JWT" off in the function's settings.)
+project_id = "vpaaorzqogxgwbqivosr"
+
+[functions.billing]
+verify_jwt = false

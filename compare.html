@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MealMatch Pro — Compare Meals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="page-shell">
+    <section class="page-intro reveal">
+      <div class="eyebrow">MealMatch Pro · Side-by-Side Compare</div>
+      <h1>Two or three meals. One clear winner.</h1>
+      <p class="lead">
+        Line up to three real menu items next to each other and see which one gives you the most protein for the
+        calories, the fewest carbs, or the lightest hit on your daily goals — using each item's published nutrition.
+      </p>
+    </section>
+
+    <section class="card pro-gate reveal" id="compare-gate" hidden>
+      <div class="pro-gate-icon">🔒</div>
+      <h2>Side-by-side comparison is a MealMatch Pro feature</h2>
+      <p class="lead" style="max-width:62ch;margin-left:auto;margin-right:auto">
+        Save up to three meals while you browse, then compare their calories, protein, protein-per-100-kcal, carbs and
+        fat in one table with the best value in each row highlighted.
+      </p>
+      <div class="pill-group" style="justify-content:center;margin-top:22px">
+        <a class="btn btn-go-pro btn-lg" href="upgrade.html">See MealMatch Pro ✨</a>
+        <a class="btn btn-ghost" href="meals.html">Back to meals</a>
+      </div>
+      <p class="helper-note" id="compare-gate-note" style="margin-top:16px"></p>
+    </section>
+
+    <div id="compare-app" hidden>
+      <section class="card reveal" style="margin-bottom:20px">
+        <div class="section-head">
+          <div>
+            <h2>Add meals to compare</h2>
+            <p class="section-sub">Search the real menu database, or press <strong>＋ Compare</strong> on any meal card while browsing.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="compare-clear-btn" type="button">Clear all</button>
+        </div>
+        <label class="field" style="margin-bottom:10px">
+          <span class="visually-hidden">Search meals</span>
+          <input class="input" id="compare-search" type="text" placeholder="Search by dish or restaurant (e.g. Chipotle chicken, protein shake)…" maxlength="60" />
+        </label>
+        <div class="compare-picker" id="compare-picker"></div>
+        <div class="planner-message info" id="compare-message" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <section id="compare-board"></section>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="menus-data.js"></script>
+  <script src="api.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+  <script src="billing.js"></script>
+  <script src="compare.js"></script>
+  <script>
+    MealMatch.renderHeader("compare");
+
+    const gate = document.getElementById("compare-gate");
+    const gateNote = document.getElementById("compare-gate-note");
+    const app = document.getElementById("compare-app");
+    const board = document.getElementById("compare-board");
+    const picker = document.getElementById("compare-picker");
+    const searchInput = document.getElementById("compare-search");
+    const messageEl = document.getElementById("compare-message");
+
+    const ALL_ITEMS = MealMatchAPI.getAllChainMenuItems();
+    let query = "";
+
+    function esc(s) {
+      return MealMatch.escapeHtml(s);
+    }
+
+    function fmt(n) {
+      const v = Math.round((Number(n) || 0) * 10) / 10;
+      return Number.isInteger(v) ? String(v) : v.toFixed(1);
+    }
+
+    function showMessage(text) {
+      if (!text) {
+        messageEl.hidden = true;
+        messageEl.textContent = "";
+        return;
+      }
+      messageEl.hidden = false;
+      messageEl.textContent = text;
+    }
+
+    // Finds a full real menu item for a saved id (chain database, curated items, cached menus
+    // or the last order).
+    function findItem(id) {
+      const direct = ALL_ITEMS.find((m) => m && m.id === id);
+      if (direct) return direct;
+      const st = MealMatch.loadState();
+      const cached = st.localMenus || {};
+      for (const key of Object.keys(cached)) {
+        const items = (cached[key] && cached[key].items) || [];
+        const hit = items.find((m) => m && m.id === id);
+        if (hit) return hit;
+      }
+      for (const orderKey of ["pendingOrder", "lastOrder"]) {
+        const o = st[orderKey];
+        if (o && o.mealId === id && o.name) {
+          return { id: o.mealId, name: o.name, chain: o.chain || "", serving: o.serving || "", kcal: o.kcal, protein: o.protein, carbs: o.carbs, fat: o.fat, source: o.source || "", category: o.category || "" };
+        }
+      }
+      return null;
+    }
+
+    function selectedMeals() {
+      return MealCompare.list()
+        .map((id) => ({ id, item: findItem(id) }))
+        .filter((x) => x.item)
+        .map((x) => x.item);
+    }
+
+    // ---------- gate ----------
+    function renderGate() {
+      const isPro = MealMatch.pro.isPro();
+      gate.hidden = isPro;
+      app.hidden = !isPro;
+      if (!isPro) {
+        const st = MealMatch.loadState();
+        gateNote.textContent = !st.user
+          ? "Sign in with a MealMatch account, then upgrade to Pro to compare meals."
+          : st.user.mode !== "supabase"
+            ? "You're signed in with demo mode (local only). Create a real MealMatch account to go Pro."
+            : "Comparing meals unlocks as soon as your account has MealMatch Pro.";
+      }
+    }
+
+    // ---------- board ----------
+    function renderBoard() {
+      renderPicker();
+      const meals = selectedMeals();
+      if (!meals.length) {
+        board.innerHTML = `
+          <div class="empty-state">
+            <div class="oops-emoji">⚖️</div>
+            <h3>Nothing to compare yet</h3>
+            <p style="margin-top:8px">Search above and add at least two meals, or use <strong>＋ Compare</strong> on meal cards in Find Meals.</p>
+          </div>`;
+        return;
+      }
+      if (meals.length === 1) {
+        board.innerHTML = `
+          <div class="empty-state">
+            <h3>1 meal selected — add one more to compare</h3>
+            <p style="margin-top:8px"><strong>${esc(meals[0].name)}</strong> (${esc(meals[0].chain || meals[0].source || "")}) is waiting. Pick another meal above and we'll line them up.</p>
+          </div>`;
+        return;
+      }
+
+      const rows = MealCompare.rows(meals);
+      const highlights = MealCompare.highlights(meals);
+      const headCells = meals
+        .map(
+          (m) => `
+            <th scope="col">
+              <div class="compare-meal-head">
+                <span class="api-pill">${esc(m.chain || m.source || "")}</span>
+                <strong>${esc(m.name)}</strong>
+                <span class="section-sub" style="font-size:0.78rem">${esc(m.serving || "")}</span>
+                <button class="btn btn-ghost btn-sm" type="button" data-compare-remove="${esc(m.id)}">Remove</button>
+              </div>
+            </th>`
+        )
+        .join("");
+
+      const bodyRows = rows
+        .map((row) => {
+          const cells = row.values
+            .map((v, i) => {
+              const isBest = i === row.bestIndex;
+              const hint = row.best === "high" ? "Highest" : "Lowest";
+              return `<td class="${isBest ? "best" : ""}">${fmt(v)} ${esc(row.unit)}${isBest ? ` <span class="best-flag" title="Best in this row">✓ ${hint}</span>` : ""}</td>`;
+            })
+            .join("");
+          return `<tr><th scope="row">${esc(row.label)}</th>${cells}</tr>`;
+        })
+        .join("");
+
+      const extraRows = [
+        { label: "Serving basis", values: meals.map((m) => esc(m.serving || "Not listed")) },
+        { label: "Nutrition source", values: meals.map((m) => esc(m.source || "Not listed")) },
+        { label: "Food category", values: meals.map((m) => esc(m.category || "—")) }
+      ]
+        .map((r) => `<tr><th scope="row">${r.label}</th>${r.values.map((v) => `<td>${v}</td>`).join("")}</tr>`)
+        .join("");
+
+      const bestLines = highlights
+        .map(
+          (h) =>
+            `<span class="tag ${h.key === "kcal" ? "kcal" : h.key === "protein" || h.key === "density" ? "protein" : "like"}">${h.best === "high" ? "▲" : "▼"} ${esc(h.label)}: ${esc(h.meal)} (${fmt(h.value)} ${esc(h.unit)})</span>`
+        )
+        .join("");
+
+      board.innerHTML = `
+        <div class="card compare-summary reveal">
+          <h3>Quick read</h3>
+          <div class="summary-tags" style="margin-top:10px">${bestLines || `<span class="section-sub">Not enough data to pick winners — nutrition values are missing.</span>`}</div>
+          <p class="helper-note" style="margin:12px 0 0">“Best” means the highest protein / protein-per-100-kcal or the lowest calories / carbs / fat among the meals shown. It is not medical advice.</p>
+        </div>
+        <div class="compare-table-wrap card reveal">
+          <table class="compare-table">
+            <thead><tr><th scope="col"><span class="visually-hidden">Nutrient</span></th>${headCells}</tr></thead>
+            <tbody>${bodyRows}<tr class="compare-divider"><th colspan="${meals.length + 1}" scope="colgroup">Details</th></tr>${extraRows}</tbody>
+          </table>
+        </div>`;
+      bindRemoveButtons();
+    }
+
+    function bindRemoveButtons() {
+      board.querySelectorAll("[data-compare-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          MealCompare.remove(btn.dataset.compareRemove);
+          renderBoard();
+          MealMatch.toast("Removed from compare");
+        });
+      });
+    }
+
+    // ---------- picker ----------
+    function renderPicker() {
+      if (!picker) return;
+      const ids = MealCompare.list();
+      const full = ids.length >= MealCompare.MAX;
+      const q = query.trim().toLowerCase();
+      let pool;
+      if (q) {
+        const words = q.split(/\s+/);
+        pool = ALL_ITEMS.filter((m) => {
+          const text = `${m.name || ""} ${m.chain || ""} ${m.category || ""} ${m.cuisine || ""}`.toLowerCase();
+          return words.every((w) => text.includes(w));
+        });
+      } else {
+        // No search yet: show handy suggestions (highest protein, then a couple of lighter picks).
+        const byProtein = [...ALL_ITEMS].sort((a, b) => b.protein - a.protein).slice(0, 4);
+        const light = [...ALL_ITEMS].filter((m) => m.kcal > 0 && m.kcal <= 400).sort((a, b) => MealCompare.proteinPer100Kcal(b) - MealCompare.proteinPer100Kcal(a)).slice(0, 4);
+        pool = [...new Set([...byProtein, ...light])];
+      }
+      const shown = pool.slice(0, 8);
+      if (!shown.length) {
+        picker.innerHTML = `<p class="section-sub" style="margin:0">No real menu items matched “${esc(query)}”. Try another name or browse Find Meals.</p>`;
+        return;
+      }
+      picker.innerHTML = shown
+        .map((m) => {
+          const inList = ids.includes(m.id);
+          return `
+            <div class="compare-pick-row">
+              <div>
+                <strong>${esc(m.name)}</strong>
+                <div class="section-sub" style="font-size:0.8rem">${esc(m.chain || m.source || "")} · ${fmt(m.kcal)} kcal · ${fmt(m.protein)}g protein · ${fmt(MealCompare.proteinPer100Kcal(m))}g protein / 100 kcal</div>
+              </div>
+              <button class="btn btn-sm ${inList ? "btn-ghost" : "btn-soft"}" type="button" data-pick-add="${esc(m.id)}" ${inList || full ? "disabled" : ""}>${inList ? "✓ Added" : full ? "Full (3)" : "＋ Add"}</button>
+            </div>`;
+        })
+        .join("");
+      picker.querySelectorAll("[data-pick-add]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const res = MealCompare.toggle(btn.dataset.pickAdd);
+          if (!res.ok) {
+            showMessage("You can compare up to 3 meals — remove one first.");
+            return;
+          }
+          showMessage("");
+          renderBoard();
+        });
+      });
+    }
+
+    searchInput.addEventListener("input", () => {
+      query = searchInput.value || "";
+      renderPicker();
+    });
+
+    document.getElementById("compare-clear-btn").addEventListener("click", () => {
+      MealCompare.clear();
+      showMessage("");
+      renderBoard();
+      MealMatch.toast("Comparison cleared");
+    });
+
+    function renderAll() {
+      renderGate();
+      if (MealMatch.pro.isPro()) renderBoard();
+    }
+
+    renderGate();
+    MealMatch.auth.init()
+      .catch(() => null)
+      .then(renderAll);
+    if (typeof document.addEventListener === "function") {
+      document.addEventListener("mealmatch:plan", renderAll);
+    }
+  </script>
+</body>
+</html>

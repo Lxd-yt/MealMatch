@@ -31,7 +31,7 @@
     </section>
 
     <!-- Live USDA Search Bar -->
-    <section class="card reveal" style="padding:18px 20px;margin-bottom:20px">
+    <section class="card meals-search-card reveal">
       <form id="usda-search-form" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
         <input class="input" id="usda-search-input" type="text" placeholder="Search any real food or restaurant name (e.g. Chipotle steak, McDonald's, salmon poke)…" style="flex:1;min-width:240px" />
         <button class="btn btn-primary btn-sm" type="submit">Search Live</button>
@@ -47,10 +47,19 @@
         <button class="chip" type="button" data-sort="kcal">Lowest Calories</button>
         <button class="chip" type="button" data-sort="favorites">Saved ♥</button>
       </div>
-      <div style="display:flex;gap:8px;align-items:center">
+      <div class="toolbar-right" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button class="chip pro-sort-chip" type="button" data-sort="density" id="pro-sort-density" title="MealMatch Pro: grams of protein per 100 kcal">🥩 Protein per 100 kcal <span class="pro-chip-mark">PRO</span></button>
+        <button class="chip pro-sort-chip" type="button" data-sort="carbs" id="pro-sort-carbs" title="MealMatch Pro: lowest carbs first">🥖 Lowest Carbs <span class="pro-chip-mark">PRO</span></button>
+        <button class="chip pro-sort-chip" type="button" data-sort="fat" id="pro-sort-fat" title="MealMatch Pro: lowest fat first">🥑 Lowest Fat <span class="pro-chip-mark">PRO</span></button>
         <span class="api-pill" id="api-status">Loading real data…</span>
       </div>
     </section>
+
+    <!-- MealMatch Pro: advanced filters (unlocked with Pro, prompt for everyone else) -->
+    <section class="card pro-panel reveal reveal-delay-1" id="pro-panel"></section>
+
+    <!-- MealMatch Pro: side-by-side comparison tray -->
+    <section class="compare-tray reveal" id="compare-tray" hidden></section>
 
     <!-- Category Filters (built from the loaded menu) -->
     <section class="category-filter reveal reveal-delay-1" id="category-row" style="display:none">
@@ -115,6 +124,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
   <script src="supabase-config.js"></script>
   <script src="app.js"></script>
+  <script src="billing.js"></script>
+  <script src="compare.js"></script>
   <script src="food-check.js"></script>
   <script>
     MealMatch.renderHeader("meals");
@@ -132,6 +143,146 @@
     const categoryRow = document.getElementById("category-row");
     const categoryPills = document.getElementById("category-pills");
     const countNote = document.getElementById("count-note");
+    const proPanel = document.getElementById("pro-panel");
+    const compareTray = document.getElementById("compare-tray");
+
+    // ---------- MealMatch Pro: advanced filters, Pro sorts, compare tray ----------
+    const PRO_SORTS = new Set(["density", "carbs", "fat"]);
+    let proFilters = { maxCarbs: null, maxFat: null, minDensity: null, hideDislikes: false };
+
+    // Grams of protein per 100 kcal (higher = more protein for the calories).
+    function proteinDensity(meal) {
+      const kcal = Number(meal && meal.kcal);
+      const protein = Number(meal && meal.protein);
+      if (!(kcal > 0) || !Number.isFinite(protein)) return 0;
+      return Math.round((protein / kcal) * 1000) / 10;
+    }
+
+    function hasActiveProFilters() {
+      return proFilters.maxCarbs != null || proFilters.maxFat != null || proFilters.minDensity != null || proFilters.hideDislikes;
+    }
+
+    function renderProPanel() {
+      if (!proPanel) return;
+      if (!MealMatch.pro.isPro()) {
+        proPanel.innerHTML = `
+          <div class="pro-panel-row">
+            <div>
+              <h3>Pro filters <span class="pro-chip-mark">PRO</span></h3>
+              <p class="section-sub" style="margin:4px 0 0">
+                Cap carbs or fat, set a minimum protein-per-100-kcal, strictly hide disliked ingredients, and sort by protein density.
+              </p>
+            </div>
+            <div class="pro-panel-actions">
+              <a class="btn btn-go-pro btn-sm" href="upgrade.html">Go Pro ✨</a>
+              <a class="btn btn-ghost btn-sm" href="plan.html">Preview the 7-day planner</a>
+            </div>
+          </div>`;
+        return;
+      }
+      const val = (v) => (v == null ? "" : String(v));
+      proPanel.innerHTML = `
+        <div class="pro-panel-row">
+          <div>
+            <h3>Pro filters <span class="pro-chip-mark on">ACTIVE</span></h3>
+            <p class="section-sub" style="margin:4px 0 0">Only real items that pass every limit you set are shown. Leave a box empty to ignore it.</p>
+          </div>
+          <a class="btn btn-soft btn-sm" href="plan.html">🗓️ Open Meal Planner</a>
+        </div>
+        <div class="pro-filter-grid">
+          <label class="field pro-field"><span>Max carbs (g)</span>
+            <input class="input" id="pro-max-carbs" type="number" min="0" max="300" step="1" placeholder="Any" value="${val(proFilters.maxCarbs)}" />
+          </label>
+          <label class="field pro-field"><span>Max fat (g)</span>
+            <input class="input" id="pro-max-fat" type="number" min="0" max="200" step="1" placeholder="Any" value="${val(proFilters.maxFat)}" />
+          </label>
+          <label class="field pro-field"><span>Min protein per 100 kcal (g)</span>
+            <input class="input" id="pro-min-density" type="number" min="0" max="40" step="0.5" placeholder="Any" value="${val(proFilters.minDensity)}" />
+          </label>
+          <label class="pro-check">
+            <input type="checkbox" id="pro-hide-dislikes" ${proFilters.hideDislikes ? "checked" : ""} />
+            <span>Strictly hide anything with my dislikes</span>
+          </label>
+        </div>
+        <div class="pro-panel-actions">
+          <button class="btn btn-primary btn-sm" id="pro-apply-btn" type="button">Apply filters</button>
+          <button class="btn btn-ghost btn-sm" id="pro-reset-btn" type="button">Reset</button>
+        </div>`;
+
+      const applyBtn = document.getElementById("pro-apply-btn");
+      if (applyBtn) {
+        applyBtn.addEventListener("click", () => {
+          const readNum = (id) => {
+            const el = document.getElementById(id);
+            const raw = el ? String(el.value).trim() : "";
+            if (raw === "") return null;
+            const n = Number(raw);
+            return Number.isFinite(n) && n >= 0 ? n : null;
+          };
+          const hide = document.getElementById("pro-hide-dislikes");
+          proFilters = {
+            maxCarbs: readNum("pro-max-carbs"),
+            maxFat: readNum("pro-max-fat"),
+            minDensity: readNum("pro-min-density"),
+            hideDislikes: Boolean(hide && hide.checked)
+          };
+          renderMeals();
+          MealMatch.toast(hasActiveProFilters() ? "Pro filters applied" : "No Pro filters set");
+        });
+      }
+      const resetBtn = document.getElementById("pro-reset-btn");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          proFilters = { maxCarbs: null, maxFat: null, minDensity: null, hideDislikes: false };
+          renderProPanel();
+          renderMeals();
+          MealMatch.toast("Pro filters reset");
+        });
+      }
+    }
+
+    // Called by the sort chips (and directly testable).
+    function applySort(sortKey) {
+      if (PRO_SORTS.has(sortKey) && !MealMatch.pro.isPro()) {
+        MealMatch.toast("Protein-per-100-kcal, lowest carbs and lowest fat sorts are part of MealMatch Pro.");
+        MealMatch.go("upgrade.html");
+        return false;
+      }
+      currentSort = sortKey;
+      renderMeals();
+      return true;
+    }
+
+    function renderCompareTray() {
+      if (!compareTray) return;
+      const ids = MealMatch.compare ? MealMatch.compare.list() : [];
+      if (!ids.length) {
+        compareTray.hidden = true;
+        compareTray.innerHTML = "";
+        return;
+      }
+      const names = ids.map((id) => {
+        const m = currentMeals.find((x) => x.id === id) || MealMatchAPI.getAllChainMenuItems().find((x) => x.id === id);
+        return `<span class="compare-tray-item">${MealMatch.escapeHtml(m ? m.name : id)}</span>`;
+      });
+      compareTray.hidden = false;
+      compareTray.innerHTML = `
+        <div class="compare-tray-inner">
+          <div class="compare-tray-list"><strong>⚖️ Compare (${ids.length}/${MealMatch.compare.MAX}):</strong> ${names.join("")}</div>
+          <div class="compare-tray-actions">
+            <a class="btn btn-primary btn-sm" href="compare.html">Compare side by side →</a>
+            <button class="btn btn-ghost btn-sm" id="compare-clear-btn" type="button">Clear</button>
+          </div>
+        </div>`;
+      const clearBtn = document.getElementById("compare-clear-btn");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          MealMatch.compare.clear();
+          renderCompareTray();
+          renderMeals();
+        });
+      }
+    }
 
     // When browsing all chains at once we render the best DEFAULT_CAP cards; a single
     // restaurant's menu is always shown in full (every item, no cap).
@@ -273,19 +424,54 @@
       if (currentCategory !== "All") {
         list = list.filter((m) => mealCategory(m) === currentCategory);
       }
-      if (currentSort === "favorites") {
+      const proActive = MealMatch.pro.isPro();
+      // Pro filters only apply while Pro is active; anything else ignores them.
+      if (proActive && hasActiveProFilters()) {
+        if (proFilters.hideDislikes) list = list.filter((m) => !m.hasDislike);
+        if (proFilters.maxCarbs != null) list = list.filter((m) => Number(m.carbs) <= proFilters.maxCarbs);
+        if (proFilters.maxFat != null) list = list.filter((m) => Number(m.fat) <= proFilters.maxFat);
+        if (proFilters.minDensity != null) list = list.filter((m) => proteinDensity(m) >= proFilters.minDensity);
+      }
+      const sort = PRO_SORTS.has(currentSort) && !proActive ? "match" : currentSort;
+      if (sort === "favorites") {
         const favs = MealMatch.loadState().favorites;
         list = list.filter((m) => favs.includes(m.id));
-      } else if (currentSort === "protein") {
+      } else if (sort === "protein") {
         list.sort((a, b) => b.protein - a.protein);
-      } else if (currentSort === "kcal") {
+      } else if (sort === "kcal") {
         list.sort((a, b) => a.kcal - b.kcal);
+      } else if (sort === "density") {
+        list.sort((a, b) => proteinDensity(b) - proteinDensity(a) || b.protein - a.protein);
+      } else if (sort === "carbs") {
+        list.sort((a, b) => a.carbs - b.carbs || b.protein - a.protein);
+      } else if (sort === "fat") {
+        list.sort((a, b) => a.fat - b.fat || b.protein - a.protein);
       } else {
         list.sort((a, b) => b.matchScore - a.matchScore || String(a.name).localeCompare(String(b.name)));
       }
+      renderCompareTray();
 
       if (!list.length) {
         countNote.style.display = "none";
+        if (lastFound && proActive && hasActiveProFilters()) {
+          mealsContainer.innerHTML = `
+            <div class="empty-state">
+              <h3>No real items pass your Pro filters</h3>
+              <p style="margin-top:8px">Try raising the carb/fat limits, lowering the protein-per-100-kcal minimum, or turning off “strictly hide dislikes”.</p>
+              <div class="pill-group" style="justify-content:center;margin-top:16px">
+                <button class="btn btn-soft btn-sm" type="button" id="pro-empty-reset-btn">Reset Pro filters</button>
+              </div>
+            </div>`;
+          const emptyReset = document.getElementById("pro-empty-reset-btn");
+          if (emptyReset) {
+            emptyReset.addEventListener("click", () => {
+              proFilters = { maxCarbs: null, maxFat: null, minDensity: null, hideDislikes: false };
+              renderProPanel();
+              renderMeals();
+            });
+          }
+          return;
+        }
         if (!lastFound) {
           // No menu found for the chosen restaurant (or nothing matched the search).
           mealsContainer.innerHTML = `
@@ -352,6 +538,7 @@
       mealsContainer.innerHTML = `<div class="meals-grid">${list
         .map((m, idx) => {
           const fav = isFavorite(m.id);
+          const inCompare = MealMatch.compare ? MealMatch.compare.has(m.id) : false;
           const ingPreview = (m.ingredients || []).slice(0, 4).map((i) => i.name).join(", ");
           return `
             <article class="meal-card" style="animation-delay:${Math.min(idx * 40, 360)}ms" data-meal-id="${MealMatch.escapeHtml(m.id)}">
@@ -377,7 +564,10 @@
                 </div>
                 <div class="meal-foot">
                   <span class="api-pill">${MealMatch.escapeHtml(m.source)}</span>
-                  <span style="font-size:0.84rem;font-weight:700;color:var(--accent-dark)">View details →</span>
+                  <span class="meal-foot-actions">
+                    ${MealMatch.compare ? `<button class="compare-toggle ${inCompare ? "on" : ""}" type="button" data-compare-id="${MealMatch.escapeHtml(m.id)}" aria-pressed="${inCompare ? "true" : "false"}" title="Add to side-by-side comparison (Pro)">${inCompare ? "✓ In compare" : "＋ Compare"}</button>` : ""}
+                    <span class="view-details">View details →</span>
+                  </span>
                 </div>
               </div>
             </article>
@@ -389,6 +579,19 @@
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           toggleFavorite(btn.dataset.favId, btn);
+        });
+      });
+
+      mealsContainer.querySelectorAll(".compare-toggle").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const res = MealMatch.compare.toggle(btn.dataset.compareId);
+          if (!res.ok) {
+            MealMatch.toast(`You can compare up to ${MealMatch.compare.MAX} meals — remove one first.`);
+            return;
+          }
+          renderMeals();
+          MealMatch.toast(res.added ? "Added to compare" : "Removed from compare");
         });
       });
 
@@ -586,12 +789,22 @@
 
     document.querySelectorAll("[data-sort]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-sort]").forEach((b) => b.classList.remove("selected-diet"));
-        btn.classList.add("selected-diet");
-        currentSort = btn.dataset.sort;
-        renderMeals();
+        if (applySort(btn.dataset.sort)) {
+          document.querySelectorAll("[data-sort]").forEach((b) => b.classList.remove("selected-diet"));
+          btn.classList.add("selected-diet");
+        }
       });
     });
+
+    renderProPanel();
+    // When the account's Pro row finishes loading (or changes), redraw the Pro UI.
+    if (typeof document.addEventListener === "function") {
+      document.addEventListener("mealmatch:plan", () => {
+        if (!MealMatch.pro.isPro() && PRO_SORTS.has(currentSort)) currentSort = "match";
+        renderProPanel();
+        renderMeals();
+      });
+    }
 
     async function loadMeals(customQuery = "") {
       activeQuery = customQuery.trim();

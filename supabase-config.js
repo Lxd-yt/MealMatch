@@ -8,5 +8,9 @@
 // sign-in (nothing leaves the browser). See README.md for the setup steps.
 window.MEALMATCH_SUPABASE = {
   url: "https://vpaaorzqogxgwbqivosr.supabase.co",
-  publishableKey: "sb_publishable_znAQekDYcI6mYm9V-Ubvkg_WozZXp1q"
+  publishableKey: "sb_publishable_znAQekDYcI6mYm9V-Ubvkg_WozZXp1q",
+  // Labels shown on the upgrade page. The real charge comes from the amounts in
+  // supabase/functions/billing/index.ts (PLANS: 499 and 3999 US cents) or your Stripe
+  // dashboard prices (STRIPE_PRICE_MONTHLY / STRIPE_PRICE_YEARLY). Keep these in sync.
+  billing: { monthly: "$4.99", yearly: "$39.99" }
 };

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MealMatch Pro — Upgrade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="page-shell">
+    <section class="page-intro reveal">
+      <div class="eyebrow">MealMatch Pro</div>
+      <h1>Hit your goals on autopilot.</h1>
+      <p class="lead">
+        MealMatch Pro plans your week from real menu items, filters down to exactly the macros you want, and lines up
+        meals side by side so the choice is obvious. Cancel anytime from the billing portal.
+      </p>
+    </section>
+
+    <div class="billing-notice" id="billing-notice" role="status" aria-live="polite" hidden></div>
+
+    <!-- Current plan -->
+    <section class="card billing-status reveal" id="billing-status">
+      <div class="billing-status-row">
+        <div>
+          <span class="count-badge" id="plan-status-pill">Checking plan…</span>
+          <h2 id="plan-status-label" style="margin-top:10px">Checking your plan…</h2>
+          <p class="section-sub" id="plan-status-detail" style="margin:6px 0 0"></p>
+        </div>
+        <div class="pill-group">
+          <button class="btn btn-ghost btn-sm" id="refresh-status-btn" type="button">↻ Refresh status</button>
+          <button class="btn btn-soft btn-sm" id="manage-billing-btn" type="button" hidden>Manage billing</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="billing-message" id="billing-message" role="status" aria-live="polite" hidden></div>
+
+    <!-- Pricing -->
+    <section id="plan-options" aria-label="MealMatch Pro plans"></section>
+
+    <!-- What's included -->
+    <section class="pro-features reveal">
+      <div class="section-head">
+        <div>
+          <h2>Everything in MealMatch Pro</h2>
+          <p class="section-sub">Built on the same real menu data as the free app — no made-up foods or estimated macros.</p>
+        </div>
+      </div>
+      <div class="pro-feature-grid">
+        <a class="pro-feature-card" href="plan.html">
+          <span class="pro-feature-icon">🗓️</span>
+          <h3>Multi-day meal planner</h3>
+          <p>Build a 3, 5, 7 or 14-day plan from real items that fit your daily calories and protein. Disliked ingredients are always excluded and your diet tags are always respected. Swap any meal, copy the plan as text, or print it.</p>
+          <span class="pro-feature-link">Open the planner →</span>
+        </a>
+        <a class="pro-feature-card" href="meals.html">
+          <span class="pro-feature-icon">🎯</span>
+          <h3>Advanced macro filters</h3>
+          <p>Cap carbs or fat, require a minimum protein-per-100-kcal, and strictly hide anything containing your dislikes — on top of the existing category filters.</p>
+          <span class="pro-feature-link">Try the filters →</span>
+        </a>
+        <a class="pro-feature-card" href="meals.html">
+          <span class="pro-feature-icon">🥩</span>
+          <h3>Protein-density &amp; low-carb sorts</h3>
+          <p>Sort every real menu item by grams of protein per 100 calories (the metric that matters for cutting), lowest carbs, or lowest fat.</p>
+          <span class="pro-feature-link">Sort your meals →</span>
+        </a>
+        <a class="pro-feature-card" href="compare.html">
+          <span class="pro-feature-icon">⚖️</span>
+          <h3>Side-by-side comparison</h3>
+          <p>Pick up to three meals and compare calories, protein, protein-per-100-kcal, carbs and fat in one table — with the best value in every row highlighted.</p>
+          <span class="pro-feature-link">Compare meals →</span>
+        </a>
+        <div class="pro-feature-card static">
+          <span class="pro-feature-icon">💾</span>
+          <h3>5 saved plans, synced</h3>
+          <p>Save up to five plans to your account so they follow you to any device you sign in on. Free users keep preferences and favourites synced too — plans are the Pro extra.</p>
+        </div>
+        <div class="pro-feature-card static">
+          <span class="pro-feature-icon">🔐</span>
+          <h3>Secure Stripe billing</h3>
+          <p>Payment happens on Stripe's hosted Checkout page — MealMatch never sees or stores your card number. Update your card, cancel or resume anytime from Manage billing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="card reveal" style="margin-top:24px">
+      <h2>Questions, answered</h2>
+      <div class="faq-list">
+        <details>
+          <summary>How do I cancel?</summary>
+          <p>Press <strong>Manage billing</strong> above (or at the top of this page) to open Stripe's billing portal. Cancel there and Pro stays active until the end of the period you already paid for — it simply won't renew.</p>
+        </details>
+        <details>
+          <summary>Is my card safe?</summary>
+          <p>Yes. Checkout and card management are handled entirely by Stripe on their own pages. MealMatch's website and database never receive your card number, and no Stripe secret key is ever placed in the website files.</p>
+        </details>
+        <details>
+          <summary>What happens to my saved plans if I cancel?</summary>
+          <p>They stay in your account and come back if you re-subscribe. While you're on the Free plan, the planner, Pro filters and compare tools are locked.</p>
+        </details>
+        <details>
+          <summary>Do Pro features work in demo mode?</summary>
+          <p>No — demo sign-in is local-only, so Pro plans need a real MealMatch account (email + password). <a href="index.html" style="text-decoration:underline">Create one here</a>.</p>
+        </details>
+        <details>
+          <summary>Can I get Pro without paying, for testing?</summary>
+          <p>The site owner can grant Pro to any account by hand from the Supabase SQL Editor (see <code>supabase/billing.sql</code>). There is no self-serve way to unlock Pro — the browser can only read your plan, never change it.</p>
+        </details>
+      </div>
+    </section>
+
+    <p class="helper-note" style="margin-top:22px">
+      MealMatch Pro is a subscription for MealMatch's own planning and comparison tools. It does not place delivery orders or
+      pay for food — you still order through DoorDash, Grubhub or Uber Eats as before.
+    </p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+  <script src="billing.js"></script>
+  <script>
+    MealMatch.renderHeader("upgrade");
+
+    const noticeEl = document.getElementById("billing-notice");
+    const messageEl = document.getElementById("billing-message");
+    const statusPill = document.getElementById("plan-status-pill");
+    const statusLabel = document.getElementById("plan-status-label");
+    const statusDetail = document.getElementById("plan-status-detail");
+    const optionsEl = document.getElementById("plan-options");
+    const manageBtn = document.getElementById("manage-billing-btn");
+    const refreshBtn = document.getElementById("refresh-status-btn");
+
+    function esc(s) {
+      return MealMatch.escapeHtml(s);
+    }
+
+    // Small query-string reader (no URLSearchParams needed).
+    function param(name) {
+      const search = (window.location && window.location.search) || "";
+      const m = new RegExp("[?&]" + name + "=([^&]*)").exec(search);
+      return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+    }
+
+    function showNotice(kind, text) {
+      if (!noticeEl) return;
+      noticeEl.hidden = false;
+      noticeEl.className = "billing-notice " + kind;
+      noticeEl.textContent = text;
+    }
+
+    function setMessage(text, kind) {
+      if (!messageEl) return;
+      if (!text) {
+        messageEl.hidden = true;
+        messageEl.textContent = "";
+        return;
+      }
+      messageEl.hidden = false;
+      messageEl.className = "billing-message " + (kind || "info");
+      messageEl.textContent = text;
+    }
+
+    function renderStatus() {
+      const st = MealMatch.loadState();
+      const d = MealMatch.pro.describe();
+      const isPro = MealMatch.pro.isPro();
+      const realUser = Boolean(st.user && st.user.mode === "supabase");
+      statusLabel.textContent = d.label;
+      statusDetail.textContent = d.detail;
+      statusPill.textContent = isPro ? "★ PRO" : realUser ? "Free plan" : st.user ? "Demo mode" : "Not signed in";
+      statusPill.className = "count-badge" + (isPro ? " pro" : "");
+      manageBtn.hidden = !realUser;
+      refreshBtn.hidden = !st.user;
+    }
+
+    function renderPlans() {
+      if (!optionsEl) return;
+      const prices = MealMatch.pro.prices();
+      const st = MealMatch.loadState();
+      const isPro = MealMatch.pro.isPro();
+      const realUser = Boolean(st.user && st.user.mode === "supabase");
+      const monthlyN = parseFloat(String(prices.monthly).replace(/[^0-9.]/g, ""));
+      const yearlyN = parseFloat(String(prices.yearly).replace(/[^0-9.]/g, ""));
+      let savePct = 0;
+      if (monthlyN > 0 && yearlyN > 0 && yearlyN < monthlyN * 12) {
+        savePct = Math.round((1 - yearlyN / (monthlyN * 12)) * 100);
+      }
+      const ctaLabel = (base) => {
+        if (!st.user) return "Sign in to go Pro";
+        if (!realUser) return "Use a real account to go Pro";
+        return isPro ? "Manage / change plan" : base;
+      };
+      const perks = [
+        "3, 5, 7 or 14-day real-meal planner",
+        "Advanced macro filters (carbs, fat, protein density, strict dislikes)",
+        "Protein-per-100-kcal, low-carb &amp; low-fat sorts",
+        "Side-by-side comparison of up to 3 meals",
+        "5 saved plans synced to your account",
+        "Cancel anytime"
+      ]
+        .map((p) => `<li>${p}</li>`)
+        .join("");
+
+      optionsEl.innerHTML = `
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-kicker">Monthly</div>
+            <div class="price-amount">${esc(prices.monthly)}<span>/month</span></div>
+            <p class="section-sub">Flexible — pay month to month, cancel anytime.</p>
+            <ul class="price-features">${perks}</ul>
+            <button class="btn btn-primary btn-lg btn-block" id="checkout-month-btn" type="button" data-checkout="month">${esc(ctaLabel("Go Pro monthly"))}</button>
+          </article>
+          <article class="price-card featured">
+            <div class="price-badge">Best value${savePct ? ` · save ${savePct}%` : ""}</div>
+            <div class="price-kicker">Yearly</div>
+            <div class="price-amount">${esc(prices.yearly)}<span>/year</span></div>
+            <p class="section-sub">One payment for a whole year of Pro${savePct ? ` — about ${savePct}% less than paying monthly` : ""}.</p>
+            <ul class="price-features">${perks}</ul>
+            <button class="btn btn-accent btn-lg btn-block" id="checkout-year-btn" type="button" data-checkout="year">${esc(ctaLabel("Go Pro yearly"))}</button>
+          </article>
+        </div>
+        <p class="helper-note billing-fineprint">
+          Prices in US dollars. Billed through Stripe Checkout; renews automatically until you cancel in Manage billing.
+          Promo codes can be entered on the Stripe Checkout page.
+          ${realUser ? "" : st.user ? "Demo accounts are local-only and can't be upgraded." : "You'll be asked to sign in first."}
+        </p>`;
+
+      ["month", "year"].forEach((interval) => {
+        const btn = document.getElementById(`checkout-${interval}-btn`);
+        if (btn) btn.addEventListener("click", () => handleCheckout(interval, btn));
+      });
+    }
+
+    async function handleCheckout(interval, btn) {
+      const st = MealMatch.loadState();
+      if (!st.user || st.user.mode !== "supabase") {
+        MealMatch.toast(
+          st.user ? "Demo accounts can't be upgraded — create a real MealMatch account." : "Sign in with a MealMatch account first."
+        );
+        MealMatch.go("index.html");
+        return;
+      }
+      if (MealMatch.pro.isPro()) {
+        await handlePortal(btn);
+        return;
+      }
+      setMessage("Opening secure Stripe Checkout…", "info");
+      if (btn) btn.disabled = true;
+      const res = await MealMatch.billing.startCheckout(interval);
+      if (res && res.ok) return; // redirected to Stripe (or the billing portal if already subscribed)
+      setMessage((res && res.error) || "Couldn't start checkout. Please try again.", "error");
+      renderStatus();
+      renderPlans();
+    }
+
+    async function handlePortal(btn) {
+      const st = MealMatch.loadState();
+      if (!st.user || st.user.mode !== "supabase") {
+        MealMatch.toast("Sign in with a MealMatch account first.");
+        MealMatch.go("index.html");
+        return;
+      }
+      setMessage("Opening the billing portal…", "info");
+      if (btn) btn.disabled = true;
+      const res = await MealMatch.billing.openPortal();
+      if (res && res.ok) return;
+      setMessage((res && res.error) || "Couldn't open the billing portal. Please try again.", "error");
+      renderStatus();
+      renderPlans();
+    }
+
+    // After Stripe Checkout, the plan changes when Stripe's webhook reaches the Edge Function.
+    // Poll the read-only row a few times so the page flips to Pro without a manual reload.
+    function pollForPro(attempt) {
+      MealMatch.billing
+        .refresh()
+        .then(() => {
+          renderStatus();
+          renderPlans();
+          if (MealMatch.pro.isPro()) {
+            showNotice("success", "You're on MealMatch Pro 🎉 The planner, Pro filters and compare tools are unlocked.");
+            return;
+          }
+          if (attempt >= 8) {
+            showNotice(
+              "info",
+              "Payment received, but your plan hasn't updated yet. Stripe's confirmation can take a few seconds — press “Refresh status” in a moment."
+            );
+            return;
+          }
+          setTimeout(() => pollForPro(attempt + 1), 2000);
+        })
+        .catch(() => {});
+    }
+
+    manageBtn.addEventListener("click", () => handlePortal(manageBtn));
+    refreshBtn.addEventListener("click", async () => {
+      refreshBtn.disabled = true;
+      await MealMatch.billing.refresh();
+      renderStatus();
+      renderPlans();
+      refreshBtn.disabled = false;
+      MealMatch.toast("Plan status refreshed");
+    });
+
+    const checkoutState = param("checkout");
+    if (checkoutState === "success") {
+      showNotice("success", "Payment received — confirming your Pro plan with Stripe…");
+    } else if (checkoutState === "cancelled") {
+      showNotice("info", "Checkout cancelled — you haven't been charged and your plan hasn't changed.");
+    }
+
+    renderStatus();
+    renderPlans();
+    MealMatch.auth
+      .init()
+      .catch(() => null)
+      .then(() => {
+        renderStatus();
+        renderPlans();
+        if (checkoutState === "success" && MealMatch.pro.isPro()) {
+          showNotice("success", "You're on MealMatch Pro 🎉 The planner, Pro filters and compare tools are unlocked.");
+        } else if (checkoutState === "success") {
+          pollForPro(0);
+        }
+      });
+    if (typeof document.addEventListener === "function") {
+      document.addEventListener("mealmatch:plan", () => {
+        renderStatus();
+        renderPlans();
+      });
+    }
+  </script>
+</body>
+</html>

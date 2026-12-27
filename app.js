@@ -36,7 +36,13 @@ const DEFAULT_STATE = {
   },
   favorites: [],
   uploadedImages: {}, // { [mealId]: { dataUrl, label, confidence, approvedAt } }
-  localMenus: {} // { [restaurantKey]: { name, items, sourceLabel, found, checkedAt } } — only successful lookups are cached
+  localMenus: {}, // { [restaurantKey]: { name, items, sourceLabel, found, checkedAt } } — only successful lookups are cached
+  // Pro plan — read-only for the browser: it comes from the `subscriptions` table, which only
+  // the Stripe webhook (service role) can write. Never synced from the editable profile below.
+  subscription: { plan: "free", status: "inactive", interval: null, renewsAt: null, cancelAtPeriodEnd: false },
+  // Pro meal planner settings + saved plans (synced with the account profile).
+  planner: { days: 7, mealsPerDay: 3, dailyKcal: 2000, dailyProtein: 150 },
+  mealPlans: [] // [{ id, name, createdAt, days, mealsPerDay, dailyKcal, dailyProtein, targets, slots: [[{ mealId, name, chain, kcal, protein, carbs, fat, serving, source, category }]] }]
 };
 
 function getSupabaseConfig() {
@@ -163,8 +169,11 @@ window.MealMatch = {
       };
       this._lastSynced = null;
       this._profileLoaded = false;
+      // Never carry a previous account's Pro status over to the next sign-in.
+      state.subscription = { ...DEFAULT_STATE.subscription };
       MealMatch.saveState(state, { skipSync: true });
       await this.pullProfile(user);
+      await this.pullSubscription(state.user);
       MealMatch.renderHeader(this._activeStep);
     },
 
@@ -177,10 +186,52 @@ window.MealMatch = {
           preferences: state.preferences,
           connections: state.connections,
           deliveryAddress: state.deliveryAddress,
-          location: state.location
+          location: state.location,
+          planner: state.planner,
+          mealPlans: state.mealPlans
         },
         favorites: state.favorites
       };
+    },
+
+    // Reads this account's Pro row. Row level security only lets a signed-in user read their
+    // own row; nobody can write it from the browser. Missing table / offline -> stays "free".
+    async pullSubscription(user) {
+      const client = this.client;
+      if (!client || !user || user.mode !== "supabase" || !user.id) return null;
+      const state = MealMatch.loadState();
+      let sub = { ...DEFAULT_STATE.subscription };
+      try {
+        const res = await client
+          .from("subscriptions")
+          .select("plan, status, billing_interval, renews_at, cancel_at_period_end")
+          .eq("id", user.id)
+          .maybeSingle();
+        if (res.error) throw res.error;
+        if (res.data) {
+          sub = {
+            plan: res.data.plan === "pro" ? "pro" : "free",
+            status: res.data.status || "inactive",
+            interval: res.data.billing_interval || null,
+            renewsAt: res.data.renews_at || null,
+            cancelAtPeriodEnd: Boolean(res.data.cancel_at_period_end)
+          };
+        }
+      } catch (err) {
+        // Billing table not created yet (owner hasn't run the billing SQL) or offline.
+        console.warn("MealMatch: couldn't load the Pro plan", err);
+      }
+      const latest = MealMatch.loadState();
+      latest.subscription = sub;
+      MealMatch.saveState(latest, { skipSync: true });
+      MealMatch.renderHeader(this._activeStep);
+      // Let the open page redraw Pro-only UI as soon as the plan is known or changes.
+      try {
+        if (typeof CustomEvent === "function" && typeof document.dispatchEvent === "function") {
+          document.dispatchEvent(new CustomEvent("mealmatch:plan", { detail: sub }));
+        }
+      } catch (_) {}
+      return sub;
     },
 
     async pullProfile(user) {
@@ -212,6 +263,8 @@ window.MealMatch = {
       state.connections = { ...DEFAULT_STATE.connections, ...(prefs.connections || {}) };
       state.deliveryAddress = { ...DEFAULT_STATE.deliveryAddress, ...(prefs.deliveryAddress || {}) };
       state.location = { ...DEFAULT_STATE.location, ...(prefs.location || {}) };
+      state.planner = { ...DEFAULT_STATE.planner, ...(prefs.planner || {}) };
+      state.mealPlans = Array.isArray(prefs.mealPlans) ? prefs.mealPlans : [];
       state.favorites = favorites;
       MealMatch.saveState(state, { skipSync: true });
       this._lastSynced = JSON.stringify(this.profileFromState(state));
@@ -333,6 +386,7 @@ window.MealMatch = {
       const state = MealMatch.loadState();
       if (!state.user) return;
       state.user = null;
+      state.subscription = { ...DEFAULT_STATE.subscription };
       MealMatch.saveState(state, { skipSync: true });
       this._lastSynced = null;
       this._profileLoaded = false;
@@ -369,7 +423,10 @@ window.MealMatch = {
         location: { ...DEFAULT_STATE.location, ...(parsed.location || {}) },
         favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
         uploadedImages: parsed.uploadedImages && typeof parsed.uploadedImages === "object" ? parsed.uploadedImages : {},
-        localMenus: parsed.localMenus && typeof parsed.localMenus === "object" ? parsed.localMenus : {}
+        localMenus: parsed.localMenus && typeof parsed.localMenus === "object" ? parsed.localMenus : {},
+        subscription: { ...DEFAULT_STATE.subscription, ...(parsed.subscription || {}) },
+        planner: { ...DEFAULT_STATE.planner, ...(parsed.planner || {}) },
+        mealPlans: Array.isArray(parsed.mealPlans) ? parsed.mealPlans : []
       };
     } catch {
       return structuredClone(DEFAULT_STATE);
@@ -430,15 +487,32 @@ window.MealMatch = {
       })
       .join("");
 
+    const isPro = Boolean(state.user && state.subscription && state.subscription.plan === "pro");
     const accountHtml = state.user
       ? `
         <div class="account-pill" title="${this.escapeHtml(state.user.email)}">
           <span class="account-dot"></span>
           <span class="email-text">${this.escapeHtml(state.user.email)}</span>
         </div>
+        ${isPro
+          ? `<a class="pro-pill" href="upgrade.html" title="MealMatch Pro — view or manage your plan">★ PRO</a>`
+          : `<a class="btn btn-go-pro btn-sm" href="upgrade.html" title="See what MealMatch Pro includes">Go Pro ✨</a>`}
         <button class="btn btn-soft btn-sm" id="mm-signout-btn" type="button">Sign out</button>
       `
       : `<a class="btn btn-ghost btn-sm" href="index.html">Sign in</a>`;
+
+    // Compact one-tap shortcuts shown on phones/tablets (where the stepper above is hidden).
+    const quickLinks = [
+      { key: "meals", label: "🍽️ Meals", href: "meals.html", cls: "" },
+      { key: "plan", label: "🗓️ Planner", href: "plan.html", cls: "" },
+      { key: "compare", label: "⚖️ Compare", href: "compare.html", cls: "" },
+      { key: "upgrade", label: "✨ Pro", href: "upgrade.html", cls: "pro" },
+      { key: "preferences", label: "🎯 Goals", href: "preferences.html", cls: "" },
+      { key: "location", label: "📍 Spots", href: "location.html", cls: "" }
+    ];
+    const quickHtml = quickLinks
+      .map((q) => `<a class="quick-link${q.cls ? " " + q.cls : ""}${q.key === activeStep ? " active" : ""}" href="${q.href}">${q.label}</a>`)
+      .join("");
 
     target.className = "site-header";
     target.innerHTML = `
@@ -454,6 +528,9 @@ window.MealMatch = {
           ${accountHtml}
         </div>
       </div>
+      <nav class="quick-nav" aria-label="Shortcuts">
+        ${quickHtml}
+      </nav>
     `;
 
     const signOutBtn = document.getElementById("mm-signout-btn");
