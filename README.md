@@ -2,6 +2,8 @@
 
 A clean, multi-page static web app that helps you find real meals near you based on what you like, what you want to avoid, your target calories and protein, your diet preferences, and your ZIP code.
 
+**Live site:** <https://lxd-yt.github.io/MealMatch/> · **Release:** [v1.0.0](https://github.com/Lxd-yt/MealMatch/releases/tag/v1.0.0)
+
 No build step, no framework, no server. Open it and go — accounts use a free Supabase project (public settings live in `supabase-config.js`; see *Accounts* below).
 
 ## Pages
@@ -133,4 +135,13 @@ git remote add origin https://github.com/Lxd-yt/MealMatch.git
 git push -u origin main
 ```
 
-Then, on GitHub: **Settings → Pages → Deploy from a branch → `main` / root**. The site appears at `https://lxd-yt.github.io/MealMatch/` (public repos only on the free plan). Put that address in Supabase **Authentication → URL Configuration** as the Site URL and in Redirect URLs, so confirmation emails return to the live site.
+**Pages is enabled** (Settings → Pages → Deploy from a branch → `main` / root; public repo, free plan), so every push to `main` republishes the site at <https://lxd-yt.github.io/MealMatch/>. Put that address in Supabase **Authentication → URL Configuration** as the Site URL and in Redirect URLs, so confirmation emails return to the live site.
+
+**Releases:** tag a version and publish notes with a "Launch" link. `v1.0.0` is already published at <https://github.com/Lxd-yt/MealMatch/releases/tag/v1.0.0>. For the next one:
+
+```bash
+git tag -a v1.1.0 -m "MealMatch v1.1.0"
+git push origin v1.1.0
+```
+
+then on GitHub: **Releases → Draft a new release → choose the tag → write notes → Publish release**. A custom domain (e.g. `mealmatch.com`) is optional: buy it (Cloudflare Registrar sells `.com` at cost, about $11/year) and add it under Settings → Pages → Custom domain, then add the new address to Supabase's Site URL / Redirect URLs.
