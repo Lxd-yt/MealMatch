@@ -12,7 +12,7 @@ No build step, no framework, no server. Open it and go — accounts use a free S
 5. **Confirm Your Order (`order.html`)** — Pick the delivery app (DoorDash, Grubhub or Uber Eats), check the delivery address, review the summary, tick the confirmation box, then confirm in a final sheet. MealMatch opens that app's site in a new tab so you finish with the account and card already on file there. The last hand-off is remembered so the page can show it again after a reload.
 
 ## Accounts (Supabase)
-Sign In / Create Account use **Supabase Auth** (email + password) and a `profiles` table for each user's MealMatch data. The browser talks to Supabase directly; there is no server of our own.
+Sign In / Create Account use **Supabase Auth** (email + password) and a `profiles` table for each user's MealMatch data. The browser talks to Supabase directly; there is no server of our own. (this is only for owners)
 
 **Project setup** (once, in the Supabase dashboard):
 1. Create a free project and copy the **Project URL** and **Publishable key** (`sb_publishable_…`) from **Connect** (or Settings → API Keys) into `supabase-config.js`. The publishable key is meant to be public. Do **not** put the secret key (`sb_secret_…`) or database password in the repo.
