@@ -1,0 +1,2154 @@
+[
+ {
+  "name": "BonChon Chicken",
+  "section": "Asian/Pacific"
+ },
+ {
+  "name": "Cupbop",
+  "section": "Asian/Pacific"
+ },
+ {
+  "name": "Din Tai Fung",
+  "section": "Asian/Pacific"
+ },
+ {
+  "name": "L&L Hawaiian Barbecue",
+  "section": "Asian/Pacific"
+ },
+ {
+  "name": "Manchu Wok",
+  "section": "Asian/Pacific"
+ },
+ {
+  "name": "Noodles & Company",
+  "section": "Asian/Pacific"
+ },
+ {
+  "name": "Ono Hawaiian BBQ",
+  "section": "Asian/Pacific"
+ },
+ {
+  "name": "Panda Express",
+  "section": "Asian/Pacific"
+ },
+ {
+  "name": "Pei Wei Asian Diner",
+  "section": "Asian/Pacific"
+ },
+ {
+  "name": "Phở Hòa",
+  "section": "Asian/Pacific"
+ },
+ {
+  "name": "Pick Up Stix",
+  "section": "Asian/Pacific"
+ },
+ {
+  "name": "Sarku Japan",
+  "section": "Asian/Pacific"
+ },
+ {
+  "name": "Yoshinoya",
+  "section": "Asian/Pacific"
+ },
+ {
+  "name": "Au Bon Pain",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Auntie Anne's",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Bruegger's Bagels",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Cinnabon",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Cinnaholic",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Crumbl Cookies",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Daylight Donuts",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Duck Donuts",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Einstein Bros. Bagels",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Golden Krust",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Great American Cookies",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Great Harvest Bread Company",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Honey Dew Donuts",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Insomnia Cookies",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Krispy Kreme",
+  "section": "Baked goods"
+ },
+ {
+  "name": "La Madeleine",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Le Pain Quotidien",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Mrs. Fields",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Pretzelmaker",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Shipley Do-Nuts",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Wetzel's Pretzels",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Winchell's Donuts",
+  "section": "Baked goods"
+ },
+ {
+  "name": "Yum-Yum Donuts",
+  "section": "Baked goods"
+ },
+ {
+  "name": "7 Brew Coffee",
+  "section": "Beverages"
+ },
+ {
+  "name": "7 Leaves Cafe",
+  "section": "Beverages"
+ },
+ {
+  "name": "Argo Tea",
+  "section": "Beverages"
+ },
+ {
+  "name": "Biggby Coffee",
+  "section": "Beverages"
+ },
+ {
+  "name": "Caribou Coffee",
+  "section": "Beverages"
+ },
+ {
+  "name": "The Coffee Bean & Tea Leaf",
+  "section": "Beverages"
+ },
+ {
+  "name": "Coffee Beanery",
+  "section": "Beverages"
+ },
+ {
+  "name": "Dunkin' Donuts",
+  "section": "Beverages"
+ },
+ {
+  "name": "Dunn Brothers Coffee",
+  "section": "Beverages"
+ },
+ {
+  "name": "Dutch Bros. Coffee",
+  "section": "Beverages"
+ },
+ {
+  "name": "Gloria Jean's Coffees",
+  "section": "Beverages"
+ },
+ {
+  "name": "Gregorys Coffee",
+  "section": "Beverages"
+ },
+ {
+  "name": "Heine Brothers'",
+  "section": "Beverages"
+ },
+ {
+  "name": "Intelligentsia Coffee & Tea",
+  "section": "Beverages"
+ },
+ {
+  "name": "It's Boba Time",
+  "section": "Beverages"
+ },
+ {
+  "name": "Jamba",
+  "section": "Beverages"
+ },
+ {
+  "name": "Juice It Up!",
+  "section": "Beverages"
+ },
+ {
+  "name": "Kung Fu Tea",
+  "section": "Beverages"
+ },
+ {
+  "name": "Orange Julius",
+  "section": "Beverages"
+ },
+ {
+  "name": "Peet's Coffee",
+  "section": "Beverages"
+ },
+ {
+  "name": "Philz Coffee",
+  "section": "Beverages"
+ },
+ {
+  "name": "Planet Smoothie",
+  "section": "Beverages"
+ },
+ {
+  "name": "Robeks",
+  "section": "Beverages"
+ },
+ {
+  "name": "Smoothie King",
+  "section": "Beverages"
+ },
+ {
+  "name": "Starbucks",
+  "section": "Beverages"
+ },
+ {
+  "name": "Swig",
+  "section": "Beverages"
+ },
+ {
+  "name": "Tim Hortons",
+  "section": "Beverages"
+ },
+ {
+  "name": "Tropical Smoothie Cafe",
+  "section": "Beverages"
+ },
+ {
+  "name": "Bojangles' Famous Chicken 'n Biscuits",
+  "section": "Chicken"
+ },
+ {
+  "name": "Boston Market",
+  "section": "Chicken"
+ },
+ {
+  "name": "Brown's Chicken & Pasta",
+  "section": "Chicken"
+ },
+ {
+  "name": "Bush's Chicken",
+  "section": "Chicken"
+ },
+ {
+  "name": "Chester's International",
+  "section": "Chicken"
+ },
+ {
+  "name": "Chick-fil-A",
+  "section": "Chicken"
+ },
+ {
+  "name": "Chicken Express",
+  "section": "Chicken"
+ },
+ {
+  "name": "Chicken Salad Chick",
+  "section": "Chicken"
+ },
+ {
+  "name": "Church's Chicken",
+  "section": "Chicken"
+ },
+ {
+  "name": "Cluck-U Chicken",
+  "section": "Chicken"
+ },
+ {
+  "name": "Dave's Hot Chicken",
+  "section": "Chicken"
+ },
+ {
+  "name": "El Pollo Loco",
+  "section": "Chicken"
+ },
+ {
+  "name": "Golden Chick",
+  "section": "Chicken"
+ },
+ {
+  "name": "Grandy's",
+  "section": "Chicken"
+ },
+ {
+  "name": "Guthrie's",
+  "section": "Chicken"
+ },
+ {
+  "name": "Harold's Chicken Shack",
+  "section": "Chicken"
+ },
+ {
+  "name": "Hartz Chicken",
+  "section": "Chicken"
+ },
+ {
+  "name": "Jollibee",
+  "section": "Chicken"
+ },
+ {
+  "name": "KFC",
+  "section": "Chicken"
+ },
+ {
+  "name": "Lee's Famous Recipe Chicken",
+  "section": "Chicken"
+ },
+ {
+  "name": "Louisiana Famous Fried Chicken",
+  "section": "Chicken"
+ },
+ {
+  "name": "Maryland Fried Chicken",
+  "section": "Chicken"
+ },
+ {
+  "name": "Pioneer Chicken",
+  "section": "Chicken"
+ },
+ {
+  "name": "Pollo Campero",
+  "section": "Chicken"
+ },
+ {
+  "name": "Pollo Tropical",
+  "section": "Chicken"
+ },
+ {
+  "name": "Popeyes",
+  "section": "Chicken"
+ },
+ {
+  "name": "Raising Cane's Chicken Fingers",
+  "section": "Chicken"
+ },
+ {
+  "name": "Slim Chickens",
+  "section": "Chicken"
+ },
+ {
+  "name": "Smithfield's Chicken 'N Bar-B-Q",
+  "section": "Chicken"
+ },
+ {
+  "name": "Wingstop",
+  "section": "Chicken"
+ },
+ {
+  "name": "Zaxby's",
+  "section": "Chicken"
+ },
+ {
+  "name": "Gold Star Chili",
+  "section": "Chili"
+ },
+ {
+  "name": "Skyline Chili",
+  "section": "Chili"
+ },
+ {
+  "name": "Andy's Frozen Custard",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Baskin-Robbins",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Ben & Jerry's",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Bruster's Ice Cream",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Carvel",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Cauldron Ice Cream",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Cold Stone Creamery",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Dairy Queen",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Fosters Freeze",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Golden Spoon",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Graeter's",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Häagen-Dazs",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Handel's Homemade Ice Cream & Yogurt",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Marble Slab Creamery",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Meadows Frozen Custard",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Menchie's Frozen Yogurt",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Oberweis Dairy",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Pinkberry",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Popbar",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Red Mango",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Rita's Italian Ice",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Sweet Frog",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Tastee-Freez",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "TCBY",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Tropical Sno",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Tutti Frutti Frozen Yogurt",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Wanderlust Creamery",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Whitey's Ice Cream",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Yogen Früz",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "Yogurtland",
+  "section": "Frozen desserts"
+ },
+ {
+  "name": "A&W Restaurants",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Arctic Circle Restaurants",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Back Yard Burgers",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Baker's Drive-Thru",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Big Boy",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Blake's Lotaburger",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Braum's",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Bumper's Drive-In",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Burger King",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Burger Street",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "BurgerFi",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Burgerville",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Carl's Jr.",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Checkers",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Cheeburger Cheeburger",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Cook Out",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Culver's",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Duchess",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Farmer Boys",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Fatburger",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Five Guys",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Freddy's Frozen Custard & Steakburgers",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Frisch's Big Boy",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Fuddruckers",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Good Times Burgers & Frozen Custard",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Griff's Hamburgers",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "The Habit Burger Grill",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Hwy 55 Burgers Shakes & Fries",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "In-N-Out Burger",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Jack in the Box",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Jack's",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Krystal",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "McDonald's",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "MidCity SmashedBurger",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Milo's Hamburgers",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Mooyah",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Nation's Giant Hamburgers",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Original Tommy's",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Pal's Sudden Service",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Shake Shack",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Smashburger",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Sonic Drive-In",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Spangles",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Steak 'n Shake",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Swensons",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Umami Burger",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Ward's",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Wayback Burgers",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Wendy's",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Whataburger",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "White Castle",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Zip's Drive-in",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Hot Dog on a Stick",
+  "section": "Hot dogs"
+ },
+ {
+  "name": "James Coney Island",
+  "section": "Hot dogs"
+ },
+ {
+  "name": "Nathan's Famous",
+  "section": "Hot dogs"
+ },
+ {
+  "name": "Portillo's Restaurants",
+  "section": "Hot dogs"
+ },
+ {
+  "name": "Sneaky Pete's",
+  "section": "Hot dogs"
+ },
+ {
+  "name": "Ted's Hot Dogs",
+  "section": "Hot dogs"
+ },
+ {
+  "name": "Wienerschnitzel",
+  "section": "Hot dogs"
+ },
+ {
+  "name": "Cava",
+  "section": "Mediterranean"
+ },
+ {
+  "name": "Daphne's Greek Cafe",
+  "section": "Mediterranean"
+ },
+ {
+  "name": "The Halal Guys",
+  "section": "Mediterranean"
+ },
+ {
+  "name": "Pita Pit",
+  "section": "Mediterranean"
+ },
+ {
+  "name": "Taziki's Mediterranean Cafe",
+  "section": "Mediterranean"
+ },
+ {
+  "name": "Zankou Chicken",
+  "section": "Mediterranean"
+ },
+ {
+  "name": "Baja Fresh",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Cafe Rio",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "California Tortilla",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Chipotle Mexican Grill",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Del Taco",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "El Taco Tote",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Fuzzy's Taco Shop",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Green/Red Burrito",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "La Bamba Mexican Restaurant",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "La Salsa",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Mighty Taco",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Moe's Southwest Grill",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Pancheros Mexican Grill",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Qdoba",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Rubio's Coastal Grill",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Salsarita's Fresh Mexican Grill",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Taco Bell",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Taco Bueno",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Taco Cabana",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Taco del Mar",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Tacos El Cuñado",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Taco John's",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Taco Mayo",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Taco Palenque",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Taco Time",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Taco Time (Northwest)",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Taco Villa",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Tijuana Flats",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Wahoo's Fish Taco",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Zantigo",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "America's Incredible Pizza Company",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Big Mama's & Papa's Pizzeria",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Blackjack Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Blaze Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Cicis",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "D.P. Dough",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Domino's",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Donatos Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "East of Chicago Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Fazoli's",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Fox's Pizza Den",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Frank Pepe's",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Gino's East",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Gino's Pizza and Spaghetti",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Giordano's Pizzeria",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Godfather's Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Grotto Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Happy's Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Happy Joe's",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Hungry Howie's Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Hunt Brothers Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Imo's Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Jet's Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Ledo Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Little Caesars",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Lou Malnati's",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Marco's Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Mazzio's",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "MOD Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Monical's Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Mountain Mike's Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Mr. Gatti's Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Papa Gino's",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Papa John's Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Papa Murphy's",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Pieology Pizzeria",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Pizza Hut",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Pizza Inn",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Pizza Patrón",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Pizza Ranch",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Pizzeria Regina",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Round Table Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Sbarro",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Uncle Maddio's Pizza Joint",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "We, the Pizza",
+  "section": "Pizza/Italian"
+ },
+ {
+  "name": "Chopt",
+  "section": "Salad/vegetarian/vegan"
+ },
+ {
+  "name": "Just Salad",
+  "section": "Salad/vegetarian/vegan"
+ },
+ {
+  "name": "Loving Hut",
+  "section": "Salad/vegetarian/vegan"
+ },
+ {
+  "name": "Native Foods Cafe",
+  "section": "Salad/vegetarian/vegan"
+ },
+ {
+  "name": "Mixt Greens",
+  "section": "Salad/vegetarian/vegan"
+ },
+ {
+  "name": "Mr.Charlie's",
+  "section": "Salad/vegetarian/vegan"
+ },
+ {
+  "name": "Next Level Burger",
+  "section": "Salad/vegetarian/vegan"
+ },
+ {
+  "name": "Saladworks",
+  "section": "Salad/vegetarian/vegan"
+ },
+ {
+  "name": "Sweetgreen",
+  "section": "Salad/vegetarian/vegan"
+ },
+ {
+  "name": "Veggie Grill",
+  "section": "Salad/vegetarian/vegan"
+ },
+ {
+  "name": "WaBa Grill",
+  "section": "Salad/vegetarian/vegan"
+ },
+ {
+  "name": "Amato's",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Arby's",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Atlanta Bread Company",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Biscuitville",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Blimpie",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Capriotti's",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Charleys Philly Steaks",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Corner Bakery Cafe",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Così",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Cousins Subs",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "D'Angelo Grilled Sandwiches",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "DiBella's",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Earl of Sandwich",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Eegee's",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Erbert & Gerbert's",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Firehouse Subs",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Great Wraps",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "The Honey Baked Ham Company",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Jason's Deli",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Jerry's Subs & Pizza",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Jersey Mike's Subs",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Jimmy John's",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Kelly's Roast Beef",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Lee's Sandwiches",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Lenny's Grill & Sub",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Lion's Choice",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Maid-Rite",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "McAlister's Deli",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Mendocino Farms",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Miami Grill",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Milio's",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Newk's Eatery",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Panera Bread",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Paris Baguette",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Penn Station East Coast Subs",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Port of Subs",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Potbelly Sandwich Shop",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Pret a Manger",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Primo Hoagies",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Quiznos",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Rax Roast Beef",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Roy Rogers Restaurants",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Runza",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Sandella's Flatbread Café",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Schlotzsky's",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Steak Escape",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Subway",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Togo's",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Tubby's",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Tudor's Biscuit World",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Which Wich?",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Ike's Love & Sandwiches",
+  "section": "Sandwiches"
+ },
+ {
+  "name": "Arthur Treacher's",
+  "section": "Seafood"
+ },
+ {
+  "name": "Captain D's",
+  "section": "Seafood"
+ },
+ {
+  "name": "H. Salt Esq. Fish & Chips",
+  "section": "Seafood"
+ },
+ {
+  "name": "Long John Silver's",
+  "section": "Seafood"
+ },
+ {
+  "name": "Applebee's",
+  "section": "American"
+ },
+ {
+  "name": "Bakers Square",
+  "section": "American"
+ },
+ {
+  "name": "Beef O'Brady's",
+  "section": "American"
+ },
+ {
+  "name": "Bennigan's",
+  "section": "American"
+ },
+ {
+  "name": "BJ's Restaurant",
+  "section": "American"
+ },
+ {
+  "name": "Black Bear Diner",
+  "section": "American"
+ },
+ {
+  "name": "Bob Evans Restaurant",
+  "section": "American"
+ },
+ {
+  "name": "Boomarang Diner",
+  "section": "American"
+ },
+ {
+  "name": "Cheddar's Scratch Kitchen",
+  "section": "American"
+ },
+ {
+  "name": "The Cheesecake Factory",
+  "section": "American"
+ },
+ {
+  "name": "Chili's",
+  "section": "American"
+ },
+ {
+  "name": "Coco's Bakery",
+  "section": "American"
+ },
+ {
+  "name": "Cooper's Hawk Winery & Restaurant",
+  "section": "American"
+ },
+ {
+  "name": "Copeland's",
+  "section": "American"
+ },
+ {
+  "name": "Cracker Barrel",
+  "section": "American"
+ },
+ {
+  "name": "Del Frisco's Grille",
+  "section": "American"
+ },
+ {
+  "name": "Denny's",
+  "section": "American"
+ },
+ {
+  "name": "Friendly's",
+  "section": "American"
+ },
+ {
+  "name": "Golden Corral",
+  "section": "American"
+ },
+ {
+  "name": "Gordon Biersch Brewery Restaurant",
+  "section": "American"
+ },
+ {
+  "name": "Ground Round",
+  "section": "American"
+ },
+ {
+  "name": "Hard Rock Cafe",
+  "section": "American"
+ },
+ {
+  "name": "Hash House A Go Go",
+  "section": "American"
+ },
+ {
+  "name": "Hooters",
+  "section": "American"
+ },
+ {
+  "name": "Houlihan's",
+  "section": "American"
+ },
+ {
+  "name": "Houston's Restaurant",
+  "section": "American"
+ },
+ {
+  "name": "Huddle House",
+  "section": "American"
+ },
+ {
+  "name": "IHOP",
+  "section": "American"
+ },
+ {
+  "name": "J. Alexander's",
+  "section": "American"
+ },
+ {
+  "name": "Karl Strauss Brewing Company",
+  "section": "American"
+ },
+ {
+  "name": "Lazy Dog Restaurant & Bar",
+  "section": "American"
+ },
+ {
+  "name": "Max & Erma's",
+  "section": "American"
+ },
+ {
+  "name": "Marie Callender's",
+  "section": "American"
+ },
+ {
+  "name": "Metro Diner",
+  "section": "American"
+ },
+ {
+  "name": "Norm's",
+  "section": "American"
+ },
+ {
+  "name": "The Original Pancake House",
+  "section": "American"
+ },
+ {
+  "name": "Perkins Restaurant and Bakery",
+  "section": "American"
+ },
+ {
+  "name": "Planet Hollywood",
+  "section": "American"
+ },
+ {
+  "name": "Pokeworks",
+  "section": "American"
+ },
+ {
+  "name": "Rainforest Cafe",
+  "section": "American"
+ },
+ {
+  "name": "Rock Bottom Restaurant & Brewery",
+  "section": "American"
+ },
+ {
+  "name": "Ruby Tuesday",
+  "section": "American"
+ },
+ {
+  "name": "Ruby's Diner",
+  "section": "American"
+ },
+ {
+  "name": "Russ' Restaurants",
+  "section": "American"
+ },
+ {
+  "name": "Rusty Bucket Restaurant & Tavern",
+  "section": "American"
+ },
+ {
+  "name": "Seasons 52",
+  "section": "American"
+ },
+ {
+  "name": "Shari's Cafe & Pies",
+  "section": "American"
+ },
+ {
+  "name": "Shoney's",
+  "section": "American"
+ },
+ {
+  "name": "Ted's Montana Grill",
+  "section": "American"
+ },
+ {
+  "name": "TGI Fridays",
+  "section": "American"
+ },
+ {
+  "name": "Village Inn",
+  "section": "American"
+ },
+ {
+  "name": "Waffle House",
+  "section": "American"
+ },
+ {
+  "name": "Benihana",
+  "section": "Asian/Asian fusion"
+ },
+ {
+  "name": "Gen Korean BBQ",
+  "section": "Asian/Asian fusion"
+ },
+ {
+  "name": "HuHot Mongolian Grill",
+  "section": "Asian/Asian fusion"
+ },
+ {
+  "name": "Kona Grill",
+  "section": "Asian/Asian fusion"
+ },
+ {
+  "name": "Manila Sunset",
+  "section": "Asian/Asian fusion"
+ },
+ {
+  "name": "Nobu",
+  "section": "Asian/Asian fusion"
+ },
+ {
+  "name": "P.F. Chang's China Bistro",
+  "section": "Asian/Asian fusion"
+ },
+ {
+  "name": "Roy's",
+  "section": "Asian/Asian fusion"
+ },
+ {
+  "name": "Bar Louie",
+  "section": "Bar/brewpub"
+ },
+ {
+  "name": "HopCat",
+  "section": "Bar/brewpub"
+ },
+ {
+  "name": "Miller's Ale House",
+  "section": "Bar/brewpub"
+ },
+ {
+  "name": "Twin Peaks",
+  "section": "Bar/brewpub"
+ },
+ {
+  "name": "Yard House",
+  "section": "Bar/brewpub"
+ },
+ {
+  "name": "Bill Miller Bar-B-Q",
+  "section": "Barbecue"
+ },
+ {
+  "name": "Dickey's Barbecue Pit",
+  "section": "Barbecue"
+ },
+ {
+  "name": "Famous Dave's",
+  "section": "Barbecue"
+ },
+ {
+  "name": "Lucille's Smokehouse Bar-B-Que",
+  "section": "Barbecue"
+ },
+ {
+  "name": "Pappas Bar-B-Q",
+  "section": "Barbecue"
+ },
+ {
+  "name": "Red Hot & Blue",
+  "section": "Barbecue"
+ },
+ {
+  "name": "Rocklands Barbeque and Grilling Company",
+  "section": "Barbecue"
+ },
+ {
+  "name": "Shane's Rib Shack",
+  "section": "Barbecue"
+ },
+ {
+  "name": "Mission BBQ",
+  "section": "Barbecue"
+ },
+ {
+  "name": "Sonny Bryan's Smokehouse",
+  "section": "Barbecue"
+ },
+ {
+  "name": "Sonny's BBQ",
+  "section": "Barbecue"
+ },
+ {
+  "name": "Tony Roma's",
+  "section": "Barbecue"
+ },
+ {
+  "name": "First Watch",
+  "section": "Breakfast"
+ },
+ {
+  "name": "Luby's",
+  "section": "Cafeterias"
+ },
+ {
+  "name": "MCL Restaurant & Bakery",
+  "section": "Cafeterias"
+ },
+ {
+  "name": "Piccadilly",
+  "section": "Cafeterias"
+ },
+ {
+  "name": "Bahama Breeze",
+  "section": "Caribbean"
+ },
+ {
+  "name": "Jimmy Buffett's Margaritaville",
+  "section": "Caribbean"
+ },
+ {
+  "name": "Buffalo Wild Wings",
+  "section": "Chicken"
+ },
+ {
+  "name": "Gus's World Famous Fried Chicken",
+  "section": "Chicken"
+ },
+ {
+  "name": "Hurricane Grill & Wings",
+  "section": "Chicken"
+ },
+ {
+  "name": "WingHouse Bar & Grill",
+  "section": "Chicken"
+ },
+ {
+  "name": "The Melting Pot",
+  "section": "European"
+ },
+ {
+  "name": "Mimi's Cafe",
+  "section": "European"
+ },
+ {
+  "name": "Olga's Kitchen",
+  "section": "European"
+ },
+ {
+  "name": "Ford's Garage",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Islands",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Johnny Rockets",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Red Robin",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Wahlburgers",
+  "section": "Hamburgers"
+ },
+ {
+  "name": "Chevys Fresh Mex",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Chuy's",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "El Cholo",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "El Torito",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Pappasito's Cantina",
+  "section": "Mexican/Tex-Mex"
+ },
+ {
+  "name": "Brio Tuscan Grill",
+  "section": "Italian"
+ },
+ {
+  "name": "Buca di Beppo",
+  "section": "Italian"
+ },
+ {
+  "name": "California Pizza Kitchen",
+  "section": "Italian"
+ },
+ {
+  "name": "Carrabba's Italian Grill",
+  "section": "Italian"
+ },
+ {
+  "name": "Johnny Carino's",
+  "section": "Italian"
+ },
+ {
+  "name": "Maggiano's Little Italy",
+  "section": "Italian"
+ },
+ {
+  "name": "The Old Spaghetti Factory",
+  "section": "Italian"
+ },
+ {
+  "name": "Olive Garden",
+  "section": "Italian"
+ },
+ {
+  "name": "Romano's Macaroni Grill",
+  "section": "Italian"
+ },
+ {
+  "name": "Valentino's",
+  "section": "Italian"
+ },
+ {
+  "name": "Bertucci's",
+  "section": "Pizza"
+ },
+ {
+  "name": "Giordano's",
+  "section": "Pizza"
+ },
+ {
+  "name": "LaRosa's Pizzeria",
+  "section": "Pizza"
+ },
+ {
+  "name": "Mellow Mushroom",
+  "section": "Pizza"
+ },
+ {
+  "name": "Old Chicago Pizza & Taproom",
+  "section": "Pizza"
+ },
+ {
+  "name": "Rosati's",
+  "section": "Pizza"
+ },
+ {
+  "name": "Rotolo's Pizzeria",
+  "section": "Pizza"
+ },
+ {
+  "name": "Shakey's Pizza",
+  "section": "Pizza"
+ },
+ {
+  "name": "Uno Pizzeria & Grill",
+  "section": "Pizza"
+ },
+ {
+  "name": "Earth Burger",
+  "section": "Salad/vegan"
+ },
+ {
+  "name": "Souper Salad",
+  "section": "Salad/vegan"
+ },
+ {
+  "name": "The Boiling Crab",
+  "section": "Seafood"
+ },
+ {
+  "name": "Bonefish Grill",
+  "section": "Seafood"
+ },
+ {
+  "name": "Bubba Gump Shrimp Company",
+  "section": "Seafood"
+ },
+ {
+  "name": "Eddie V's Prime Seafood",
+  "section": "Seafood"
+ },
+ {
+  "name": "Joe's Crab Shack",
+  "section": "Seafood"
+ },
+ {
+  "name": "The Kickin' Crab",
+  "section": "Seafood"
+ },
+ {
+  "name": "Landry's Seafood",
+  "section": "Seafood"
+ },
+ {
+  "name": "Legal Sea Foods",
+  "section": "Seafood"
+ },
+ {
+  "name": "McCormick & Schmick's",
+  "section": "Seafood"
+ },
+ {
+  "name": "Ocean Prime",
+  "section": "Seafood"
+ },
+ {
+  "name": "Pappadeaux Seafood Kitchen",
+  "section": "Seafood"
+ },
+ {
+  "name": "Red Lobster",
+  "section": "Seafood"
+ },
+ {
+  "name": "Black Angus Steakhouse",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "The Capital Grille",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Claim Jumper",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Del Frisco's Double Eagle Steakhouse",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Fleming's Prime Steakhouse & Wine Bar",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Fogo de Chão",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Logan's Roadhouse",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "LongHorn Steakhouse",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Montana Mike's",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Morton's The Steakhouse",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Outback Steakhouse",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "The Palm",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Ponderosa",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Ruth's Chris Steak House",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Saltgrass Steak House",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Sizzler",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Stonefire Grill",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Texas de Brazil",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Texas Roadhouse",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Western Sizzlin'",
+  "section": "Steakhouse"
+ },
+ {
+  "name": "Chuck E. Cheese",
+  "section": "Arcade and game centers"
+ },
+ {
+  "name": "Dave & Busters",
+  "section": "Arcade and game centers"
+ },
+ {
+  "name": "Peter Piper Pizza",
+  "section": "Arcade and game centers"
+ },
+ {
+  "name": "Round1 Bowling & Amusement",
+  "section": "Arcade and game centers"
+ },
+ {
+  "name": "Topgolf",
+  "section": "Arcade and game centers"
+ },
+ {
+  "name": "A&W",
+  "section": "United States"
+ },
+ {
+  "name": "Barberitos",
+  "section": "United States"
+ },
+ {
+  "name": "Bojangles",
+  "section": "United States"
+ },
+ {
+  "name": "Captain D's Seafood Kitchen",
+  "section": "United States"
+ },
+ {
+  "name": "Carino's Italian",
+  "section": "United States"
+ },
+ {
+  "name": "Checkers and Rally's",
+  "section": "United States"
+ },
+ {
+  "name": "Chester's",
+  "section": "United States"
+ },
+ {
+  "name": "Church's Texas Chicken",
+  "section": "United States"
+ },
+ {
+  "name": "El Chico",
+  "section": "United States"
+ },
+ {
+  "name": "Five Daughters Bakery",
+  "section": "United States"
+ },
+ {
+  "name": "Five Guys Burgers and Fries",
+  "section": "United States"
+ },
+ {
+  "name": "Green Burrito / Red Burrito",
+  "section": "United States"
+ },
+ {
+  "name": "Hardee's",
+  "section": "United States"
+ },
+ {
+  "name": "Hot 'n Now",
+  "section": "United States"
+ },
+ {
+  "name": "The Human Bean",
+  "section": "United States"
+ },
+ {
+  "name": "Jamba Juice",
+  "section": "United States"
+ },
+ {
+  "name": "Jim's Restaurants",
+  "section": "United States"
+ },
+ {
+  "name": "Kewpee",
+  "section": "United States"
+ },
+ {
+  "name": "King's Seafood Company",
+  "section": "United States"
+ },
+ {
+  "name": "Krispy Krunchy Chicken",
+  "section": "United States"
+ },
+ {
+  "name": "LaMar's Donuts",
+  "section": "United States"
+ },
+ {
+  "name": "Little Caesars Pizza",
+  "section": "United States"
+ },
+ {
+  "name": "Mister Donut",
+  "section": "United States"
+ },
+ {
+  "name": "MrBeast Burger",
+  "section": "United States"
+ },
+ {
+  "name": "Mrs. Winner's Chicken & Biscuits",
+  "section": "United States"
+ },
+ {
+  "name": "On the Border Mexican Grill & Cantina",
+  "section": "United States"
+ },
+ {
+  "name": "Pal's",
+  "section": "United States"
+ },
+ {
+  "name": "Penguin Point",
+  "section": "United States"
+ },
+ {
+  "name": "Perkins Restaurant & Bakery",
+  "section": "United States"
+ },
+ {
+  "name": "Pieology",
+  "section": "United States"
+ },
+ {
+  "name": "Portillo's",
+  "section": "United States"
+ },
+ {
+  "name": "Potbelly Sandwich Works",
+  "section": "United States"
+ },
+ {
+  "name": "Quizno's Classic Subs",
+  "section": "United States"
+ },
+ {
+  "name": "Rax",
+  "section": "United States"
+ },
+ {
+  "name": "Salad and Go",
+  "section": "United States"
+ },
+ {
+  "name": "Seattle's Best Coffee",
+  "section": "United States"
+ },
+ {
+  "name": "Spaghetti Warehouse",
+  "section": "United States"
+ },
+ {
+  "name": "Stir Crazy",
+  "section": "United States"
+ },
+ {
+  "name": "SuperDeluxe",
+  "section": "United States"
+ },
+ {
+  "name": "Swensen's",
+  "section": "United States"
+ },
+ {
+  "name": "Taco Tico",
+  "section": "United States"
+ },
+ {
+  "name": "Tastee-Freeze",
+  "section": "United States"
+ },
+ {
+  "name": "Top Pot Doughnuts",
+  "section": "United States"
+ },
+ {
+  "name": "Voodoo Doughnut",
+  "section": "United States"
+ },
+ {
+  "name": "Wolfgang's Steakhouse",
+  "section": "United States"
+ },
+ {
+  "name": "Zippy's",
+  "section": "United States"
+ }
+]

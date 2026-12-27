@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MealMatch — Find Real Meals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="page-shell">
+    <section class="page-intro reveal">
+      <div class="eyebrow">Step 4 of 4 · Real Nutrition &amp; Menus</div>
+      <h1>Every real menu item. Nothing made up.</h1>
+      <p class="lead">
+        Browse real menus for <span id="intro-chain-count">500+</span> US chains — <span id="intro-item-count">10,000+</span> branded items with nutrition from Open Food Facts, plus curated published menu items and live lookups. Pick a restaurant on the Location step to load its whole menu, or search any real food below.
+      </p>
+    </section>
+
+    <!-- Summary Bar -->
+    <section class="summary-bar reveal">
+      <div class="summary-tags" id="summary-tags"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-soft btn-sm" href="preferences.html">Edit Goals</a>
+        <a class="btn btn-soft btn-sm" href="location.html">Change Spot</a>
+      </div>
+    </section>
+
+    <!-- Live USDA Search Bar -->
+    <section class="card reveal" style="padding:18px 20px;margin-bottom:20px">
+      <form id="usda-search-form" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <input class="input" id="usda-search-input" type="text" placeholder="Search any real food or restaurant name (e.g. Chipotle steak, McDonald's, salmon poke)…" style="flex:1;min-width:240px" />
+        <button class="btn btn-primary btn-sm" type="submit">Search Live</button>
+        <button class="btn btn-ghost btn-sm" id="reset-search-btn" type="button" style="display:none">Reset</button>
+      </form>
+    </section>
+
+    <!-- Toolbar -->
+    <section class="meals-toolbar reveal reveal-delay-1">
+      <div class="pill-group">
+        <button class="chip selected-diet" type="button" data-sort="match">Best Match</button>
+        <button class="chip" type="button" data-sort="protein">Highest Protein</button>
+        <button class="chip" type="button" data-sort="kcal">Lowest Calories</button>
+        <button class="chip" type="button" data-sort="favorites">Saved ♥</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="api-pill" id="api-status">Loading real data…</span>
+      </div>
+    </section>
+
+    <!-- Category Filters (built from the loaded menu) -->
+    <section class="category-filter reveal reveal-delay-1" id="category-row" style="display:none">
+      <div class="pill-group category-pills" id="category-pills"></div>
+    </section>
+    <div class="count-note" id="count-note" style="display:none"></div>
+
+    <!-- Meals Grid -->
+    <section id="meals-container"></section>
+  </main>
+
+  <!-- Meal Detail Modal -->
+  <div class="modal-backdrop" id="meal-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-hero" id="modal-hero">
+        <button class="modal-close" id="modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="meal-restaurant" id="modal-restaurant"></div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:4px">
+          <h2 id="modal-title" style="font-size:1.55rem"></h2>
+          <span class="count-badge" id="modal-match"></span>
+        </div>
+        <div class="section-sub" id="modal-serving" style="margin-top:4px"></div>
+        <div class="summary-tags" id="modal-tags" style="margin-top:12px"></div>
+
+        <!-- Upload & Auto-Verify Food Photo -->
+        <div class="upload-photo-panel">
+          <div class="upload-photo-row">
+            <div>
+              <strong style="font-size:0.88rem">Submit a food photo</strong>
+              <div class="section-sub" style="font-size:0.78rem">Auto-checked with AI — only real food photos are approved.</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <label class="btn btn-soft btn-sm" style="cursor:pointer;margin:0">
+                📷 Upload Photo
+                <input id="photo-upload-input" type="file" accept="image/*" style="display:none" />
+              </label>
+              <button class="btn btn-ghost btn-sm" id="remove-photo-btn" type="button" style="display:none">Remove</button>
+            </div>
+          </div>
+          <div id="upload-status"></div>
+        </div>
+
+        <div class="macro-row" style="margin-top:18px" id="modal-macros"></div>
+
+        <div style="margin-top:22px">
+          <h3>Ingredients</h3>
+          <p class="section-sub">Click “Macros” on any ingredient to query Open Food Facts live (per 100g).</p>
+          <div class="ingredient-list" id="modal-ingredients"></div>
+          <div id="nutrition-lookup-result"></div>
+        </div>
+
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="menus-data.js"></script>
+  <script src="api.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+  <script src="food-check.js"></script>
+  <script>
+    MealMatch.renderHeader("meals");
+
+    const state = MealMatch.loadState();
+    const prefs = state.preferences;
+    const loc = state.location;
+    let selectedRestaurant = loc.selectedRestaurant;
+
+    const mealsContainer = document.getElementById("meals-container");
+    const apiStatus = document.getElementById("api-status");
+    const modal = document.getElementById("meal-modal");
+    const searchInput = document.getElementById("usda-search-input");
+    const resetSearchBtn = document.getElementById("reset-search-btn");
+    const categoryRow = document.getElementById("category-row");
+    const categoryPills = document.getElementById("category-pills");
+    const countNote = document.getElementById("count-note");
+
+    // When browsing all chains at once we render the best DEFAULT_CAP cards; a single
+    // restaurant's menu is always shown in full (every item, no cap).
+    const DEFAULT_CAP = 300;
+    const CHAIN_COUNT = MealMatchAPI.CHAIN_DEFS.length;
+    const ALL_ITEMS_COUNT = MealMatchAPI.getAllChainMenuItems().length;
+    const introChainEl = document.getElementById("intro-chain-count");
+    const introItemEl = document.getElementById("intro-item-count");
+    if (introChainEl) introChainEl.textContent = CHAIN_COUNT.toLocaleString();
+    if (introItemEl) introItemEl.textContent = ALL_ITEMS_COUNT.toLocaleString();
+
+    let currentMeals = [];
+    let currentSort = "match";
+    let currentCategory = "All";
+    let activeQuery = "";
+    let lastFound = true;
+    let activeMealId = null;
+
+    function getMealImageInfo(meal) {
+      if (meal.image) {
+        return { src: meal.image, badge: "Official image" };
+      }
+      const uploaded = MealMatch.loadState().uploadedImages?.[meal.id];
+      if (uploaded?.dataUrl) {
+        return { src: uploaded.dataUrl, badge: `Approved · ${uploaded.label}` };
+      }
+      return null;
+    }
+
+    function renderMediaHtml(meal, forModal = false) {
+      const info = getMealImageInfo(meal);
+      if (info) {
+        return `
+          <img src="${MealMatch.escapeHtml(info.src)}" alt="${MealMatch.escapeHtml(meal.name)}" ${forModal ? "" : 'loading="lazy"'} />
+          <span class="approved-photo-badge">${MealMatch.escapeHtml(info.badge)}</span>
+        `;
+      }
+      return `
+        <div class="no-image-placeholder">
+          <span class="no-img-icon">🍽️</span>
+          <span>No image</span>
+          <span class="no-img-sub">${forModal ? "Upload a food photo below" : "No official photo"}</span>
+        </div>
+      `;
+    }
+
+    function renderSummary() {
+      const tags = [
+        `<span class="tag kcal">🔥 ~${prefs.calories} kcal</span>`,
+        `<span class="tag protein">💪 ${prefs.protein}g+ protein</span>`
+      ];
+      if (prefs.diets?.length) {
+        tags.push(`<span class="tag">🥗 ${MealMatch.escapeHtml(prefs.diets.slice(0, 2).join(", "))}</span>`);
+      }
+      if (selectedRestaurant) {
+        tags.push(`<span class="tag like">📍 ${MealMatch.escapeHtml(selectedRestaurant.name)}</span>`);
+      } else if (loc.city) {
+        tags.push(`<span class="tag">📍 ${MealMatch.escapeHtml(loc.city)}, ${MealMatch.escapeHtml(loc.state)}</span>`);
+      }
+      if (prefs.likes?.length) {
+        tags.push(`<span class="tag like">♥ ${MealMatch.escapeHtml(prefs.likes.slice(0, 3).join(", "))}</span>`);
+      }
+      if (prefs.dislikes?.length) {
+        tags.push(`<span class="tag dislike">✕ Skip: ${MealMatch.escapeHtml(prefs.dislikes.slice(0, 2).join(", "))}</span>`);
+      }
+      document.getElementById("summary-tags").innerHTML = tags.join("");
+    }
+    renderSummary();
+
+    function showSkeletons() {
+      mealsContainer.innerHTML = `<div class="meals-grid">${Array.from({ length: 6 })
+        .map(() => `<div class="skeleton skeleton-card"></div>`)
+        .join("")}</div>`;
+    }
+
+    function isFavorite(id) {
+      return MealMatch.loadState().favorites.includes(id);
+    }
+
+    function toggleFavorite(id, btn) {
+      const updated = MealMatch.updateState((s) => {
+        if (s.favorites.includes(id)) {
+          s.favorites = s.favorites.filter((f) => f !== id);
+        } else {
+          s.favorites.push(id);
+        }
+      });
+      const fav = updated.favorites.includes(id);
+      if (btn) btn.textContent = fav ? "❤️" : "🤍";
+      MealMatch.toast(fav ? "Saved to favorites" : "Removed from favorites");
+      if (currentSort === "favorites") renderMeals();
+    }
+
+    function mealCategory(m) {
+      return m.category || m.cuisine || "Entrees";
+    }
+
+    function clearRestaurantSelection() {
+      selectedRestaurant = null;
+      MealMatch.updateState((s) => {
+        s.location.selectedRestaurant = null;
+      });
+      renderSummary();
+    }
+
+    function renderCategoryPills() {
+      if (!currentMeals.length) {
+        categoryRow.style.display = "none";
+        categoryPills.innerHTML = "";
+        return;
+      }
+      const counts = new Map();
+      currentMeals.forEach((m) => {
+        const c = mealCategory(m);
+        counts.set(c, (counts.get(c) || 0) + 1);
+      });
+      const cats = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+      const pills = [
+        `<button class="chip ${currentCategory === "All" ? "selected-diet" : ""}" type="button" data-cat="All">All (${currentMeals.length})</button>`,
+        ...cats.map(
+          ([c, n]) =>
+            `<button class="chip ${currentCategory === c ? "selected-diet" : ""}" type="button" data-cat="${MealMatch.escapeHtml(c)}">${MealMatch.escapeHtml(c)} (${n})</button>`
+        )
+      ];
+      categoryPills.innerHTML = pills.join("");
+      categoryRow.style.display = "flex";
+
+      categoryPills.querySelectorAll("[data-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentCategory = btn.dataset.cat;
+          renderCategoryPills();
+          renderMeals();
+        });
+      });
+    }
+
+    function renderMeals() {
+      let list = [...currentMeals];
+      if (currentCategory !== "All") {
+        list = list.filter((m) => mealCategory(m) === currentCategory);
+      }
+      if (currentSort === "favorites") {
+        const favs = MealMatch.loadState().favorites;
+        list = list.filter((m) => favs.includes(m.id));
+      } else if (currentSort === "protein") {
+        list.sort((a, b) => b.protein - a.protein);
+      } else if (currentSort === "kcal") {
+        list.sort((a, b) => a.kcal - b.kcal);
+      } else {
+        list.sort((a, b) => b.matchScore - a.matchScore || String(a.name).localeCompare(String(b.name)));
+      }
+
+      if (!list.length) {
+        countNote.style.display = "none";
+        if (!lastFound) {
+          // No menu found for the chosen restaurant (or nothing matched the search).
+          mealsContainer.innerHTML = `
+            <div class="empty-state oops-state">
+              <div class="oops-emoji">🍽️</div>
+              <h3>Oops... We couldn't find your next meal here.</h3>
+              <p style="margin-top:8px">
+                ${
+                  activeQuery
+                    ? `No real menu items matched “${MealMatch.escapeHtml(activeQuery)}”. Try a different search or browse the chain menus.`
+                    : selectedRestaurant
+                      ? `We couldn't find a real published menu for <strong>${MealMatch.escapeHtml(selectedRestaurant.name)}</strong> right now.`
+                      : "No real menu items are available right now."
+                }
+              </p>
+              <div class="pill-group" style="justify-content:center;margin-top:18px">
+                <a class="btn btn-primary btn-sm" href="location.html">Pick Another Restaurant</a>
+                <button class="btn btn-soft btn-sm" type="button" id="browse-all-btn">Browse All Chain Menus</button>
+              </div>
+            </div>
+          `;
+          const browseBtn = document.getElementById("browse-all-btn");
+          if (browseBtn) {
+            browseBtn.addEventListener("click", () => {
+              if (activeQuery) {
+                searchInput.value = "";
+                loadMeals("");
+                return;
+              }
+              clearRestaurantSelection();
+              loadMeals("");
+            });
+          }
+          return;
+        }
+        mealsContainer.innerHTML = `
+          <div class="empty-state">
+            <h3>${currentSort === "favorites" ? "No saved meals here yet" : "No items in this category"}</h3>
+            <p style="margin-top:8px">${currentSort === "favorites" ? "Tap the heart on any item to save it here." : `Try the “All” filter above, or search another real food or restaurant name.`}</p>
+          </div>
+        `;
+        return;
+      }
+
+      const singleMenu = Boolean(selectedRestaurant) && !activeQuery;
+      const totalInView = list.length;
+      const chainsInView = new Set(list.map((m) => m.chain || m.source)).size;
+      let capped = false;
+      if (!singleMenu && list.length > DEFAULT_CAP) {
+        list = list.slice(0, DEFAULT_CAP);
+        capped = true;
+      }
+      if (capped) {
+        countNote.style.display = "block";
+        countNote.innerHTML = `
+          Showing the top <strong>${DEFAULT_CAP}</strong> of <strong>${totalInView.toLocaleString()}</strong> real items
+          ${selectedRestaurant ? "" : `across ${chainsInView} chains`}${currentCategory !== "All" ? ` in ${MealMatch.escapeHtml(currentCategory)}` : ""}${activeQuery ? ` for “${MealMatch.escapeHtml(activeQuery)}”` : ""}.
+          <a href="location.html">Pick a restaurant</a> to see its complete menu, or narrow things down with the category filters.
+        `;
+      } else {
+        countNote.style.display = "none";
+      }
+
+      mealsContainer.innerHTML = `<div class="meals-grid">${list
+        .map((m, idx) => {
+          const fav = isFavorite(m.id);
+          const ingPreview = (m.ingredients || []).slice(0, 4).map((i) => i.name).join(", ");
+          return `
+            <article class="meal-card" style="animation-delay:${Math.min(idx * 40, 360)}ms" data-meal-id="${MealMatch.escapeHtml(m.id)}">
+              <div class="meal-media">
+                ${renderMediaHtml(m, false)}
+                <span class="match-badge ${m.matchScore >= 82 ? "high" : ""}">${m.matchScore}% match</span>
+                <button class="fav-btn" type="button" data-fav-id="${MealMatch.escapeHtml(m.id)}" aria-label="Save meal">${fav ? "❤️" : "🤍"}</button>
+              </div>
+              <div class="meal-body">
+                <div>
+                  <div class="meal-restaurant">${MealMatch.escapeHtml(m.chain || m.source)} · ${MealMatch.escapeHtml(m.serving || "")}</div>
+                  <h3 style="margin-top:3px;font-size:1.06rem">${MealMatch.escapeHtml(m.name)}</h3>
+                </div>
+                <div class="macro-row">
+                  <div class="macro-box kcal"><strong>${m.kcal}</strong><span>kcal</span></div>
+                  <div class="macro-box protein"><strong>${m.protein}g</strong><span>protein</span></div>
+                  <div class="macro-box"><strong>${m.carbs}g</strong><span>carbs</span></div>
+                  <div class="macro-box"><strong>${m.fat}g</strong><span>fat</span></div>
+                </div>
+                <div class="meal-ingredients-preview">
+                  ${m.hasDislike ? `<span style="color:#be123c;font-weight:700">⚠ Contains ${MealMatch.escapeHtml(m.dislikeHits[0])} · </span>` : ""}
+                  ${MealMatch.escapeHtml(ingPreview)}
+                </div>
+                <div class="meal-foot">
+                  <span class="api-pill">${MealMatch.escapeHtml(m.source)}</span>
+                  <span style="font-size:0.84rem;font-weight:700;color:var(--accent-dark)">View details →</span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("")}</div>`;
+
+      mealsContainer.querySelectorAll(".fav-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleFavorite(btn.dataset.favId, btn);
+        });
+      });
+
+      mealsContainer.querySelectorAll(".meal-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const meal = currentMeals.find((m) => m.id === card.dataset.mealId);
+          if (meal) openModal(meal);
+        });
+      });
+    }
+
+    function renderModalHero(meal) {
+      const hero = document.getElementById("modal-hero");
+      hero.innerHTML = `
+        ${renderMediaHtml(meal, true)}
+        <button class="modal-close" id="modal-close" type="button" aria-label="Close">✕</button>
+      `;
+      document.getElementById("modal-close").addEventListener("click", () => modal.classList.remove("open"));
+    }
+
+    function openModal(meal) {
+      activeMealId = meal.id;
+      renderModalHero(meal);
+
+      const uploadStatus = document.getElementById("upload-status");
+      const removeBtn = document.getElementById("remove-photo-btn");
+      const savedUpload = MealMatch.loadState().uploadedImages?.[meal.id];
+      uploadStatus.innerHTML = savedUpload
+        ? `<div class="upload-status approved">✓ User photo approved (detected: ${MealMatch.escapeHtml(savedUpload.label)}, ${savedUpload.confidence}%).</div>`
+        : "";
+      removeBtn.style.display = savedUpload ? "inline-flex" : "none";
+
+      document.getElementById("modal-title").textContent = meal.name;
+      document.getElementById("modal-match").textContent = `${meal.matchScore}% match`;
+      document.getElementById("modal-restaurant").textContent = `${meal.chain || meal.source} · ${meal.source}`;
+      document.getElementById("modal-serving").textContent = meal.serving ? `Serving basis: ${meal.serving}` : "";
+
+      const tagsHtml = [
+        ...(meal.reasons || []).map((r) => `<span class="tag like">${MealMatch.escapeHtml(r)}</span>`),
+        ...(meal.tags || []).slice(0, 4).map((t) => `<span class="tag">${MealMatch.escapeHtml(t)}</span>`)
+      ].join("");
+      document.getElementById("modal-tags").innerHTML = tagsHtml;
+
+      document.getElementById("modal-macros").innerHTML = `
+        <div class="macro-box kcal"><strong>${meal.kcal}</strong><span>Calories</span></div>
+        <div class="macro-box protein"><strong>${meal.protein}g</strong><span>Protein</span></div>
+        <div class="macro-box"><strong>${meal.carbs}g</strong><span>Carbs</span></div>
+        <div class="macro-box"><strong>${meal.fat}g</strong><span>Fat</span></div>
+      `;
+
+      const ingBox = document.getElementById("modal-ingredients");
+      const lookupResult = document.getElementById("nutrition-lookup-result");
+      lookupResult.innerHTML = "";
+
+      ingBox.innerHTML = meal.ingredients
+        .map(
+          (i) => `
+          <div class="ingredient-item">
+            <span><strong>${MealMatch.escapeHtml(i.name)}</strong> ${i.measure ? `· ${MealMatch.escapeHtml(i.measure)}` : ""}</span>
+            <button type="button" data-lookup="${MealMatch.escapeHtml(i.name)}">Macros</button>
+          </div>
+        `
+        )
+        .join("");
+
+      ingBox.querySelectorAll("[data-lookup]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const name = btn.dataset.lookup;
+          lookupResult.innerHTML = `<div class="nutrition-lookup-box">Checking Open Food Facts for <strong>${MealMatch.escapeHtml(name)}</strong>…</div>`;
+          try {
+            const info = await MealMatchAPI.lookupIngredientNutrition(name);
+            if (!info) {
+              lookupResult.innerHTML = `<div class="nutrition-lookup-box">No exact Open Food Facts match found for <strong>${MealMatch.escapeHtml(name)}</strong>.</div>`;
+              return;
+            }
+            lookupResult.innerHTML = `
+              <div class="nutrition-lookup-box">
+                <strong>${MealMatch.escapeHtml(info.product)}</strong> — per 100 g via Open Food Facts:
+                <strong>${info.kcal} kcal</strong> · ${info.protein}g protein · ${info.carbs}g carbs · ${info.fat}g fat
+                ${info.basis ? `<div class="section-sub" style="font-size:0.76rem;margin-top:4px">Matched product serving basis: ${MealMatch.escapeHtml(info.basis)}</div>` : ""}
+              </div>
+            `;
+          } catch {
+            lookupResult.innerHTML = `<div class="nutrition-lookup-box">Open Food Facts is temporarily busy. Please try again in a moment.</div>`;
+          }
+        });
+      });
+
+      const query = encodeURIComponent(`${meal.chain && meal.chain !== "USDA FoodData Central" ? meal.chain + " " : ""}${meal.name}`.trim());
+      const connections = MealMatch.loadState().connections;
+      document.getElementById("modal-actions").innerHTML = `
+        <button class="btn btn-accent btn-lg btn-block" id="order-meal-btn" type="button">
+          Order This Meal — Confirm &amp; Choose App →
+        </button>
+        <div class="order-link-row">
+          <a class="btn btn-soft btn-sm" href="https://www.doordash.com/search/store/${query}/" target="_blank" rel="noopener">
+            <span class="dot-badge dot-doordash"></span> DoorDash${connections.doordash ? " ✓" : ""}
+          </a>
+          <a class="btn btn-soft btn-sm" href="https://www.grubhub.com/search?query=${query}" target="_blank" rel="noopener">
+            <span class="dot-badge dot-grubhub"></span> Grubhub${connections.grubhub ? " ✓" : ""}
+          </a>
+          <a class="btn btn-soft btn-sm" href="https://www.ubereats.com/search?q=${query}" target="_blank" rel="noopener">
+            <span class="dot-badge dot-ubereats"></span> Uber Eats${connections.ubereats ? " ✓" : ""}
+          </a>
+        </div>
+        <p class="helper-note" style="margin:0;flex-basis:100%">
+          “Order This Meal” opens a confirmation page where you pick the delivery app and confirm your address.
+          You finish and pay in the app with the card already on file there — MealMatch never sees card numbers.
+        </p>
+      `;
+
+      document.getElementById("order-meal-btn").addEventListener("click", () => {
+        MealMatch.updateState((s) => {
+          s.pendingOrder = {
+            mealId: meal.id,
+            name: meal.name,
+            chain: meal.chain || "",
+            serving: meal.serving || "",
+            category: meal.category || "",
+            kcal: meal.kcal,
+            protein: meal.protein,
+            carbs: meal.carbs,
+            fat: meal.fat,
+            source: meal.source || "",
+            createdAt: new Date().toISOString()
+          };
+        });
+        MealMatch.go("order.html");
+      });
+
+      modal.classList.add("open");
+    }
+
+    document.getElementById("photo-upload-input").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      e.target.value = "";
+      if (!file || !activeMealId) return;
+
+      const uploadStatus = document.getElementById("upload-status");
+      const removeBtn = document.getElementById("remove-photo-btn");
+      const meal = currentMeals.find((m) => m.id === activeMealId);
+      if (!meal) return;
+
+      uploadStatus.innerHTML = `<div class="upload-status checking">Analyzing image to verify it’s food (first check loads the AI model)…</div>`;
+
+      try {
+        const result = await MealMatchFoodCheck.verifyAndPrepare(file);
+        if (result.approved) {
+          MealMatch.updateState((s) => {
+            s.uploadedImages[activeMealId] = {
+              dataUrl: result.dataUrl,
+              label: result.label,
+              confidence: result.confidence,
+              approvedAt: new Date().toISOString()
+            };
+          });
+          uploadStatus.innerHTML = `<div class="upload-status approved">✓ Approved! Detected food: <strong>${MealMatch.escapeHtml(result.label)}</strong> (${result.confidence}%). Saved to this item.</div>`;
+          removeBtn.style.display = "inline-flex";
+          renderModalHero(meal);
+          renderMeals();
+          MealMatch.toast("Food photo approved!");
+        } else {
+          uploadStatus.innerHTML = `<div class="upload-status declined">✕ Declined: This doesn’t appear to be food (looks like <strong>${MealMatch.escapeHtml(result.label)}</strong>, ${result.confidence}%). Please upload a clear photo of the meal.</div>`;
+          MealMatch.toast("Photo declined — not detected as food");
+        }
+      } catch (err) {
+        uploadStatus.innerHTML = `<div class="upload-status declined">Could not verify this image: ${MealMatch.escapeHtml(err.message)}. Photos aren’t approved without passing the food check.</div>`;
+      }
+    });
+
+    document.getElementById("remove-photo-btn").addEventListener("click", () => {
+      if (!activeMealId) return;
+      const meal = currentMeals.find((m) => m.id === activeMealId);
+      MealMatch.updateState((s) => {
+        delete s.uploadedImages[activeMealId];
+      });
+      document.getElementById("upload-status").innerHTML = "";
+      document.getElementById("remove-photo-btn").style.display = "none";
+      if (meal) renderModalHero(meal);
+      renderMeals();
+      MealMatch.toast("Uploaded photo removed");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") modal.classList.remove("open");
+    });
+
+    document.querySelectorAll("[data-sort]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-sort]").forEach((b) => b.classList.remove("selected-diet"));
+        btn.classList.add("selected-diet");
+        currentSort = btn.dataset.sort;
+        renderMeals();
+      });
+    });
+
+    async function loadMeals(customQuery = "") {
+      activeQuery = customQuery.trim();
+      showSkeletons();
+      apiStatus.textContent = activeQuery
+        ? "Searching live sources…"
+        : selectedRestaurant
+          ? `Loading the full menu for ${selectedRestaurant.name}…`
+          : "Loading real items…";
+      resetSearchBtn.style.display = activeQuery ? "inline-flex" : "none";
+      categoryRow.style.display = "none";
+      countNote.style.display = "none";
+      try {
+        const { meals, sourceLabel, found } = await MealMatchAPI.fetchMeals({
+          selectedRestaurant,
+          customQuery: activeQuery
+        });
+        currentMeals = (meals || []).map((m) => MealMatchAPI.scoreMeal(m, prefs));
+        lastFound = Boolean(found && currentMeals.length);
+        currentCategory = "All";
+        apiStatus.textContent = sourceLabel;
+        renderCategoryPills();
+        renderMeals();
+      } catch (err) {
+        lastFound = false;
+        apiStatus.textContent = "Live lookup busy";
+        mealsContainer.innerHTML = `<div class="empty-state"><h3>${MealMatch.escapeHtml(err.message)}</h3></div>`;
+      }
+    }
+
+    document.getElementById("usda-search-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = searchInput.value.trim();
+      if (!q) return;
+      loadMeals(q);
+    });
+
+    resetSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      loadMeals("");
+    });
+
+    loadMeals("");
+  </script>
+</body>
+</html>

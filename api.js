@@ -1,0 +1,1473 @@
+// Real API & verified nutrition integrations for MealMatch
+// - Zippopotam.us: US ZIP code -> City, State, Lat/Lon (no key required)
+// - OpenStreetMap Overpass API: Real nearby restaurants by Lat/Lon (no key required)
+// - Open Food Facts Search-a-licious: Live branded product/menu search (no key required)
+// - USDA FoodData Central: Live nutrition search (uses DEMO_KEY; gracefully skipped on 429)
+// - data.js + menus-data.js: Curated published menus + 10,000+ real branded items across 176 chains
+
+(function () {
+  const USDA_BASE = "https://api.nal.usda.gov/fdc/v1/foods/search";
+  const OFF_SEARCH = "https://search.openfoodfacts.org/search";
+  const OFF_FIELDS = "product_name,brands,nutriments,serving_size,quantity,ingredients_text,code";
+
+  // All supported chain labels with normalized name match keys
+  const CHAIN_DEFS = [
+    { label: "McDonald's", keys: ["mcdonalds", "mcdonald"] },
+    { label: "Burger King", keys: ["burger king"] },
+    { label: "Wendy's", keys: ["wendys", "wendy"] },
+    { label: "Taco Bell", keys: ["taco bell"] },
+    { label: "Chipotle", keys: ["chipotle"] },
+    { label: "Chick-fil-A", keys: ["chick fil a", "chickfila"] },
+    { label: "Subway", keys: ["subway"] },
+    { label: "Panera Bread", keys: ["panera", "panera bread"] },
+    { label: "Starbucks", keys: ["starbucks", "starbuck"] },
+    { label: "Panda Express", keys: ["panda express"] },
+    { label: "KFC", keys: ["kfc", "kentucky fried chicken"] },
+    { label: "Popeyes", keys: ["popeyes", "popeye"] },
+    { label: "Domino's", keys: ["dominos", "domino"] },
+    { label: "Pizza Hut", keys: ["pizza hut"] },
+    { label: "Little Caesars", keys: ["little caesars", "little ceasers", "little caesar"] },
+    { label: "Papa John's", keys: ["papa johns", "papa john"] },
+    { label: "Culver's", keys: ["culvers", "culver"] },
+    { label: "Dairy Queen", keys: ["dairy queen", "dq grill"] },
+    { label: "Arby's", keys: ["arbys", "arby"] },
+    { label: "Jimmy John's", keys: ["jimmy johns", "jimmy john"] },
+    { label: "Jersey Mike's", keys: ["jersey mikes", "jersey mike"] },
+    { label: "Five Guys", keys: ["five guys"] },
+    { label: "Shake Shack", keys: ["shake shack"] },
+    { label: "Whataburger", keys: ["whataburger"] },
+    { label: "In-N-Out", keys: ["in n out"] },
+    { label: "Jack in the Box", keys: ["jack in the box"] },
+    { label: "Sonic", keys: ["sonic", "sonic drive in"] },
+    { label: "Raising Cane's", keys: ["raising canes", "canes chicken", "raising cane"] },
+    { label: "Wingstop", keys: ["wingstop"] },
+    { label: "Buffalo Wild Wings", keys: ["buffalo wild wings", "bww", "buffalo wild wing"] },
+    { label: "Chili's", keys: ["chilis", "chili grill", "chili"] },
+    { label: "Olive Garden", keys: ["olive garden"] },
+    { label: "Applebee's", keys: ["applebees", "applebee"] },
+    { label: "IHOP", keys: ["ihop"] },
+    { label: "Denny's", keys: ["dennys", "denny"] },
+    { label: "Zaxby's", keys: ["zaxbys", "zaxby"] },
+    { label: "Firehouse Subs", keys: ["firehouse subs", "firehouse"] },
+    { label: "Qdoba", keys: ["qdoba"] },
+    { label: "Moe's", keys: ["moes southwest", "moes"] },
+    { label: "El Pollo Loco", keys: ["el pollo loco"] },
+    { label: "Noodles & Company", keys: ["noodles company", "noodles and company"] },
+    { label: "Sweetgreen", keys: ["sweetgreen"] },
+    { label: "CAVA", keys: ["cava"] },
+    { label: "Dunkin'", keys: ["dunkin"] },
+    { label: "Hardee's", keys: ["hardees", "hardee"] },
+    { label: "Carl's Jr.", keys: ["carls jr"] },
+    { label: "Del Taco", keys: ["del taco"] },
+    { label: "Potbelly", keys: ["potbelly"] },
+    { label: "Schlotzsky's", keys: ["schlotzskys", "schlotzsky"] },
+    { label: "McAlister's Deli", keys: ["mcalisters", "mcalister", "mcalisters deli"] },
+    { label: "White Castle", keys: ["white castle"] },
+    { label: "Steak 'n Shake", keys: ["steak n shake", "steak and shake"] },
+    { label: "Cracker Barrel", keys: ["cracker barrel"] },
+    { label: "Outback Steakhouse", keys: ["outback steakhouse", "outback"] },
+    { label: "Papa Murphy's", keys: ["papa murphys", "papa murphy"] },
+    { label: "Bojangles", keys: ["bojangles", "bojangle"] },
+    { label: "BonChon Chicken", keys: ["bonchon chicken", "bonchon"] },
+    { label: "Cupbop", keys: ["cupbop"] },
+    { label: "Din Tai Fung", keys: ["din tai fung"] },
+    { label: "L&L Hawaiian Barbecue", keys: ["l and l hawaiian barbecue", "l l hawaiian barbecue"] },
+    { label: "Manchu Wok", keys: ["manchu wok"] },
+    { label: "Ono Hawaiian BBQ", keys: ["ono hawaiian bbq"] },
+    { label: "Pei Wei Asian Diner", keys: ["pei wei asian diner", "pei wei"] },
+    { label: "Phở Hòa", keys: ["ph h a"] },
+    { label: "Pick Up Stix", keys: ["pick up stix"] },
+    { label: "Sarku Japan", keys: ["sarku japan"] },
+    { label: "Yoshinoya", keys: ["yoshinoya"] },
+    { label: "Au Bon Pain", keys: ["au bon pain"] },
+    { label: "Auntie Anne's", keys: ["auntie anne", "auntie annes"] },
+    { label: "Bruegger's Bagels", keys: ["brueggers bagel", "brueggers bagels"] },
+    { label: "Cinnabon", keys: ["cinnabon"] },
+    { label: "Cinnaholic", keys: ["cinnaholic"] },
+    { label: "Crumbl Cookies", keys: ["crumbl cookie", "crumbl cookies", "crumbl"] },
+    { label: "Daylight Donuts", keys: ["daylight donut", "daylight donuts"] },
+    { label: "Duck Donuts", keys: ["duck donut", "duck donuts"] },
+    { label: "Einstein Bros. Bagels", keys: ["einstein bros bagel", "einstein bros bagels"] },
+    { label: "Golden Krust", keys: ["golden krust"] },
+    { label: "Great American Cookies", keys: ["great american cookie", "great american cookies"] },
+    { label: "Great Harvest Bread Company", keys: ["great harvest bread company", "great harvest bread co"] },
+    { label: "Honey Dew Donuts", keys: ["honey dew donut", "honey dew donuts"] },
+    { label: "Insomnia Cookies", keys: ["insomnia cookie", "insomnia cookies"] },
+    { label: "Krispy Kreme", keys: ["krispy kreme"] },
+    { label: "La Madeleine", keys: ["la madeleine"] },
+    { label: "Le Pain Quotidien", keys: ["le pain quotidien"] },
+    { label: "Mrs. Fields", keys: ["mrs field", "mrs fields"] },
+    { label: "Pretzelmaker", keys: ["pretzelmaker"] },
+    { label: "Shipley Do-Nuts", keys: ["shipley do nuts"] },
+    { label: "Wetzel's Pretzels", keys: ["wetzels pretzel", "wetzels pretzels"] },
+    { label: "Winchell's Donuts", keys: ["winchells donut", "winchells donuts"] },
+    { label: "Yum-Yum Donuts", keys: ["yum yum donut", "yum yum donuts"] },
+    { label: "7 Brew Coffee", keys: ["7 brew coffee", "7 brew"] },
+    { label: "7 Leaves Cafe", keys: ["7 leaves cafe"] },
+    { label: "Argo Tea", keys: ["argo tea"] },
+    { label: "Biggby Coffee", keys: ["biggby coffee"] },
+    { label: "Caribou Coffee", keys: ["caribou coffee"] },
+    { label: "The Coffee Bean & Tea Leaf", keys: ["coffee bean and tea leaf", "coffee bean tea leaf", "the coffee bean and tea leaf", "the coffee bean tea leaf"] },
+    { label: "Coffee Beanery", keys: ["coffee beanery"] },
+    { label: "Dunn Brothers Coffee", keys: ["dunn brothers coffee"] },
+    { label: "Dutch Bros. Coffee", keys: ["dutch bros coffee", "dutch bros"] },
+    { label: "Gloria Jean's Coffees", keys: ["gloria jeans coffee", "gloria jeans coffees"] },
+    { label: "Gregorys Coffee", keys: ["gregorys coffee"] },
+    { label: "Heine Brothers'", keys: ["heine brother", "heine brothers"] },
+    { label: "Intelligentsia Coffee & Tea", keys: ["intelligentsia coffee and tea", "intelligentsia coffee tea"] },
+    { label: "It's Boba Time", keys: ["its boba time"] },
+    { label: "Jamba", keys: ["jamba"] },
+    { label: "Juice It Up!", keys: ["juice it up"] },
+    { label: "Kung Fu Tea", keys: ["kung fu tea"] },
+    { label: "Orange Julius", keys: ["orange juliu", "orange julius"] },
+    { label: "Peet's Coffee", keys: ["peets coffee"] },
+    { label: "Philz Coffee", keys: ["philz coffee"] },
+    { label: "Planet Smoothie", keys: ["planet smoothie"] },
+    { label: "Robeks", keys: ["robek", "robeks"] },
+    { label: "Smoothie King", keys: ["smoothie king"] },
+    { label: "Swig", keys: ["swig"] },
+    { label: "Tim Hortons", keys: ["tim horton", "tim hortons"] },
+    { label: "Tropical Smoothie Cafe", keys: ["tropical smoothie cafe"] },
+    { label: "Boston Market", keys: ["boston market"] },
+    { label: "Brown's Chicken & Pasta", keys: ["browns chicken and pasta", "browns chicken pasta"] },
+    { label: "Bush's Chicken", keys: ["bushs chicken"] },
+    { label: "Chester's International", keys: ["chesters international"] },
+    { label: "Chicken Express", keys: ["chicken express"] },
+    { label: "Chicken Salad Chick", keys: ["chicken salad chick"] },
+    { label: "Church's Chicken", keys: ["churchs chicken", "churchs texas chicken"] },
+    { label: "Cluck-U Chicken", keys: ["cluck u chicken"] },
+    { label: "Dave's Hot Chicken", keys: ["daves hot chicken"] },
+    { label: "Golden Chick", keys: ["golden chick"] },
+    { label: "Grandy's", keys: ["grandy", "grandys"] },
+    { label: "Guthrie's", keys: ["guthrie", "guthries"] },
+    { label: "Harold's Chicken Shack", keys: ["harolds chicken shack"] },
+    { label: "Hartz Chicken", keys: ["hartz chicken"] },
+    { label: "Jollibee", keys: ["jollibee"] },
+    { label: "Lee's Famous Recipe Chicken", keys: ["lees famous recipe chicken"] },
+    { label: "Louisiana Famous Fried Chicken", keys: ["louisiana famous fried chicken"] },
+    { label: "Maryland Fried Chicken", keys: ["maryland fried chicken"] },
+    { label: "Pioneer Chicken", keys: ["pioneer chicken"] },
+    { label: "Pollo Campero", keys: ["pollo campero"] },
+    { label: "Pollo Tropical", keys: ["pollo tropical"] },
+    { label: "Slim Chickens", keys: ["slim chicken", "slim chickens"] },
+    { label: "Smithfield's Chicken 'N Bar-B-Q", keys: ["smithfields chicken n bar b q"] },
+    { label: "Gold Star Chili", keys: ["gold star chili"] },
+    { label: "Skyline Chili", keys: ["skyline chili"] },
+    { label: "Andy's Frozen Custard", keys: ["andys frozen custard"] },
+    { label: "Baskin-Robbins", keys: ["baskin robbin", "baskin robbins"] },
+    { label: "Ben & Jerry's", keys: ["ben and jerry", "ben and jerrys", "ben jerry", "ben jerrys"] },
+    { label: "Bruster's Ice Cream", keys: ["brusters ice cream"] },
+    { label: "Carvel", keys: ["carvel"] },
+    { label: "Cauldron Ice Cream", keys: ["cauldron ice cream"] },
+    { label: "Cold Stone Creamery", keys: ["cold stone creamery"] },
+    { label: "Fosters Freeze", keys: ["fosters freeze"] },
+    { label: "Golden Spoon", keys: ["golden spoon"] },
+    { label: "Graeter's", keys: ["graeter", "graeters"] },
+    { label: "Häagen-Dazs", keys: ["h agen dazs"] },
+    { label: "Handel's Homemade Ice Cream & Yogurt", keys: ["handels homemade ice cream and yogurt", "handels homemade ice cream yogurt", "handels homemade ice cream"] },
+    { label: "Marble Slab Creamery", keys: ["marble slab creamery"] },
+    { label: "Meadows Frozen Custard", keys: ["meadows frozen custard"] },
+    { label: "Menchie's Frozen Yogurt", keys: ["menchies frozen yogurt", "menchie", "menchies"] },
+    { label: "Oberweis Dairy", keys: ["oberweis dairy"] },
+    { label: "Pinkberry", keys: ["pinkberry"] },
+    { label: "Popbar", keys: ["popbar"] },
+    { label: "Red Mango", keys: ["red mango"] },
+    { label: "Rita's Italian Ice", keys: ["ritas italian ice"] },
+    { label: "Sweet Frog", keys: ["sweet frog"] },
+    { label: "Tastee-Freez", keys: ["tastee freez"] },
+    { label: "TCBY", keys: ["tcby"] },
+    { label: "Tropical Sno", keys: ["tropical sno"] },
+    { label: "Tutti Frutti Frozen Yogurt", keys: ["tutti frutti frozen yogurt"] },
+    { label: "Wanderlust Creamery", keys: ["wanderlust creamery"] },
+    { label: "Whitey's Ice Cream", keys: ["whiteys ice cream"] },
+    { label: "Yogen Früz", keys: ["yogen fr z"] },
+    { label: "Yogurtland", keys: ["yogurtland"] },
+    { label: "A&W", keys: ["a and w", "a w"] },
+    { label: "Arctic Circle Restaurants", keys: ["arctic circle restaurant", "arctic circle restaurants"] },
+    { label: "Back Yard Burgers", keys: ["back yard burger", "back yard burgers"] },
+    { label: "Baker's Drive-Thru", keys: ["bakers drive thru"] },
+    { label: "Frisch's Big Boy", keys: ["frischs big boy", "bobs big boy"] },
+    { label: "Blake's Lotaburger", keys: ["blakes lotaburger"] },
+    { label: "Braum's", keys: ["braum", "braums"] },
+    { label: "Bumper's Drive-In", keys: ["bumpers drive in"] },
+    { label: "Burger Street", keys: ["burger street"] },
+    { label: "BurgerFi", keys: ["burgerfi"] },
+    { label: "Burgerville", keys: ["burgerville"] },
+    { label: "Checkers", keys: ["checker", "checkers", "rally", "rallys"] },
+    { label: "Cheeburger Cheeburger", keys: ["cheeburger cheeburger"] },
+    { label: "Cook Out", keys: ["cook out"] },
+    { label: "Duchess", keys: ["duchess"] },
+    { label: "Farmer Boys", keys: ["farmer boys"] },
+    { label: "Fatburger", keys: ["fatburger"] },
+    { label: "Freddy's Frozen Custard & Steakburgers", keys: ["freddys frozen custard and steakburger", "freddys frozen custard and steakburgers", "freddys frozen custard steakburger", "freddys frozen custard steakburgers", "freddys frozen custard"] },
+    { label: "Fuddruckers", keys: ["fuddrucker", "fuddruckers"] },
+    { label: "Good Times Burgers & Frozen Custard", keys: ["good times burgers and frozen custard", "good times burgers frozen custard"] },
+    { label: "Griff's Hamburgers", keys: ["griffs hamburger", "griffs hamburgers"] },
+    { label: "The Habit Burger Grill", keys: ["habit burger grill", "the habit burger grill"] },
+    { label: "Hwy 55 Burgers Shakes & Fries", keys: ["hwy 55 burgers shakes and frie", "hwy 55 burgers shakes and fries", "hwy 55 burgers shakes frie", "hwy 55 burgers shakes fries"] },
+    { label: "Jack's", keys: ["jack", "jacks"] },
+    { label: "Krystal", keys: ["krystal"] },
+    { label: "MidCity SmashedBurger", keys: ["midcity smashedburger"] },
+    { label: "Milo's Hamburgers", keys: ["milos hamburger", "milos hamburgers"] },
+    { label: "Mooyah", keys: ["mooyah"] },
+    { label: "Nation's Giant Hamburgers", keys: ["nations giant hamburger", "nations giant hamburgers"] },
+    { label: "Original Tommy's", keys: ["original tommy", "original tommys"] },
+    { label: "Pal's", keys: ["pals"] },
+    { label: "Smashburger", keys: ["smashburger"] },
+    { label: "Spangles", keys: ["spangle", "spangles"] },
+    { label: "Swensons", keys: ["swenson", "swensons"] },
+    { label: "Umami Burger", keys: ["umami burger"] },
+    { label: "Ward's", keys: ["ward", "wards"] },
+    { label: "Wayback Burgers", keys: ["wayback burger", "wayback burgers"] },
+    { label: "Zip's Drive-in", keys: ["zips drive in"] },
+    { label: "Hot Dog on a Stick", keys: ["hot dog on a stick"] },
+    { label: "James Coney Island", keys: ["james coney island"] },
+    { label: "Nathan's Famous", keys: ["nathans famou", "nathans famous"] },
+    { label: "Portillo's", keys: ["portillo", "portillos"] },
+    { label: "Sneaky Pete's", keys: ["sneaky pete", "sneaky petes"] },
+    { label: "Ted's Hot Dogs", keys: ["teds hot dogs"] },
+    { label: "Wienerschnitzel", keys: ["wienerschnitzel"] },
+    { label: "Daphne's Greek Cafe", keys: ["daphnes greek cafe"] },
+    { label: "The Halal Guys", keys: ["halal guys", "the halal guys"] },
+    { label: "Pita Pit", keys: ["pita pit"] },
+    { label: "Taziki's Mediterranean Cafe", keys: ["tazikis mediterranean cafe"] },
+    { label: "Zankou Chicken", keys: ["zankou chicken"] },
+    { label: "Baja Fresh", keys: ["baja fresh"] },
+    { label: "Cafe Rio", keys: ["cafe rio"] },
+    { label: "California Tortilla", keys: ["california tortilla"] },
+    { label: "El Taco Tote", keys: ["el taco tote"] },
+    { label: "Fuzzy's Taco Shop", keys: ["fuzzys taco shop"] },
+    { label: "Green/Red Burrito", keys: ["green red burrito"] },
+    { label: "La Bamba Mexican Restaurant", keys: ["la bamba mexican restaurant"] },
+    { label: "La Salsa", keys: ["la salsa"] },
+    { label: "Mighty Taco", keys: ["mighty taco"] },
+    { label: "Pancheros Mexican Grill", keys: ["pancheros mexican grill", "panchero", "pancheros"] },
+    { label: "Rubio's Coastal Grill", keys: ["rubios coastal grill"] },
+    { label: "Salsarita's Fresh Mexican Grill", keys: ["salsaritas fresh mexican grill", "salsarita", "salsaritas"] },
+    { label: "Taco Bueno", keys: ["taco bueno"] },
+    { label: "Taco Cabana", keys: ["taco cabana"] },
+    { label: "Taco del Mar", keys: ["taco del mar"] },
+    { label: "Tacos El Cuñado", keys: ["tacos el cu ado"] },
+    { label: "Taco John's", keys: ["taco john", "taco johns"] },
+    { label: "Taco Mayo", keys: ["taco mayo"] },
+    { label: "Taco Palenque", keys: ["taco palenque"] },
+    { label: "Taco Time", keys: ["taco time"] },
+    { label: "Taco Villa", keys: ["taco villa"] },
+    { label: "Tijuana Flats", keys: ["tijuana flat", "tijuana flats"] },
+    { label: "Wahoo's Fish Taco", keys: ["wahoos fish taco"] },
+    { label: "Zantigo", keys: ["zantigo"] },
+    { label: "America's Incredible Pizza Company", keys: ["americas incredible pizza company"] },
+    { label: "Big Mama's & Papa's Pizzeria", keys: ["big mamas and papas pizzeria", "big mamas papas pizzeria"] },
+    { label: "Blackjack Pizza", keys: ["blackjack pizza"] },
+    { label: "Blaze Pizza", keys: ["blaze pizza"] },
+    { label: "Cicis", keys: ["cici", "cicis"] },
+    { label: "D.P. Dough", keys: ["d p dough"] },
+    { label: "Donatos Pizza", keys: ["donatos pizza"] },
+    { label: "East of Chicago Pizza", keys: ["east of chicago pizza"] },
+    { label: "Fazoli's", keys: ["fazoli", "fazolis"] },
+    { label: "Fox's Pizza Den", keys: ["foxs pizza den"] },
+    { label: "Frank Pepe's", keys: ["frank pepe", "frank pepes"] },
+    { label: "Gino's East", keys: ["ginos east"] },
+    { label: "Gino's Pizza and Spaghetti", keys: ["ginos pizza and spaghetti"] },
+    { label: "Giordano's", keys: ["giordano", "giordanos"] },
+    { label: "Godfather's Pizza", keys: ["godfathers pizza"] },
+    { label: "Grotto Pizza", keys: ["grotto pizza"] },
+    { label: "Happy's Pizza", keys: ["happys pizza"] },
+    { label: "Happy Joe's", keys: ["happy joes"] },
+    { label: "Hungry Howie's Pizza", keys: ["hungry howies pizza", "hungry howie", "hungry howies"] },
+    { label: "Hunt Brothers Pizza", keys: ["hunt brothers pizza"] },
+    { label: "Imo's Pizza", keys: ["imos pizza"] },
+    { label: "Jet's Pizza", keys: ["jets pizza"] },
+    { label: "Ledo Pizza", keys: ["ledo pizza"] },
+    { label: "Lou Malnati's", keys: ["lou malnati", "lou malnatis"] },
+    { label: "Marco's Pizza", keys: ["marcos pizza"] },
+    { label: "Mazzio's", keys: ["mazzio", "mazzios"] },
+    { label: "MOD Pizza", keys: ["mod pizza"] },
+    { label: "Monical's Pizza", keys: ["monicals pizza"] },
+    { label: "Mountain Mike's Pizza", keys: ["mountain mikes pizza"] },
+    { label: "Mr. Gatti's Pizza", keys: ["mr gattis pizza"] },
+    { label: "Papa Gino's", keys: ["papa gino", "papa ginos"] },
+    { label: "Pieology", keys: ["pieology"] },
+    { label: "Pizza Inn", keys: ["pizza inn"] },
+    { label: "Pizza Patrón", keys: ["pizza patr n"] },
+    { label: "Pizza Ranch", keys: ["pizza ranch"] },
+    { label: "Pizzeria Regina", keys: ["pizzeria regina"] },
+    { label: "Round Table Pizza", keys: ["round table pizza"] },
+    { label: "Sbarro", keys: ["sbarro"] },
+    { label: "Uncle Maddio's Pizza Joint", keys: ["uncle maddios pizza joint"] },
+    { label: "We, the Pizza", keys: ["we the pizza"] },
+    { label: "Chopt", keys: ["chopt"] },
+    { label: "Just Salad", keys: ["just salad"] },
+    { label: "Loving Hut", keys: ["loving hut"] },
+    { label: "Native Foods Cafe", keys: ["native foods cafe"] },
+    { label: "Mixt Greens", keys: ["mixt green", "mixt greens"] },
+    { label: "Mr.Charlie's", keys: ["mr charlie", "mr charlies"] },
+    { label: "Next Level Burger", keys: ["next level burger"] },
+    { label: "Saladworks", keys: ["saladwork", "saladworks"] },
+    { label: "Veggie Grill", keys: ["veggie grill"] },
+    { label: "WaBa Grill", keys: ["waba grill"] },
+    { label: "Amato's", keys: ["amato", "amatos"] },
+    { label: "Atlanta Bread Company", keys: ["atlanta bread company"] },
+    { label: "Biscuitville", keys: ["biscuitville"] },
+    { label: "Blimpie", keys: ["blimpie"] },
+    { label: "Capriotti's", keys: ["capriotti", "capriottis"] },
+    { label: "Charleys Philly Steaks", keys: ["charleys philly steak", "charleys philly steaks", "charleys cheesesteak", "charleys cheesesteaks"] },
+    { label: "Corner Bakery Cafe", keys: ["corner bakery cafe"] },
+    { label: "Così", keys: ["cos"] },
+    { label: "Cousins Subs", keys: ["cousins subs"] },
+    { label: "D'Angelo Grilled Sandwiches", keys: ["dangelo grilled sandwiche", "dangelo grilled sandwiches"] },
+    { label: "DiBella's", keys: ["dibella", "dibellas"] },
+    { label: "Earl of Sandwich", keys: ["earl of sandwich"] },
+    { label: "Eegee's", keys: ["eegee", "eegees"] },
+    { label: "Erbert & Gerbert's", keys: ["erbert and gerbert", "erbert and gerberts", "erbert gerbert", "erbert gerberts"] },
+    { label: "Great Wraps", keys: ["great wrap", "great wraps"] },
+    { label: "The Honey Baked Ham Company", keys: ["honey baked ham company", "the honey baked ham company"] },
+    { label: "Jason's Deli", keys: ["jasons deli"] },
+    { label: "Jerry's Subs & Pizza", keys: ["jerrys subs and pizza", "jerrys subs pizza"] },
+    { label: "Kelly's Roast Beef", keys: ["kellys roast beef"] },
+    { label: "Lee's Sandwiches", keys: ["lees sandwiche", "lees sandwiches"] },
+    { label: "Lenny's Grill & Sub", keys: ["lennys grill and sub", "lennys grill sub", "lennys grill and subs", "lennys grill subs"] },
+    { label: "Lion's Choice", keys: ["lions choice"] },
+    { label: "Maid-Rite", keys: ["maid rite"] },
+    { label: "Mendocino Farms", keys: ["mendocino farm", "mendocino farms"] },
+    { label: "Miami Grill", keys: ["miami grill"] },
+    { label: "Milio's", keys: ["milio", "milios"] },
+    { label: "Newk's Eatery", keys: ["newks eatery"] },
+    { label: "Paris Baguette", keys: ["paris baguette"] },
+    { label: "Penn Station East Coast Subs", keys: ["penn station east coast subs"] },
+    { label: "Port of Subs", keys: ["port of subs"] },
+    { label: "Pret a Manger", keys: ["pret a manger"] },
+    { label: "Primo Hoagies", keys: ["primo hoagie", "primo hoagies"] },
+    { label: "Quiznos", keys: ["quizno", "quiznos"] },
+    { label: "Rax", keys: ["rax"] },
+    { label: "Roy Rogers Restaurants", keys: ["roy rogers restaurant", "roy rogers restaurants"] },
+    { label: "Runza", keys: ["runza"] },
+    { label: "Sandella's Flatbread Café", keys: ["sandellas flatbread caf"] },
+    { label: "Steak Escape", keys: ["steak escape"] },
+    { label: "Togo's", keys: ["togo", "togos"] },
+    { label: "Tubby's", keys: ["tubby", "tubbys"] },
+    { label: "Tudor's Biscuit World", keys: ["tudors biscuit world"] },
+    { label: "Which Wich?", keys: ["which wich"] },
+    { label: "Ike's Love & Sandwiches", keys: ["ikes love and sandwiche", "ikes love and sandwiches", "ikes love sandwiche", "ikes love sandwiches"] },
+    { label: "Arthur Treacher's", keys: ["arthur treacher", "arthur treachers"] },
+    { label: "Captain D's", keys: ["captain ds"] },
+    { label: "H. Salt Esq. Fish & Chips", keys: ["h salt esq fish and chip", "h salt esq fish and chips", "h salt esq fish chip", "h salt esq fish chips"] },
+    { label: "Long John Silver's", keys: ["long john silver", "long john silvers"] },
+    { label: "Bakers Square", keys: ["bakers square"] },
+    { label: "Beef O'Brady's", keys: ["beef obrady", "beef obradys"] },
+    { label: "Bennigan's", keys: ["bennigan", "bennigans"] },
+    { label: "BJ's Restaurant", keys: ["bjs restaurant"] },
+    { label: "Black Bear Diner", keys: ["black bear diner"] },
+    { label: "Bob Evans Restaurant", keys: ["bob evans restaurant", "bob evan", "bob evans"] },
+    { label: "Boomarang Diner", keys: ["boomarang diner"] },
+    { label: "Cheddar's Scratch Kitchen", keys: ["cheddars scratch kitchen"] },
+    { label: "The Cheesecake Factory", keys: ["cheesecake factory", "the cheesecake factory"] },
+    { label: "Coco's Bakery", keys: ["cocos bakery"] },
+    { label: "Cooper's Hawk Winery & Restaurant", keys: ["coopers hawk winery and restaurant", "coopers hawk winery restaurant"] },
+    { label: "Copeland's", keys: ["copeland", "copelands"] },
+    { label: "Del Frisco's Grille", keys: ["del friscos grille"] },
+    { label: "Friendly's", keys: ["friendly", "friendlys"] },
+    { label: "Golden Corral", keys: ["golden corral"] },
+    { label: "Gordon Biersch Brewery Restaurant", keys: ["gordon biersch brewery restaurant"] },
+    { label: "Ground Round", keys: ["ground round"] },
+    { label: "Hard Rock Cafe", keys: ["hard rock cafe"] },
+    { label: "Hash House A Go Go", keys: ["hash house a go go"] },
+    { label: "Hooters", keys: ["hooter", "hooters"] },
+    { label: "Houlihan's", keys: ["houlihan", "houlihans"] },
+    { label: "Houston's Restaurant", keys: ["houstons restaurant"] },
+    { label: "Huddle House", keys: ["huddle house"] },
+    { label: "J. Alexander's", keys: ["j alexander", "j alexanders"] },
+    { label: "Karl Strauss Brewing Company", keys: ["karl strauss brewing company"] },
+    { label: "Lazy Dog Restaurant & Bar", keys: ["lazy dog restaurant and bar", "lazy dog restaurant bar"] },
+    { label: "Max & Erma's", keys: ["max and erma", "max and ermas", "max erma", "max ermas"] },
+    { label: "Marie Callender's", keys: ["marie callender", "marie callenders"] },
+    { label: "Metro Diner", keys: ["metro diner"] },
+    { label: "Norm's", keys: ["norm", "norms"] },
+    { label: "The Original Pancake House", keys: ["original pancake house", "the original pancake house"] },
+    { label: "Perkins Restaurant and Bakery", keys: ["perkins restaurant and bakery", "perkin", "perkins"] },
+    { label: "Planet Hollywood", keys: ["planet hollywood"] },
+    { label: "Pokeworks", keys: ["pokework", "pokeworks"] },
+    { label: "Rainforest Cafe", keys: ["rainforest cafe"] },
+    { label: "Rock Bottom Restaurant & Brewery", keys: ["rock bottom restaurant and brewery", "rock bottom restaurant brewery"] },
+    { label: "Ruby Tuesday", keys: ["ruby tuesday"] },
+    { label: "Ruby's Diner", keys: ["rubys diner"] },
+    { label: "Russ' Restaurants", keys: ["russ restaurant", "russ restaurants"] },
+    { label: "Rusty Bucket Restaurant & Tavern", keys: ["rusty bucket restaurant and tavern", "rusty bucket restaurant tavern"] },
+    { label: "Seasons 52", keys: ["seasons 52"] },
+    { label: "Shari's Cafe & Pies", keys: ["sharis cafe and pies", "sharis cafe pies"] },
+    { label: "Shoney's", keys: ["shoney", "shoneys"] },
+    { label: "Ted's Montana Grill", keys: ["teds montana grill"] },
+    { label: "TGI Fridays", keys: ["tgi friday", "tgi fridays"] },
+    { label: "Village Inn", keys: ["village inn"] },
+    { label: "Waffle House", keys: ["waffle house"] },
+    { label: "Benihana", keys: ["benihana"] },
+    { label: "Gen Korean BBQ", keys: ["gen korean bbq"] },
+    { label: "HuHot Mongolian Grill", keys: ["huhot mongolian grill"] },
+    { label: "Kona Grill", keys: ["kona grill"] },
+    { label: "Manila Sunset", keys: ["manila sunset"] },
+    { label: "Nobu", keys: ["nobu"] },
+    { label: "P.F. Chang's China Bistro", keys: ["p f changs china bistro", "p f chang", "p f changs"] },
+    { label: "Roy's", keys: ["roys"] },
+    { label: "Bar Louie", keys: ["bar louie"] },
+    { label: "HopCat", keys: ["hopcat"] },
+    { label: "Miller's Ale House", keys: ["millers ale house"] },
+    { label: "Twin Peaks", keys: ["twin peak", "twin peaks"] },
+    { label: "Yard House", keys: ["yard house"] },
+    { label: "Bill Miller Bar-B-Q", keys: ["bill miller bar b q"] },
+    { label: "Dickey's Barbecue Pit", keys: ["dickeys barbecue pit"] },
+    { label: "Famous Dave's", keys: ["famous dave", "famous daves"] },
+    { label: "Lucille's Smokehouse Bar-B-Que", keys: ["lucilles smokehouse bar b que"] },
+    { label: "Pappas Bar-B-Q", keys: ["pappas bar b q"] },
+    { label: "Red Hot & Blue", keys: ["red hot and blue", "red hot blue"] },
+    { label: "Rocklands Barbeque and Grilling Company", keys: ["rocklands barbeque and grilling company"] },
+    { label: "Shane's Rib Shack", keys: ["shanes rib shack"] },
+    { label: "Mission BBQ", keys: ["mission bbq"] },
+    { label: "Sonny Bryan's Smokehouse", keys: ["sonny bryans smokehouse"] },
+    { label: "Sonny's BBQ", keys: ["sonnys bbq"] },
+    { label: "Tony Roma's", keys: ["tony roma", "tony romas"] },
+    { label: "First Watch", keys: ["first watch"] },
+    { label: "Luby's", keys: ["luby", "lubys"] },
+    { label: "MCL Restaurant & Bakery", keys: ["mcl restaurant and bakery", "mcl restaurant bakery"] },
+    { label: "Piccadilly", keys: ["piccadilly"] },
+    { label: "Bahama Breeze", keys: ["bahama breeze"] },
+    { label: "Jimmy Buffett's Margaritaville", keys: ["jimmy buffetts margaritaville"] },
+    { label: "Gus's World Famous Fried Chicken", keys: ["guss world famous fried chicken"] },
+    { label: "Hurricane Grill & Wings", keys: ["hurricane grill and wing", "hurricane grill and wings", "hurricane grill wing", "hurricane grill wings"] },
+    { label: "WingHouse Bar & Grill", keys: ["winghouse bar and grill", "winghouse bar grill"] },
+    { label: "The Melting Pot", keys: ["melting pot", "the melting pot"] },
+    { label: "Mimi's Cafe", keys: ["mimis cafe"] },
+    { label: "Olga's Kitchen", keys: ["olgas kitchen"] },
+    { label: "Ford's Garage", keys: ["fords garage"] },
+    { label: "Islands", keys: ["island", "islands"] },
+    { label: "Johnny Rockets", keys: ["johnny rocket", "johnny rockets"] },
+    { label: "Red Robin", keys: ["red robin"] },
+    { label: "Wahlburgers", keys: ["wahlburger", "wahlburgers"] },
+    { label: "Chevys Fresh Mex", keys: ["chevys fresh mex"] },
+    { label: "Chuy's", keys: ["chuy", "chuys"] },
+    { label: "El Cholo", keys: ["el cholo"] },
+    { label: "El Torito", keys: ["el torito"] },
+    { label: "Pappasito's Cantina", keys: ["pappasitos cantina"] },
+    { label: "Brio Tuscan Grill", keys: ["brio tuscan grill"] },
+    { label: "Buca di Beppo", keys: ["buca di beppo"] },
+    { label: "California Pizza Kitchen", keys: ["california pizza kitchen"] },
+    { label: "Carrabba's Italian Grill", keys: ["carrabbas italian grill"] },
+    { label: "Johnny Carino's", keys: ["johnny carino", "johnny carinos"] },
+    { label: "Maggiano's Little Italy", keys: ["maggianos little italy"] },
+    { label: "The Old Spaghetti Factory", keys: ["old spaghetti factory", "the old spaghetti factory"] },
+    { label: "Romano's Macaroni Grill", keys: ["romanos macaroni grill"] },
+    { label: "Valentino's", keys: ["valentino", "valentinos"] },
+    { label: "Bertucci's", keys: ["bertucci", "bertuccis"] },
+    { label: "LaRosa's Pizzeria", keys: ["larosas pizzeria"] },
+    { label: "Mellow Mushroom", keys: ["mellow mushroom"] },
+    { label: "Old Chicago Pizza & Taproom", keys: ["old chicago pizza and taproom", "old chicago pizza taproom"] },
+    { label: "Rosati's", keys: ["rosati", "rosatis"] },
+    { label: "Rotolo's Pizzeria", keys: ["rotolos pizzeria"] },
+    { label: "Shakey's Pizza", keys: ["shakeys pizza"] },
+    { label: "Uno Pizzeria & Grill", keys: ["uno pizzeria and grill", "uno pizzeria grill"] },
+    { label: "Earth Burger", keys: ["earth burger"] },
+    { label: "Souper Salad", keys: ["souper salad"] },
+    { label: "The Boiling Crab", keys: ["boiling crab", "the boiling crab"] },
+    { label: "Bonefish Grill", keys: ["bonefish grill"] },
+    { label: "Bubba Gump Shrimp Company", keys: ["bubba gump shrimp company"] },
+    { label: "Eddie V's Prime Seafood", keys: ["eddie vs prime seafood"] },
+    { label: "Joe's Crab Shack", keys: ["joes crab shack"] },
+    { label: "The Kickin' Crab", keys: ["kickin crab", "the kickin crab"] },
+    { label: "Landry's Seafood", keys: ["landrys seafood"] },
+    { label: "Legal Sea Foods", keys: ["legal sea food", "legal sea foods"] },
+    { label: "McCormick & Schmick's", keys: ["mccormick and schmick", "mccormick and schmicks", "mccormick schmick", "mccormick schmicks"] },
+    { label: "Ocean Prime", keys: ["ocean prime"] },
+    { label: "Pappadeaux Seafood Kitchen", keys: ["pappadeaux seafood kitchen"] },
+    { label: "Red Lobster", keys: ["red lobster"] },
+    { label: "Black Angus Steakhouse", keys: ["black angus steakhouse"] },
+    { label: "The Capital Grille", keys: ["capital grille", "the capital grille"] },
+    { label: "Claim Jumper", keys: ["claim jumper"] },
+    { label: "Del Frisco's Double Eagle Steakhouse", keys: ["del friscos double eagle steakhouse"] },
+    { label: "Fleming's Prime Steakhouse & Wine Bar", keys: ["flemings prime steakhouse and wine bar", "flemings prime steakhouse wine bar"] },
+    { label: "Fogo de Chão", keys: ["fogo de ch o"] },
+    { label: "Logan's Roadhouse", keys: ["logans roadhouse"] },
+    { label: "LongHorn Steakhouse", keys: ["longhorn steakhouse"] },
+    { label: "Montana Mike's", keys: ["montana mike", "montana mikes"] },
+    { label: "Morton's The Steakhouse", keys: ["mortons the steakhouse"] },
+    { label: "The Palm", keys: ["palm", "the palm"] },
+    { label: "Ponderosa", keys: ["ponderosa"] },
+    { label: "Ruth's Chris Steak House", keys: ["ruths chris steak house"] },
+    { label: "Saltgrass Steak House", keys: ["saltgrass steak house"] },
+    { label: "Sizzler", keys: ["sizzler"] },
+    { label: "Stonefire Grill", keys: ["stonefire grill"] },
+    { label: "Texas de Brazil", keys: ["texas de brazil"] },
+    { label: "Texas Roadhouse", keys: ["texas roadhouse"] },
+    { label: "Western Sizzlin'", keys: ["western sizzlin"] },
+    { label: "Chuck E. Cheese", keys: ["chuck e cheese"] },
+    { label: "Dave & Busters", keys: ["dave and buster", "dave and busters", "dave buster", "dave busters"] },
+    { label: "Peter Piper Pizza", keys: ["peter piper pizza"] },
+    { label: "Round1 Bowling & Amusement", keys: ["round1 bowling amusement", "round1 bowling and amusement"] },
+    { label: "Topgolf", keys: ["topgolf"] },
+    { label: "Barberitos", keys: ["barberito", "barberitos"] },
+    { label: "Captain D's Seafood Kitchen", keys: ["captain ds seafood kitchen"] },
+    { label: "Carino's Italian", keys: ["carinos italian"] },
+    { label: "Chester's", keys: ["chester", "chesters"] },
+    { label: "El Chico", keys: ["el chico"] },
+    { label: "Five Daughters Bakery", keys: ["five daughters bakery"] },
+    { label: "Green Burrito", keys: ["green burrito"] },
+    { label: "Hot 'n Now", keys: ["hot n now"] },
+    { label: "The Human Bean", keys: ["human bean", "the human bean"] },
+    { label: "Jim's Restaurants", keys: ["jims restaurant", "jims restaurants"] },
+    { label: "Kewpee", keys: ["kewpee"] },
+    { label: "King's Seafood Company", keys: ["kings seafood company"] },
+    { label: "Krispy Krunchy Chicken", keys: ["krispy krunchy chicken"] },
+    { label: "LaMar's Donuts", keys: ["lamars donut", "lamars donuts"] },
+    { label: "Mister Donut", keys: ["mister donut"] },
+    { label: "MrBeast Burger", keys: ["mrbeast burger"] },
+    { label: "Mrs. Winner's Chicken & Biscuits", keys: ["mrs winners chicken and biscuit", "mrs winners chicken and biscuits", "mrs winners chicken biscuit", "mrs winners chicken biscuits"] },
+    { label: "On the Border Mexican Grill & Cantina", keys: ["on the border mexican grill and cantina", "on the border mexican grill cantina"] },
+    { label: "Penguin Point", keys: ["penguin point"] },
+    { label: "Potbelly Sandwich Works", keys: ["potbelly sandwich work", "potbelly sandwich works"] },
+    { label: "Salad and Go", keys: ["salad and go"] },
+    { label: "Seattle's Best Coffee", keys: ["seattles best coffee"] },
+    { label: "Spaghetti Warehouse", keys: ["spaghetti warehouse"] },
+    { label: "Stir Crazy", keys: ["stir crazy"] },
+    { label: "SuperDeluxe", keys: ["superdeluxe"] },
+    { label: "Swensen's", keys: ["swensen", "swensens"] },
+    { label: "Taco Tico", keys: ["taco tico"] },
+    { label: "Top Pot Doughnuts", keys: ["top pot doughnut", "top pot doughnuts"] },
+    { label: "Voodoo Doughnut", keys: ["voodoo doughnut"] },
+    { label: "Wolfgang's Steakhouse", keys: ["wolfgangs steakhouse"] },
+    { label: "Zippy's", keys: ["zippy", "zippys"] },
+    { label: "Detroit Wing Company", keys: ["detroit wing company", "detroit wing co", "detroit wing"] },
+    { label: "The Counter", keys: ["the counter", "counter burger", "the counter burger"] },
+    { label: "Elevation Burger", keys: ["elevation burger"] },
+    { label: "Huey Magoo's", keys: ["huey magoo", "huey magoos"] },
+    { label: "PDQ", keys: ["pdq chicken", "pdq"] },
+    { label: "Your Pie", keys: ["your pie"] },
+    { label: "&pizza", keys: ["andpizza", "and pizza"] },
+    { label: "Casey's Pizza", keys: ["caseys pizza", "caseys general store", "caseys"] },
+    { label: "Torchy's Tacos", keys: ["torchys taco", "torchys tacos"] },
+    { label: "Costa Vida", keys: ["costa vida"] },
+    { label: "Freebirds World Burrito", keys: ["freebirds world burrito", "freebirds"] },
+    { label: "Illegal Pete's", keys: ["illegal pete", "illegal petes"] },
+    { label: "Velvet Taco", keys: ["velvet taco"] },
+    { label: "Primanti Bros.", keys: ["primanti bros", "primanti brothers"] },
+    { label: "Cheba Hut", keys: ["cheba hut"] },
+    { label: "Freshii", keys: ["freshii"] },
+    { label: "DIG", keys: ["dig inn", "dig"] },
+    { label: "Tender Greens", keys: ["tender greens"] },
+    { label: "Flower Child", keys: ["flower child"] },
+    { label: "CoreLife Eatery", keys: ["corelife eatery", "corelife"] },
+    { label: "Fresh Kitchen", keys: ["fresh kitchen"] },
+    { label: "Roti", keys: ["roti", "roti modern mediterranean"] },
+    { label: "Simply Salad", keys: ["simply salad"] },
+    { label: "Green District", keys: ["green district"] },
+    { label: "Bolay", keys: ["bolay"] },
+    { label: "Naf Naf Grill", keys: ["naf naf grill", "naf naf"] },
+    { label: "The Simple Greek", keys: ["simple greek", "the simple greek"] },
+    { label: "Vitality Bowls", keys: ["vitality bowl", "vitality bowls"] },
+    { label: "Crisp & Green", keys: ["crisp and green", "crisp green"] },
+    { label: "Teriyaki Madness", keys: ["teriyaki madness"] },
+    { label: "Genghis Grill", keys: ["genghis grill"] },
+    { label: "Bibibop Asian Grill", keys: ["bibibop asian grill", "bibibop"] },
+    { label: "Wow Bao", keys: ["wow bao"] },
+    { label: "Tokyo Joe's", keys: ["tokyo joes"] },
+    { label: "Poké Bar", keys: ["poke bar"] },
+    { label: "JINYA Ramen Bar", keys: ["jinya ramen bar", "jinya"] },
+    { label: "Kura Sushi", keys: ["kura sushi"] },
+    { label: "KPOT Korean BBQ", keys: ["kpot korean bbq", "kpot"] },
+    { label: "Another Broken Egg Cafe", keys: ["another broken egg cafe", "another broken egg"] },
+    { label: "Snooze, an A.M. Eatery", keys: ["snooze an a m eatery", "snooze an am eatery", "snooze"] },
+    { label: "Tous les Jours", keys: ["tous les jour", "tous les jours"] },
+    { label: "Breadsmith", keys: ["breadsmith"] },
+    { label: "Nothing Bundt Cakes", keys: ["nothing bundt cake", "nothing bundt cakes"] },
+    { label: "Orange Leaf", keys: ["orange leaf", "orange leaf frozen yogurt"] },
+    { label: "Jeremiah's Italian Ice", keys: ["jeremiahs italian ice", "jeremiahs"] },
+    { label: "Jeni's Splendid Ice Creams", keys: ["jenis splendid ice creams", "jenis splendid ice cream", "jenis ice creams", "jenis"] },
+    { label: "Scooter's Coffee", keys: ["scooters coffee", "scooters"] },
+    { label: "Black Rock Coffee Bar", keys: ["black rock coffee bar", "black rock coffee"] },
+    { label: "Gong cha", keys: ["gong cha"] }
+  ];
+
+  // Category each user-curated chain belongs to (label -> category); powers category search on the Location page.
+  const CHAIN_CATEGORIES = {
+    "Panda Express": "Asian & international",
+    "Culver's": "Burgers & American food",
+    "Dairy Queen": "Burgers & American food",
+    "Jimmy John's": "Sandwiches & wraps",
+    "Jersey Mike's": "Sandwiches & wraps",
+    "Whataburger": "Burgers & American food",
+    "Raising Cane's": "Chicken & wings",
+    "Wingstop": "Chicken & wings",
+    "Buffalo Wild Wings": "Chicken & wings",
+    "Zaxby's": "Chicken & wings",
+    "Firehouse Subs": "Sandwiches & wraps",
+    "Qdoba": "Mexican & Latin",
+    "Moe's": "Mexican & Latin",
+    "El Pollo Loco": "Chicken & wings",
+    "Noodles & Company": "Asian & international",
+    "Sweetgreen": "Salads, bowls & healthy-focused",
+    "CAVA": "Salads, bowls & healthy-focused",
+    "Del Taco": "Mexican & Latin",
+    "Potbelly": "Sandwiches & wraps",
+    "Schlotzsky's": "Sandwiches & wraps",
+    "McAlister's Deli": "Sandwiches & wraps",
+    "White Castle": "Burgers & American food",
+    "Steak 'n Shake": "Burgers & American food",
+    "Papa Murphy's": "Pizza",
+    "Bojangles": "Chicken & wings",
+    "BonChon Chicken": "Asian & international",
+    "Pei Wei Asian Diner": "Asian & international",
+    "Sarku Japan": "Asian & international",
+    "Yoshinoya": "Asian & international",
+    "Auntie Anne's": "Desserts, ice cream & drinks",
+    "Bruegger's Bagels": "Breakfast, brunch & bakery",
+    "Cinnabon": "Desserts, ice cream & drinks",
+    "Crumbl Cookies": "Desserts, ice cream & drinks",
+    "Duck Donuts": "Breakfast, brunch & bakery",
+    "Einstein Bros. Bagels": "Breakfast, brunch & bakery",
+    "Great Harvest Bread Company": "Breakfast, brunch & bakery",
+    "Insomnia Cookies": "Desserts, ice cream & drinks",
+    "Le Pain Quotidien": "Breakfast, brunch & bakery",
+    "Wetzel's Pretzels": "Desserts, ice cream & drinks",
+    "7 Brew Coffee": "Desserts, ice cream & drinks",
+    "Biggby Coffee": "Breakfast, brunch & bakery",
+    "Dutch Bros. Coffee": "Desserts, ice cream & drinks",
+    "Kung Fu Tea": "Asian & international",
+    "Tropical Smoothie Cafe": "Breakfast, brunch & bakery",
+    "Bush's Chicken": "Chicken & wings",
+    "Chicken Salad Chick": "Chicken & wings",
+    "Church's Chicken": "Chicken & wings",
+    "Dave's Hot Chicken": "Chicken & wings",
+    "Golden Chick": "Chicken & wings",
+    "Jollibee": "Chicken & wings",
+    "Lee's Famous Recipe Chicken": "Chicken & wings",
+    "Pollo Campero": "Mexican & Latin",
+    "Pollo Tropical": "Chicken & wings",
+    "Slim Chickens": "Chicken & wings",
+    "Gold Star Chili": "Specialty & regional restaurants",
+    "Skyline Chili": "Specialty & regional restaurants",
+    "Andy's Frozen Custard": "Desserts, ice cream & drinks",
+    "Carvel": "Desserts, ice cream & drinks",
+    "Cold Stone Creamery": "Desserts, ice cream & drinks",
+    "Handel's Homemade Ice Cream & Yogurt": "Desserts, ice cream & drinks",
+    "Menchie's Frozen Yogurt": "Desserts, ice cream & drinks",
+    "Rita's Italian Ice": "Desserts, ice cream & drinks",
+    "A&W": "Burgers & American food",
+    "Frisch's Big Boy": "Specialty & regional restaurants",
+    "BurgerFi": "Burgers & American food",
+    "Checkers": "Burgers & American food",
+    "Cook Out": "Burgers & American food",
+    "Farmer Boys": "Burgers & American food",
+    "Fatburger": "Burgers & American food",
+    "Freddy's Frozen Custard & Steakburgers": "Burgers & American food",
+    "Fuddruckers": "Burgers & American food",
+    "The Habit Burger Grill": "Burgers & American food",
+    "Krystal": "Burgers & American food",
+    "Mooyah": "Burgers & American food",
+    "Smashburger": "Burgers & American food",
+    "Wayback Burgers": "Burgers & American food",
+    "Portillo's": "Specialty & regional restaurants",
+    "Pita Pit": "Salads, bowls & healthy-focused",
+    "Baja Fresh": "Mexican & Latin",
+    "Cafe Rio": "Mexican & Latin",
+    "Fuzzy's Taco Shop": "Mexican & Latin",
+    "Pancheros Mexican Grill": "Mexican & Latin",
+    "Rubio's Coastal Grill": "Mexican & Latin",
+    "Salsarita's Fresh Mexican Grill": "Mexican & Latin",
+    "Taco Bueno": "Mexican & Latin",
+    "Taco Cabana": "Mexican & Latin",
+    "Taco John's": "Mexican & Latin",
+    "Tijuana Flats": "Mexican & Latin",
+    "Blaze Pizza": "Pizza",
+    "Cicis": "Pizza",
+    "Donatos Pizza": "Pizza",
+    "Godfather's Pizza": "Pizza",
+    "Hungry Howie's Pizza": "Pizza",
+    "Jet's Pizza": "Pizza",
+    "Lou Malnati's": "Pizza",
+    "Marco's Pizza": "Pizza",
+    "MOD Pizza": "Pizza",
+    "Mountain Mike's Pizza": "Pizza",
+    "Pieology": "Pizza",
+    "Pizza Ranch": "Pizza",
+    "Round Table Pizza": "Pizza",
+    "Sbarro": "Pizza",
+    "Chopt": "Salads, bowls & healthy-focused",
+    "Just Salad": "Salads, bowls & healthy-focused",
+    "Saladworks": "Salads, bowls & healthy-focused",
+    "WaBa Grill": "Asian & international",
+    "Capriotti's": "Sandwiches & wraps",
+    "Charleys Philly Steaks": "Sandwiches & wraps",
+    "Corner Bakery Cafe": "Breakfast, brunch & bakery",
+    "Cousins Subs": "Sandwiches & wraps",
+    "Earl of Sandwich": "Sandwiches & wraps",
+    "Erbert & Gerbert's": "Sandwiches & wraps",
+    "Jason's Deli": "Sandwiches & wraps",
+    "Lenny's Grill & Sub": "Sandwiches & wraps",
+    "Mendocino Farms": "Sandwiches & wraps",
+    "Paris Baguette": "Breakfast, brunch & bakery",
+    "Penn Station East Coast Subs": "Sandwiches & wraps",
+    "Runza": "Burgers & American food",
+    "Togo's": "Sandwiches & wraps",
+    "Tubby's": "Sandwiches & wraps",
+    "Which Wich?": "Sandwiches & wraps",
+    "Black Bear Diner": "Breakfast, brunch & bakery",
+    "Bob Evans Restaurant": "Breakfast, brunch & bakery",
+    "Hooters": "Chicken & wings",
+    "Huddle House": "Breakfast, brunch & bakery",
+    "Perkins Restaurant and Bakery": "Breakfast, brunch & bakery",
+    "Pokeworks": "Asian & international",
+    "Shoney's": "Specialty & regional restaurants",
+    "Village Inn": "Breakfast, brunch & bakery",
+    "Waffle House": "Breakfast, brunch & bakery",
+    "Gen Korean BBQ": "Asian & international",
+    "P.F. Chang's China Bistro": "Asian & international",
+    "Yard House": "Specialty & regional restaurants",
+    "First Watch": "Breakfast, brunch & bakery",
+    "Gus's World Famous Fried Chicken": "Chicken & wings",
+    "Johnny Rockets": "Burgers & American food",
+    "Red Robin": "Burgers & American food",
+    "Wahlburgers": "Burgers & American food",
+    "Chuy's": "Mexican & Latin",
+    "Mellow Mushroom": "Pizza",
+    "Rosati's": "Pizza",
+    "LongHorn Steakhouse": "Specialty & regional restaurants",
+    "Texas Roadhouse": "Specialty & regional restaurants",
+    "Dave & Busters": "Specialty & regional restaurants",
+    "The Human Bean": "Desserts, ice cream & drinks",
+    "Detroit Wing Company": "Chicken & wings",
+    "The Counter": "Burgers & American food",
+    "Elevation Burger": "Burgers & American food",
+    "Huey Magoo's": "Chicken & wings",
+    "PDQ": "Chicken & wings",
+    "Your Pie": "Pizza",
+    "&pizza": "Pizza",
+    "Casey's Pizza": "Pizza",
+    "Torchy's Tacos": "Mexican & Latin",
+    "Costa Vida": "Mexican & Latin",
+    "Freebirds World Burrito": "Mexican & Latin",
+    "Illegal Pete's": "Mexican & Latin",
+    "Velvet Taco": "Mexican & Latin",
+    "Primanti Bros.": "Sandwiches & wraps",
+    "Cheba Hut": "Sandwiches & wraps",
+    "Freshii": "Salads, bowls & healthy-focused",
+    "DIG": "Salads, bowls & healthy-focused",
+    "Tender Greens": "Salads, bowls & healthy-focused",
+    "Flower Child": "Salads, bowls & healthy-focused",
+    "CoreLife Eatery": "Salads, bowls & healthy-focused",
+    "Fresh Kitchen": "Salads, bowls & healthy-focused",
+    "Roti": "Salads, bowls & healthy-focused",
+    "Simply Salad": "Salads, bowls & healthy-focused",
+    "Green District": "Salads, bowls & healthy-focused",
+    "Bolay": "Salads, bowls & healthy-focused",
+    "Naf Naf Grill": "Salads, bowls & healthy-focused",
+    "The Simple Greek": "Salads, bowls & healthy-focused",
+    "Vitality Bowls": "Salads, bowls & healthy-focused",
+    "Crisp & Green": "Salads, bowls & healthy-focused",
+    "Teriyaki Madness": "Asian & international",
+    "Genghis Grill": "Asian & international",
+    "Bibibop Asian Grill": "Asian & international",
+    "Wow Bao": "Asian & international",
+    "Tokyo Joe's": "Asian & international",
+    "Poké Bar": "Asian & international",
+    "JINYA Ramen Bar": "Asian & international",
+    "Kura Sushi": "Asian & international",
+    "KPOT Korean BBQ": "Asian & international",
+    "Another Broken Egg Cafe": "Breakfast, brunch & bakery",
+    "Snooze, an A.M. Eatery": "Breakfast, brunch & bakery",
+    "Tous les Jours": "Breakfast, brunch & bakery",
+    "Breadsmith": "Breakfast, brunch & bakery",
+    "Nothing Bundt Cakes": "Desserts, ice cream & drinks",
+    "Orange Leaf": "Desserts, ice cream & drinks",
+    "Jeremiah's Italian Ice": "Desserts, ice cream & drinks",
+    "Jeni's Splendid Ice Creams": "Desserts, ice cream & drinks",
+    "Scooter's Coffee": "Desserts, ice cream & drinks",
+    "Black Rock Coffee Bar": "Desserts, ice cream & drinks",
+    "Gong cha": "Desserts, ice cream & drinks"
+  };
+
+  function normText(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/[\u2018\u2019'`]/g, "")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  }
+
+  function matchKnownChain(restaurantName) {
+    const norm = normText(restaurantName);
+    if (!norm) return null;
+    const padded = ` ${norm} `;
+    for (const def of CHAIN_DEFS) {
+      for (const key of def.keys) {
+        const nk = normText(key);
+        if (padded.includes(` ${nk} `)) return def.label;
+      }
+    }
+    return null;
+  }
+
+  function haversineMiles(lat1, lon1, lat2, lon2) {
+    const R = 3958.8;
+    const dLat = ((lat2 - lat1) * Math.PI) / 180;
+    const dLon = ((lon2 - lon1) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos((lat1 * Math.PI) / 180) *
+        Math.cos((lat2 * Math.PI) / 180) *
+        Math.sin(dLon / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function formatTitle(str) {
+    const clean = String(str || "").trim();
+    if (!clean) return "Untitled Food";
+    if (clean === clean.toUpperCase() && /[A-Z]/i.test(clean)) {
+      return clean.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+    }
+    return clean;
+  }
+
+  /* ============ Open Food Facts normalization (mirrors menus-data build) ============ */
+
+  function offToFloat(v) {
+    if (v == null) return null;
+    const n = typeof v === "number" ? v : parseFloat(String(v).replace(",", "."));
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function parseGrams(text) {
+    const m = String(text || "").toLowerCase().match(/(\d+(?:[.,]\d+)?)\s*(kg|g|grams?)\b/);
+    if (!m) return null;
+    let val = parseFloat(m[1].replace(",", "."));
+    if (m[2] === "kg") val *= 1000;
+    return val;
+  }
+
+  const CATEGORY_RULES = [
+    [/pizza|calzone|breadstick|cheesy bread/i, "Pizza"],
+    [/burger|cheeseburger|hamburger|whopper|big mac|mcchicken|butterburger|slider|patty melt/i, "Burgers"],
+    [/salad|zalad|cobb|caesar|greens/i, "Salads"],
+    [/burrito|bowl|taco|quesadilla|nachos|crunchwrap|fajita/i, "Mexican & Bowls"],
+    [/wrap|unwich|pita|gyro|panini/i, "Wraps & Paninis"],
+    [/club|sub|hoagie|sandwich|melt|panini|biscuit|croissant|muffin|toast|bagel|roll/i, "Sandwiches"],
+    [/wings?|tenders?|nuggets?|drumstick|drumette|chicken|popcorn/i, "Chicken & Wings"],
+    [/salmon|fish|shrimp|cod|tuna|seafood|lobster|crab/i, "Seafood"],
+    [/soup|chili|chowder|bisque/i, "Soups & Chili"],
+    [/pasta|spaghetti|fettuccine|macaroni|noodle|alfredo|lasagna|linguine|ramen/i, "Pasta & Noodles"],
+    [/egg|omelet|omelette|pancake|waffle|hash brown|breakfast|bacon/i, "Breakfast"],
+    [/fries|fry|onion ring|potato|hashbrown|mashed|corn|broccoli|rice|beans|coleslaw|slaw|\bside\b|breadstick|chips|appetizer|stick/i, "Sides"],
+    [/shake|sundae|cone|blizzard|mcflurry|cookie|brownie|cake|pie|donut|doughnut|churro|cinnamon|dessert|ice cream|frosty|cheesecake/i, "Desserts"],
+    [/coffee|latte|frappe|tea|lemonade|soda|cola|pepsi|sprite|drink|smoothie|refresher|juice|milk|bottle|water/i, "Drinks"]
+  ];
+
+  const MEAT_RE = /\b(chicken|beef|steak|pork|bacon|ham|turkey|fish|salmon|shrimp|tuna|cod|sausage|pepperoni|meatball|meat|brisket|carnitas|barbacoa|carne|crispy chicken|nugget|tender|wing|hot ?dog|gyro|lamb|crab|lobster|anchov|duck|pastrami|salami|prosciutto)\b/i;
+
+  function inferCategoryJS(name) {
+    for (const [re, cat] of CATEGORY_RULES) {
+      if (re.test(name)) return cat;
+    }
+    return "Entrees";
+  }
+
+  function inferTagsJS(name, kcal, protein, carbs, fat) {
+    const tags = [];
+    const n = String(name || "").toLowerCase();
+    if (protein >= 25 && kcal > 0) tags.push("High Protein");
+    if (protein >= 15 && carbs <= 15 && kcal > 0) tags.push("Low Carb");
+    if (protein >= 15 && carbs <= 8 && fat >= 8) tags.push("Keto");
+    if (kcal > 0 && kcal <= 400) tags.push("Low Calorie");
+    if (!MEAT_RE.test(n) && !/fish|shrimp|gelatin|lard|tallow/.test(n)) {
+      if (!/\b(cheese|milk|cream|butter|yogurt|egg|ranch|mayo|parmesan|cheddar|mozzarella)\b/.test(n)) {
+        tags.push("Vegan");
+      }
+      if (!/\b(beef|chicken|pork|steak)\b/.test(n)) tags.push("Vegetarian");
+    }
+    return tags.slice(0, 5);
+  }
+
+  function cleanOFFName(name, chain) {
+    let n = String(name || "").replace(/&amp;/gi, "&").replace(/&#39;/g, "'").trim();
+    if (!n) return "";
+    n = n.replace(/^[a-z]{2}:\s*/i, "");
+    if (chain) {
+      const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const parts = chain.split(/[\/&]/).map((p) => p.trim()).filter(Boolean).map(esc);
+      if (parts.length) {
+        const alt = parts.join("|");
+        // Strip the full brand first ("Noodles & Company, ..."), then any single brand word or "& Company" leftover.
+        n = n.replace(new RegExp("^" + esc(chain.trim()) + "[\\s,\\-:]+", "i"), "");
+        n = n.replace(new RegExp("^(?:" + alt + ")[\\s,\\-:]+", "i"), "");
+        n = n.replace(new RegExp("^&\\s*(?:" + alt + ")?[\\s,\\-:]+", "i"), "");
+        n = n.replace(/^&\s+/, "");
+        n = n.replace(new RegExp("[\\s,\\-:]+(?:" + alt + ")$", "i"), "");
+      }
+    }
+    n = n.replace(/\s+/g, " ").replace(/^[\s,\-–—|&]+|[\s,\-–—|&]+$/g, "");
+    return formatTitle(n);
+  }
+
+  function normalizeOFFProduct(hit, chainLabel) {
+    const chain = chainLabel || formatTitle(String((hit.brands && hit.brands[0]) || "Open Food Facts").replace(/^xx:/i, ""));
+    const name = cleanOFFName(hit.product_name, chain);
+    if (!name || name.length < 3 || name.length > 90) return null;
+
+    const n = hit.nutriments || {};
+    let kcal = offToFloat(n["energy-kcal_100g"]);
+    if (kcal == null) {
+      const kj = offToFloat(n["energy-kj_100g"]) ?? offToFloat(n.energy_100g);
+      if (kj != null) kcal = kj / 4.184;
+    }
+    let protein = offToFloat(n.proteins_100g) || 0;
+    let carbs = offToFloat(n.carbohydrates_100g) || 0;
+    let fat = offToFloat(n.fat_100g) || 0;
+
+    if (protein > 100 || carbs > 100 || fat > 100 || (kcal || 0) > 950) {
+      if ((kcal || 0) > 950 && protein > 100) {
+        kcal = kcal ? kcal / 100 : kcal;
+        protein /= 100;
+        carbs /= 100;
+        fat /= 100;
+      } else if ((kcal || 0) > 950) {
+        kcal = kcal / 4.184;
+      }
+    }
+
+    if (kcal == null || kcal <= 0) kcal = protein * 4 + carbs * 4 + fat * 9;
+    if (!kcal || kcal <= 0 || kcal > 900) return null;
+
+    protein = Math.max(0, Math.min(100, protein));
+    carbs = Math.max(0, Math.min(100, carbs));
+    fat = Math.max(0, Math.min(100, fat));
+
+    const calc = protein * 4 + carbs * 4 + fat * 9;
+    if (calc > 40 && (kcal < calc * 0.45 || kcal > calc * 1.9)) kcal = calc;
+
+    const grams = parseGrams(hit.serving_size) || parseGrams(hit.quantity);
+    let factor = 1;
+    let serving = "Per 100 g";
+    if (grams && grams >= 20 && grams <= 800) {
+      factor = grams / 100;
+      serving = Math.round(grams) === 100 ? "Per 100 g" : `1 serving (${Math.round(grams)} g)`;
+    }
+
+    const kcalS = Math.round(kcal * factor);
+    const proteinS = Math.round(protein * factor * 10) / 10;
+    const carbsS = Math.round(carbs * factor * 10) / 10;
+    const fatS = Math.round(fat * factor * 10) / 10;
+    if (kcalS <= 0 || kcalS > 2000) return null;
+
+    const ingText = String(hit.ingredients_text || "").trim();
+    let ingredients = [];
+    if (ingText) {
+      ingredients = ingText
+        .split(/[,;]/)
+        .map((p) => p.replace(/^[\s.]+|[\s.;]+$/g, ""))
+        .filter((p) => p && p.length <= 60)
+        .slice(0, 10)
+        .map((p) => ({ name: formatTitle(p), measure: "" }));
+    }
+    if (!ingredients.length) ingredients = [{ name, measure: serving }];
+
+    const category = inferCategoryJS(name);
+    const slug = normText(chain).replace(/\s+/g, "-");
+    return {
+      id: `off-live-${slug}-${hit.code || Math.random().toString(36).slice(2, 9)}`,
+      chain,
+      name,
+      cuisine: category,
+      category,
+      serving,
+      image: null,
+      ingredients,
+      kcal: kcalS,
+      protein: proteinS,
+      carbs: carbsS,
+      fat: fatS,
+      tags: inferTagsJS(name, kcalS, proteinS, carbsS, fatS),
+      source: "Open Food Facts"
+    };
+  }
+
+  /* ============ Menu merging helpers ============ */
+
+  function dedupeItems(items) {
+    const seen = new Set();
+    const out = [];
+    for (const it of items) {
+      const key = `${normText(it.chain)}|${normText(it.name)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(it);
+    }
+    return out;
+  }
+
+  // Curated items use a few short category names ("Bowls", "Salad", "Chicken", ...).
+  // Map them onto the same category set the Open Food Facts items use so filters don't fragment.
+  const CURATED_CATEGORY_MAP = {
+    bowl: "Mexican & Bowls",
+    bowls: "Mexican & Bowls",
+    salad: "Salads",
+    salads: "Salads",
+    chicken: "Chicken & Wings",
+    sandwich: "Sandwiches",
+    sandwiches: "Sandwiches",
+    wrap: "Wraps & Paninis",
+    wraps: "Wraps & Paninis",
+    beef: "Entrees",
+    sauce: "Sauces & Dips",
+    sauces: "Sauces & Dips",
+    rub: "Sauces & Dips",
+    rubs: "Sauces & Dips",
+    dip: "Sauces & Dips",
+    dips: "Sauces & Dips",
+    "sauces dips": "Sauces & Dips"
+  };
+
+  function canonicalCategory(raw, name) {
+    const key = normText(raw);
+    if (CURATED_CATEGORY_MAP[key]) return CURATED_CATEGORY_MAP[key];
+    if (CATEGORY_RULES.some(([, cat]) => cat === raw)) return raw;
+    return inferCategoryJS(name);
+  }
+
+  function normalizeCuratedItem(m) {
+    return {
+      ...m,
+      image: m.image ?? null,
+      category: canonicalCategory(m.category || m.cuisine, m.name)
+    };
+  }
+
+  function getCuratedChainItems(chain) {
+    return (window.REAL_CHAIN_MENUS || []).filter((m) => m.chain === chain).map(normalizeCuratedItem);
+  }
+
+  function getLocalOFFChainItems(chain) {
+    const items = window.OFF_CHAIN_MENUS?.[chain] || [];
+    // Skip any stored row with unusable nutrition (0-kcal rounding artefacts, >2000 kcal
+    // outliers from community data-entry errors) — same limits the live normalizer uses.
+    return items.filter(
+      (it) =>
+        it &&
+        it.name &&
+        Number(it.kcal) > 0 &&
+        Number(it.kcal) <= 2000 &&
+        [it.protein, it.carbs, it.fat].every((v) => typeof v === "number" && Number.isFinite(v) && v >= 0)
+    );
+  }
+
+  function getAllChainLabels() {
+    const labels = new Set(CHAIN_DEFS.map((c) => c.label));
+    Object.keys(window.OFF_CHAIN_MENUS || {}).forEach((k) => labels.add(k));
+    return Array.from(labels);
+  }
+
+  function getAllChainMenuItems() {
+    const curated = (window.REAL_CHAIN_MENUS || []).map(normalizeCuratedItem);
+    const offAll = [];
+    const menus = window.OFF_CHAIN_MENUS || {};
+    for (const chain of Object.keys(menus)) {
+      for (const it of getLocalOFFChainItems(chain)) offAll.push(it);
+    }
+    return dedupeItems([...curated, ...offAll]);
+  }
+
+  /* ============ Live Open Food Facts lookup ============ */
+
+  async function liveSearchOFF(query, brandLabels) {
+    const url = `${OFF_SEARCH}?q=${encodeURIComponent(query)}&page_size=100&fields=${encodeURIComponent(OFF_FIELDS)}`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 9000);
+    try {
+      const res = await fetch(url, { signal: controller.signal });
+      clearTimeout(timer);
+      if (!res.ok) return { items: [], ok: false };
+      const data = await res.json();
+      const hits = Array.isArray(data.hits) ? data.hits : [];
+
+      // Name variants per label: as written, title-cased, and without a leading "The"
+      // (e.g. "The Halal Guys" should still match a product called "Halal guys regular combo").
+      const labelVariants = (brandLabels || []).map((b) =>
+        Array.from(
+          new Set([normText(b), normText(formatTitle(b)), normText(String(b).replace(/^the\s+/i, ""))])
+        ).filter((v) => v.length >= 3)
+      );
+
+      const items = [];
+      for (const h of hits) {
+        const brandArr = Array.isArray(h.brands) ? h.brands : h.brands ? [h.brands] : [];
+        const brandText = brandArr.map((b) => normText(String(b).replace(/^xx:/i, ""))).join(" ");
+        const nameNorm = normText(h.product_name);
+        const matchedBrand = labelVariants.some((variants) => variants.some((v) => brandText.includes(v)));
+        const matchedName = labelVariants.some((variants) =>
+          variants.some((v) => nameNorm === v || nameNorm.startsWith(`${v} `) || nameNorm.includes(` ${v} `))
+        );
+        if (brandLabels && brandLabels.length && !matchedBrand && !matchedName) continue;
+
+        const chainLabel = brandLabels && brandLabels.length ? brandLabels[0] : formatTitle(brandArr[0] || query);
+        const item = normalizeOFFProduct(h, chainLabel);
+        if (item) items.push(item);
+      }
+      return { items: dedupeItems(items), ok: true };
+    } catch {
+      clearTimeout(timer);
+      return { items: [], ok: false };
+    }
+  }
+
+  /* ============ Public API ============ */
+
+  window.MealMatchAPI = {
+    matchKnownChain,
+    CHAIN_DEFS,
+    CHAIN_CATEGORIES,
+    getAllChainLabels,
+    getAllChainMenuItems,
+
+    // 1) ZIP code -> City, State, lat, lon
+    async lookupZip(zip) {
+      const clean = String(zip || "").trim();
+      if (!/^\d{5}$/.test(clean)) {
+        throw new Error("Please enter a valid 5-digit US ZIP code.");
+      }
+      const res = await fetch(`https://api.zippopotam.us/us/${clean}`);
+      if (!res.ok) throw new Error("ZIP code not found. Try another 5-digit US ZIP code.");
+      const data = await res.json();
+      const place = data.places?.[0];
+      if (!place) throw new Error("No location found for that ZIP code.");
+      return {
+        zip: clean,
+        city: place["place name"],
+        state: place["state abbreviation"],
+        lat: parseFloat(place.latitude),
+        lon: parseFloat(place.longitude)
+      };
+    },
+
+    // 2) Real nearby restaurants via OpenStreetMap Overpass API
+    async fetchNearbyRestaurants(lat, lon) {
+      const query = `[out:json][timeout:12];(node["amenity"="restaurant"](around:4500,${lat},${lon});node["amenity"="fast_food"](around:4000,${lat},${lon});way["amenity"="restaurant"](around:4500,${lat},${lon});way["amenity"="fast_food"](around:4000,${lat},${lon}););out center 60;`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10500);
+      try {
+        const res = await fetch("https://overpass-api.de/api/interpreter", {
+          method: "POST",
+          body: `data=${encodeURIComponent(query)}`,
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error("OpenStreetMap Overpass API is busy right now.");
+        const data = await res.json();
+
+        const seen = new Set();
+        const items = (data.elements || [])
+          .filter((el) => el.tags && el.tags.name)
+          .map((el) => {
+            const elLat = el.lat ?? el.center?.lat;
+            const elLon = el.lon ?? el.center?.lon;
+            if (elLat == null || elLon == null) return null;
+
+            const name = el.tags.name.trim();
+            const keyName = name.toLowerCase();
+            if (seen.has(keyName)) return null;
+            seen.add(keyName);
+
+            const dist = haversineMiles(lat, lon, elLat, elLon);
+            const rawCuisine = el.tags.cuisine || "";
+            const cuisine = rawCuisine
+              ? rawCuisine.split(";")[0].replaceAll("_", " ").replace(/\b\w/g, (c) => c.toUpperCase())
+              : el.tags.amenity === "fast_food"
+                ? "Fast Food"
+                : "Restaurant";
+
+            const addrParts = [el.tags["addr:housenumber"], el.tags["addr:street"]].filter(Boolean);
+            const address = addrParts.join(" ") || "";
+            return {
+              id: `osm-${el.id}`,
+              name,
+              cuisine,
+              address,
+              distance: Number(dist.toFixed(1)),
+              chainMatch: matchKnownChain(name),
+              source: "OpenStreetMap"
+            };
+          })
+          .filter(Boolean)
+          .sort((a, b) => a.distance - b.distance)
+          .slice(0, 30);
+
+        return { restaurants: items, live: true };
+      } catch (err) {
+        clearTimeout(timer);
+        return { restaurants: [], live: false, error: err.message || "Could not load nearby restaurants." };
+      }
+    },
+
+    // 3) Automatically look up EVERY menu item for a restaurant (curated + full OFF DB + live OFF)
+    async fetchRestaurantMenu(restaurant) {
+      if (!restaurant || !restaurant.name) {
+        return { items: [], sourceLabel: "No restaurant selected", found: false };
+      }
+      const key = String(restaurant.id || restaurant.name).toLowerCase();
+      const chain = restaurant.chainMatch || matchKnownChain(restaurant.name);
+
+      const cached = window.MealMatch?.loadState().localMenus?.[key];
+      if (cached && cached.found && cached.items?.length) {
+        return { items: cached.items, sourceLabel: cached.sourceLabel, found: true };
+      }
+
+      let combined = [];
+      let liveOk = false;
+      let liveCount = 0;
+
+      if (chain) {
+        const curated = getCuratedChainItems(chain);
+        const localOff = getLocalOFFChainItems(chain);
+        combined = dedupeItems([...curated, ...localOff]);
+
+        // Also fetch the latest live OFF items (covers items added since build + extra coverage)
+        const live = await liveSearchOFF(chain, [chain]);
+        liveOk = live.ok;
+        if (live.items.length) {
+          const before = combined.length;
+          combined = dedupeItems([...combined, ...live.items]);
+          liveCount = Math.max(0, combined.length - before);
+        }
+      } else {
+        // Independent local restaurant: strict brand/name match via live Open Food Facts
+        const live = await liveSearchOFF(restaurant.name, [restaurant.name]);
+        liveOk = live.ok;
+        combined = live.items;
+        liveCount = live.items.length;
+      }
+
+      const found = combined.length > 0;
+      const sourceLabel = found
+        ? chain
+          ? `${chain}: ${combined.length} real items (published menu + Open Food Facts${liveCount ? " live +" + liveCount : ""})`
+          : `${restaurant.name}: ${combined.length} items via Open Food Facts live`
+        : liveOk
+          ? "No menu found"
+          : "Menu lookup temporarily unavailable";
+
+      // Only cache successful lookups (never trap users with failed/empty caches)
+      if (found) {
+        window.MealMatch?.updateState((s) => {
+          s.localMenus[key] = {
+            name: restaurant.name,
+            items: combined,
+            sourceLabel,
+            found: true,
+            checkedAt: new Date().toISOString()
+          };
+        });
+      }
+
+      return { items: combined, sourceLabel, found };
+    },
+
+    // 4) USDA FoodData Central live search (optional supplement)
+    async searchUSDA(query, pageSize = 12) {
+      const url = `${USDA_BASE}?api_key=DEMO_KEY&query=${encodeURIComponent(query)}&pageSize=${pageSize}`;
+      const res = await fetch(url);
+      if (!res.ok) return [];
+      const data = await res.json();
+      return (data.foods || [])
+        .map((f) => {
+          const nutrients = f.foodNutrients || [];
+          const kcalEntry = nutrients.find((n) => n.nutrientName === "Energy" && String(n.unitName).toUpperCase() === "KCAL");
+          const kcal100 = Number(kcalEntry?.value || 0);
+          if (kcal100 <= 0) return null;
+          const get = (nm) => Number((nutrients.find((n) => n.nutrientName === nm) || {}).value || 0);
+          const hasServing = f.servingSize && String(f.servingSizeUnit || "").toLowerCase() === "g" && Number(f.servingSize) >= 25 && Number(f.servingSize) <= 800;
+          const factor = hasServing ? Number(f.servingSize) / 100 : 1;
+          const serving = hasServing ? `1 serving (${Math.round(Number(f.servingSize))} g)` : "Per 100 g (USDA standard)";
+          const brand = f.brandOwner || f.brandName || "";
+          const name = formatTitle(f.description);
+          const rawIng = String(f.ingredients || "").trim();
+          const ingredients = rawIng
+            ? rawIng.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 10).map((nm) => ({ name: formatTitle(nm), measure: "" }))
+            : [{ name, measure: serving }];
+          const kcal = Math.round(kcal100 * factor);
+          const protein = Math.round(get("Protein") * factor * 10) / 10;
+          const carbs = Math.round(get("Carbohydrate, by difference") * factor * 10) / 10;
+          const fat = Math.round(get("Total lipid (fat)") * factor * 10) / 10;
+          return {
+            id: `usda-${f.fdcId}`,
+            chain: brand ? formatTitle(brand) : "USDA FoodData Central",
+            name,
+            cuisine: f.foodCategory || "Verified Entry",
+            category: inferCategoryJS(name),
+            serving,
+            image: null,
+            ingredients,
+            kcal,
+            protein,
+            carbs,
+            fat,
+            tags: inferTagsJS(name, kcal, protein, carbs, fat),
+            source: brand ? `USDA · ${formatTitle(brand)}` : "USDA FoodData Central"
+          };
+        })
+        .filter(Boolean);
+    },
+
+    // 5) Live search across local menus + Open Food Facts + USDA
+    async searchLive(query) {
+      const q = String(query || "").trim();
+      if (!q) return { meals: [], sourceLabel: "Enter a search term", found: false };
+      const qNorm = normText(q);
+      const chain = matchKnownChain(q);
+
+      const localPool = chain ? dedupeItems([...getCuratedChainItems(chain), ...getLocalOFFChainItems(chain)]) : getAllChainMenuItems();
+      const localMatches = localPool
+        .filter((m) => {
+          const hay = normText(`${m.chain} ${m.name} ${m.category} ${(m.tags || []).join(" ")}`);
+          return qNorm.split(" ").every((w) => hay.includes(w));
+        })
+        .slice(0, 300);
+
+      const [offLive, usdaLive] = await Promise.all([
+        liveSearchOFF(chain || q, chain ? [chain] : null).catch(() => ({ items: [] })),
+        this.searchUSDA(q, 12).catch(() => [])
+      ]);
+
+      // Only keep live items that match the full query (not just the chain name), so a
+      // search like "chipotle steak" doesn't pull in every Chipotle sauce and side.
+      const queryWords = qNorm.split(" ").filter(Boolean);
+      const preciseOFF = (offLive.items || []).filter((it) => {
+        const hay = normText(`${it.chain} ${it.name} ${it.category} ${(it.tags || []).join(" ")}`);
+        return queryWords.every((w) => hay.includes(w));
+      });
+
+      const combined = dedupeItems([...localMatches, ...preciseOFF, ...(usdaLive || [])]);
+      return {
+        meals: combined.slice(0, 300),
+        found: combined.length > 0,
+        total: combined.length,
+        sourceLabel: `Search "${q}": ${combined.length} real items`
+      };
+    },
+
+    // 6) Load REAL items for the selected restaurant (or browse all chains / live search)
+    async fetchMeals({ selectedRestaurant, customQuery = "" }) {
+      if (customQuery.trim()) {
+        return this.searchLive(customQuery);
+      }
+
+      if (selectedRestaurant) {
+        const menu = await this.fetchRestaurantMenu(selectedRestaurant);
+        return { meals: menu.items, found: menu.found, sourceLabel: menu.sourceLabel };
+      }
+
+      const all = getAllChainMenuItems();
+      return {
+        meals: all,
+        found: all.length > 0,
+        sourceLabel: `All published chain menus: ${all.length.toLocaleString()} real items across ${new Set(all.map((it) => it.chain || it.source)).size} chains`
+      };
+    },
+
+    // 7) Ingredient nutrition lookup (Open Food Facts Search-a-licious)
+    async lookupIngredientNutrition(ingredientName) {
+      const url = `${OFF_SEARCH}?q=${encodeURIComponent(ingredientName)}&page_size=5&fields=${encodeURIComponent("product_name,brands,nutriments,serving_size")}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Lookup failed");
+      const data = await res.json();
+      for (const h of data.hits || []) {
+        const n = h.nutriments || {};
+        const kcal = offToFloat(n["energy-kcal_100g"]);
+        const protein = offToFloat(n.proteins_100g);
+        if (kcal == null && protein == null) continue;
+        const item = normalizeOFFProduct(h, null);
+        return {
+          product: formatTitle(h.product_name || ingredientName),
+          kcal: Math.round(kcal || item?.kcal || 0),
+          protein: Math.round((protein || 0) * 10) / 10,
+          carbs: Math.round((offToFloat(n.carbohydrates_100g) || 0) * 10) / 10,
+          fat: Math.round((offToFloat(n.fat_100g) || 0) * 10) / 10,
+          basis: item?.serving || "Per 100 g"
+        };
+      }
+      return null;
+    },
+
+    // 8) Score a real meal against user preferences (0 - 99%)
+    scoreMeal(meal, preferences) {
+      const likes = (preferences?.likes || []).map((x) => x.toLowerCase());
+      const dislikes = (preferences?.dislikes || []).map((x) => x.toLowerCase());
+      const diets = (preferences?.diets || []).filter((d) => d !== "Anything");
+      const targetKcal = Number(preferences?.calories || 600);
+      const targetProtein = Number(preferences?.protein || 40);
+
+      const searchable = [
+        meal.name,
+        meal.chain,
+        meal.cuisine,
+        meal.category,
+        ...(meal.tags || []),
+        ...(meal.ingredients || []).map((i) => i.name)
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      let score = 68;
+      const reasons = [];
+
+      let likeHits = 0;
+      for (const like of likes) {
+        if (searchable.includes(like)) {
+          likeHits++;
+          score += 8;
+        }
+      }
+      if (likeHits > 0) reasons.push(`Matches ${likeHits} like${likeHits > 1 ? "s" : ""}`);
+
+      const dislikeHits = [];
+      for (const d of dislikes) {
+        if (searchable.includes(d)) {
+          dislikeHits.push(d);
+          score -= 22;
+        }
+      }
+      if (dislikeHits.length > 0) reasons.push(`Contains ${dislikeHits[0]}`);
+
+      const kcalDiff = Math.abs(meal.kcal - targetKcal);
+      if (kcalDiff <= 120) {
+        score += 12;
+        reasons.push("On-target kcal");
+      } else if (kcalDiff <= 250) {
+        score += 4;
+      } else {
+        score -= Math.min(18, Math.round((kcalDiff - 250) / 35));
+      }
+
+      const proteinDiff = meal.protein - targetProtein;
+      if (proteinDiff >= -5) {
+        score += 12;
+        if (proteinDiff >= 0) reasons.push("Hits protein goal");
+      } else {
+        score -= Math.min(14, Math.round(Math.abs(proteinDiff) / 2.5));
+      }
+
+      const mealTagsLower = (meal.tags || []).map((t) => t.toLowerCase());
+      let dietMatches = 0;
+      for (const diet of diets) {
+        if (mealTagsLower.includes(diet.toLowerCase())) {
+          dietMatches++;
+          score += 6;
+        } else {
+          score -= 8;
+        }
+      }
+      if (dietMatches > 0) reasons.push(`${dietMatches} diet match${dietMatches > 1 ? "es" : ""}`);
+
+      return {
+        ...meal,
+        matchScore: Math.max(15, Math.min(99, Math.round(score))),
+        hasDislike: dislikeHits.length > 0,
+        dislikeHits,
+        reasons: reasons.slice(0, 3)
+      };
+    }
+  };
+})();

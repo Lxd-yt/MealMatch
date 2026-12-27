@@ -1,0 +1,5393 @@
+[
+{
+"label": "McDonald's",
+"keys": [
+"mcdonald",
+"mcdonalds"
+],
+"origin": "legacy",
+"category": "",
+"items": 79
+},
+{
+"label": "Burger King",
+"keys": [
+"burger king"
+],
+"origin": "legacy",
+"category": "",
+"items": 169
+},
+{
+"label": "Wendy's",
+"keys": [
+"wendy",
+"wendys"
+],
+"origin": "legacy",
+"category": "",
+"items": 103
+},
+{
+"label": "Taco Bell",
+"keys": [
+"taco bell"
+],
+"origin": "legacy",
+"category": "",
+"items": 88
+},
+{
+"label": "Chipotle",
+"keys": [
+"chipotle"
+],
+"origin": "legacy",
+"category": "",
+"items": 53
+},
+{
+"label": "Chick-fil-A",
+"keys": [
+"chick fil a"
+],
+"origin": "legacy",
+"category": "",
+"items": 103
+},
+{
+"label": "Subway",
+"keys": [
+"subway"
+],
+"origin": "legacy",
+"category": "",
+"items": 97
+},
+{
+"label": "Panera Bread",
+"keys": [
+"panera bread"
+],
+"origin": "legacy",
+"category": "",
+"items": 122
+},
+{
+"label": "Starbucks",
+"keys": [
+"starbuck",
+"starbucks"
+],
+"origin": "legacy",
+"category": "",
+"items": 85
+},
+{
+"label": "Panda Express",
+"keys": [
+"panda express"
+],
+"origin": "legacy",
+"category": "Asian & international",
+"items": 100
+},
+{
+"label": "KFC",
+"keys": [
+"kfc"
+],
+"origin": "legacy",
+"category": "",
+"items": 89
+},
+{
+"label": "Popeyes",
+"keys": [
+"popeye",
+"popeyes"
+],
+"origin": "legacy",
+"category": "",
+"items": 89
+},
+{
+"label": "Domino's",
+"keys": [
+"domino",
+"dominos"
+],
+"origin": "legacy",
+"category": "",
+"items": 145
+},
+{
+"label": "Pizza Hut",
+"keys": [
+"pizza hut"
+],
+"origin": "legacy",
+"category": "",
+"items": 114
+},
+{
+"label": "Little Caesars",
+"keys": [
+"little caesar",
+"little caesars"
+],
+"origin": "legacy",
+"category": "",
+"items": 59
+},
+{
+"label": "Papa John's",
+"keys": [
+"papa john",
+"papa johns"
+],
+"origin": "legacy",
+"category": "",
+"items": 112
+},
+{
+"label": "Culver's",
+"keys": [
+"culver",
+"culvers"
+],
+"origin": "legacy",
+"category": "Burgers & American food",
+"items": 183
+},
+{
+"label": "Dairy Queen",
+"keys": [
+"dairy queen"
+],
+"origin": "legacy",
+"category": "Burgers & American food",
+"items": 190
+},
+{
+"label": "Arby's",
+"keys": [
+"arby",
+"arbys"
+],
+"origin": "legacy",
+"category": "",
+"items": 101
+},
+{
+"label": "Jimmy John's",
+"keys": [
+"jimmy john",
+"jimmy johns"
+],
+"origin": "legacy",
+"category": "Sandwiches & wraps",
+"items": 38
+},
+{
+"label": "Jersey Mike's",
+"keys": [
+"jersey mike",
+"jersey mikes"
+],
+"origin": "legacy",
+"category": "Sandwiches & wraps",
+"items": 101
+},
+{
+"label": "Five Guys",
+"keys": [
+"five guys"
+],
+"origin": "legacy",
+"category": "",
+"items": 21
+},
+{
+"label": "Shake Shack",
+"keys": [
+"shake shack"
+],
+"origin": "legacy",
+"category": "",
+"items": 0
+},
+{
+"label": "Whataburger",
+"keys": [
+"whataburger"
+],
+"origin": "legacy",
+"category": "Burgers & American food",
+"items": 88
+},
+{
+"label": "In-N-Out",
+"keys": [
+"in n out"
+],
+"origin": "legacy",
+"category": "",
+"items": 27
+},
+{
+"label": "Jack in the Box",
+"keys": [
+"jack in the box"
+],
+"origin": "legacy",
+"category": "",
+"items": 148
+},
+{
+"label": "Sonic",
+"keys": [
+"sonic"
+],
+"origin": "legacy",
+"category": "",
+"items": 46
+},
+{
+"label": "Raising Cane's",
+"keys": [
+"raising cane",
+"raising canes"
+],
+"origin": "legacy",
+"category": "Chicken & wings",
+"items": 0
+},
+{
+"label": "Wingstop",
+"keys": [
+"wingstop"
+],
+"origin": "legacy",
+"category": "Chicken & wings",
+"items": 57
+},
+{
+"label": "Buffalo Wild Wings",
+"keys": [
+"buffalo wild wing",
+"buffalo wild wings"
+],
+"origin": "legacy",
+"category": "Chicken & wings",
+"items": 3
+},
+{
+"label": "Chili's",
+"keys": [
+"chili",
+"chilis"
+],
+"origin": "legacy",
+"category": "",
+"items": 25
+},
+{
+"label": "Olive Garden",
+"keys": [
+"olive garden"
+],
+"origin": "legacy",
+"category": "",
+"items": 110
+},
+{
+"label": "Applebee's",
+"keys": [
+"applebee",
+"applebees"
+],
+"origin": "legacy",
+"category": "",
+"items": 187
+},
+{
+"label": "IHOP",
+"keys": [
+"ihop"
+],
+"origin": "legacy",
+"category": "",
+"items": 188
+},
+{
+"label": "Denny's",
+"keys": [
+"denny",
+"dennys"
+],
+"origin": "legacy",
+"category": "",
+"items": 183
+},
+{
+"label": "Zaxby's",
+"keys": [
+"zaxby",
+"zaxbys"
+],
+"origin": "legacy",
+"category": "Chicken & wings",
+"items": 109
+},
+{
+"label": "Firehouse Subs",
+"keys": [
+"firehouse subs"
+],
+"origin": "legacy",
+"category": "Sandwiches & wraps",
+"items": 177
+},
+{
+"label": "Qdoba",
+"keys": [
+"qdoba"
+],
+"origin": "legacy",
+"category": "Mexican & Latin",
+"items": 69
+},
+{
+"label": "Moe's",
+"keys": [
+"moes"
+],
+"origin": "legacy",
+"category": "Mexican & Latin",
+"items": 102
+},
+{
+"label": "El Pollo Loco",
+"keys": [
+"el pollo loco"
+],
+"origin": "legacy",
+"category": "Chicken & wings",
+"items": 100
+},
+{
+"label": "Noodles & Company",
+"keys": [
+"noodles and company",
+"noodles company"
+],
+"origin": "legacy",
+"category": "Asian & international",
+"items": 70
+},
+{
+"label": "Sweetgreen",
+"keys": [
+"sweetgreen"
+],
+"origin": "legacy",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "CAVA",
+"keys": [
+"cava"
+],
+"origin": "legacy",
+"category": "Salads, bowls & healthy-focused",
+"items": 8
+},
+{
+"label": "Dunkin'",
+"keys": [
+"dunkin"
+],
+"origin": "legacy",
+"category": "",
+"items": 209
+},
+{
+"label": "Hardee's",
+"keys": [
+"hardee",
+"hardees"
+],
+"origin": "legacy",
+"category": "",
+"items": 94
+},
+{
+"label": "Carl's Jr.",
+"keys": [
+"carls jr"
+],
+"origin": "legacy",
+"category": "",
+"items": 108
+},
+{
+"label": "Del Taco",
+"keys": [
+"del taco"
+],
+"origin": "legacy",
+"category": "Mexican & Latin",
+"items": 129
+},
+{
+"label": "Potbelly",
+"keys": [
+"potbelly"
+],
+"origin": "legacy",
+"category": "Sandwiches & wraps",
+"items": 93
+},
+{
+"label": "Schlotzsky's",
+"keys": [
+"schlotzsky",
+"schlotzskys"
+],
+"origin": "legacy",
+"category": "Sandwiches & wraps",
+"items": 0
+},
+{
+"label": "McAlister's Deli",
+"keys": [
+"mcalisters deli"
+],
+"origin": "legacy",
+"category": "Sandwiches & wraps",
+"items": 94
+},
+{
+"label": "White Castle",
+"keys": [
+"white castle"
+],
+"origin": "legacy",
+"category": "Burgers & American food",
+"items": 96
+},
+{
+"label": "Steak 'n Shake",
+"keys": [
+"steak n shake"
+],
+"origin": "legacy",
+"category": "Burgers & American food",
+"items": 122
+},
+{
+"label": "Cracker Barrel",
+"keys": [
+"cracker barrel"
+],
+"origin": "legacy",
+"category": "",
+"items": 25
+},
+{
+"label": "Outback Steakhouse",
+"keys": [
+"outback steakhouse"
+],
+"origin": "legacy",
+"category": "",
+"items": 102
+},
+{
+"label": "Papa Murphy's",
+"keys": [
+"papa murphy",
+"papa murphys"
+],
+"origin": "legacy",
+"category": "Pizza",
+"items": 100
+},
+{
+"label": "Bojangles",
+"keys": [
+"bojangle",
+"bojangles"
+],
+"origin": "legacy",
+"category": "Chicken & wings",
+"items": 114
+},
+{
+"label": "BonChon Chicken",
+"keys": [
+"bonchon chicken",
+"bonchon"
+],
+"origin": "wikipedia:Asian/Pacific",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "Cupbop",
+"keys": [
+"cupbop"
+],
+"origin": "wikipedia:Asian/Pacific",
+"category": "",
+"items": 0
+},
+{
+"label": "Din Tai Fung",
+"keys": [
+"din tai fung"
+],
+"origin": "wikipedia:Asian/Pacific",
+"category": "",
+"items": 0
+},
+{
+"label": "L&L Hawaiian Barbecue",
+"keys": [
+"l and l hawaiian barbecue",
+"l l hawaiian barbecue"
+],
+"origin": "wikipedia:Asian/Pacific",
+"category": "",
+"items": 0
+},
+{
+"label": "Manchu Wok",
+"keys": [
+"manchu wok"
+],
+"origin": "wikipedia:Asian/Pacific",
+"category": "",
+"items": 0
+},
+{
+"label": "Ono Hawaiian BBQ",
+"keys": [
+"ono hawaiian bbq"
+],
+"origin": "wikipedia:Asian/Pacific",
+"category": "",
+"items": 0
+},
+{
+"label": "Pei Wei Asian Diner",
+"keys": [
+"pei wei asian diner",
+"pei wei"
+],
+"origin": "wikipedia:Asian/Pacific",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "Phở Hòa",
+"keys": [
+"ph h a"
+],
+"origin": "wikipedia:Asian/Pacific",
+"category": "",
+"items": 0
+},
+{
+"label": "Pick Up Stix",
+"keys": [
+"pick up stix"
+],
+"origin": "wikipedia:Asian/Pacific",
+"category": "",
+"items": 0
+},
+{
+"label": "Sarku Japan",
+"keys": [
+"sarku japan"
+],
+"origin": "wikipedia:Asian/Pacific",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "Yoshinoya",
+"keys": [
+"yoshinoya"
+],
+"origin": "wikipedia:Asian/Pacific",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "Au Bon Pain",
+"keys": [
+"au bon pain"
+],
+"origin": "wikipedia:Baked goods",
+"category": "",
+"items": 0
+},
+{
+"label": "Auntie Anne's",
+"keys": [
+"auntie anne",
+"auntie annes"
+],
+"origin": "wikipedia:Baked goods",
+"category": "Desserts, ice cream & drinks",
+"items": 127
+},
+{
+"label": "Bruegger's Bagels",
+"keys": [
+"brueggers bagel",
+"brueggers bagels"
+],
+"origin": "wikipedia:Baked goods",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "Cinnabon",
+"keys": [
+"cinnabon"
+],
+"origin": "wikipedia:Baked goods",
+"category": "Desserts, ice cream & drinks",
+"items": 31
+},
+{
+"label": "Cinnaholic",
+"keys": [
+"cinnaholic"
+],
+"origin": "wikipedia:Baked goods",
+"category": "",
+"items": 0
+},
+{
+"label": "Crumbl Cookies",
+"keys": [
+"crumbl cookie",
+"crumbl cookies",
+"crumbl"
+],
+"origin": "wikipedia:Baked goods",
+"category": "Desserts, ice cream & drinks",
+"items": 1
+},
+{
+"label": "Daylight Donuts",
+"keys": [
+"daylight donut",
+"daylight donuts"
+],
+"origin": "wikipedia:Baked goods",
+"category": "",
+"items": 0
+},
+{
+"label": "Duck Donuts",
+"keys": [
+"duck donut",
+"duck donuts"
+],
+"origin": "wikipedia:Baked goods",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "Einstein Bros. Bagels",
+"keys": [
+"einstein bros bagel",
+"einstein bros bagels"
+],
+"origin": "wikipedia:Baked goods",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "Golden Krust",
+"keys": [
+"golden krust"
+],
+"origin": "wikipedia:Baked goods",
+"category": "",
+"items": 4
+},
+{
+"label": "Great American Cookies",
+"keys": [
+"great american cookie",
+"great american cookies"
+],
+"origin": "wikipedia:Baked goods",
+"category": "",
+"items": 2
+},
+{
+"label": "Great Harvest Bread Company",
+"keys": [
+"great harvest bread company",
+"great harvest bread co"
+],
+"origin": "wikipedia:Baked goods",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "Honey Dew Donuts",
+"keys": [
+"honey dew donut",
+"honey dew donuts"
+],
+"origin": "wikipedia:Baked goods",
+"category": "",
+"items": 0
+},
+{
+"label": "Insomnia Cookies",
+"keys": [
+"insomnia cookie",
+"insomnia cookies"
+],
+"origin": "wikipedia:Baked goods",
+"category": "Desserts, ice cream & drinks",
+"items": 0
+},
+{
+"label": "Krispy Kreme",
+"keys": [
+"krispy kreme"
+],
+"origin": "wikipedia:Baked goods",
+"category": "",
+"items": 104
+},
+{
+"label": "La Madeleine",
+"keys": [
+"la madeleine"
+],
+"origin": "wikipedia:Baked goods",
+"category": "",
+"items": 8
+},
+{
+"label": "Le Pain Quotidien",
+"keys": [
+"le pain quotidien"
+],
+"origin": "wikipedia:Baked goods",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "Mrs. Fields",
+"keys": [
+"mrs field",
+"mrs fields"
+],
+"origin": "wikipedia:Baked goods",
+"category": "",
+"items": 26
+},
+{
+"label": "Pretzelmaker",
+"keys": [
+"pretzelmaker"
+],
+"origin": "wikipedia:Baked goods",
+"category": "",
+"items": 0
+},
+{
+"label": "Shipley Do-Nuts",
+"keys": [
+"shipley do nuts"
+],
+"origin": "wikipedia:Baked goods",
+"category": "",
+"items": 0
+},
+{
+"label": "Wetzel's Pretzels",
+"keys": [
+"wetzels pretzel",
+"wetzels pretzels"
+],
+"origin": "wikipedia:Baked goods",
+"category": "Desserts, ice cream & drinks",
+"items": 0
+},
+{
+"label": "Winchell's Donuts",
+"keys": [
+"winchells donut",
+"winchells donuts"
+],
+"origin": "wikipedia:Baked goods",
+"category": "",
+"items": 0
+},
+{
+"label": "Yum-Yum Donuts",
+"keys": [
+"yum yum donut",
+"yum yum donuts"
+],
+"origin": "wikipedia:Baked goods",
+"category": "",
+"items": 0
+},
+{
+"label": "7 Brew Coffee",
+"keys": [
+"7 brew coffee",
+"7 brew"
+],
+"origin": "wikipedia:Beverages",
+"category": "Desserts, ice cream & drinks",
+"items": 0
+},
+{
+"label": "7 Leaves Cafe",
+"keys": [
+"7 leaves cafe"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 0
+},
+{
+"label": "Argo Tea",
+"keys": [
+"argo tea"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 3
+},
+{
+"label": "Biggby Coffee",
+"keys": [
+"biggby coffee"
+],
+"origin": "wikipedia:Beverages",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "Caribou Coffee",
+"keys": [
+"caribou coffee"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 13
+},
+{
+"label": "The Coffee Bean & Tea Leaf",
+"keys": [
+"coffee bean and tea leaf",
+"coffee bean tea leaf",
+"the coffee bean and tea leaf",
+"the coffee bean tea leaf"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 2
+},
+{
+"label": "Coffee Beanery",
+"keys": [
+"coffee beanery"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 0
+},
+{
+"label": "Dunn Brothers Coffee",
+"keys": [
+"dunn brothers coffee"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 0
+},
+{
+"label": "Dutch Bros. Coffee",
+"keys": [
+"dutch bros coffee",
+"dutch bros"
+],
+"origin": "wikipedia:Beverages",
+"category": "Desserts, ice cream & drinks",
+"items": 0
+},
+{
+"label": "Gloria Jean's Coffees",
+"keys": [
+"gloria jeans coffee",
+"gloria jeans coffees"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 0
+},
+{
+"label": "Gregorys Coffee",
+"keys": [
+"gregorys coffee"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 0
+},
+{
+"label": "Heine Brothers'",
+"keys": [
+"heine brother",
+"heine brothers"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 0
+},
+{
+"label": "Intelligentsia Coffee & Tea",
+"keys": [
+"intelligentsia coffee and tea",
+"intelligentsia coffee tea"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 0
+},
+{
+"label": "It's Boba Time",
+"keys": [
+"its boba time"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 0
+},
+{
+"label": "Jamba",
+"keys": [
+"jamba"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 196
+},
+{
+"label": "Juice It Up!",
+"keys": [
+"juice it up"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 0
+},
+{
+"label": "Kung Fu Tea",
+"keys": [
+"kung fu tea"
+],
+"origin": "wikipedia:Beverages",
+"category": "Asian & international",
+"items": 1
+},
+{
+"label": "Orange Julius",
+"keys": [
+"orange juliu",
+"orange julius"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 0
+},
+{
+"label": "Peet's Coffee",
+"keys": [
+"peets coffee"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 2
+},
+{
+"label": "Philz Coffee",
+"keys": [
+"philz coffee"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 0
+},
+{
+"label": "Planet Smoothie",
+"keys": [
+"planet smoothie"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 0
+},
+{
+"label": "Robeks",
+"keys": [
+"robek",
+"robeks"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 0
+},
+{
+"label": "Smoothie King",
+"keys": [
+"smoothie king"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 0
+},
+{
+"label": "Swig",
+"keys": [
+"swig"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 1
+},
+{
+"label": "Tim Hortons",
+"keys": [
+"tim horton",
+"tim hortons"
+],
+"origin": "wikipedia:Beverages",
+"category": "",
+"items": 100
+},
+{
+"label": "Tropical Smoothie Cafe",
+"keys": [
+"tropical smoothie cafe"
+],
+"origin": "wikipedia:Beverages",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "Boston Market",
+"keys": [
+"boston market"
+],
+"origin": "wikipedia:Chicken",
+"category": "",
+"items": 88
+},
+{
+"label": "Brown's Chicken & Pasta",
+"keys": [
+"browns chicken and pasta",
+"browns chicken pasta"
+],
+"origin": "wikipedia:Chicken",
+"category": "",
+"items": 0
+},
+{
+"label": "Bush's Chicken",
+"keys": [
+"bushs chicken"
+],
+"origin": "wikipedia:Chicken",
+"category": "Chicken & wings",
+"items": 0
+},
+{
+"label": "Chester's International",
+"keys": [
+"chesters international"
+],
+"origin": "wikipedia:Chicken",
+"category": "",
+"items": 0
+},
+{
+"label": "Chicken Express",
+"keys": [
+"chicken express"
+],
+"origin": "wikipedia:Chicken",
+"category": "",
+"items": 0
+},
+{
+"label": "Chicken Salad Chick",
+"keys": [
+"chicken salad chick"
+],
+"origin": "wikipedia:Chicken",
+"category": "Chicken & wings",
+"items": 1
+},
+{
+"label": "Church's Chicken",
+"keys": [
+"churchs chicken",
+"churchs texas chicken"
+],
+"origin": "wikipedia:Chicken",
+"category": "Chicken & wings",
+"items": 121
+},
+{
+"label": "Cluck-U Chicken",
+"keys": [
+"cluck u chicken"
+],
+"origin": "wikipedia:Chicken",
+"category": "",
+"items": 0
+},
+{
+"label": "Dave's Hot Chicken",
+"keys": [
+"daves hot chicken"
+],
+"origin": "wikipedia:Chicken",
+"category": "Chicken & wings",
+"items": 0
+},
+{
+"label": "Golden Chick",
+"keys": [
+"golden chick"
+],
+"origin": "wikipedia:Chicken",
+"category": "Chicken & wings",
+"items": 0
+},
+{
+"label": "Grandy's",
+"keys": [
+"grandy",
+"grandys"
+],
+"origin": "wikipedia:Chicken",
+"category": "",
+"items": 3
+},
+{
+"label": "Guthrie's",
+"keys": [
+"guthrie",
+"guthries"
+],
+"origin": "wikipedia:Chicken",
+"category": "",
+"items": 0
+},
+{
+"label": "Harold's Chicken Shack",
+"keys": [
+"harolds chicken shack"
+],
+"origin": "wikipedia:Chicken",
+"category": "",
+"items": 0
+},
+{
+"label": "Hartz Chicken",
+"keys": [
+"hartz chicken"
+],
+"origin": "wikipedia:Chicken",
+"category": "",
+"items": 0
+},
+{
+"label": "Jollibee",
+"keys": [
+"jollibee"
+],
+"origin": "wikipedia:Chicken",
+"category": "Chicken & wings",
+"items": 0
+},
+{
+"label": "Lee's Famous Recipe Chicken",
+"keys": [
+"lees famous recipe chicken"
+],
+"origin": "wikipedia:Chicken",
+"category": "Chicken & wings",
+"items": 0
+},
+{
+"label": "Louisiana Famous Fried Chicken",
+"keys": [
+"louisiana famous fried chicken"
+],
+"origin": "wikipedia:Chicken",
+"category": "",
+"items": 0
+},
+{
+"label": "Maryland Fried Chicken",
+"keys": [
+"maryland fried chicken"
+],
+"origin": "wikipedia:Chicken",
+"category": "",
+"items": 0
+},
+{
+"label": "Pioneer Chicken",
+"keys": [
+"pioneer chicken"
+],
+"origin": "wikipedia:Chicken",
+"category": "",
+"items": 0
+},
+{
+"label": "Pollo Campero",
+"keys": [
+"pollo campero"
+],
+"origin": "wikipedia:Chicken",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "Pollo Tropical",
+"keys": [
+"pollo tropical"
+],
+"origin": "wikipedia:Chicken",
+"category": "Chicken & wings",
+"items": 0
+},
+{
+"label": "Slim Chickens",
+"keys": [
+"slim chicken",
+"slim chickens"
+],
+"origin": "wikipedia:Chicken",
+"category": "Chicken & wings",
+"items": 1
+},
+{
+"label": "Smithfield's Chicken 'N Bar-B-Q",
+"keys": [
+"smithfields chicken n bar b q"
+],
+"origin": "wikipedia:Chicken",
+"category": "",
+"items": 0
+},
+{
+"label": "Gold Star Chili",
+"keys": [
+"gold star chili"
+],
+"origin": "wikipedia:Chili",
+"category": "Specialty & regional restaurants",
+"items": 2
+},
+{
+"label": "Skyline Chili",
+"keys": [
+"skyline chili"
+],
+"origin": "wikipedia:Chili",
+"category": "Specialty & regional restaurants",
+"items": 5
+},
+{
+"label": "Andy's Frozen Custard",
+"keys": [
+"andys frozen custard"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "Desserts, ice cream & drinks",
+"items": 0
+},
+{
+"label": "Baskin-Robbins",
+"keys": [
+"baskin robbin",
+"baskin robbins"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 182
+},
+{
+"label": "Ben & Jerry's",
+"keys": [
+"ben and jerry",
+"ben and jerrys",
+"ben jerry",
+"ben jerrys"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 64
+},
+{
+"label": "Bruster's Ice Cream",
+"keys": [
+"brusters ice cream"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "Carvel",
+"keys": [
+"carvel"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "Desserts, ice cream & drinks",
+"items": 4
+},
+{
+"label": "Cauldron Ice Cream",
+"keys": [
+"cauldron ice cream"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "Cold Stone Creamery",
+"keys": [
+"cold stone creamery"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "Desserts, ice cream & drinks",
+"items": 4
+},
+{
+"label": "Fosters Freeze",
+"keys": [
+"fosters freeze"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "Golden Spoon",
+"keys": [
+"golden spoon"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "Graeter's",
+"keys": [
+"graeter",
+"graeters"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 6
+},
+{
+"label": "Häagen-Dazs",
+"keys": [
+"h agen dazs"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 19
+},
+{
+"label": "Handel's Homemade Ice Cream & Yogurt",
+"keys": [
+"handels homemade ice cream and yogurt",
+"handels homemade ice cream yogurt",
+"handels homemade ice cream"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "Desserts, ice cream & drinks",
+"items": 0
+},
+{
+"label": "Marble Slab Creamery",
+"keys": [
+"marble slab creamery"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "Meadows Frozen Custard",
+"keys": [
+"meadows frozen custard"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "Menchie's Frozen Yogurt",
+"keys": [
+"menchies frozen yogurt",
+"menchie",
+"menchies"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "Desserts, ice cream & drinks",
+"items": 0
+},
+{
+"label": "Oberweis Dairy",
+"keys": [
+"oberweis dairy"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 1
+},
+{
+"label": "Pinkberry",
+"keys": [
+"pinkberry"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "Popbar",
+"keys": [
+"popbar"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "Red Mango",
+"keys": [
+"red mango"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "Rita's Italian Ice",
+"keys": [
+"ritas italian ice"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "Desserts, ice cream & drinks",
+"items": 0
+},
+{
+"label": "Sweet Frog",
+"keys": [
+"sweet frog"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "Tastee-Freez",
+"keys": [
+"tastee freez"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "TCBY",
+"keys": [
+"tcby"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "Tropical Sno",
+"keys": [
+"tropical sno"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "Tutti Frutti Frozen Yogurt",
+"keys": [
+"tutti frutti frozen yogurt"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "Wanderlust Creamery",
+"keys": [
+"wanderlust creamery"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "Whitey's Ice Cream",
+"keys": [
+"whiteys ice cream"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 2
+},
+{
+"label": "Yogen Früz",
+"keys": [
+"yogen fr z"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "Yogurtland",
+"keys": [
+"yogurtland"
+],
+"origin": "wikipedia:Frozen desserts",
+"category": "",
+"items": 0
+},
+{
+"label": "A&W",
+"keys": [
+"a and w",
+"a w"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 6
+},
+{
+"label": "Arctic Circle Restaurants",
+"keys": [
+"arctic circle restaurant",
+"arctic circle restaurants"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Back Yard Burgers",
+"keys": [
+"back yard burger",
+"back yard burgers"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Baker's Drive-Thru",
+"keys": [
+"bakers drive thru"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Frisch's Big Boy",
+"keys": [
+"frischs big boy",
+"bobs big boy"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Specialty & regional restaurants",
+"items": 190
+},
+{
+"label": "Blake's Lotaburger",
+"keys": [
+"blakes lotaburger"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Braum's",
+"keys": [
+"braum",
+"braums"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 21
+},
+{
+"label": "Bumper's Drive-In",
+"keys": [
+"bumpers drive in"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Burger Street",
+"keys": [
+"burger street"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "BurgerFi",
+"keys": [
+"burgerfi"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 0
+},
+{
+"label": "Burgerville",
+"keys": [
+"burgerville"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 1
+},
+{
+"label": "Checkers",
+"keys": [
+"checker",
+"checkers",
+"rally",
+"rallys"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 9
+},
+{
+"label": "Cheeburger Cheeburger",
+"keys": [
+"cheeburger cheeburger"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Cook Out",
+"keys": [
+"cook out"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 0
+},
+{
+"label": "Duchess",
+"keys": [
+"duchess"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 10
+},
+{
+"label": "Farmer Boys",
+"keys": [
+"farmer boys"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 0
+},
+{
+"label": "Fatburger",
+"keys": [
+"fatburger"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 1
+},
+{
+"label": "Freddy's Frozen Custard & Steakburgers",
+"keys": [
+"freddys frozen custard and steakburger",
+"freddys frozen custard and steakburgers",
+"freddys frozen custard steakburger",
+"freddys frozen custard steakburgers",
+"freddys frozen custard"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 0
+},
+{
+"label": "Fuddruckers",
+"keys": [
+"fuddrucker",
+"fuddruckers"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 0
+},
+{
+"label": "Good Times Burgers & Frozen Custard",
+"keys": [
+"good times burgers and frozen custard",
+"good times burgers frozen custard"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Griff's Hamburgers",
+"keys": [
+"griffs hamburger",
+"griffs hamburgers"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "The Habit Burger Grill",
+"keys": [
+"habit burger grill",
+"the habit burger grill"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 0
+},
+{
+"label": "Hwy 55 Burgers Shakes & Fries",
+"keys": [
+"hwy 55 burgers shakes and frie",
+"hwy 55 burgers shakes and fries",
+"hwy 55 burgers shakes frie",
+"hwy 55 burgers shakes fries"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Jack's",
+"keys": [
+"jack",
+"jacks"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 23
+},
+{
+"label": "Krystal",
+"keys": [
+"krystal"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 67
+},
+{
+"label": "MidCity SmashedBurger",
+"keys": [
+"midcity smashedburger"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Milo's Hamburgers",
+"keys": [
+"milos hamburger",
+"milos hamburgers"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Mooyah",
+"keys": [
+"mooyah"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 0
+},
+{
+"label": "Nation's Giant Hamburgers",
+"keys": [
+"nations giant hamburger",
+"nations giant hamburgers"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Original Tommy's",
+"keys": [
+"original tommy",
+"original tommys"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Pal's",
+"keys": [
+"pals"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 4
+},
+{
+"label": "Smashburger",
+"keys": [
+"smashburger"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 1
+},
+{
+"label": "Spangles",
+"keys": [
+"spangle",
+"spangles"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Swensons",
+"keys": [
+"swenson",
+"swensons"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Umami Burger",
+"keys": [
+"umami burger"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 1
+},
+{
+"label": "Ward's",
+"keys": [
+"ward",
+"wards"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 1
+},
+{
+"label": "Wayback Burgers",
+"keys": [
+"wayback burger",
+"wayback burgers"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 0
+},
+{
+"label": "Zip's Drive-in",
+"keys": [
+"zips drive in"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Hot Dog on a Stick",
+"keys": [
+"hot dog on a stick"
+],
+"origin": "wikipedia:Hot dogs",
+"category": "",
+"items": 0
+},
+{
+"label": "James Coney Island",
+"keys": [
+"james coney island"
+],
+"origin": "wikipedia:Hot dogs",
+"category": "",
+"items": 0
+},
+{
+"label": "Nathan's Famous",
+"keys": [
+"nathans famou",
+"nathans famous"
+],
+"origin": "wikipedia:Hot dogs",
+"category": "",
+"items": 4
+},
+{
+"label": "Portillo's",
+"keys": [
+"portillo",
+"portillos"
+],
+"origin": "wikipedia:Hot dogs",
+"category": "Specialty & regional restaurants",
+"items": 0
+},
+{
+"label": "Sneaky Pete's",
+"keys": [
+"sneaky pete",
+"sneaky petes"
+],
+"origin": "wikipedia:Hot dogs",
+"category": "",
+"items": 0
+},
+{
+"label": "Ted's Hot Dogs",
+"keys": [
+"teds hot dogs"
+],
+"origin": "wikipedia:Hot dogs",
+"category": "",
+"items": 0
+},
+{
+"label": "Wienerschnitzel",
+"keys": [
+"wienerschnitzel"
+],
+"origin": "wikipedia:Hot dogs",
+"category": "",
+"items": 0
+},
+{
+"label": "Daphne's Greek Cafe",
+"keys": [
+"daphnes greek cafe"
+],
+"origin": "wikipedia:Mediterranean",
+"category": "",
+"items": 0
+},
+{
+"label": "The Halal Guys",
+"keys": [
+"halal guys",
+"the halal guys"
+],
+"origin": "wikipedia:Mediterranean",
+"category": "",
+"items": 1
+},
+{
+"label": "Pita Pit",
+"keys": [
+"pita pit"
+],
+"origin": "wikipedia:Mediterranean",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "Taziki's Mediterranean Cafe",
+"keys": [
+"tazikis mediterranean cafe"
+],
+"origin": "wikipedia:Mediterranean",
+"category": "",
+"items": 0
+},
+{
+"label": "Zankou Chicken",
+"keys": [
+"zankou chicken"
+],
+"origin": "wikipedia:Mediterranean",
+"category": "",
+"items": 0
+},
+{
+"label": "Baja Fresh",
+"keys": [
+"baja fresh"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "Cafe Rio",
+"keys": [
+"cafe rio"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "California Tortilla",
+"keys": [
+"california tortilla"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 0
+},
+{
+"label": "El Taco Tote",
+"keys": [
+"el taco tote"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 0
+},
+{
+"label": "Fuzzy's Taco Shop",
+"keys": [
+"fuzzys taco shop"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "Green/Red Burrito",
+"keys": [
+"green red burrito"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 0
+},
+{
+"label": "La Bamba Mexican Restaurant",
+"keys": [
+"la bamba mexican restaurant"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 0
+},
+{
+"label": "La Salsa",
+"keys": [
+"la salsa"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 5
+},
+{
+"label": "Mighty Taco",
+"keys": [
+"mighty taco"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 0
+},
+{
+"label": "Pancheros Mexican Grill",
+"keys": [
+"pancheros mexican grill",
+"panchero",
+"pancheros"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "Rubio's Coastal Grill",
+"keys": [
+"rubios coastal grill"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "Salsarita's Fresh Mexican Grill",
+"keys": [
+"salsaritas fresh mexican grill",
+"salsarita",
+"salsaritas"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "Taco Bueno",
+"keys": [
+"taco bueno"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "Taco Cabana",
+"keys": [
+"taco cabana"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "Taco del Mar",
+"keys": [
+"taco del mar"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 0
+},
+{
+"label": "Tacos El Cuñado",
+"keys": [
+"tacos el cu ado"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 0
+},
+{
+"label": "Taco John's",
+"keys": [
+"taco john",
+"taco johns"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "Taco Mayo",
+"keys": [
+"taco mayo"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 1
+},
+{
+"label": "Taco Palenque",
+"keys": [
+"taco palenque"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 0
+},
+{
+"label": "Taco Time",
+"keys": [
+"taco time"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 1
+},
+{
+"label": "Taco Villa",
+"keys": [
+"taco villa"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 0
+},
+{
+"label": "Tijuana Flats",
+"keys": [
+"tijuana flat",
+"tijuana flats"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "Wahoo's Fish Taco",
+"keys": [
+"wahoos fish taco"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 0
+},
+{
+"label": "Zantigo",
+"keys": [
+"zantigo"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 0
+},
+{
+"label": "America's Incredible Pizza Company",
+"keys": [
+"americas incredible pizza company"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Big Mama's & Papa's Pizzeria",
+"keys": [
+"big mamas and papas pizzeria",
+"big mamas papas pizzeria"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Blackjack Pizza",
+"keys": [
+"blackjack pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Blaze Pizza",
+"keys": [
+"blaze pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "Pizza",
+"items": 0
+},
+{
+"label": "Cicis",
+"keys": [
+"cici",
+"cicis"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "Pizza",
+"items": 3
+},
+{
+"label": "D.P. Dough",
+"keys": [
+"d p dough"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Donatos Pizza",
+"keys": [
+"donatos pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "Pizza",
+"items": 0
+},
+{
+"label": "East of Chicago Pizza",
+"keys": [
+"east of chicago pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Fazoli's",
+"keys": [
+"fazoli",
+"fazolis"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Fox's Pizza Den",
+"keys": [
+"foxs pizza den"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Frank Pepe's",
+"keys": [
+"frank pepe",
+"frank pepes"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Gino's East",
+"keys": [
+"ginos east"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 4
+},
+{
+"label": "Gino's Pizza and Spaghetti",
+"keys": [
+"ginos pizza and spaghetti"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Giordano's",
+"keys": [
+"giordano",
+"giordanos"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 1
+},
+{
+"label": "Godfather's Pizza",
+"keys": [
+"godfathers pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "Pizza",
+"items": 0
+},
+{
+"label": "Grotto Pizza",
+"keys": [
+"grotto pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Happy's Pizza",
+"keys": [
+"happys pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Happy Joe's",
+"keys": [
+"happy joes"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Hungry Howie's Pizza",
+"keys": [
+"hungry howies pizza",
+"hungry howie",
+"hungry howies"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "Pizza",
+"items": 0
+},
+{
+"label": "Hunt Brothers Pizza",
+"keys": [
+"hunt brothers pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 1
+},
+{
+"label": "Imo's Pizza",
+"keys": [
+"imos pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 3
+},
+{
+"label": "Jet's Pizza",
+"keys": [
+"jets pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "Pizza",
+"items": 0
+},
+{
+"label": "Ledo Pizza",
+"keys": [
+"ledo pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 1
+},
+{
+"label": "Lou Malnati's",
+"keys": [
+"lou malnati",
+"lou malnatis"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "Pizza",
+"items": 3
+},
+{
+"label": "Marco's Pizza",
+"keys": [
+"marcos pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "Pizza",
+"items": 85
+},
+{
+"label": "Mazzio's",
+"keys": [
+"mazzio",
+"mazzios"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "MOD Pizza",
+"keys": [
+"mod pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "Pizza",
+"items": 0
+},
+{
+"label": "Monical's Pizza",
+"keys": [
+"monicals pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Mountain Mike's Pizza",
+"keys": [
+"mountain mikes pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "Pizza",
+"items": 0
+},
+{
+"label": "Mr. Gatti's Pizza",
+"keys": [
+"mr gattis pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Papa Gino's",
+"keys": [
+"papa gino",
+"papa ginos"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 1
+},
+{
+"label": "Pieology",
+"keys": [
+"pieology"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "Pizza",
+"items": 0
+},
+{
+"label": "Pizza Inn",
+"keys": [
+"pizza inn"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Pizza Patrón",
+"keys": [
+"pizza patr n"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Pizza Ranch",
+"keys": [
+"pizza ranch"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "Pizza",
+"items": 6
+},
+{
+"label": "Pizzeria Regina",
+"keys": [
+"pizzeria regina"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Round Table Pizza",
+"keys": [
+"round table pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "Pizza",
+"items": 99
+},
+{
+"label": "Sbarro",
+"keys": [
+"sbarro"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "Pizza",
+"items": 100
+},
+{
+"label": "Uncle Maddio's Pizza Joint",
+"keys": [
+"uncle maddios pizza joint"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "We, the Pizza",
+"keys": [
+"we the pizza"
+],
+"origin": "wikipedia:Pizza/Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Chopt",
+"keys": [
+"chopt"
+],
+"origin": "wikipedia:Salad/vegetarian/vegan",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "Just Salad",
+"keys": [
+"just salad"
+],
+"origin": "wikipedia:Salad/vegetarian/vegan",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "Loving Hut",
+"keys": [
+"loving hut"
+],
+"origin": "wikipedia:Salad/vegetarian/vegan",
+"category": "",
+"items": 0
+},
+{
+"label": "Native Foods Cafe",
+"keys": [
+"native foods cafe"
+],
+"origin": "wikipedia:Salad/vegetarian/vegan",
+"category": "",
+"items": 0
+},
+{
+"label": "Mixt Greens",
+"keys": [
+"mixt green",
+"mixt greens"
+],
+"origin": "wikipedia:Salad/vegetarian/vegan",
+"category": "",
+"items": 0
+},
+{
+"label": "Mr.Charlie's",
+"keys": [
+"mr charlie",
+"mr charlies"
+],
+"origin": "wikipedia:Salad/vegetarian/vegan",
+"category": "",
+"items": 0
+},
+{
+"label": "Next Level Burger",
+"keys": [
+"next level burger"
+],
+"origin": "wikipedia:Salad/vegetarian/vegan",
+"category": "",
+"items": 1
+},
+{
+"label": "Saladworks",
+"keys": [
+"saladwork",
+"saladworks"
+],
+"origin": "wikipedia:Salad/vegetarian/vegan",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "Veggie Grill",
+"keys": [
+"veggie grill"
+],
+"origin": "wikipedia:Salad/vegetarian/vegan",
+"category": "",
+"items": 1
+},
+{
+"label": "WaBa Grill",
+"keys": [
+"waba grill"
+],
+"origin": "wikipedia:Salad/vegetarian/vegan",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "Amato's",
+"keys": [
+"amato",
+"amatos"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 1
+},
+{
+"label": "Atlanta Bread Company",
+"keys": [
+"atlanta bread company"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Biscuitville",
+"keys": [
+"biscuitville"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Blimpie",
+"keys": [
+"blimpie"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 1
+},
+{
+"label": "Capriotti's",
+"keys": [
+"capriotti",
+"capriottis"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "Sandwiches & wraps",
+"items": 0
+},
+{
+"label": "Charleys Philly Steaks",
+"keys": [
+"charleys philly steak",
+"charleys philly steaks",
+"charleys cheesesteak",
+"charleys cheesesteaks"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "Sandwiches & wraps",
+"items": 0
+},
+{
+"label": "Corner Bakery Cafe",
+"keys": [
+"corner bakery cafe"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "Così",
+"keys": [
+"cos"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Cousins Subs",
+"keys": [
+"cousins subs"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "Sandwiches & wraps",
+"items": 0
+},
+{
+"label": "D'Angelo Grilled Sandwiches",
+"keys": [
+"dangelo grilled sandwiche",
+"dangelo grilled sandwiches"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "DiBella's",
+"keys": [
+"dibella",
+"dibellas"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 4
+},
+{
+"label": "Earl of Sandwich",
+"keys": [
+"earl of sandwich"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "Sandwiches & wraps",
+"items": 0
+},
+{
+"label": "Eegee's",
+"keys": [
+"eegee",
+"eegees"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Erbert & Gerbert's",
+"keys": [
+"erbert and gerbert",
+"erbert and gerberts",
+"erbert gerbert",
+"erbert gerberts"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "Sandwiches & wraps",
+"items": 0
+},
+{
+"label": "Great Wraps",
+"keys": [
+"great wrap",
+"great wraps"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "The Honey Baked Ham Company",
+"keys": [
+"honey baked ham company",
+"the honey baked ham company"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Jason's Deli",
+"keys": [
+"jasons deli"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "Sandwiches & wraps",
+"items": 184
+},
+{
+"label": "Jerry's Subs & Pizza",
+"keys": [
+"jerrys subs and pizza",
+"jerrys subs pizza"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Kelly's Roast Beef",
+"keys": [
+"kellys roast beef"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Lee's Sandwiches",
+"keys": [
+"lees sandwiche",
+"lees sandwiches"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Lenny's Grill & Sub",
+"keys": [
+"lennys grill and sub",
+"lennys grill sub",
+"lennys grill and subs",
+"lennys grill subs"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "Sandwiches & wraps",
+"items": 0
+},
+{
+"label": "Lion's Choice",
+"keys": [
+"lions choice"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Maid-Rite",
+"keys": [
+"maid rite"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Mendocino Farms",
+"keys": [
+"mendocino farm",
+"mendocino farms"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "Sandwiches & wraps",
+"items": 0
+},
+{
+"label": "Miami Grill",
+"keys": [
+"miami grill"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Milio's",
+"keys": [
+"milio",
+"milios"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Newk's Eatery",
+"keys": [
+"newks eatery"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Paris Baguette",
+"keys": [
+"paris baguette"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "Breakfast, brunch & bakery",
+"items": 1
+},
+{
+"label": "Penn Station East Coast Subs",
+"keys": [
+"penn station east coast subs"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "Sandwiches & wraps",
+"items": 0
+},
+{
+"label": "Port of Subs",
+"keys": [
+"port of subs"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Pret a Manger",
+"keys": [
+"pret a manger"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 2
+},
+{
+"label": "Primo Hoagies",
+"keys": [
+"primo hoagie",
+"primo hoagies"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Quiznos",
+"keys": [
+"quizno",
+"quiznos"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 108
+},
+{
+"label": "Rax",
+"keys": [
+"rax"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Roy Rogers Restaurants",
+"keys": [
+"roy rogers restaurant",
+"roy rogers restaurants"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Runza",
+"keys": [
+"runza"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "Burgers & American food",
+"items": 0
+},
+{
+"label": "Sandella's Flatbread Café",
+"keys": [
+"sandellas flatbread caf"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Steak Escape",
+"keys": [
+"steak escape"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Togo's",
+"keys": [
+"togo",
+"togos"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "Sandwiches & wraps",
+"items": 1
+},
+{
+"label": "Tubby's",
+"keys": [
+"tubby",
+"tubbys"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "Sandwiches & wraps",
+"items": 4
+},
+{
+"label": "Tudor's Biscuit World",
+"keys": [
+"tudors biscuit world"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Which Wich?",
+"keys": [
+"which wich"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "Sandwiches & wraps",
+"items": 0
+},
+{
+"label": "Ike's Love & Sandwiches",
+"keys": [
+"ikes love and sandwiche",
+"ikes love and sandwiches",
+"ikes love sandwiche",
+"ikes love sandwiches"
+],
+"origin": "wikipedia:Sandwiches",
+"category": "",
+"items": 0
+},
+{
+"label": "Arthur Treacher's",
+"keys": [
+"arthur treacher",
+"arthur treachers"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 0
+},
+{
+"label": "Captain D's",
+"keys": [
+"captain ds"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 72
+},
+{
+"label": "H. Salt Esq. Fish & Chips",
+"keys": [
+"h salt esq fish and chip",
+"h salt esq fish and chips",
+"h salt esq fish chip",
+"h salt esq fish chips"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 0
+},
+{
+"label": "Long John Silver's",
+"keys": [
+"long john silver",
+"long john silvers"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 70
+},
+{
+"label": "Bakers Square",
+"keys": [
+"bakers square"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Beef O'Brady's",
+"keys": [
+"beef obrady",
+"beef obradys"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Bennigan's",
+"keys": [
+"bennigan",
+"bennigans"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "BJ's Restaurant",
+"keys": [
+"bjs restaurant"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 187
+},
+{
+"label": "Black Bear Diner",
+"keys": [
+"black bear diner"
+],
+"origin": "wikipedia:American",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "Bob Evans Restaurant",
+"keys": [
+"bob evans restaurant",
+"bob evan",
+"bob evans"
+],
+"origin": "wikipedia:American",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "Boomarang Diner",
+"keys": [
+"boomarang diner"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Cheddar's Scratch Kitchen",
+"keys": [
+"cheddars scratch kitchen"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "The Cheesecake Factory",
+"keys": [
+"cheesecake factory",
+"the cheesecake factory"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 5
+},
+{
+"label": "Coco's Bakery",
+"keys": [
+"cocos bakery"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Cooper's Hawk Winery & Restaurant",
+"keys": [
+"coopers hawk winery and restaurant",
+"coopers hawk winery restaurant"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Copeland's",
+"keys": [
+"copeland",
+"copelands"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Del Frisco's Grille",
+"keys": [
+"del friscos grille"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Friendly's",
+"keys": [
+"friendly",
+"friendlys"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 96
+},
+{
+"label": "Golden Corral",
+"keys": [
+"golden corral"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 191
+},
+{
+"label": "Gordon Biersch Brewery Restaurant",
+"keys": [
+"gordon biersch brewery restaurant"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Ground Round",
+"keys": [
+"ground round"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 15
+},
+{
+"label": "Hard Rock Cafe",
+"keys": [
+"hard rock cafe"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Hash House A Go Go",
+"keys": [
+"hash house a go go"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Hooters",
+"keys": [
+"hooter",
+"hooters"
+],
+"origin": "wikipedia:American",
+"category": "Chicken & wings",
+"items": 119
+},
+{
+"label": "Houlihan's",
+"keys": [
+"houlihan",
+"houlihans"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Houston's Restaurant",
+"keys": [
+"houstons restaurant"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Huddle House",
+"keys": [
+"huddle house"
+],
+"origin": "wikipedia:American",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "J. Alexander's",
+"keys": [
+"j alexander",
+"j alexanders"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Karl Strauss Brewing Company",
+"keys": [
+"karl strauss brewing company"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Lazy Dog Restaurant & Bar",
+"keys": [
+"lazy dog restaurant and bar",
+"lazy dog restaurant bar"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Max & Erma's",
+"keys": [
+"max and erma",
+"max and ermas",
+"max erma",
+"max ermas"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Marie Callender's",
+"keys": [
+"marie callender",
+"marie callenders"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 89
+},
+{
+"label": "Metro Diner",
+"keys": [
+"metro diner"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Norm's",
+"keys": [
+"norm",
+"norms"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 3
+},
+{
+"label": "The Original Pancake House",
+"keys": [
+"original pancake house",
+"the original pancake house"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Perkins Restaurant and Bakery",
+"keys": [
+"perkins restaurant and bakery",
+"perkin",
+"perkins"
+],
+"origin": "wikipedia:American",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "Planet Hollywood",
+"keys": [
+"planet hollywood"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Pokeworks",
+"keys": [
+"pokework",
+"pokeworks"
+],
+"origin": "wikipedia:American",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "Rainforest Cafe",
+"keys": [
+"rainforest cafe"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Rock Bottom Restaurant & Brewery",
+"keys": [
+"rock bottom restaurant and brewery",
+"rock bottom restaurant brewery"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Ruby Tuesday",
+"keys": [
+"ruby tuesday"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 100
+},
+{
+"label": "Ruby's Diner",
+"keys": [
+"rubys diner"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Russ' Restaurants",
+"keys": [
+"russ restaurant",
+"russ restaurants"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Rusty Bucket Restaurant & Tavern",
+"keys": [
+"rusty bucket restaurant and tavern",
+"rusty bucket restaurant tavern"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Seasons 52",
+"keys": [
+"seasons 52"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Shari's Cafe & Pies",
+"keys": [
+"sharis cafe and pies",
+"sharis cafe pies"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "Shoney's",
+"keys": [
+"shoney",
+"shoneys"
+],
+"origin": "wikipedia:American",
+"category": "Specialty & regional restaurants",
+"items": 0
+},
+{
+"label": "Ted's Montana Grill",
+"keys": [
+"teds montana grill"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 0
+},
+{
+"label": "TGI Fridays",
+"keys": [
+"tgi friday",
+"tgi fridays"
+],
+"origin": "wikipedia:American",
+"category": "",
+"items": 105
+},
+{
+"label": "Village Inn",
+"keys": [
+"village inn"
+],
+"origin": "wikipedia:American",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "Waffle House",
+"keys": [
+"waffle house"
+],
+"origin": "wikipedia:American",
+"category": "Breakfast, brunch & bakery",
+"items": 2
+},
+{
+"label": "Benihana",
+"keys": [
+"benihana"
+],
+"origin": "wikipedia:Asian/Asian fusion",
+"category": "",
+"items": 0
+},
+{
+"label": "Gen Korean BBQ",
+"keys": [
+"gen korean bbq"
+],
+"origin": "wikipedia:Asian/Asian fusion",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "HuHot Mongolian Grill",
+"keys": [
+"huhot mongolian grill"
+],
+"origin": "wikipedia:Asian/Asian fusion",
+"category": "",
+"items": 0
+},
+{
+"label": "Kona Grill",
+"keys": [
+"kona grill"
+],
+"origin": "wikipedia:Asian/Asian fusion",
+"category": "",
+"items": 0
+},
+{
+"label": "Manila Sunset",
+"keys": [
+"manila sunset"
+],
+"origin": "wikipedia:Asian/Asian fusion",
+"category": "",
+"items": 0
+},
+{
+"label": "Nobu",
+"keys": [
+"nobu"
+],
+"origin": "wikipedia:Asian/Asian fusion",
+"category": "",
+"items": 0
+},
+{
+"label": "P.F. Chang's China Bistro",
+"keys": [
+"p f changs china bistro",
+"p f chang",
+"p f changs"
+],
+"origin": "wikipedia:Asian/Asian fusion",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "Roy's",
+"keys": [
+"roys"
+],
+"origin": "wikipedia:Asian/Asian fusion",
+"category": "",
+"items": 1
+},
+{
+"label": "Bar Louie",
+"keys": [
+"bar louie"
+],
+"origin": "wikipedia:Bar/brewpub",
+"category": "",
+"items": 0
+},
+{
+"label": "HopCat",
+"keys": [
+"hopcat"
+],
+"origin": "wikipedia:Bar/brewpub",
+"category": "",
+"items": 0
+},
+{
+"label": "Miller's Ale House",
+"keys": [
+"millers ale house"
+],
+"origin": "wikipedia:Bar/brewpub",
+"category": "",
+"items": 0
+},
+{
+"label": "Twin Peaks",
+"keys": [
+"twin peak",
+"twin peaks"
+],
+"origin": "wikipedia:Bar/brewpub",
+"category": "",
+"items": 5
+},
+{
+"label": "Yard House",
+"keys": [
+"yard house"
+],
+"origin": "wikipedia:Bar/brewpub",
+"category": "Specialty & regional restaurants",
+"items": 94
+},
+{
+"label": "Bill Miller Bar-B-Q",
+"keys": [
+"bill miller bar b q"
+],
+"origin": "wikipedia:Barbecue",
+"category": "",
+"items": 0
+},
+{
+"label": "Dickey's Barbecue Pit",
+"keys": [
+"dickeys barbecue pit"
+],
+"origin": "wikipedia:Barbecue",
+"category": "",
+"items": 1
+},
+{
+"label": "Famous Dave's",
+"keys": [
+"famous dave",
+"famous daves"
+],
+"origin": "wikipedia:Barbecue",
+"category": "",
+"items": 185
+},
+{
+"label": "Lucille's Smokehouse Bar-B-Que",
+"keys": [
+"lucilles smokehouse bar b que"
+],
+"origin": "wikipedia:Barbecue",
+"category": "",
+"items": 0
+},
+{
+"label": "Pappas Bar-B-Q",
+"keys": [
+"pappas bar b q"
+],
+"origin": "wikipedia:Barbecue",
+"category": "",
+"items": 0
+},
+{
+"label": "Red Hot & Blue",
+"keys": [
+"red hot and blue",
+"red hot blue"
+],
+"origin": "wikipedia:Barbecue",
+"category": "",
+"items": 0
+},
+{
+"label": "Rocklands Barbeque and Grilling Company",
+"keys": [
+"rocklands barbeque and grilling company"
+],
+"origin": "wikipedia:Barbecue",
+"category": "",
+"items": 0
+},
+{
+"label": "Shane's Rib Shack",
+"keys": [
+"shanes rib shack"
+],
+"origin": "wikipedia:Barbecue",
+"category": "",
+"items": 0
+},
+{
+"label": "Mission BBQ",
+"keys": [
+"mission bbq"
+],
+"origin": "wikipedia:Barbecue",
+"category": "",
+"items": 1
+},
+{
+"label": "Sonny Bryan's Smokehouse",
+"keys": [
+"sonny bryans smokehouse"
+],
+"origin": "wikipedia:Barbecue",
+"category": "",
+"items": 0
+},
+{
+"label": "Sonny's BBQ",
+"keys": [
+"sonnys bbq"
+],
+"origin": "wikipedia:Barbecue",
+"category": "",
+"items": 0
+},
+{
+"label": "Tony Roma's",
+"keys": [
+"tony roma",
+"tony romas"
+],
+"origin": "wikipedia:Barbecue",
+"category": "",
+"items": 1
+},
+{
+"label": "First Watch",
+"keys": [
+"first watch"
+],
+"origin": "wikipedia:Breakfast",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "Luby's",
+"keys": [
+"luby",
+"lubys"
+],
+"origin": "wikipedia:Cafeterias",
+"category": "",
+"items": 3
+},
+{
+"label": "MCL Restaurant & Bakery",
+"keys": [
+"mcl restaurant and bakery",
+"mcl restaurant bakery"
+],
+"origin": "wikipedia:Cafeterias",
+"category": "",
+"items": 0
+},
+{
+"label": "Piccadilly",
+"keys": [
+"piccadilly"
+],
+"origin": "wikipedia:Cafeterias",
+"category": "",
+"items": 3
+},
+{
+"label": "Bahama Breeze",
+"keys": [
+"bahama breeze"
+],
+"origin": "wikipedia:Caribbean",
+"category": "",
+"items": 1
+},
+{
+"label": "Jimmy Buffett's Margaritaville",
+"keys": [
+"jimmy buffetts margaritaville"
+],
+"origin": "wikipedia:Caribbean",
+"category": "",
+"items": 0
+},
+{
+"label": "Gus's World Famous Fried Chicken",
+"keys": [
+"guss world famous fried chicken"
+],
+"origin": "wikipedia:Chicken",
+"category": "Chicken & wings",
+"items": 0
+},
+{
+"label": "Hurricane Grill & Wings",
+"keys": [
+"hurricane grill and wing",
+"hurricane grill and wings",
+"hurricane grill wing",
+"hurricane grill wings"
+],
+"origin": "wikipedia:Chicken",
+"category": "",
+"items": 0
+},
+{
+"label": "WingHouse Bar & Grill",
+"keys": [
+"winghouse bar and grill",
+"winghouse bar grill"
+],
+"origin": "wikipedia:Chicken",
+"category": "",
+"items": 0
+},
+{
+"label": "The Melting Pot",
+"keys": [
+"melting pot",
+"the melting pot"
+],
+"origin": "wikipedia:European",
+"category": "",
+"items": 0
+},
+{
+"label": "Mimi's Cafe",
+"keys": [
+"mimis cafe"
+],
+"origin": "wikipedia:European",
+"category": "",
+"items": 0
+},
+{
+"label": "Olga's Kitchen",
+"keys": [
+"olgas kitchen"
+],
+"origin": "wikipedia:European",
+"category": "",
+"items": 0
+},
+{
+"label": "Ford's Garage",
+"keys": [
+"fords garage"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 0
+},
+{
+"label": "Islands",
+"keys": [
+"island",
+"islands"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "",
+"items": 50
+},
+{
+"label": "Johnny Rockets",
+"keys": [
+"johnny rocket",
+"johnny rockets"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 0
+},
+{
+"label": "Red Robin",
+"keys": [
+"red robin"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 105
+},
+{
+"label": "Wahlburgers",
+"keys": [
+"wahlburger",
+"wahlburgers"
+],
+"origin": "wikipedia:Hamburgers",
+"category": "Burgers & American food",
+"items": 5
+},
+{
+"label": "Chevys Fresh Mex",
+"keys": [
+"chevys fresh mex"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 0
+},
+{
+"label": "Chuy's",
+"keys": [
+"chuy",
+"chuys"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "El Cholo",
+"keys": [
+"el cholo"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 0
+},
+{
+"label": "El Torito",
+"keys": [
+"el torito"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 0
+},
+{
+"label": "Pappasito's Cantina",
+"keys": [
+"pappasitos cantina"
+],
+"origin": "wikipedia:Mexican/Tex-Mex",
+"category": "",
+"items": 0
+},
+{
+"label": "Brio Tuscan Grill",
+"keys": [
+"brio tuscan grill"
+],
+"origin": "wikipedia:Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Buca di Beppo",
+"keys": [
+"buca di beppo"
+],
+"origin": "wikipedia:Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "California Pizza Kitchen",
+"keys": [
+"california pizza kitchen"
+],
+"origin": "wikipedia:Italian",
+"category": "",
+"items": 186
+},
+{
+"label": "Carrabba's Italian Grill",
+"keys": [
+"carrabbas italian grill"
+],
+"origin": "wikipedia:Italian",
+"category": "",
+"items": 192
+},
+{
+"label": "Johnny Carino's",
+"keys": [
+"johnny carino",
+"johnny carinos"
+],
+"origin": "wikipedia:Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Maggiano's Little Italy",
+"keys": [
+"maggianos little italy"
+],
+"origin": "wikipedia:Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "The Old Spaghetti Factory",
+"keys": [
+"old spaghetti factory",
+"the old spaghetti factory"
+],
+"origin": "wikipedia:Italian",
+"category": "",
+"items": 0
+},
+{
+"label": "Romano's Macaroni Grill",
+"keys": [
+"romanos macaroni grill"
+],
+"origin": "wikipedia:Italian",
+"category": "",
+"items": 93
+},
+{
+"label": "Valentino's",
+"keys": [
+"valentino",
+"valentinos"
+],
+"origin": "wikipedia:Italian",
+"category": "",
+"items": 1
+},
+{
+"label": "Bertucci's",
+"keys": [
+"bertucci",
+"bertuccis"
+],
+"origin": "wikipedia:Pizza",
+"category": "",
+"items": 0
+},
+{
+"label": "LaRosa's Pizzeria",
+"keys": [
+"larosas pizzeria"
+],
+"origin": "wikipedia:Pizza",
+"category": "",
+"items": 0
+},
+{
+"label": "Mellow Mushroom",
+"keys": [
+"mellow mushroom"
+],
+"origin": "wikipedia:Pizza",
+"category": "Pizza",
+"items": 0
+},
+{
+"label": "Old Chicago Pizza & Taproom",
+"keys": [
+"old chicago pizza and taproom",
+"old chicago pizza taproom"
+],
+"origin": "wikipedia:Pizza",
+"category": "",
+"items": 0
+},
+{
+"label": "Rosati's",
+"keys": [
+"rosati",
+"rosatis"
+],
+"origin": "wikipedia:Pizza",
+"category": "Pizza",
+"items": 2
+},
+{
+"label": "Rotolo's Pizzeria",
+"keys": [
+"rotolos pizzeria"
+],
+"origin": "wikipedia:Pizza",
+"category": "",
+"items": 0
+},
+{
+"label": "Shakey's Pizza",
+"keys": [
+"shakeys pizza"
+],
+"origin": "wikipedia:Pizza",
+"category": "",
+"items": 0
+},
+{
+"label": "Uno Pizzeria & Grill",
+"keys": [
+"uno pizzeria and grill",
+"uno pizzeria grill"
+],
+"origin": "wikipedia:Pizza",
+"category": "",
+"items": 0
+},
+{
+"label": "Earth Burger",
+"keys": [
+"earth burger"
+],
+"origin": "wikipedia:Salad/vegan",
+"category": "",
+"items": 0
+},
+{
+"label": "Souper Salad",
+"keys": [
+"souper salad"
+],
+"origin": "wikipedia:Salad/vegan",
+"category": "",
+"items": 0
+},
+{
+"label": "The Boiling Crab",
+"keys": [
+"boiling crab",
+"the boiling crab"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 0
+},
+{
+"label": "Bonefish Grill",
+"keys": [
+"bonefish grill"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 128
+},
+{
+"label": "Bubba Gump Shrimp Company",
+"keys": [
+"bubba gump shrimp company"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 0
+},
+{
+"label": "Eddie V's Prime Seafood",
+"keys": [
+"eddie vs prime seafood"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 0
+},
+{
+"label": "Joe's Crab Shack",
+"keys": [
+"joes crab shack"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 91
+},
+{
+"label": "The Kickin' Crab",
+"keys": [
+"kickin crab",
+"the kickin crab"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 1
+},
+{
+"label": "Landry's Seafood",
+"keys": [
+"landrys seafood"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 0
+},
+{
+"label": "Legal Sea Foods",
+"keys": [
+"legal sea food",
+"legal sea foods"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 2
+},
+{
+"label": "McCormick & Schmick's",
+"keys": [
+"mccormick and schmick",
+"mccormick and schmicks",
+"mccormick schmick",
+"mccormick schmicks"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 0
+},
+{
+"label": "Ocean Prime",
+"keys": [
+"ocean prime"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 0
+},
+{
+"label": "Pappadeaux Seafood Kitchen",
+"keys": [
+"pappadeaux seafood kitchen"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 0
+},
+{
+"label": "Red Lobster",
+"keys": [
+"red lobster"
+],
+"origin": "wikipedia:Seafood",
+"category": "",
+"items": 98
+},
+{
+"label": "Black Angus Steakhouse",
+"keys": [
+"black angus steakhouse"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 0
+},
+{
+"label": "The Capital Grille",
+"keys": [
+"capital grille",
+"the capital grille"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 92
+},
+{
+"label": "Claim Jumper",
+"keys": [
+"claim jumper"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 30
+},
+{
+"label": "Del Frisco's Double Eagle Steakhouse",
+"keys": [
+"del friscos double eagle steakhouse"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 0
+},
+{
+"label": "Fleming's Prime Steakhouse & Wine Bar",
+"keys": [
+"flemings prime steakhouse and wine bar",
+"flemings prime steakhouse wine bar"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 0
+},
+{
+"label": "Fogo de Chão",
+"keys": [
+"fogo de ch o"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 0
+},
+{
+"label": "Logan's Roadhouse",
+"keys": [
+"logans roadhouse"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 0
+},
+{
+"label": "LongHorn Steakhouse",
+"keys": [
+"longhorn steakhouse"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "Specialty & regional restaurants",
+"items": 104
+},
+{
+"label": "Montana Mike's",
+"keys": [
+"montana mike",
+"montana mikes"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 0
+},
+{
+"label": "Morton's The Steakhouse",
+"keys": [
+"mortons the steakhouse"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 0
+},
+{
+"label": "The Palm",
+"keys": [
+"palm",
+"the palm"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 14
+},
+{
+"label": "Ponderosa",
+"keys": [
+"ponderosa"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 1
+},
+{
+"label": "Ruth's Chris Steak House",
+"keys": [
+"ruths chris steak house"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 0
+},
+{
+"label": "Saltgrass Steak House",
+"keys": [
+"saltgrass steak house"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 0
+},
+{
+"label": "Sizzler",
+"keys": [
+"sizzler"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 9
+},
+{
+"label": "Stonefire Grill",
+"keys": [
+"stonefire grill"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 0
+},
+{
+"label": "Texas de Brazil",
+"keys": [
+"texas de brazil"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 0
+},
+{
+"label": "Texas Roadhouse",
+"keys": [
+"texas roadhouse"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "Specialty & regional restaurants",
+"items": 4
+},
+{
+"label": "Western Sizzlin'",
+"keys": [
+"western sizzlin"
+],
+"origin": "wikipedia:Steakhouse",
+"category": "",
+"items": 0
+},
+{
+"label": "Chuck E. Cheese",
+"keys": [
+"chuck e cheese"
+],
+"origin": "wikipedia:Arcade and game centers",
+"category": "",
+"items": 184
+},
+{
+"label": "Dave & Busters",
+"keys": [
+"dave and buster",
+"dave and busters",
+"dave buster",
+"dave busters"
+],
+"origin": "wikipedia:Arcade and game centers",
+"category": "Specialty & regional restaurants",
+"items": 0
+},
+{
+"label": "Peter Piper Pizza",
+"keys": [
+"peter piper pizza"
+],
+"origin": "wikipedia:Arcade and game centers",
+"category": "",
+"items": 0
+},
+{
+"label": "Round1 Bowling & Amusement",
+"keys": [
+"round1 bowling amusement",
+"round1 bowling and amusement"
+],
+"origin": "wikipedia:Arcade and game centers",
+"category": "",
+"items": 0
+},
+{
+"label": "Topgolf",
+"keys": [
+"topgolf"
+],
+"origin": "wikipedia:Arcade and game centers",
+"category": "",
+"items": 0
+},
+{
+"label": "Barberitos",
+"keys": [
+"barberito",
+"barberitos"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Captain D's Seafood Kitchen",
+"keys": [
+"captain ds seafood kitchen"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Carino's Italian",
+"keys": [
+"carinos italian"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Chester's",
+"keys": [
+"chester",
+"chesters"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 39
+},
+{
+"label": "El Chico",
+"keys": [
+"el chico"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Five Daughters Bakery",
+"keys": [
+"five daughters bakery"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Green Burrito",
+"keys": [
+"green burrito"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Hot 'n Now",
+"keys": [
+"hot n now"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "The Human Bean",
+"keys": [
+"human bean",
+"the human bean"
+],
+"origin": "wikipedia:United States",
+"category": "Desserts, ice cream & drinks",
+"items": 0
+},
+{
+"label": "Jim's Restaurants",
+"keys": [
+"jims restaurant",
+"jims restaurants"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Kewpee",
+"keys": [
+"kewpee"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "King's Seafood Company",
+"keys": [
+"kings seafood company"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Krispy Krunchy Chicken",
+"keys": [
+"krispy krunchy chicken"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "LaMar's Donuts",
+"keys": [
+"lamars donut",
+"lamars donuts"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Mister Donut",
+"keys": [
+"mister donut"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "MrBeast Burger",
+"keys": [
+"mrbeast burger"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Mrs. Winner's Chicken & Biscuits",
+"keys": [
+"mrs winners chicken and biscuit",
+"mrs winners chicken and biscuits",
+"mrs winners chicken biscuit",
+"mrs winners chicken biscuits"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "On the Border Mexican Grill & Cantina",
+"keys": [
+"on the border mexican grill and cantina",
+"on the border mexican grill cantina"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Penguin Point",
+"keys": [
+"penguin point"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Potbelly Sandwich Works",
+"keys": [
+"potbelly sandwich work",
+"potbelly sandwich works"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Salad and Go",
+"keys": [
+"salad and go"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Seattle's Best Coffee",
+"keys": [
+"seattles best coffee"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Spaghetti Warehouse",
+"keys": [
+"spaghetti warehouse"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Stir Crazy",
+"keys": [
+"stir crazy"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 1
+},
+{
+"label": "SuperDeluxe",
+"keys": [
+"superdeluxe"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Swensen's",
+"keys": [
+"swensen",
+"swensens"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Taco Tico",
+"keys": [
+"taco tico"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Top Pot Doughnuts",
+"keys": [
+"top pot doughnut",
+"top pot doughnuts"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Voodoo Doughnut",
+"keys": [
+"voodoo doughnut"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Wolfgang's Steakhouse",
+"keys": [
+"wolfgangs steakhouse"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Zippy's",
+"keys": [
+"zippy",
+"zippys"
+],
+"origin": "wikipedia:United States",
+"category": "",
+"items": 0
+},
+{
+"label": "Detroit Wing Company",
+"keys": [
+"detroit wing company",
+"detroit wing co",
+"detroit wing"
+],
+"origin": "user-list:Chicken & wings",
+"category": "Chicken & wings",
+"items": 0
+},
+{
+"label": "The Counter",
+"keys": [
+"the counter",
+"counter burger",
+"the counter burger"
+],
+"origin": "user-list:Burgers & American food",
+"category": "Burgers & American food",
+"items": 0
+},
+{
+"label": "Elevation Burger",
+"keys": [
+"elevation burger"
+],
+"origin": "user-list:Burgers & American food",
+"category": "Burgers & American food",
+"items": 0
+},
+{
+"label": "Huey Magoo's",
+"keys": [
+"huey magoo",
+"huey magoos"
+],
+"origin": "user-list:Chicken & wings",
+"category": "Chicken & wings",
+"items": 0
+},
+{
+"label": "PDQ",
+"keys": [
+"pdq chicken",
+"pdq"
+],
+"origin": "user-list:Chicken & wings",
+"category": "Chicken & wings",
+"items": 0
+},
+{
+"label": "Your Pie",
+"keys": [
+"your pie"
+],
+"origin": "user-list:Pizza",
+"category": "Pizza",
+"items": 0
+},
+{
+"label": "&pizza",
+"keys": [
+"andpizza",
+"and pizza"
+],
+"origin": "user-list:Pizza",
+"category": "Pizza",
+"items": 0
+},
+{
+"label": "Casey's Pizza",
+"keys": [
+"caseys pizza",
+"caseys general store",
+"caseys"
+],
+"origin": "user-list:Pizza",
+"category": "Pizza",
+"items": 48
+},
+{
+"label": "Torchy's Tacos",
+"keys": [
+"torchys taco",
+"torchys tacos"
+],
+"origin": "user-list:Mexican & Latin",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "Costa Vida",
+"keys": [
+"costa vida"
+],
+"origin": "user-list:Mexican & Latin",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "Freebirds World Burrito",
+"keys": [
+"freebirds world burrito",
+"freebirds"
+],
+"origin": "user-list:Mexican & Latin",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "Illegal Pete's",
+"keys": [
+"illegal pete",
+"illegal petes"
+],
+"origin": "user-list:Mexican & Latin",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "Velvet Taco",
+"keys": [
+"velvet taco"
+],
+"origin": "user-list:Mexican & Latin",
+"category": "Mexican & Latin",
+"items": 0
+},
+{
+"label": "Primanti Bros.",
+"keys": [
+"primanti bros",
+"primanti brothers"
+],
+"origin": "user-list:Sandwiches & wraps",
+"category": "Sandwiches & wraps",
+"items": 0
+},
+{
+"label": "Cheba Hut",
+"keys": [
+"cheba hut"
+],
+"origin": "user-list:Sandwiches & wraps",
+"category": "Sandwiches & wraps",
+"items": 0
+},
+{
+"label": "Freshii",
+"keys": [
+"freshii"
+],
+"origin": "user-list:Salads, bowls & healthy-focused",
+"category": "Salads, bowls & healthy-focused",
+"items": 2
+},
+{
+"label": "DIG",
+"keys": [
+"dig inn",
+"dig"
+],
+"origin": "user-list:Salads, bowls & healthy-focused",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "Tender Greens",
+"keys": [
+"tender greens"
+],
+"origin": "user-list:Salads, bowls & healthy-focused",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "Flower Child",
+"keys": [
+"flower child"
+],
+"origin": "user-list:Salads, bowls & healthy-focused",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "CoreLife Eatery",
+"keys": [
+"corelife eatery",
+"corelife"
+],
+"origin": "user-list:Salads, bowls & healthy-focused",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "Fresh Kitchen",
+"keys": [
+"fresh kitchen"
+],
+"origin": "user-list:Salads, bowls & healthy-focused",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "Roti",
+"keys": [
+"roti",
+"roti modern mediterranean"
+],
+"origin": "user-list:Salads, bowls & healthy-focused",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "Simply Salad",
+"keys": [
+"simply salad"
+],
+"origin": "user-list:Salads, bowls & healthy-focused",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "Green District",
+"keys": [
+"green district"
+],
+"origin": "user-list:Salads, bowls & healthy-focused",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "Bolay",
+"keys": [
+"bolay"
+],
+"origin": "user-list:Salads, bowls & healthy-focused",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "Naf Naf Grill",
+"keys": [
+"naf naf grill",
+"naf naf"
+],
+"origin": "user-list:Salads, bowls & healthy-focused",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "The Simple Greek",
+"keys": [
+"simple greek",
+"the simple greek"
+],
+"origin": "user-list:Salads, bowls & healthy-focused",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "Vitality Bowls",
+"keys": [
+"vitality bowl",
+"vitality bowls"
+],
+"origin": "user-list:Salads, bowls & healthy-focused",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "Crisp & Green",
+"keys": [
+"crisp and green",
+"crisp green"
+],
+"origin": "user-list:Salads, bowls & healthy-focused",
+"category": "Salads, bowls & healthy-focused",
+"items": 0
+},
+{
+"label": "Teriyaki Madness",
+"keys": [
+"teriyaki madness"
+],
+"origin": "user-list:Asian & international",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "Genghis Grill",
+"keys": [
+"genghis grill"
+],
+"origin": "user-list:Asian & international",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "Bibibop Asian Grill",
+"keys": [
+"bibibop asian grill",
+"bibibop"
+],
+"origin": "user-list:Asian & international",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "Wow Bao",
+"keys": [
+"wow bao"
+],
+"origin": "user-list:Asian & international",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "Tokyo Joe's",
+"keys": [
+"tokyo joes"
+],
+"origin": "user-list:Asian & international",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "Poké Bar",
+"keys": [
+"poke bar"
+],
+"origin": "user-list:Asian & international",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "JINYA Ramen Bar",
+"keys": [
+"jinya ramen bar",
+"jinya"
+],
+"origin": "user-list:Asian & international",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "Kura Sushi",
+"keys": [
+"kura sushi"
+],
+"origin": "user-list:Asian & international",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "KPOT Korean BBQ",
+"keys": [
+"kpot korean bbq",
+"kpot"
+],
+"origin": "user-list:Asian & international",
+"category": "Asian & international",
+"items": 0
+},
+{
+"label": "Another Broken Egg Cafe",
+"keys": [
+"another broken egg cafe",
+"another broken egg"
+],
+"origin": "user-list:Breakfast, brunch & bakery",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "Snooze, an A.M. Eatery",
+"keys": [
+"snooze an a m eatery",
+"snooze an am eatery",
+"snooze"
+],
+"origin": "user-list:Breakfast, brunch & bakery",
+"category": "Breakfast, brunch & bakery",
+"items": 1
+},
+{
+"label": "Tous les Jours",
+"keys": [
+"tous les jour",
+"tous les jours"
+],
+"origin": "user-list:Breakfast, brunch & bakery",
+"category": "Breakfast, brunch & bakery",
+"items": 0
+},
+{
+"label": "Breadsmith",
+"keys": [
+"breadsmith"
+],
+"origin": "user-list:Breakfast, brunch & bakery",
+"category": "Breakfast, brunch & bakery",
+"items": 3
+},
+{
+"label": "Nothing Bundt Cakes",
+"keys": [
+"nothing bundt cake",
+"nothing bundt cakes"
+],
+"origin": "user-list:Desserts, ice cream & drinks",
+"category": "Desserts, ice cream & drinks",
+"items": 0
+},
+{
+"label": "Orange Leaf",
+"keys": [
+"orange leaf",
+"orange leaf frozen yogurt"
+],
+"origin": "user-list:Desserts, ice cream & drinks",
+"category": "Desserts, ice cream & drinks",
+"items": 0
+},
+{
+"label": "Jeremiah's Italian Ice",
+"keys": [
+"jeremiahs italian ice",
+"jeremiahs"
+],
+"origin": "user-list:Desserts, ice cream & drinks",
+"category": "Desserts, ice cream & drinks",
+"items": 0
+},
+{
+"label": "Jeni's Splendid Ice Creams",
+"keys": [
+"jenis splendid ice creams",
+"jenis splendid ice cream",
+"jenis ice creams",
+"jenis"
+],
+"origin": "user-list:Desserts, ice cream & drinks",
+"category": "Desserts, ice cream & drinks",
+"items": 10
+},
+{
+"label": "Scooter's Coffee",
+"keys": [
+"scooters coffee",
+"scooters"
+],
+"origin": "user-list:Desserts, ice cream & drinks",
+"category": "Desserts, ice cream & drinks",
+"items": 0
+},
+{
+"label": "Black Rock Coffee Bar",
+"keys": [
+"black rock coffee bar",
+"black rock coffee"
+],
+"origin": "user-list:Desserts, ice cream & drinks",
+"category": "Desserts, ice cream & drinks",
+"items": 1
+},
+{
+"label": "Gong cha",
+"keys": [
+"gong cha"
+],
+"origin": "user-list:Desserts, ice cream & drinks",
+"category": "Desserts, ice cream & drinks",
+"items": 0
+}
+]

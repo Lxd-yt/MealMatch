@@ -1,0 +1,1558 @@
+[
+ {
+  "name": "Freddy's Frozen Custard & Steakburgers",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Culver's",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Steak 'n Shake",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Checkers",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Whataburger",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Cook Out",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Runza",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Wahlburgers",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Fuddruckers",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Johnny Rockets",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Farmer Boys",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "The Habit Burger Grill",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Fatburger",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Smashburger",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Mooyah",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "BurgerFi",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Wayback Burgers",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Red Robin",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Krystal",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "White Castle",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "A&W",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Dairy Queen",
+  "category": "Burgers & American food",
+  "source": "user-list"
+ },
+ {
+  "name": "Zaxby's",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "Raising Cane's",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "Bojangles",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "Jollibee",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "El Pollo Loco",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "Dave's Hot Chicken",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "Slim Chickens",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "Wingstop",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "Buffalo Wild Wings",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "Hooters",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "Pollo Tropical",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "Chicken Salad Chick",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "Golden Chick",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "Lee's Famous Recipe Chicken",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "Bush's Chicken",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "Gus's World Famous Fried Chicken",
+  "category": "Chicken & wings",
+  "source": "user-list"
+ },
+ {
+  "name": "Marco's Pizza",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "MOD Pizza",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "Blaze Pizza",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "Jet's Pizza",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "Donatos Pizza",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "Mellow Mushroom",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "Round Table Pizza",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "Mountain Mike's Pizza",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "Sbarro",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "Cicis",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "Papa Murphy's",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "Godfather's Pizza",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "Pieology",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "Pizza Ranch",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "Rosati's",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "Lou Malnati's",
+  "category": "Pizza",
+  "source": "user-list"
+ },
+ {
+  "name": "Qdoba",
+  "category": "Mexican & Latin",
+  "source": "user-list"
+ },
+ {
+  "name": "Moe's",
+  "category": "Mexican & Latin",
+  "source": "user-list"
+ },
+ {
+  "name": "Del Taco",
+  "category": "Mexican & Latin",
+  "source": "user-list"
+ },
+ {
+  "name": "Taco John's",
+  "category": "Mexican & Latin",
+  "source": "user-list"
+ },
+ {
+  "name": "Taco Cabana",
+  "category": "Mexican & Latin",
+  "source": "user-list"
+ },
+ {
+  "name": "Taco Bueno",
+  "category": "Mexican & Latin",
+  "source": "user-list"
+ },
+ {
+  "name": "Chuy's",
+  "category": "Mexican & Latin",
+  "source": "user-list"
+ },
+ {
+  "name": "Fuzzy's Taco Shop",
+  "category": "Mexican & Latin",
+  "source": "user-list"
+ },
+ {
+  "name": "Cafe Rio",
+  "category": "Mexican & Latin",
+  "source": "user-list"
+ },
+ {
+  "name": "Rubio's Coastal Grill",
+  "category": "Mexican & Latin",
+  "source": "user-list"
+ },
+ {
+  "name": "Tijuana Flats",
+  "category": "Mexican & Latin",
+  "source": "user-list"
+ },
+ {
+  "name": "Pollo Campero",
+  "category": "Mexican & Latin",
+  "source": "user-list"
+ },
+ {
+  "name": "Baja Fresh",
+  "category": "Mexican & Latin",
+  "source": "user-list"
+ },
+ {
+  "name": "Potbelly",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "Jersey Mike's",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "Firehouse Subs",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "Jimmy John's",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "Which Wich?",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "McAlister's Deli",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "Jason's Deli",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "Schlotzsky's",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "Capriotti's",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "Penn Station East Coast Subs",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "Erbert & Gerbert's",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "Cousins Subs",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "Mendocino Farms",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "Earl of Sandwich",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "Togo's",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "Tubby's",
+  "category": "Sandwiches & wraps",
+  "source": "user-list"
+ },
+ {
+  "name": "Sweetgreen",
+  "category": "Salads, bowls & healthy-focused",
+  "source": "user-list"
+ },
+ {
+  "name": "CAVA",
+  "category": "Salads, bowls & healthy-focused",
+  "source": "user-list"
+ },
+ {
+  "name": "Chopt",
+  "category": "Salads, bowls & healthy-focused",
+  "source": "user-list"
+ },
+ {
+  "name": "Just Salad",
+  "category": "Salads, bowls & healthy-focused",
+  "source": "user-list"
+ },
+ {
+  "name": "Saladworks",
+  "category": "Salads, bowls & healthy-focused",
+  "source": "user-list"
+ },
+ {
+  "name": "Pita Pit",
+  "category": "Salads, bowls & healthy-focused",
+  "source": "user-list"
+ },
+ {
+  "name": "Panda Express",
+  "category": "Asian & international",
+  "source": "user-list"
+ },
+ {
+  "name": "Yoshinoya",
+  "category": "Asian & international",
+  "source": "user-list"
+ },
+ {
+  "name": "Sarku Japan",
+  "category": "Asian & international",
+  "source": "user-list"
+ },
+ {
+  "name": "Noodles & Company",
+  "category": "Asian & international",
+  "source": "user-list"
+ },
+ {
+  "name": "WaBa Grill",
+  "category": "Asian & international",
+  "source": "user-list"
+ },
+ {
+  "name": "Kung Fu Tea",
+  "category": "Asian & international",
+  "source": "user-list"
+ },
+ {
+  "name": "Pokeworks",
+  "category": "Asian & international",
+  "source": "user-list"
+ },
+ {
+  "name": "Gen Korean BBQ",
+  "category": "Asian & international",
+  "source": "user-list"
+ },
+ {
+  "name": "First Watch",
+  "category": "Breakfast, brunch & bakery",
+  "source": "user-list"
+ },
+ {
+  "name": "Black Bear Diner",
+  "category": "Breakfast, brunch & bakery",
+  "source": "user-list"
+ },
+ {
+  "name": "Huddle House",
+  "category": "Breakfast, brunch & bakery",
+  "source": "user-list"
+ },
+ {
+  "name": "Waffle House",
+  "category": "Breakfast, brunch & bakery",
+  "source": "user-list"
+ },
+ {
+  "name": "Village Inn",
+  "category": "Breakfast, brunch & bakery",
+  "source": "user-list"
+ },
+ {
+  "name": "Le Pain Quotidien",
+  "category": "Breakfast, brunch & bakery",
+  "source": "user-list"
+ },
+ {
+  "name": "Paris Baguette",
+  "category": "Breakfast, brunch & bakery",
+  "source": "user-list"
+ },
+ {
+  "name": "Corner Bakery Cafe",
+  "category": "Breakfast, brunch & bakery",
+  "source": "user-list"
+ },
+ {
+  "name": "Einstein Bros. Bagels",
+  "category": "Breakfast, brunch & bakery",
+  "source": "user-list"
+ },
+ {
+  "name": "Bruegger's Bagels",
+  "category": "Breakfast, brunch & bakery",
+  "source": "user-list"
+ },
+ {
+  "name": "Biggby Coffee",
+  "category": "Breakfast, brunch & bakery",
+  "source": "user-list"
+ },
+ {
+  "name": "Tropical Smoothie Cafe",
+  "category": "Breakfast, brunch & bakery",
+  "source": "user-list"
+ },
+ {
+  "name": "Duck Donuts",
+  "category": "Breakfast, brunch & bakery",
+  "source": "user-list"
+ },
+ {
+  "name": "Insomnia Cookies",
+  "category": "Desserts, ice cream & drinks",
+  "source": "user-list"
+ },
+ {
+  "name": "Auntie Anne's",
+  "category": "Desserts, ice cream & drinks",
+  "source": "user-list"
+ },
+ {
+  "name": "Cinnabon",
+  "category": "Desserts, ice cream & drinks",
+  "source": "user-list"
+ },
+ {
+  "name": "Wetzel's Pretzels",
+  "category": "Desserts, ice cream & drinks",
+  "source": "user-list"
+ },
+ {
+  "name": "Rita's Italian Ice",
+  "category": "Desserts, ice cream & drinks",
+  "source": "user-list"
+ },
+ {
+  "name": "Andy's Frozen Custard",
+  "category": "Desserts, ice cream & drinks",
+  "source": "user-list"
+ },
+ {
+  "name": "Cold Stone Creamery",
+  "category": "Desserts, ice cream & drinks",
+  "source": "user-list"
+ },
+ {
+  "name": "Carvel",
+  "category": "Desserts, ice cream & drinks",
+  "source": "user-list"
+ },
+ {
+  "name": "The Human Bean",
+  "category": "Desserts, ice cream & drinks",
+  "source": "user-list"
+ },
+ {
+  "name": "Portillo's",
+  "category": "Specialty & regional restaurants",
+  "source": "user-list"
+ },
+ {
+  "name": "Skyline Chili",
+  "category": "Specialty & regional restaurants",
+  "source": "user-list"
+ },
+ {
+  "name": "Gold Star Chili",
+  "category": "Specialty & regional restaurants",
+  "source": "user-list"
+ },
+ {
+  "name": "Shoney's",
+  "category": "Specialty & regional restaurants",
+  "source": "user-list"
+ },
+ {
+  "name": "Texas Roadhouse",
+  "category": "Specialty & regional restaurants",
+  "source": "user-list"
+ },
+ {
+  "name": "LongHorn Steakhouse",
+  "category": "Specialty & regional restaurants",
+  "source": "user-list"
+ },
+ {
+  "name": "Yard House",
+  "category": "Specialty & regional restaurants",
+  "source": "user-list"
+ },
+ {
+  "name": "Dave & Busters",
+  "category": "Specialty & regional restaurants",
+  "source": "user-list"
+ },
+ {
+  "name": "Rally's",
+  "alias_of": "Checkers",
+  "category": "Burgers & American food"
+ },
+ {
+  "name": "Church's Texas Chicken",
+  "alias_of": "Church's Chicken",
+  "category": "Chicken & wings"
+ },
+ {
+  "name": "Bonchon",
+  "alias_of": "BonChon Chicken",
+  "category": "Asian & international"
+ },
+ {
+  "name": "Hungry Howie's",
+  "alias_of": "Hungry Howie's Pizza",
+  "category": "Pizza"
+ },
+ {
+  "name": "Pancheros",
+  "alias_of": "Pancheros Mexican Grill",
+  "category": "Mexican & Latin"
+ },
+ {
+  "name": "Salsarita's",
+  "alias_of": "Salsarita's Fresh Mexican Grill",
+  "category": "Mexican & Latin"
+ },
+ {
+  "name": "Lenny's Grill & Subs",
+  "alias_of": "Lenny's Grill & Sub",
+  "category": "Sandwiches & wraps"
+ },
+ {
+  "name": "Charleys Cheesesteaks",
+  "alias_of": "Charleys Philly Steaks",
+  "category": "Sandwiches & wraps"
+ },
+ {
+  "name": "Pei Wei",
+  "alias_of": "Pei Wei Asian Diner",
+  "category": "Asian & international"
+ },
+ {
+  "name": "P.F. Chang's",
+  "alias_of": "P.F. Chang's China Bistro",
+  "category": "Asian & international"
+ },
+ {
+  "name": "Perkins",
+  "alias_of": "Perkins Restaurant and Bakery",
+  "category": "Breakfast, brunch & bakery"
+ },
+ {
+  "name": "Bob Evans",
+  "alias_of": "Bob Evans Restaurant",
+  "category": "Breakfast, brunch & bakery"
+ },
+ {
+  "name": "Great Harvest Bread Co.",
+  "alias_of": "Great Harvest Bread Company",
+  "category": "Breakfast, brunch & bakery"
+ },
+ {
+  "name": "Crumbl",
+  "alias_of": "Crumbl Cookies",
+  "category": "Desserts, ice cream & drinks"
+ },
+ {
+  "name": "Menchie's",
+  "alias_of": "Menchie's Frozen Yogurt",
+  "category": "Desserts, ice cream & drinks"
+ },
+ {
+  "name": "Freddy's Frozen Custard",
+  "alias_of": "Freddy's Frozen Custard & Steakburgers",
+  "category": "Desserts, ice cream & drinks"
+ },
+ {
+  "name": "Handel's Homemade Ice Cream",
+  "alias_of": "Handel's Homemade Ice Cream & Yogurt",
+  "category": "Desserts, ice cream & drinks"
+ },
+ {
+  "name": "Dutch Bros",
+  "alias_of": "Dutch Bros. Coffee",
+  "category": "Desserts, ice cream & drinks"
+ },
+ {
+  "name": "7 Brew",
+  "alias_of": "7 Brew Coffee",
+  "category": "Desserts, ice cream & drinks"
+ },
+ {
+  "name": "Bob's Big Boy",
+  "alias_of": "Frisch's Big Boy",
+  "category": "Specialty & regional restaurants"
+ },
+ {
+  "name": "Detroit Wing Company",
+  "category": "Chicken & wings",
+  "terms": [
+   "Detroit Wing Company",
+   "Detroit Wing Co"
+  ],
+  "keys": [
+   "detroit wing company",
+   "detroit wing co",
+   "detroit wing"
+  ],
+  "brand_keys": [
+   "detroit wing company",
+   "detroit wing co"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "The Counter",
+  "category": "Burgers & American food",
+  "terms": [
+   "The Counter Burger",
+   "The Counter"
+  ],
+  "keys": [
+   "the counter",
+   "counter burger",
+   "the counter burger"
+  ],
+  "brand_keys": [
+   "the counter burger",
+   "counter burger",
+   "the counter"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Elevation Burger",
+  "category": "Burgers & American food",
+  "terms": [
+   "Elevation Burger"
+  ],
+  "keys": [
+   "elevation burger"
+  ],
+  "brand_keys": [
+   "elevation burger"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Huey Magoo's",
+  "category": "Chicken & wings",
+  "terms": [
+   "Huey Magoo's",
+   "Huey Magoo"
+  ],
+  "keys": [
+   "huey magoo",
+   "huey magoos"
+  ],
+  "brand_keys": [
+   "huey magoo",
+   "huey magoos"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "PDQ",
+  "category": "Chicken & wings",
+  "terms": [
+   "PDQ Chicken",
+   "PDQ"
+  ],
+  "keys": [
+   "pdq chicken",
+   "pdq"
+  ],
+  "brand_keys": [
+   "pdq chicken",
+   "pdq"
+  ],
+  "brand_only": true,
+  "strip_prefix": []
+ },
+ {
+  "name": "Your Pie",
+  "category": "Pizza",
+  "terms": [
+   "Your Pie"
+  ],
+  "keys": [
+   "your pie"
+  ],
+  "brand_keys": [
+   "your pie"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "&pizza",
+  "category": "Pizza",
+  "terms": [
+   "&pizza",
+   "andpizza"
+  ],
+  "keys": [
+   "andpizza",
+   "and pizza"
+  ],
+  "brand_keys": [
+   "andpizza"
+  ],
+  "brand_only": true,
+  "strip_prefix": []
+ },
+ {
+  "name": "Casey's Pizza",
+  "category": "Pizza",
+  "terms": [
+   "Casey's Pizza"
+  ],
+  "keys": [
+   "caseys pizza",
+   "caseys general store",
+   "caseys"
+  ],
+  "brand_keys": [
+   "caseys general store"
+  ],
+  "brand_only": true,
+  "strip_prefix": [
+   "General Store"
+  ]
+ },
+ {
+  "name": "Torchy's Tacos",
+  "category": "Mexican & Latin",
+  "terms": [
+   "Torchy's Tacos",
+   "Torchy's"
+  ],
+  "keys": [
+   "torchys taco",
+   "torchys tacos"
+  ],
+  "brand_keys": [
+   "torchys taco",
+   "torchys tacos"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Costa Vida",
+  "category": "Mexican & Latin",
+  "terms": [
+   "Costa Vida"
+  ],
+  "keys": [
+   "costa vida"
+  ],
+  "brand_keys": [
+   "costa vida"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Freebirds World Burrito",
+  "category": "Mexican & Latin",
+  "terms": [
+   "Freebirds World Burrito",
+   "Freebirds"
+  ],
+  "keys": [
+   "freebirds world burrito",
+   "freebirds"
+  ],
+  "brand_keys": [
+   "freebirds world burrito",
+   "freebirds"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Illegal Pete's",
+  "category": "Mexican & Latin",
+  "terms": [
+   "Illegal Pete's",
+   "Illegal Petes"
+  ],
+  "keys": [
+   "illegal pete",
+   "illegal petes"
+  ],
+  "brand_keys": [
+   "illegal pete",
+   "illegal petes"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Velvet Taco",
+  "category": "Mexican & Latin",
+  "terms": [
+   "Velvet Taco"
+  ],
+  "keys": [
+   "velvet taco"
+  ],
+  "brand_keys": [
+   "velvet taco"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Primanti Bros.",
+  "category": "Sandwiches & wraps",
+  "terms": [
+   "Primanti Bros",
+   "Primanti Brothers"
+  ],
+  "keys": [
+   "primanti bros",
+   "primanti brothers"
+  ],
+  "brand_keys": [
+   "primanti bros",
+   "primanti brothers"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Cheba Hut",
+  "category": "Sandwiches & wraps",
+  "terms": [
+   "Cheba Hut"
+  ],
+  "keys": [
+   "cheba hut"
+  ],
+  "brand_keys": [
+   "cheba hut"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Freshii",
+  "category": "Salads, bowls & healthy-focused",
+  "terms": [
+   "Freshii"
+  ],
+  "keys": [
+   "freshii"
+  ],
+  "brand_keys": [
+   "freshii"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "DIG",
+  "category": "Salads, bowls & healthy-focused",
+  "terms": [
+   "DIG Inn",
+   "DIG"
+  ],
+  "keys": [
+   "dig inn",
+   "dig"
+  ],
+  "brand_keys": [
+   "dig inn",
+   "dig"
+  ],
+  "brand_only": true,
+  "strip_prefix": []
+ },
+ {
+  "name": "Tender Greens",
+  "category": "Salads, bowls & healthy-focused",
+  "terms": [
+   "Tender Greens"
+  ],
+  "keys": [
+   "tender greens"
+  ],
+  "brand_keys": [
+   "tender greens"
+  ],
+  "brand_only": true,
+  "strip_prefix": []
+ },
+ {
+  "name": "Flower Child",
+  "category": "Salads, bowls & healthy-focused",
+  "terms": [
+   "Flower Child"
+  ],
+  "keys": [
+   "flower child"
+  ],
+  "brand_keys": [
+   "flower child"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "CoreLife Eatery",
+  "category": "Salads, bowls & healthy-focused",
+  "terms": [
+   "CoreLife Eatery",
+   "CoreLife"
+  ],
+  "keys": [
+   "corelife eatery",
+   "corelife"
+  ],
+  "brand_keys": [
+   "corelife eatery",
+   "corelife"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Fresh Kitchen",
+  "category": "Salads, bowls & healthy-focused",
+  "terms": [
+   "Fresh Kitchen"
+  ],
+  "keys": [
+   "fresh kitchen"
+  ],
+  "brand_keys": [
+   "fresh kitchen"
+  ],
+  "brand_only": true,
+  "strip_prefix": []
+ },
+ {
+  "name": "Roti",
+  "category": "Salads, bowls & healthy-focused",
+  "terms": [
+   "Roti Modern Mediterranean",
+   "Roti"
+  ],
+  "keys": [
+   "roti",
+   "roti modern mediterranean"
+  ],
+  "brand_keys": [
+   "roti modern mediterranean"
+  ],
+  "brand_only": true,
+  "strip_prefix": []
+ },
+ {
+  "name": "Simply Salad",
+  "category": "Salads, bowls & healthy-focused",
+  "terms": [
+   "Simply Salad"
+  ],
+  "keys": [
+   "simply salad"
+  ],
+  "brand_keys": [
+   "simply salad"
+  ],
+  "brand_only": true,
+  "strip_prefix": []
+ },
+ {
+  "name": "Green District",
+  "category": "Salads, bowls & healthy-focused",
+  "terms": [
+   "Green District"
+  ],
+  "keys": [
+   "green district"
+  ],
+  "brand_keys": [
+   "green district"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Bolay",
+  "category": "Salads, bowls & healthy-focused",
+  "terms": [
+   "Bolay"
+  ],
+  "keys": [
+   "bolay"
+  ],
+  "brand_keys": [
+   "bolay"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Naf Naf Grill",
+  "category": "Salads, bowls & healthy-focused",
+  "terms": [
+   "Naf Naf Grill",
+   "Naf Naf"
+  ],
+  "keys": [
+   "naf naf grill",
+   "naf naf"
+  ],
+  "brand_keys": [
+   "naf naf grill",
+   "naf naf"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "The Simple Greek",
+  "category": "Salads, bowls & healthy-focused",
+  "terms": [
+   "The Simple Greek",
+   "Simple Greek"
+  ],
+  "keys": [
+   "simple greek",
+   "the simple greek"
+  ],
+  "brand_keys": [
+   "simple greek",
+   "the simple greek"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Vitality Bowls",
+  "category": "Salads, bowls & healthy-focused",
+  "terms": [
+   "Vitality Bowls"
+  ],
+  "keys": [
+   "vitality bowl",
+   "vitality bowls"
+  ],
+  "brand_keys": [
+   "vitality bowl",
+   "vitality bowls"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Crisp & Green",
+  "category": "Salads, bowls & healthy-focused",
+  "terms": [
+   "Crisp & Green",
+   "Crisp and Green"
+  ],
+  "keys": [
+   "crisp and green",
+   "crisp green"
+  ],
+  "brand_keys": [
+   "crisp and green"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Teriyaki Madness",
+  "category": "Asian & international",
+  "terms": [
+   "Teriyaki Madness"
+  ],
+  "keys": [
+   "teriyaki madness"
+  ],
+  "brand_keys": [
+   "teriyaki madness"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Genghis Grill",
+  "category": "Asian & international",
+  "terms": [
+   "Genghis Grill"
+  ],
+  "keys": [
+   "genghis grill"
+  ],
+  "brand_keys": [
+   "genghis grill"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Bibibop Asian Grill",
+  "category": "Asian & international",
+  "terms": [
+   "Bibibop Asian Grill",
+   "Bibibop"
+  ],
+  "keys": [
+   "bibibop asian grill",
+   "bibibop"
+  ],
+  "brand_keys": [
+   "bibibop asian grill",
+   "bibibop"
+  ],
+  "brand_only": true,
+  "strip_prefix": []
+ },
+ {
+  "name": "Wow Bao",
+  "category": "Asian & international",
+  "terms": [
+   "Wow Bao"
+  ],
+  "keys": [
+   "wow bao"
+  ],
+  "brand_keys": [
+   "wow bao"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Tokyo Joe's",
+  "category": "Asian & international",
+  "terms": [
+   "Tokyo Joe's",
+   "Tokyo Joes"
+  ],
+  "keys": [
+   "tokyo joes"
+  ],
+  "brand_keys": [
+   "tokyo joes"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Poké Bar",
+  "category": "Asian & international",
+  "terms": [
+   "Poke Bar"
+  ],
+  "keys": [
+   "poke bar"
+  ],
+  "brand_keys": [
+   "poke bar"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "JINYA Ramen Bar",
+  "category": "Asian & international",
+  "terms": [
+   "JINYA Ramen Bar",
+   "JINYA"
+  ],
+  "keys": [
+   "jinya ramen bar",
+   "jinya"
+  ],
+  "brand_keys": [
+   "jinya ramen bar",
+   "jinya"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Kura Sushi",
+  "category": "Asian & international",
+  "terms": [
+   "Kura Sushi"
+  ],
+  "keys": [
+   "kura sushi"
+  ],
+  "brand_keys": [
+   "kura sushi"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "KPOT Korean BBQ",
+  "category": "Asian & international",
+  "terms": [
+   "KPOT Korean BBQ",
+   "KPOT"
+  ],
+  "keys": [
+   "kpot korean bbq",
+   "kpot"
+  ],
+  "brand_keys": [
+   "kpot korean bbq",
+   "kpot"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Another Broken Egg Cafe",
+  "category": "Breakfast, brunch & bakery",
+  "terms": [
+   "Another Broken Egg Cafe",
+   "Another Broken Egg"
+  ],
+  "keys": [
+   "another broken egg cafe",
+   "another broken egg"
+  ],
+  "brand_keys": [
+   "another broken egg cafe",
+   "another broken egg"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Snooze, an A.M. Eatery",
+  "category": "Breakfast, brunch & bakery",
+  "terms": [
+   "Snooze AM Eatery",
+   "Snooze"
+  ],
+  "keys": [
+   "snooze an a m eatery",
+   "snooze an am eatery",
+   "snooze"
+  ],
+  "brand_keys": [
+   "snooze an a m eatery",
+   "snooze an am eatery"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Tous les Jours",
+  "category": "Breakfast, brunch & bakery",
+  "terms": [
+   "Tous les Jours"
+  ],
+  "keys": [
+   "tous les jour",
+   "tous les jours"
+  ],
+  "brand_keys": [
+   "tous les jour",
+   "tous les jours"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Breadsmith",
+  "category": "Breakfast, brunch & bakery",
+  "terms": [
+   "Breadsmith"
+  ],
+  "keys": [
+   "breadsmith"
+  ],
+  "brand_keys": [
+   "breadsmith"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Nothing Bundt Cakes",
+  "category": "Desserts, ice cream & drinks",
+  "terms": [
+   "Nothing Bundt Cakes"
+  ],
+  "keys": [
+   "nothing bundt cake",
+   "nothing bundt cakes"
+  ],
+  "brand_keys": [
+   "nothing bundt cake",
+   "nothing bundt cakes"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Orange Leaf",
+  "category": "Desserts, ice cream & drinks",
+  "terms": [
+   "Orange Leaf"
+  ],
+  "keys": [
+   "orange leaf",
+   "orange leaf frozen yogurt"
+  ],
+  "brand_keys": [
+   "orange leaf"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Jeremiah's Italian Ice",
+  "category": "Desserts, ice cream & drinks",
+  "terms": [
+   "Jeremiah's Italian Ice",
+   "Jeremias Italian Ice"
+  ],
+  "keys": [
+   "jeremiahs italian ice",
+   "jeremiahs"
+  ],
+  "brand_keys": [
+   "jeremiahs italian ice"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Jeni's Splendid Ice Creams",
+  "category": "Desserts, ice cream & drinks",
+  "terms": [
+   "Jeni's Splendid Ice Creams",
+   "Jeni's"
+  ],
+  "keys": [
+   "jenis splendid ice creams",
+   "jenis splendid ice cream",
+   "jenis ice creams",
+   "jenis"
+  ],
+  "brand_keys": [
+   "jenis splendid ice creams",
+   "jenis ice creams",
+   "jenis"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Scooter's Coffee",
+  "category": "Desserts, ice cream & drinks",
+  "terms": [
+   "Scooter's Coffee",
+   "Scooters Coffee"
+  ],
+  "keys": [
+   "scooters coffee",
+   "scooters"
+  ],
+  "brand_keys": [
+   "scooters coffee"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Black Rock Coffee Bar",
+  "category": "Desserts, ice cream & drinks",
+  "terms": [
+   "Black Rock Coffee Bar",
+   "Black Rock Coffee"
+  ],
+  "keys": [
+   "black rock coffee bar",
+   "black rock coffee"
+  ],
+  "brand_keys": [
+   "black rock coffee bar",
+   "black rock coffee"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ },
+ {
+  "name": "Gong cha",
+  "category": "Desserts, ice cream & drinks",
+  "terms": [
+   "Gong cha"
+  ],
+  "keys": [
+   "gong cha"
+  ],
+  "brand_keys": [
+   "gong cha"
+  ],
+  "brand_only": false,
+  "strip_prefix": []
+ }
+]

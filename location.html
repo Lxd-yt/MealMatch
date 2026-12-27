@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MealMatch — Location</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="page-shell">
+    <section class="page-intro reveal">
+      <div class="eyebrow">Step 3 of 4 · Real Nearby Spots</div>
+      <h1>Where should we look?</h1>
+      <p class="lead">
+        Enter your 5-digit US ZIP code to pull real nearby restaurants directly from OpenStreetMap — or search for a restaurant by name. Tap any spot to load its full real menu (<span class="loc-chain-count">500+</span> US chains, <span class="loc-item-count">10,000+</span> items).
+      </p>
+    </section>
+
+    <section class="card reveal">
+      <form class="zip-search-card" id="zip-form">
+        <div class="zip-input-wrap field" style="margin-bottom:0">
+          <label for="zip-input">US ZIP code</label>
+          <input class="input" id="zip-input" type="text" inputmode="numeric" pattern="\d{5}" maxlength="5" placeholder="e.g. 90210, 10001, 60611" required />
+        </div>
+        <button class="btn btn-primary btn-lg" id="zip-search-btn" type="submit">
+          Find Real Restaurants
+        </button>
+      </form>
+
+      <div id="zip-banner"></div>
+
+      <div class="loc-divider"><span>or skip the ZIP and search for a restaurant by name or food category</span></div>
+
+      <form class="zip-search-card" id="restaurant-search-form" role="search">
+        <div class="zip-input-wrap field" style="margin-bottom:0">
+          <label for="restaurant-search-input">Search restaurants</label>
+          <input class="input" id="restaurant-search-input" type="text" autocomplete="off" placeholder="e.g. Chipotle, Detroit Wing Company, burgers, tacos, breakfast…" />
+        </div>
+        <button class="btn btn-soft btn-lg" id="restaurant-search-btn" type="submit">
+          Search Restaurants
+        </button>
+        <button class="btn btn-ghost btn-lg" id="restaurant-search-clear" type="button" style="display:none">
+          Clear
+        </button>
+      </form>
+      <p class="helper-note" id="restaurant-search-hint" style="margin:12px 0 0">
+        Searches by restaurant name or food category (burgers, wings, pizza, tacos, sandwiches, salads, asian, breakfast, desserts…) across <span class="loc-chain-count">500+</span> recognised US chains and any nearby spots already loaded — or type any other restaurant name to look it up live.
+      </p>
+    </section>
+
+    <div class="filter-row" id="filter-row" style="display:none">
+      <div class="pill-group">
+        <button class="chip selected-diet" type="button" data-filter="all">All Real Spots</button>
+        <button class="chip" type="button" data-filter="menu">Has Full Menu</button>
+      </div>
+      <span class="count-badge" id="rest-count">0 restaurants</span>
+    </div>
+
+    <section id="restaurants-container">
+      <div class="empty-state reveal reveal-delay-1">
+        <h3>Enter a ZIP code above to load real nearby restaurants</h3>
+        <p style="margin:8px 0 0">Or try a real city ZIP:</p>
+        <div class="pill-group" style="justify-content:center; margin-top:16px">
+          <button class="btn btn-soft btn-sm quick-zip" type="button" data-zip="10001">New York · 10001</button>
+          <button class="btn btn-soft btn-sm quick-zip" type="button" data-zip="94107">San Francisco · 94107</button>
+          <button class="btn btn-soft btn-sm quick-zip" type="button" data-zip="78701">Austin · 78701</button>
+        </div>
+        <p style="margin:18px 0 0">Or jump straight to a chain from the search bar above, or start with one of these:</p>
+        <div class="pill-group" style="justify-content:center; margin-top:12px">
+          <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="Chipotle">Chipotle</button>
+          <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="Detroit Wing Company">Detroit Wing Company</button>
+          <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="McDonald's">McDonald's</button>
+          <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="Taco Bell">Taco Bell</button>
+          <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="Panda Express">Panda Express</button>
+        </div>
+        <p style="margin:14px 0 0">Or browse by food category:</p>
+        <div class="pill-group" style="justify-content:center; margin-top:12px">
+          <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="burgers">🍔 Burgers</button>
+          <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="wings">🍗 Chicken &amp; wings</button>
+          <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="pizza">🍕 Pizza</button>
+          <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="tacos">🌮 Mexican &amp; Latin</button>
+          <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="sandwiches">🥪 Sandwiches</button>
+          <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="salads">🥗 Salads &amp; bowls</button>
+          <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="asian">🍜 Asian</button>
+          <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="breakfast">🥯 Breakfast</button>
+          <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="desserts">🍦 Desserts &amp; drinks</button>
+          <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="specialty">🍽️ Specialty</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="action-bar">
+      <a class="btn btn-ghost" href="preferences.html">← Edit Preferences</a>
+      <button class="btn btn-accent btn-lg" id="find-meals-btn" type="button">
+        Find Real Meals →
+      </button>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="menus-data.js"></script>
+  <script src="api.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    MealMatch.renderHeader("location");
+
+    // Live counts from the menu database (chunk definitions + items actually present)
+    const LOC_CHAIN_COUNT = MealMatchAPI.CHAIN_DEFS.length;
+    const LOC_ITEM_COUNT = MealMatchAPI.getAllChainMenuItems().length;
+    document.querySelectorAll(".loc-chain-count").forEach((el) => { el.textContent = LOC_CHAIN_COUNT.toLocaleString(); });
+    document.querySelectorAll(".loc-item-count").forEach((el) => { el.textContent = LOC_ITEM_COUNT.toLocaleString(); });
+
+    const state = MealMatch.loadState();
+    const zipInput = document.getElementById("zip-input");
+    const zipBtn = document.getElementById("zip-search-btn");
+    const zipBanner = document.getElementById("zip-banner");
+    const container = document.getElementById("restaurants-container");
+    const filterRow = document.getElementById("filter-row");
+    const restCount = document.getElementById("rest-count");
+    const restSearchForm = document.getElementById("restaurant-search-form");
+    const restSearchInput = document.getElementById("restaurant-search-input");
+    const restSearchClear = document.getElementById("restaurant-search-clear");
+    const filterAllChip = filterRow.querySelector('[data-filter="all"]');
+    const filterMenuChip = filterRow.querySelector('[data-filter="menu"]');
+
+    // Chain search shows this many chain cards at most; nearby ZIP matches are always shown first.
+    const SEARCH_CAP = 60;
+
+    let allRestaurants = [];
+    let chainIndex = null;
+    let searchResults = []; // nearby matches + chain cards for the active search
+    let searchTruncated = 0; // chain matches left out by SEARCH_CAP
+    let activeSearch = "";
+    let hasSearchedZip = false; // true once a ZIP lookup has run, so clearing a restaurant search restores the right state
+    let displayedList = []; // whatever the cards currently on screen came from
+    let selectedRestaurant = state.location.selectedRestaurant || null;
+    let modeFilter = "all";
+    const loadingMenuIds = new Set();
+    const failedMenuIds = new Set(); // in-memory only: failed lookups are never cached
+
+    function slugify(s) {
+      return String(s || "").toLowerCase().replace(/[\u2018\u2019'`]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "restaurant";
+    }
+
+    function normSearch(s) {
+      return String(s || "").toLowerCase().replace(/[\u2018\u2019'`]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+    }
+
+    // Food-category keywords: typing one of these lists every curated chain in that category
+    // (e.g. "wings" -> all Chicken & wings chains, "tacos" -> Mexican & Latin chains).
+    const CATEGORY_KEYWORDS = {
+      "Burgers & American food": ["burgers", "burger", "american", "american food", "fries", "hot dogs", "milkshakes", "shakes"],
+      "Chicken & wings": ["chicken", "wings", "wing", "fried chicken", "chicken tenders", "tenders", "hot chicken"],
+      "Pizza": ["pizza", "pizzeria", "pizza place"],
+      "Mexican & Latin": ["mexican", "latin", "tacos", "taco", "burritos", "burrito", "quesadillas", "nachos", "tex mex"],
+      "Sandwiches & wraps": ["sandwiches", "sandwich", "wraps", "wrap", "subs", "sub", "deli", "cheesesteaks", "hoagies"],
+      "Salads, bowls & healthy-focused": ["salads", "salad", "healthy", "bowls", "bowl", "grain bowls", "vegan", "vegetarian"],
+      "Asian & international": ["asian", "chinese", "japanese", "korean", "thai", "teriyaki", "ramen", "sushi", "noodles", "hibachi", "rice bowls", "international"],
+      "Breakfast, brunch & bakery": ["breakfast", "brunch", "bakery", "bagels", "donuts", "doughnuts", "pancakes", "eggs", "cafe"],
+      "Desserts, ice cream & drinks": ["desserts", "dessert", "ice cream", "frozen yogurt", "froyo", "cookies", "cookie", "cakes", "cake", "cupcakes", "smoothies", "coffee", "drinks", "boba", "tea", "custard", "italian ice"],
+      "Specialty & regional restaurants": ["specialty", "regional", "steakhouse", "steak", "chili", "ribs", "seafood"]
+    };
+    const CATEGORY_INDEX = Object.keys(CATEGORY_KEYWORDS).map((name) => ({
+      name,
+      norm: normSearch(name),
+      keywords: CATEGORY_KEYWORDS[name].map(normSearch)
+    }));
+
+    // A chain's category matches when the whole query is a category keyword or a prefix of one
+    // ("burger", "wings", "chick", "desserts"). A specific dish query like "taco bell" or
+    // "chicken salad" only matches chain names, so category browsing never pads those results.
+    function categoryMatches(category, q) {
+      if (!category || !q) return false;
+      const entry = CATEGORY_INDEX.find((c) => c.name === category);
+      if (!entry) return false;
+      if (entry.norm === q || entry.norm.startsWith(q + " ") || (q.length >= 4 && entry.norm.startsWith(q))) return true;
+      return entry.keywords.some((k) => k === q || (q.length >= 4 && k.startsWith(q)));
+    }
+
+    // One entry per recognised chain: display label, normalised label, match keys, category and how
+    // many items are already in the local database for it (curated published-menu items such as
+    // Detroit Wing Company's + Open Food Facts items), so the card count matches what actually loads.
+    function getChainIndex() {
+      if (chainIndex) return chainIndex;
+      const offMenus = window.OFF_CHAIN_MENUS || {};
+      const curated = window.REAL_CHAIN_MENUS || [];
+      const categories = MealMatchAPI.CHAIN_CATEGORIES || {};
+      const seen = new Set();
+      chainIndex = [];
+      (MealMatchAPI.CHAIN_DEFS || []).forEach((def) => {
+        if (!def || !def.label || seen.has(def.label)) return;
+        seen.add(def.label);
+        const offItems = offMenus[def.label] || [];
+        const names = new Set(offItems.map((it) => normSearch((it && it.name) || "")));
+        const curatedExtra = curated.filter((m) => m && m.chain === def.label && !names.has(normSearch(m.name || ""))).length;
+        chainIndex.push({
+          label: def.label,
+          labelNorm: normSearch(def.label),
+          keys: (def.keys || []).map(normSearch).filter(Boolean),
+          category: categories[def.label] || "",
+          localCount: offItems.length + curatedExtra
+        });
+      });
+      return chainIndex;
+    }
+
+    function chainMatchScore(c, q, tokens) {
+      const ln = c.labelNorm;
+      if (ln === q) return 100;
+      if (ln.startsWith(q + " ")) return 84;
+      if (ln.includes(" " + q)) return 70;
+      if (ln.startsWith(q)) return 58;
+      if (ln.includes(q)) return 46;
+      let best = 0;
+      for (const k of c.keys) {
+        if (k === q) best = Math.max(best, 92);
+        else if (k.startsWith(q + " ")) best = Math.max(best, 76);
+        else if (k.includes(" " + q)) best = Math.max(best, 64);
+        else if (k.startsWith(q)) best = Math.max(best, 52);
+        else if (k.includes(q)) best = Math.max(best, 40);
+      }
+      if (best) return best;
+      const hay = " " + ln + " " + c.keys.join(" ") + " ";
+      if (tokens.length > 1 && tokens.every((t) => hay.includes(t))) return 28;
+      if (tokens.length === 1 && tokens[0].length >= 3 && hay.includes(" " + tokens[0])) return 24;
+      return 0;
+    }
+
+    function searchRestaurants(query) {
+      const q = normSearch(query);
+      if (!q) return { results: [], chainTotal: 0 };
+      const tokens = q.split(" ").filter(Boolean);
+
+      const hits = [];
+      getChainIndex().forEach((c) => {
+        let score = chainMatchScore(c, q, tokens);
+        // Name matches always rank first; chains in a matching food category (score 16) follow.
+        if (!score && categoryMatches(c.category, q)) score = 16;
+        if (score > 0) hits.push({ c, score });
+      });
+      hits.sort(
+        (a, b) =>
+          b.score - a.score ||
+          (b.c.localCount > 0 ? 1 : 0) - (a.c.localCount > 0 ? 1 : 0) ||
+          a.c.label.localeCompare(b.c.label)
+      );
+
+      // Real nearby spots already loaded for the current ZIP (if any) whose name matches.
+      const nearbyHits = allRestaurants.filter((r) => {
+        const n = normSearch(r.name || "");
+        return n === q || n.startsWith(q) || n.includes(q) || (tokens.length > 1 && tokens.every((t) => n.includes(t)));
+      });
+
+      const chainCards = hits.slice(0, SEARCH_CAP).map(({ c }) => ({
+        id: `chain-${slugify(c.label)}`,
+        name: c.label,
+        cuisine: "US chain",
+        chainMatch: c.label,
+        fromSearch: true,
+        category: c.category,
+        localCount: c.localCount
+      }));
+
+      return { results: [...nearbyHits, ...chainCards], chainTotal: hits.length };
+    }
+
+    // Note: never writes back to the input here — this also runs on every keystroke, and
+    // rewriting the value would swallow spaces while typing multi-word names ("taco bell").
+    function runRestaurantSearch(query) {
+      const q = String(query || "").trim();
+      if (!q) {
+        clearRestaurantSearch();
+        return;
+      }
+      activeSearch = q;
+      const { results, chainTotal } = searchRestaurants(q);
+      searchResults = results;
+      searchTruncated = Math.max(0, chainTotal - SEARCH_CAP);
+      restSearchClear.style.display = "inline-flex";
+      modeFilter = "all";
+      document.querySelectorAll("[data-filter]").forEach((b) => {
+        if (b.dataset.filter === "all") b.classList.add("selected-diet");
+        else b.classList.remove("selected-diet");
+      });
+      renderRestaurants();
+    }
+
+    function clearRestaurantSearch(skipRender) {
+      activeSearch = "";
+      searchResults = [];
+      searchTruncated = 0;
+      restSearchInput.value = "";
+      restSearchClear.style.display = "none";
+      if (skipRender) return;
+      renderRestaurants();
+    }
+
+    if (state.location.zip) {
+      zipInput.value = state.location.zip;
+    }
+
+    function menuKey(r) {
+      return String(r.id || r.name).toLowerCase();
+    }
+
+    function getCachedMenu(r) {
+      return MealMatch.loadState().localMenus?.[menuKey(r)] || null;
+    }
+
+    function renderBanner(loc, live, error) {
+      if (!live) {
+        zipBanner.innerHTML = `
+          <div class="zip-result-banner" style="background:var(--kcal-soft);border-color:#fde68a;color:#92400e">
+            <span>📍 ${MealMatch.escapeHtml(loc.city)}, ${MealMatch.escapeHtml(loc.state)} (${MealMatch.escapeHtml(loc.zip)}) — ${MealMatch.escapeHtml(error || "OpenStreetMap is temporarily busy.")}</span>
+            <span class="source-tag">You can still browse all <span class="loc-chain-count">500+</span> US chains on the next step →</span>
+          </div>
+        `;
+        return;
+      }
+      zipBanner.innerHTML = `
+        <div class="zip-result-banner">
+          <span>📍 ${MealMatch.escapeHtml(loc.city)}, ${MealMatch.escapeHtml(loc.state)} (${MealMatch.escapeHtml(loc.zip)})</span>
+          <span class="source-tag">Live OpenStreetMap data</span>
+        </div>
+      `;
+    }
+
+    function initialEmptyHtml() {
+      return `
+        <div class="empty-state reveal reveal-delay-1">
+          <h3>Enter a ZIP code above to load real nearby restaurants</h3>
+          <p style="margin:8px 0 0">Or try a real city ZIP:</p>
+          <div class="pill-group" style="justify-content:center; margin-top:16px">
+            <button class="btn btn-soft btn-sm quick-zip" type="button" data-zip="10001">New York · 10001</button>
+            <button class="btn btn-soft btn-sm quick-zip" type="button" data-zip="94107">San Francisco · 94107</button>
+            <button class="btn btn-soft btn-sm quick-zip" type="button" data-zip="78701">Austin · 78701</button>
+          </div>
+          <p style="margin:18px 0 0">Or jump straight to a chain from the search bar above, or start with one of these:</p>
+          <div class="pill-group" style="justify-content:center; margin-top:12px">
+            <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="Chipotle">Chipotle</button>
+            <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="Detroit Wing Company">Detroit Wing Company</button>
+            <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="McDonald's">McDonald's</button>
+            <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="Taco Bell">Taco Bell</button>
+            <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="Panda Express">Panda Express</button>
+          </div>
+          <p style="margin:14px 0 0">Or browse by food category:</p>
+          <div class="pill-group" style="justify-content:center; margin-top:12px">
+            <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="burgers">🍔 Burgers</button>
+            <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="wings">🍗 Chicken &amp; wings</button>
+            <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="pizza">🍕 Pizza</button>
+            <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="tacos">🌮 Mexican &amp; Latin</button>
+            <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="sandwiches">🥪 Sandwiches</button>
+            <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="salads">🥗 Salads &amp; bowls</button>
+            <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="asian">🍜 Asian</button>
+            <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="breakfast">🥯 Breakfast</button>
+            <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="desserts">🍦 Desserts &amp; drinks</button>
+            <button class="btn btn-ghost btn-sm quick-restaurant" type="button" data-q="specialty">🍽️ Specialty</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindQuickActions() {
+      container.querySelectorAll(".quick-zip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const z = btn.dataset.zip;
+          zipInput.value = z;
+          searchZip(z);
+        });
+      });
+      container.querySelectorAll(".quick-restaurant").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          restSearchInput.value = btn.dataset.q;
+          runRestaurantSearch(btn.dataset.q);
+        });
+      });
+    }
+
+    function selectRestaurantById(id) {
+      const found = displayedList.find((r) => r.id === id);
+      if (!found) return;
+      selectedRestaurant = found;
+      MealMatch.updateState((s) => {
+        s.location.selectedRestaurant = selectedRestaurant;
+      });
+      renderRestaurants();
+      loadMenuFor(found, false);
+    }
+
+    function searchMoreHtml() {
+      const q = MealMatch.escapeHtml(activeSearch);
+      return `
+        <div class="search-more">
+          <span>Can't find <strong>${q}</strong>? We can look up any restaurant name live in Open Food Facts — it only returns real items with nutrition.</span>
+          <button class="btn btn-soft btn-sm" type="button" data-lookup-name="${q}">Look up “${q}” live</button>
+        </div>
+      `;
+    }
+
+    function bindSearchResultActions() {
+      container.querySelectorAll("[data-lookup-name]").forEach((btn) => {
+        btn.addEventListener("click", () => lookupRestaurantByName(btn.dataset.lookupName));
+      });
+      const clearBtn = document.getElementById("clear-search-empty-btn");
+      if (clearBtn) clearBtn.addEventListener("click", () => clearRestaurantSearch());
+    }
+
+    // Any other restaurant name: add a one-off card and run the live lookup.
+    async function lookupRestaurantByName(name) {
+      const clean = String(name || "").trim();
+      if (!clean) return;
+      const id = `search-${slugify(clean).slice(0, 48)}`;
+      const chainMatch = MealMatchAPI.matchKnownChain(clean) || null;
+      let localCount = 0;
+      let category = "";
+      if (chainMatch) {
+        const def = getChainIndex().find((c) => c.label === chainMatch);
+        localCount = def ? def.localCount : 0;
+        category = def ? def.category : "";
+      }
+      const r = { id, name: clean, cuisine: "Restaurant", chainMatch, fromSearch: true, category, localCount, fromLookup: true };
+      if (!searchResults.some((x) => x.id === id)) searchResults = [...searchResults, r];
+      else searchResults = searchResults.map((x) => (x.id === id ? r : x));
+      renderRestaurants();
+      await loadMenuFor(r, false);
+    }
+
+    function renderRestaurants() {
+      const searching = Boolean(activeSearch);
+      const source = searching ? searchResults : allRestaurants;
+
+      const filtered = source.filter((r) => {
+        if (modeFilter === "menu") return Boolean(r.chainMatch || getCachedMenu(r));
+        return true;
+      });
+      displayedList = filtered;
+
+      if (!searching && !allRestaurants.length && !hasSearchedZip) {
+        filterRow.style.display = "none";
+        container.innerHTML = initialEmptyHtml();
+        bindQuickActions();
+        return;
+      }
+
+      filterRow.style.display = searching || allRestaurants.length ? "flex" : "none";
+      if (filterAllChip) filterAllChip.textContent = searching ? "All Matches" : "All Real Spots";
+      restCount.textContent = searching
+        ? `${filtered.length} ${filtered.length === 1 ? "restaurant" : "restaurants"}${
+            searchTruncated ? ` · ${searchTruncated} more chain match${searchTruncated === 1 ? "" : "es"} (keep typing to narrow it down)` : ""
+          }`
+        : `${filtered.length} real spot${filtered.length === 1 ? "" : "s"}`;
+
+      if (!filtered.length) {
+        if (searching) {
+          const q = MealMatch.escapeHtml(activeSearch);
+          container.innerHTML = `
+            <div class="empty-state">
+              <h3>No restaurants match “${q}”</h3>
+              <p style="margin-top:8px">We checked all <strong>${LOC_CHAIN_COUNT.toLocaleString()}</strong> recognised US chains${allRestaurants.length ? " and the nearby spots" : ""}. You can still try a live Open Food Facts lookup for that exact name.</p>
+              <div class="pill-group" style="justify-content:center;margin-top:18px">
+                <button class="btn btn-primary btn-sm" type="button" data-lookup-name="${q}">Look up “${q}” live</button>
+                <button class="btn btn-soft btn-sm" type="button" id="clear-search-empty-btn">Clear Search</button>
+              </div>
+            </div>
+          `;
+          bindSearchResultActions();
+          return;
+        }
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>${modeFilter === "menu" ? "No matched chain spots in this radius" : "No restaurants returned for this ZIP code"}</h3>
+            <p style="margin-top:8px">Search for a restaurant by name above, or click <strong>Find Real Meals</strong> to browse all <strong>${LOC_CHAIN_COUNT.toLocaleString()}</strong> US chains (<strong>${LOC_ITEM_COUNT.toLocaleString()}</strong> items) — or try another nearby ZIP code.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div class="restaurant-grid">${filtered
+        .map((r, i) => {
+          const isSelected = selectedRestaurant && selectedRestaurant.id === r.id;
+          const cached = getCachedMenu(r);
+          let menuBadge;
+          if (loadingMenuIds.has(r.id)) {
+            menuBadge = `<span class="service-badge menu-loading">Loading menu…</span>`;
+          } else if (cached && cached.items && cached.items.length) {
+            menuBadge = `<span class="service-badge ubereats">Menu loaded: ${cached.items.length} item${cached.items.length === 1 ? "" : "s"}</span>`;
+          } else if (failedMenuIds.has(r.id)) {
+            menuBadge = `<span class="service-badge menu-failed">No menu found · click to try again</span>`;
+          } else if (r.chainMatch) {
+            menuBadge = `<span class="service-badge menu-ready">${MealMatch.escapeHtml(r.chainMatch)} · click to load full menu</span>`;
+          } else {
+            menuBadge = `<span class="service-badge menu-ready">Click to look up its menu</span>`;
+          }
+          const meta = r.fromSearch
+            ? `<span>${MealMatch.escapeHtml(r.category || "Restaurant chain")}</span><span>•</span><span>${r.localCount ? `${r.localCount} ${r.localCount === 1 ? "item" : "items"} in database` : "live lookup only"}</span>`
+            : `<span>${MealMatch.escapeHtml(r.cuisine)}</span><span>•</span><span>${r.distance} mi away</span>`;
+          const sourceTag = r.fromSearch ? "MealMatch menu database" : "OpenStreetMap";
+          return `
+            <article class="restaurant-card ${isSelected ? "selected" : ""}" style="animation-delay:${Math.min(i * 40, 360)}ms" data-id="${MealMatch.escapeHtml(r.id)}">
+              <div class="rest-top">
+                <div>
+                  <h3>${MealMatch.escapeHtml(r.name)}</h3>
+                  <div class="rest-meta" style="margin-top:4px">
+                    ${meta}
+                  </div>
+                  ${r.address ? `<div class="rest-meta" style="margin-top:4px">${MealMatch.escapeHtml(r.address)}</div>` : ""}
+                </div>
+              </div>
+              <div class="service-badges">
+                ${menuBadge}
+                <span class="source-tag">${isSelected ? "✓ Selected" : sourceTag}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join("")}</div>${searching ? searchMoreHtml() : ""}`;
+
+      container.querySelectorAll(".restaurant-card").forEach((card) => {
+        card.addEventListener("click", () => selectRestaurantById(card.dataset.id));
+      });
+      if (searching) bindSearchResultActions();
+    }
+
+    // Clicking a restaurant auto-adds its full real menu (curated + local Open Food Facts + live lookup).
+    async function loadMenuFor(r, silent) {
+      if (!r || loadingMenuIds.has(r.id)) return;
+      const cached = getCachedMenu(r);
+      if (cached && cached.items && cached.items.length) {
+        if (!silent) MealMatch.toast(`${cached.items.length} real menu items ready for ${r.name}`);
+        return;
+      }
+      loadingMenuIds.add(r.id);
+      failedMenuIds.delete(r.id);
+      renderRestaurants();
+      if (!silent) MealMatch.toast(`Checking menu for ${r.name}…`);
+      let menu = null;
+      try {
+        menu = await MealMatchAPI.fetchRestaurantMenu(r);
+      } catch {
+        menu = null;
+      }
+      loadingMenuIds.delete(r.id);
+      if (menu && menu.found) {
+        failedMenuIds.delete(r.id);
+        MealMatch.toast(`${menu.items.length} real menu ${menu.items.length === 1 ? "item" : "items"} added for ${r.name}`);
+      } else {
+        failedMenuIds.add(r.id);
+        if (!silent) MealMatch.toast("Oops... We couldn't find your next meal here.");
+      }
+      renderRestaurants();
+    }
+
+    async function searchZip(zip) {
+      hasSearchedZip = true;
+      if (activeSearch) clearRestaurantSearch(true);
+      zipBtn.disabled = true;
+      zipBtn.textContent = "Searching…";
+      zipBanner.innerHTML = "";
+      container.innerHTML = `
+        <div class="restaurant-grid">
+          <div class="skeleton" style="height:130px;border-radius:18px"></div>
+          <div class="skeleton" style="height:130px;border-radius:18px"></div>
+          <div class="skeleton" style="height:130px;border-radius:18px"></div>
+        </div>
+      `;
+
+      try {
+        const loc = await MealMatchAPI.lookupZip(zip);
+        const { restaurants, live, error } = await MealMatchAPI.fetchNearbyRestaurants(loc.lat, loc.lon);
+        allRestaurants = restaurants;
+
+        // A restaurant picked from the chain search stays selected even if it isn't near this ZIP.
+        if (selectedRestaurant && !selectedRestaurant.fromSearch && !allRestaurants.some((r) => r.id === selectedRestaurant.id)) {
+          selectedRestaurant = null;
+        }
+        if (!selectedRestaurant && allRestaurants.length) {
+          selectedRestaurant = allRestaurants.find((r) => r.chainMatch) || allRestaurants[0];
+        }
+
+        MealMatch.updateState((s) => {
+          s.location = {
+            ...s.location,
+            ...loc,
+            selectedRestaurant
+          };
+        });
+
+        renderBanner(loc, live, error);
+        renderRestaurants();
+        if (restaurants.length) {
+          MealMatch.toast(`Found ${restaurants.length} real spots near ${loc.city}!`);
+          if (selectedRestaurant && selectedRestaurant.chainMatch) {
+            loadMenuFor(selectedRestaurant, true);
+          }
+        }
+      } catch (err) {
+        zipBanner.innerHTML = `
+          <div class="zip-result-banner" style="background:var(--dislike-soft);border-color:var(--dislike-border);color:#be123c">
+            <span>${MealMatch.escapeHtml(err.message)}</span>
+          </div>
+        `;
+        container.innerHTML = `<div class="empty-state"><h3>Try another 5-digit US ZIP code</h3></div>`;
+      } finally {
+        zipBtn.disabled = false;
+        zipBtn.textContent = "Find Real Restaurants";
+      }
+    }
+
+    document.getElementById("zip-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      searchZip(zipInput.value.trim());
+    });
+
+    restSearchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runRestaurantSearch(restSearchInput.value);
+    });
+
+    // Filter as you type; emptying the box goes back to the nearby list (or the start state).
+    restSearchInput.addEventListener("input", () => {
+      if (restSearchInput.value.trim()) runRestaurantSearch(restSearchInput.value);
+      else clearRestaurantSearch();
+    });
+
+    restSearchClear.addEventListener("click", () => clearRestaurantSearch());
+
+    bindQuickActions();
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("selected-diet"));
+        btn.classList.add("selected-diet");
+        modeFilter = btn.dataset.filter;
+        renderRestaurants();
+      });
+    });
+
+    document.getElementById("find-meals-btn").addEventListener("click", () => {
+      MealMatch.go("meals.html");
+    });
+
+    if (state.location.zip) {
+      searchZip(state.location.zip);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MealMatch — Preferences</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="page-shell narrow">
+    <section class="page-intro reveal">
+      <div class="eyebrow">Step 2 of 4 · Taste &amp; Goals</div>
+      <h1>Build your ideal meal.</h1>
+      <p class="lead">
+        Pick what you like, what you want to avoid, your target calories and protein, and any diet preferences.
+      </p>
+    </section>
+
+    <div class="pref-stack">
+      <!-- Likes -->
+      <section class="card reveal">
+        <div class="section-head">
+          <div>
+            <h2>What do you like?</h2>
+            <p class="section-sub">We’ll prioritize meals with these ingredients, styles, or cuisines.</p>
+          </div>
+          <span class="count-badge" id="likes-count">0 selected</span>
+        </div>
+        <div class="chip-grid" id="likes-grid"></div>
+        <form class="custom-chip-row" id="add-like-form">
+          <input class="input" id="custom-like-input" type="text" placeholder="Add a custom like (e.g. Mango)" maxlength="28" />
+          <button class="btn btn-soft btn-sm" type="submit">+ Add</button>
+        </form>
+      </section>
+
+      <!-- Dislikes -->
+      <section class="card reveal reveal-delay-1">
+        <div class="section-head">
+          <div>
+            <h2>What do you don’t like?</h2>
+            <p class="section-sub">Meals with these ingredients will be flagged and pushed down.</p>
+          </div>
+          <span class="count-badge" id="dislikes-count">0 selected</span>
+        </div>
+        <div class="chip-grid" id="dislikes-grid"></div>
+        <form class="custom-chip-row" id="add-dislike-form">
+          <input class="input" id="custom-dislike-input" type="text" placeholder="Add a custom dislike (e.g. Celery)" maxlength="28" />
+          <button class="btn btn-soft btn-sm" type="submit">+ Add</button>
+        </form>
+      </section>
+
+      <!-- Calories & Protein -->
+      <section class="card reveal reveal-delay-2">
+        <div class="section-head">
+          <div>
+            <h2>Target calories &amp; protein</h2>
+            <p class="section-sub">Slide to set your sweet spot for this meal.</p>
+          </div>
+        </div>
+        <div class="slider-grid">
+          <div class="slider-card">
+            <div class="slider-top">
+              <div>
+                <h3>Calories</h3>
+                <span class="section-sub">Per meal</span>
+              </div>
+              <div class="slider-value kcal"><span id="kcal-value">600</span> kcal</div>
+            </div>
+            <input class="range-kcal" id="kcal-range" type="range" min="250" max="1200" step="25" value="600" />
+            <div class="preset-row">
+              <button class="preset-btn" type="button" data-kcal="400">Light · 400</button>
+              <button class="preset-btn" type="button" data-kcal="600">Balanced · 600</button>
+              <button class="preset-btn" type="button" data-kcal="850">Hearty · 850</button>
+            </div>
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-top">
+              <div>
+                <h3>Protein</h3>
+                <span class="section-sub">Minimum goal</span>
+              </div>
+              <div class="slider-value protein"><span id="protein-value">40</span> g</div>
+            </div>
+            <input class="range-protein" id="protein-range" type="range" min="10" max="80" step="5" value="40" />
+            <div class="preset-row">
+              <button class="preset-btn" type="button" data-protein="20">Light · 20g</button>
+              <button class="preset-btn" type="button" data-protein="35">Active · 35g</button>
+              <button class="preset-btn" type="button" data-protein="55">High · 55g</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Diets -->
+      <section class="card reveal reveal-delay-3">
+        <div class="section-head">
+          <div>
+            <h2>Diet options</h2>
+            <p class="section-sub">Optional — select as many as apply to this meal.</p>
+          </div>
+          <span class="count-badge" id="diets-count">0 selected</span>
+        </div>
+        <div class="chip-grid" id="diets-grid"></div>
+      </section>
+    </div>
+
+    <div class="action-bar">
+      <a class="btn btn-ghost" href="index.html">← Back</a>
+      <button class="btn btn-accent btn-lg" id="save-next-btn" type="button">
+        Save &amp; Choose Location →
+      </button>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    MealMatch.renderHeader("preferences");
+
+    const state = MealMatch.loadState();
+    let likes = new Set(state.preferences.likes || []);
+    let dislikes = new Set(state.preferences.dislikes || []);
+    let diets = new Set(state.preferences.diets || []);
+    let calories = Number(state.preferences.calories || 600);
+    let protein = Number(state.preferences.protein || 40);
+
+    const likeOptions = [...new Set([...MEALMATCH_OPTIONS.likes, ...likes])];
+    const dislikeOptions = [...new Set([...MEALMATCH_OPTIONS.dislikes, ...dislikes])];
+    const dietOptions = [...MEALMATCH_OPTIONS.diets];
+
+    const kcalRange = document.getElementById("kcal-range");
+    const kcalValue = document.getElementById("kcal-value");
+    const proteinRange = document.getElementById("protein-range");
+    const proteinValue = document.getElementById("protein-value");
+
+    kcalRange.value = calories;
+    kcalValue.textContent = calories;
+    proteinRange.value = protein;
+    proteinValue.textContent = protein;
+
+    function renderChips() {
+      const likesGrid = document.getElementById("likes-grid");
+      likesGrid.innerHTML = likeOptions
+        .map((item) => {
+          const active = likes.has(item);
+          return `<button type="button" class="chip ${active ? "selected-like" : ""}" data-like="${MealMatch.escapeHtml(item)}">${active ? "♥ " : ""}${MealMatch.escapeHtml(item)}</button>`;
+        })
+        .join("");
+
+      const dislikesGrid = document.getElementById("dislikes-grid");
+      dislikesGrid.innerHTML = dislikeOptions
+        .map((item) => {
+          const active = dislikes.has(item);
+          return `<button type="button" class="chip ${active ? "selected-dislike" : ""}" data-dislike="${MealMatch.escapeHtml(item)}">${active ? "✕ " : ""}${MealMatch.escapeHtml(item)}</button>`;
+        })
+        .join("");
+
+      const dietsGrid = document.getElementById("diets-grid");
+      dietsGrid.innerHTML = dietOptions
+        .map((item) => {
+          const active = diets.has(item);
+          return `<button type="button" class="chip ${active ? "selected-diet" : ""}" data-diet="${MealMatch.escapeHtml(item)}">${active ? "✓ " : ""}${MealMatch.escapeHtml(item)}</button>`;
+        })
+        .join("");
+
+      document.getElementById("likes-count").textContent = `${likes.size} selected`;
+      document.getElementById("dislikes-count").textContent = `${dislikes.size} selected`;
+      document.getElementById("diets-count").textContent = `${diets.size} selected`;
+
+      likesGrid.querySelectorAll("[data-like]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.like;
+          if (likes.has(val)) {
+            likes.delete(val);
+          } else {
+            likes.add(val);
+            if (dislikes.has(val)) {
+              dislikes.delete(val);
+              MealMatch.toast(`Moved "${val}" to likes`);
+            }
+          }
+          renderChips();
+        });
+      });
+
+      dislikesGrid.querySelectorAll("[data-dislike]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.dislike;
+          if (dislikes.has(val)) {
+            dislikes.delete(val);
+          } else {
+            dislikes.add(val);
+            if (likes.has(val)) {
+              likes.delete(val);
+              MealMatch.toast(`Moved "${val}" to dislikes`);
+            }
+          }
+          renderChips();
+        });
+      });
+
+      dietsGrid.querySelectorAll("[data-diet]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.diet;
+          if (val === "Anything") {
+            diets.clear();
+            diets.add("Anything");
+          } else {
+            diets.delete("Anything");
+            if (diets.has(val)) diets.delete(val);
+            else diets.add(val);
+          }
+          renderChips();
+        });
+      });
+    }
+
+    renderChips();
+
+    document.getElementById("add-like-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("custom-like-input");
+      const val = input.value.trim();
+      if (!val) return;
+      if (!likeOptions.some((x) => x.toLowerCase() === val.toLowerCase())) {
+        likeOptions.push(val);
+      }
+      likes.add(val);
+      dislikes.delete(val);
+      input.value = "";
+      renderChips();
+      MealMatch.toast(`Added "${val}" to likes`);
+    });
+
+    document.getElementById("add-dislike-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("custom-dislike-input");
+      const val = input.value.trim();
+      if (!val) return;
+      if (!dislikeOptions.some((x) => x.toLowerCase() === val.toLowerCase())) {
+        dislikeOptions.push(val);
+      }
+      dislikes.add(val);
+      likes.delete(val);
+      input.value = "";
+      renderChips();
+      MealMatch.toast(`Added "${val}" to dislikes`);
+    });
+
+    kcalRange.addEventListener("input", () => {
+      calories = Number(kcalRange.value);
+      kcalValue.textContent = calories;
+    });
+
+    proteinRange.addEventListener("input", () => {
+      protein = Number(proteinRange.value);
+      proteinValue.textContent = protein;
+    });
+
+    document.querySelectorAll("[data-kcal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        calories = Number(btn.dataset.kcal);
+        kcalRange.value = calories;
+        kcalValue.textContent = calories;
+      });
+    });
+
+    document.querySelectorAll("[data-protein]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        protein = Number(btn.dataset.protein);
+        proteinRange.value = protein;
+        proteinValue.textContent = protein;
+      });
+    });
+
+    document.getElementById("save-next-btn").addEventListener("click", () => {
+      MealMatch.updateState((s) => {
+        s.preferences = {
+          likes: Array.from(likes),
+          dislikes: Array.from(dislikes),
+          calories,
+          protein,
+          diets: Array.from(diets)
+        };
+      });
+      MealMatch.toast("Preferences saved!");
+      setTimeout(() => MealMatch.go("location.html"), 220);
+    });
+  </script>
+</body>
+</html>

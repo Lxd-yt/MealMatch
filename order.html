@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MealMatch — Confirm Your Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="page-shell">
+    <section class="page-intro reveal">
+      <div class="eyebrow">Order · Review &amp; Hand Off</div>
+      <h1>Confirm your order.</h1>
+      <p class="lead">
+        Check the meal, pick the delivery app you want to order from, confirm your delivery address, and review everything once more.
+        When you confirm, we open that app's site in a new tab so you finish with the account and card already on file there —
+        MealMatch never sees or stores card numbers.
+      </p>
+    </section>
+
+    <!-- Shown when no meal has been chosen for ordering -->
+    <div id="order-empty" class="empty-state" style="display:none">
+      <div class="oops-emoji">🧾</div>
+      <h3>No meal selected for ordering yet</h3>
+      <p style="margin-top:8px">Open any meal on the Find Meals page and press <strong>Order This Meal</strong> to start a confirmation.</p>
+      <div class="pill-group" style="justify-content:center;margin-top:16px">
+        <a class="btn btn-primary btn-sm" href="meals.html">Browse Real Meals</a>
+        <a class="btn btn-soft btn-sm" href="location.html">Pick a Restaurant</a>
+      </div>
+    </div>
+
+    <div id="order-wrap" class="order-layout">
+      <div class="order-main">
+        <!-- 1. Meal -->
+        <section class="card order-card reveal">
+          <div class="order-step-title"><span class="order-step-num">1</span> Your meal</div>
+          <div id="order-meal"></div>
+        </section>
+
+        <!-- 2. Delivery app -->
+        <section class="card order-card reveal reveal-delay-1">
+          <div class="order-step-title"><span class="order-step-num">2</span> Delivery app &amp; payment</div>
+          <p class="section-sub" style="margin-top:6px">
+            Pick where to place the order. The app charges the card already on file in your account there.
+          </p>
+          <div class="provider-grid" id="provider-grid">
+            <button class="provider-card" id="provider-doordash" type="button" aria-pressed="false">
+              <span class="provider-top"><span class="dot-badge dot-doordash"></span><strong>DoorDash</strong></span>
+              <span class="provider-status" id="provider-status-doordash">Not connected</span>
+              <span class="provider-note">Pay with the card on file in your DoorDash account</span>
+            </button>
+            <button class="provider-card" id="provider-grubhub" type="button" aria-pressed="false">
+              <span class="provider-top"><span class="dot-badge dot-grubhub"></span><strong>Grubhub</strong></span>
+              <span class="provider-status" id="provider-status-grubhub">Not connected</span>
+              <span class="provider-note">Pay with the card on file in your Grubhub account</span>
+            </button>
+            <button class="provider-card" id="provider-ubereats" type="button" aria-pressed="false">
+              <span class="provider-top"><span class="dot-badge dot-ubereats"></span><strong>Uber Eats</strong></span>
+              <span class="provider-status" id="provider-status-ubereats">Not connected</span>
+              <span class="provider-note">Pay with the card on file in your Uber Eats account</span>
+            </button>
+          </div>
+          <p class="helper-note" id="provider-hint"></p>
+        </section>
+
+        <!-- 3. Address -->
+        <section class="card order-card reveal reveal-delay-2">
+          <div class="order-step-title"><span class="order-step-num">3</span> Delivery address</div>
+          <form id="address-form" novalidate style="margin-top:14px">
+            <div class="field">
+              <label for="addr-line1">Street address</label>
+              <input class="input" id="addr-line1" type="text" autocomplete="address-line1" placeholder="123 Main St" />
+            </div>
+            <div class="field">
+              <label for="addr-line2">Apt, suite, floor <span class="optional-tag">optional</span></label>
+              <input class="input" id="addr-line2" type="text" autocomplete="address-line2" placeholder="Apt 4B" />
+            </div>
+            <div class="address-grid">
+              <div class="field">
+                <label for="addr-city">City</label>
+                <input class="input" id="addr-city" type="text" autocomplete="address-level2" placeholder="New York" />
+              </div>
+              <div class="field">
+                <label for="addr-state">State</label>
+                <input class="input" id="addr-state" type="text" maxlength="2" autocomplete="address-level1" placeholder="NY" />
+              </div>
+              <div class="field">
+                <label for="addr-zip">ZIP</label>
+                <input class="input" id="addr-zip" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="10001" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="addr-notes">Driver notes <span class="optional-tag">optional</span></label>
+              <input class="input" id="addr-notes" type="text" placeholder="Gate code, leave at door, buzzer…" />
+            </div>
+          </form>
+          <p class="helper-note" id="address-hint"></p>
+        </section>
+      </div>
+
+      <!-- Summary -->
+      <aside class="order-side">
+        <section class="card order-summary reveal reveal-delay-1">
+          <h3 style="font-size:1.08rem">Order summary</h3>
+          <div id="order-summary-lines" style="margin-top:12px"></div>
+          <div class="order-pay-box">
+            <div class="order-pay-row"><span>Payment</span><strong id="summary-payment">Choose a delivery app</strong></div>
+            <div class="order-pay-row"><span>Deliver to</span><strong id="summary-address">Add your address</strong></div>
+            <div class="order-pay-row"><span>Handled by</span><strong id="summary-provider">—</strong></div>
+          </div>
+          <label class="confirm-check" for="confirm-check">
+            <input type="checkbox" id="confirm-check" />
+            <span>I confirm this order and understand I'll finish and pay in the delivery app using the card on file there.</span>
+          </label>
+          <button class="btn btn-accent btn-lg btn-block" id="review-order-btn" type="button">Review &amp; Confirm Order</button>
+          <a class="btn btn-ghost btn-block" href="meals.html" style="margin-top:10px">← Back to meals</a>
+          <p class="helper-note">
+            Not marked as connected on the Sign In step? No problem — you can still continue and sign in to the app when the tab opens.
+          </p>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Hand-off status (shown after confirming) -->
+    <section id="order-handoff" class="card order-handoff" style="display:none" aria-live="polite"></section>
+  </main>
+
+  <!-- Final confirmation sheet -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card confirm-card">
+      <button class="modal-close" id="confirm-close" type="button" aria-label="Close">✕</button>
+      <div class="modal-body">
+        <h2 id="confirm-title" style="font-size:1.45rem;padding-right:44px">Confirm your order</h2>
+        <p class="section-sub" style="margin-top:4px">Double-check the details. The next step opens the delivery app in a new tab.</p>
+        <div id="confirm-details" class="confirm-details"></div>
+        <div class="confirm-actions">
+          <button class="btn btn-accent btn-lg" id="confirm-place-btn" type="button">Confirm &amp; Open</button>
+          <button class="btn btn-ghost" id="confirm-cancel-btn" type="button">Back</button>
+        </div>
+        <p class="helper-note">
+          MealMatch doesn't charge your card and never asks for card numbers or delivery-app passwords. You'll sign in to the
+          delivery app (if needed) and pay with its saved card to complete the order.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    MealMatch.renderHeader("meals");
+
+    const PROVIDERS = {
+      doordash: {
+        key: "doordash",
+        name: "DoorDash",
+        searchUrl: (q) => `https://www.doordash.com/search/store/${encodeURIComponent(q)}/`
+      },
+      grubhub: {
+        key: "grubhub",
+        name: "Grubhub",
+        searchUrl: (q) => `https://www.grubhub.com/search?query=${encodeURIComponent(q)}`
+      },
+      ubereats: {
+        key: "ubereats",
+        name: "Uber Eats",
+        searchUrl: (q) => `https://www.ubereats.com/search?q=${encodeURIComponent(q)}`
+      }
+    };
+    const PROVIDER_ORDER = ["doordash", "grubhub", "ubereats"];
+
+    const ADDRESS_FIELDS = [
+      { id: "addr-line1", key: "line1" },
+      { id: "addr-line2", key: "line2" },
+      { id: "addr-city", key: "city" },
+      { id: "addr-state", key: "state" },
+      { id: "addr-zip", key: "zip" },
+      { id: "addr-notes", key: "notes" }
+    ];
+
+    const esc = (v) => MealMatch.escapeHtml(v);
+
+    let order = MealMatch.loadState().pendingOrder;
+    let selectedProvider = null;
+    let pendingHandoff = null;
+
+    /* ---------- helpers ---------- */
+
+    function readAddress() {
+      const addr = {};
+      ADDRESS_FIELDS.forEach(({ id, key }) => {
+        addr[key] = String(document.getElementById(id).value || "").trim();
+      });
+      addr.state = addr.state.toUpperCase();
+      return addr;
+    }
+
+    function formatAddress(addr) {
+      const parts = [];
+      if (addr.line1) parts.push(addr.line1);
+      if (addr.line2) parts.push(addr.line2);
+      const cityState = [addr.city, addr.state].filter(Boolean).join(", ");
+      const last = [cityState, addr.zip].filter(Boolean).join(" ");
+      if (last) parts.push(last);
+      return parts.join(", ");
+    }
+
+    function validateAddress(addr) {
+      if (!addr.line1) return { field: "addr-line1", message: "Enter your street address so the driver knows where to go." };
+      if (!addr.city) return { field: "addr-city", message: "Enter your city." };
+      if (!/^[A-Za-z]{2}$/.test(addr.state)) return { field: "addr-state", message: "Enter your 2-letter state (e.g. NY)." };
+      if (!/^\d{5}$/.test(addr.zip)) return { field: "addr-zip", message: "Enter a valid 5-digit ZIP code." };
+      return null;
+    }
+
+    function saveAddress() {
+      const addr = readAddress();
+      MealMatch.updateState((s) => {
+        s.deliveryAddress = { ...s.deliveryAddress, ...addr };
+      });
+      refreshSummary();
+    }
+
+    function refreshSummary() {
+      const addr = readAddress();
+      const provider = selectedProvider ? PROVIDERS[selectedProvider] : null;
+      document.getElementById("summary-payment").textContent = provider
+        ? `Card on file in ${provider.name}`
+        : "Choose a delivery app";
+      document.getElementById("summary-address").textContent = formatAddress(addr) || "Add your address";
+      document.getElementById("summary-provider").textContent = provider ? provider.name : "—";
+      PROVIDER_ORDER.forEach((k) => {
+        const card = document.getElementById(`provider-${k}`);
+        const isOn = selectedProvider === k;
+        card.classList.toggle("selected", isOn);
+        if (card.setAttribute) card.setAttribute("aria-pressed", isOn ? "true" : "false");
+      });
+    }
+
+    function selectProvider(key) {
+      const p = PROVIDERS[key];
+      if (!p) return;
+      selectedProvider = key;
+      const s = MealMatch.loadState();
+      const hint = document.getElementById("provider-hint");
+      if (s.connections && s.connections[key]) {
+        hint.textContent = `${p.name} is marked as connected on this device. When you confirm, a ${p.name} tab opens — sign in if needed and finish with your saved card.`;
+      } else {
+        hint.textContent = `You haven't marked ${p.name} as connected on the Sign In step — that's okay. You can still continue and sign in to ${p.name} in the tab that opens.`;
+      }
+      refreshSummary();
+    }
+
+    function showHandoff(handoff, scroll) {
+      const panel = document.getElementById("order-handoff");
+      panel.style.display = "flex";
+      panel.innerHTML = `
+        <div class="handoff-icon" aria-hidden="true">🎉</div>
+        <div style="flex:1;min-width:220px">
+          <h3 style="font-size:1.12rem">Handed off to ${esc(handoff.providerName)}</h3>
+          <p class="section-sub" style="margin-top:4px">
+            Finish in the ${esc(handoff.providerName)} tab: find <strong>${esc(handoff.name)}</strong>${handoff.chain ? ` from <strong>${esc(handoff.chain)}</strong>` : ""},
+            set the delivery address to <strong>${esc(formatAddress(handoff.address))}</strong>, and pay with the card on file in your
+            ${esc(handoff.providerName)} account. Nothing is charged until you complete the order there.
+          </p>
+          <div class="pill-group" style="margin-top:12px">
+            <a class="btn btn-soft btn-sm" href="${esc(handoff.handoffUrl)}" target="_blank" rel="noopener">Open ${esc(handoff.providerName)} again ↗</a>
+            <a class="btn btn-ghost btn-sm" href="meals.html">Order something else</a>
+          </div>
+        </div>
+      `;
+      if (scroll && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function closeConfirm() {
+      document.getElementById("confirm-modal").classList.remove("open");
+    }
+
+    /* ---------- render ---------- */
+
+    function renderOrder() {
+      document.getElementById("order-empty").style.display = "none";
+      document.getElementById("order-wrap").style.display = "";
+      const s = MealMatch.loadState();
+
+      const uploaded = s.uploadedImages && s.uploadedImages[order.mealId];
+      const thumb = uploaded && uploaded.dataUrl
+        ? `<img src="${esc(uploaded.dataUrl)}" alt="${esc(order.name)}" />`
+        : `<span class="order-meal-emoji" aria-hidden="true">🍽️</span>`;
+      document.getElementById("order-meal").innerHTML = `
+        <div class="order-meal-box">
+          <div class="order-meal-thumb">${thumb}</div>
+          <div style="flex:1;min-width:0">
+            <div class="meal-restaurant">${esc(order.chain || order.source || "Meal")} · ${esc(order.serving || "")}</div>
+            <h3 style="margin-top:3px;font-size:1.15rem">${esc(order.name)}</h3>
+            <div class="macro-row" style="margin-top:10px">
+              <div class="macro-box kcal"><strong>${esc(order.kcal)}</strong><span>kcal</span></div>
+              <div class="macro-box protein"><strong>${esc(order.protein)}g</strong><span>protein</span></div>
+              <div class="macro-box"><strong>${esc(order.carbs)}g</strong><span>carbs</span></div>
+              <div class="macro-box"><strong>${esc(order.fat)}g</strong><span>fat</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("order-summary-lines").innerHTML = `
+        <div class="summary-line">
+          <span class="summary-line-name">${esc(order.name)}</span>
+          <span class="summary-line-sub">${esc(order.chain || order.source || "")}${order.serving ? ` · ${esc(order.serving)}` : ""}</span>
+        </div>
+      `;
+
+      PROVIDER_ORDER.forEach((k) => {
+        const st = document.getElementById(`provider-status-${k}`);
+        const on = Boolean(s.connections && s.connections[k]);
+        st.textContent = on ? "Connected ✓" : "Not connected";
+        st.classList.toggle("on", on);
+      });
+
+      // Prefill the address from the saved delivery address, falling back to the ZIP location.
+      const saved = s.deliveryAddress || {};
+      const loc = s.location || {};
+      const prefill = {
+        line1: saved.line1 || "",
+        line2: saved.line2 || "",
+        city: saved.city || loc.city || "",
+        state: saved.state || loc.state || "",
+        zip: saved.zip || loc.zip || "",
+        notes: saved.notes || ""
+      };
+      ADDRESS_FIELDS.forEach(({ id, key }) => {
+        document.getElementById(id).value = prefill[key];
+      });
+      document.getElementById("address-hint").textContent =
+        prefill.city || prefill.zip
+          ? "Pre-filled from your saved location — edit anything that differs for delivery. Saved in this browser only."
+          : "Saved in this browser only so you don't have to retype it next time.";
+
+      // Default to the first delivery app marked as connected, if any.
+      const firstConnected = PROVIDER_ORDER.find((k) => s.connections && s.connections[k]);
+      if (firstConnected) {
+        selectProvider(firstConnected);
+      } else {
+        document.getElementById("provider-hint").textContent = "Pick a delivery app above to see how payment works.";
+        refreshSummary();
+      }
+
+      // Restore the hand-off panel if this meal was already handed off (e.g. after a reload).
+      const last = s.lastOrder;
+      if (last && last.mealId === order.mealId && last.handoffUrl) {
+        showHandoff(last, false);
+      }
+    }
+
+    /* ---------- order flow ---------- */
+
+    function reviewOrder() {
+      if (!order) return;
+      if (!selectedProvider) {
+        MealMatch.toast("Choose DoorDash, Grubhub or Uber Eats first.");
+        return;
+      }
+      const addr = readAddress();
+      const problem = validateAddress(addr);
+      if (problem) {
+        MealMatch.toast(problem.message);
+        const el = document.getElementById(problem.field);
+        if (el && el.focus) el.focus();
+        refreshSummary();
+        return;
+      }
+      if (!document.getElementById("confirm-check").checked) {
+        MealMatch.toast("Tick the confirmation box first.");
+        refreshSummary();
+        return;
+      }
+
+      MealMatch.updateState((st) => {
+        st.deliveryAddress = { ...st.deliveryAddress, ...addr };
+      });
+
+      const provider = PROVIDERS[selectedProvider];
+      const queryText = `${order.chain && order.chain !== "USDA FoodData Central" ? order.chain + " " : ""}${order.name}`.trim();
+      pendingHandoff = {
+        ...order,
+        provider: provider.key,
+        providerName: provider.name,
+        address: addr,
+        handoffUrl: provider.searchUrl(queryText)
+      };
+
+      document.getElementById("confirm-details").innerHTML = `
+        <div class="confirm-row"><span>Meal</span><strong>${esc(order.name)}</strong></div>
+        <div class="confirm-row"><span>Restaurant</span><strong>${esc(order.chain || order.source || "—")}</strong></div>
+        <div class="confirm-row"><span>Delivery app</span><strong>${esc(provider.name)}</strong></div>
+        <div class="confirm-row"><span>Deliver to</span><strong>${esc(formatAddress(addr))}</strong></div>
+        ${addr.notes ? `<div class="confirm-row"><span>Driver notes</span><strong>${esc(addr.notes)}</strong></div>` : ""}
+        <div class="confirm-row"><span>Payment</span><strong>Card on file in ${esc(provider.name)}</strong></div>
+      `;
+      document.getElementById("confirm-place-btn").textContent = `Confirm & Open ${provider.name} ↗`;
+      document.getElementById("confirm-modal").classList.add("open");
+      refreshSummary();
+    }
+
+    function placeOrder() {
+      if (!pendingHandoff) return;
+      const handoff = pendingHandoff;
+      const placed = { ...handoff, confirmedAt: new Date().toISOString() };
+
+      // Must run synchronously inside the click so the browser treats it as a user gesture (popup-safe).
+      const win = window.open(handoff.handoffUrl, "_blank", "noopener,noreferrer");
+
+      MealMatch.updateState((st) => {
+        st.lastOrder = placed;
+        st.deliveryAddress = { ...st.deliveryAddress, ...handoff.address };
+        st.pendingOrder = { ...order, handedOffAt: placed.confirmedAt };
+      });
+
+      order = placed;
+      pendingHandoff = null;
+      document.getElementById("confirm-check").checked = false;
+      closeConfirm();
+      showHandoff(placed, true);
+      MealMatch.toast(
+        win
+          ? `Opening ${placed.providerName} — finish and pay with your saved card there.`
+          : `${placed.providerName} may have been blocked — use “Open ${placed.providerName} again”.`
+      );
+    }
+
+    /* ---------- wiring ---------- */
+
+    PROVIDER_ORDER.forEach((k) => {
+      document.getElementById(`provider-${k}`).addEventListener("click", () => selectProvider(k));
+    });
+    ADDRESS_FIELDS.forEach(({ id }) => {
+      document.getElementById(id).addEventListener("input", saveAddress);
+    });
+    document.getElementById("review-order-btn").addEventListener("click", reviewOrder);
+    document.getElementById("confirm-place-btn").addEventListener("click", placeOrder);
+    document.getElementById("confirm-close").addEventListener("click", closeConfirm);
+    document.getElementById("confirm-cancel-btn").addEventListener("click", closeConfirm);
+    document.getElementById("confirm-modal").addEventListener("click", (e) => {
+      if (e.target === document.getElementById("confirm-modal")) closeConfirm();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeConfirm();
+    });
+    document.getElementById("address-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      reviewOrder();
+    });
+
+    if (!order) {
+      document.getElementById("order-empty").style.display = "block";
+      document.getElementById("order-wrap").style.display = "none";
+    } else {
+      renderOrder();
+    }
+  </script>
+</body>
+</html>

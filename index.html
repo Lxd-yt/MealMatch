@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MealMatch — Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="page-shell">
+    <section class="auth-grid">
+      <div class="reveal">
+        <div class="eyebrow">✨ Smart Meal Discovery</div>
+        <h1>Find meals near you that actually fit your goals.</h1>
+        <p class="lead">
+          Tell MealMatch what you love, what to skip, your target calories and protein,
+          and your ZIP code. We match you with live meal photos, ingredients, macros, and nearby spots.
+        </p>
+
+        <div class="hero-highlights">
+          <div class="mini-stat">🎯 Calorie &amp; protein targets</div>
+          <div class="mini-stat">🥗 Diet filters</div>
+          <div class="mini-stat">📍 Real ZIP &amp; nearby spots</div>
+          <div class="mini-stat">⚡ Live food APIs</div>
+        </div>
+
+        <div class="hero-preview-row" aria-hidden="true">
+          <div class="preview-card">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80" alt="" />
+            <div class="preview-card-body">
+              <div class="preview-card-title">Herb Chicken Bowl</div>
+              <div class="preview-card-meta">560 kcal · 48g protein</div>
+            </div>
+          </div>
+          <div class="preview-card">
+            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=500&q=80" alt="" />
+            <div class="preview-card-body">
+              <div class="preview-card-title">Honey Garlic Salmon</div>
+              <div class="preview-card-meta">610 kcal · 42g protein</div>
+            </div>
+          </div>
+          <div class="preview-card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80" alt="" />
+            <div class="preview-card-body">
+              <div class="preview-card-title">Crispy Tofu Bowl</div>
+              <div class="preview-card-meta">495 kcal · 28g protein</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-delay-1">
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" data-mode="signin" type="button">Sign In</button>
+          <button class="auth-tab" data-mode="signup" type="button">Create Account</button>
+        </div>
+
+        <div class="auth-message" id="auth-message" role="status" aria-live="polite" hidden></div>
+
+        <form id="auth-form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" type="email" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input class="input" id="password" type="password" placeholder="Choose a password (min 6 chars)" required minlength="6" autocomplete="current-password" />
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block" id="auth-submit" type="submit">
+            Continue to Preferences →
+          </button>
+        </form>
+
+        <div class="divider">Connect Delivery Apps</div>
+
+        <div class="delivery-connect-grid">
+          <button class="btn btn-doordash" id="connect-doordash" type="button">
+            <span class="dot-badge dot-doordash"></span>
+            <span id="doordash-label">DoorDash</span>
+          </button>
+          <button class="btn btn-grubhub" id="connect-grubhub" type="button">
+            <span class="dot-badge dot-grubhub"></span>
+            <span id="grubhub-label">Grubhub</span>
+          </button>
+          <button class="btn btn-ubereats" id="connect-ubereats" type="button">
+            <span class="dot-badge dot-ubereats"></span>
+            <span id="ubereats-label">Uber Eats</span>
+          </button>
+        </div>
+
+        <p class="helper-note">
+          These buttons only remember which delivery apps you use — they don't link to DoorDash, Grubhub or
+          Uber Eats. Those apps don't let outside sites sign in to your account, so MealMatch never asks for
+          your app password or card number. When you order, MealMatch opens the app you pick and you finish
+          there with the account and card already on file. Your MealMatch email and password are handled by
+          Supabase (our account provider) — this site never stores them.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    MealMatch.renderHeader("signin");
+
+    // "ready" = real Supabase accounts, "unavailable" = Supabase settings exist but the
+    // library didn't load, "demo" = no Supabase settings (local-only fallback).
+    const authMode = MealMatch.auth.mode();
+    const arrivedFromEmailLink = /(?:^|[#&?])(access_token|code)=/.test(window.location.hash + window.location.search);
+
+    let mode = "signin";
+    let signedIn = false;
+
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const submitBtn = document.getElementById("auth-submit");
+    const messageEl = document.getElementById("auth-message");
+    const authForm = document.getElementById("auth-form");
+    const deliveryButtons = [
+      { key: "doordash", name: "DoorDash", btn: document.getElementById("connect-doordash"), label: document.getElementById("doordash-label") },
+      { key: "grubhub", name: "Grubhub", btn: document.getElementById("connect-grubhub"), label: document.getElementById("grubhub-label") },
+      { key: "ubereats", name: "Uber Eats", btn: document.getElementById("connect-ubereats"), label: document.getElementById("ubereats-label") }
+    ];
+
+    function showMessage(text, kind) {
+      if (!text) {
+        messageEl.hidden = true;
+        messageEl.textContent = "";
+        messageEl.className = "auth-message";
+        return;
+      }
+      messageEl.hidden = false;
+      messageEl.className = "auth-message" + (kind ? " " + kind : "");
+      messageEl.textContent = text;
+    }
+
+    function submitLabel() {
+      if (signedIn) return "Continue to Preferences →";
+      return mode === "signup" ? "Create Account & Continue →" : "Sign In & Continue →";
+    }
+
+    function refreshButton() {
+      submitBtn.textContent = submitLabel();
+      submitBtn.disabled = authMode === "unavailable";
+    }
+
+    function setMode(next) {
+      mode = next;
+      document.querySelectorAll(".auth-tab").forEach((t) => t.classList.toggle("active", t.dataset.mode === mode));
+      passwordInput.setAttribute("autocomplete", mode === "signup" ? "new-password" : "current-password");
+      refreshButton();
+    }
+
+    function syncDeliveryButtons() {
+      const s = MealMatch.loadState();
+      deliveryButtons.forEach(({ key, name, btn, label }) => {
+        btn.classList.toggle("connected", Boolean(s.connections[key]));
+        label.textContent = s.connections[key] ? `${name} ✓` : name;
+      });
+    }
+    syncDeliveryButtons();
+
+    deliveryButtons.forEach(({ key, name, btn }) => {
+      btn.addEventListener("click", () => {
+        const updated = MealMatch.updateState((s) => {
+          s.connections[key] = !s.connections[key];
+        });
+        syncDeliveryButtons();
+        MealMatch.toast(
+          updated.connections[key] ? `${name} marked as connected` : `${name} disconnected`
+        );
+      });
+    });
+
+    document.querySelectorAll(".auth-tab").forEach((tab) => {
+      tab.addEventListener("click", () => setMode(tab.dataset.mode));
+    });
+
+    function onSignedIn(email, opts = {}) {
+      signedIn = true;
+      if (email) emailInput.value = email;
+      syncDeliveryButtons();
+      showMessage(opts.message || `You're signed in as ${email || "your account"}. Continue to Preferences, or sign out from the header to switch accounts.`, opts.kind || "success");
+      refreshButton();
+    }
+
+    if (authMode === "demo") {
+      const state = MealMatch.loadState();
+      if (state.user?.email) emailInput.value = state.user.email;
+      refreshButton();
+    } else if (authMode === "unavailable") {
+      showMessage(MealMatch.auth.unavailableMessage(), "error");
+      refreshButton();
+    } else {
+      refreshButton();
+      // Check for an existing session, or tokens handed back by the "confirm your email" link.
+      MealMatch.auth.init().then((result) => {
+        if (!result.ok) {
+          showMessage(result.reason || "Accounts are unavailable right now.", "error");
+          refreshButton();
+          return;
+        }
+        if (!result.signedIn) return;
+        const email = (MealMatch.loadState().user || {}).email || "";
+        onSignedIn(email, arrivedFromEmailLink
+          ? { message: "Email confirmed — you're signed in. Taking you to your preferences…" }
+          : {});
+        if (arrivedFromEmailLink) {
+          setTimeout(() => MealMatch.go("preferences.html"), 900);
+        }
+      });
+    }
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (submitBtn.disabled) return;
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      // Already signed in: no need to ask again — just move on. (Sign out in the header to switch.)
+      if (signedIn) {
+        MealMatch.go("preferences.html");
+        return;
+      }
+
+      if (authMode === "unavailable") {
+        showMessage(MealMatch.auth.unavailableMessage(), "error");
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showMessage("Enter a valid email address.", "error");
+        emailInput.focus();
+        return;
+      }
+      if (password.length < 6) {
+        showMessage("Password needs to be at least 6 characters.", "error");
+        passwordInput.focus();
+        return;
+      }
+      showMessage("");
+
+      if (authMode === "demo") {
+        // Local-only fallback (no Supabase settings on the page): nothing leaves this browser.
+        MealMatch.updateState((s) => {
+          s.user = { email, name: email.split("@")[0], mode: "demo", signedInAt: new Date().toISOString() };
+        });
+        signedIn = true;
+        MealMatch.toast(mode === "signup" ? "Account created! Setting up your taste…" : "Welcome back!");
+        setTimeout(() => MealMatch.go("preferences.html"), 260);
+        return;
+      }
+
+      const action = mode === "signup" ? "Creating account…" : "Signing in…";
+      submitBtn.disabled = true;
+      submitBtn.textContent = action;
+
+      const result = mode === "signup"
+        ? await MealMatch.auth.signUp(email, password)
+        : await MealMatch.auth.signIn(email, password);
+
+      if (!result.ok) {
+        showMessage(result.error || "Something went wrong. Please try again.", "error");
+        refreshButton();
+        return;
+      }
+
+      if (result.signedIn) {
+        passwordInput.value = "";
+        signedIn = true;
+        syncDeliveryButtons();
+        MealMatch.toast(mode === "signup" ? "Account created! Setting up your taste…" : "Welcome back!");
+        submitBtn.textContent = "Signed in ✓";
+        setTimeout(() => MealMatch.go("preferences.html"), 300);
+        return;
+      }
+
+      // Account created while "Confirm email" is on: no session until the emailed link is clicked.
+      setMode("signin");
+      passwordInput.value = "";
+      showMessage(
+        `Almost there! We sent a confirmation link to ${email}. Click the link in that email, then come back here and sign in.`,
+        "success"
+      );
+    });
+  </script>
+</body>
+</html>
