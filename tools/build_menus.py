@@ -1,4 +1,4 @@
-"""MealMatch menu database builder.
+"""NutriQuest menu database builder.
 
 - Keeps the original hand-tuned 56 chain definitions (legacy matching rules).
 - Adds every US chain from Wikipedia's list(s) that has usable Open Food Facts items,
@@ -17,7 +17,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 API = "https://search.openfoodfacts.org/search"
 FIELDS = "product_name,brands,nutriments,serving_size,quantity,ingredients_text,code"
-UA = {"User-Agent": "MealMatchMenuBuilder/2.0 (educational demo)"}
+UA = {"User-Agent": "NutriQuestMenuBuilder/2.0 (educational demo)"}
 HERE = os.path.dirname(os.path.abspath(__file__))
 CANDIDATES = os.path.join(HERE, "chain_candidates.json")
 USER_CHAINS = os.path.join(HERE, "user_chains.json")

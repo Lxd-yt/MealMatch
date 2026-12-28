@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MealMatch Pro — Compare Meals</title>
+  <title>NutriQuest Pro — Compare Meals</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,7 +14,7 @@
 
   <main class="page-shell">
     <section class="page-intro reveal">
-      <div class="eyebrow">MealMatch Pro · Side-by-Side Compare</div>
+      <div class="eyebrow">NutriQuest Pro · Side-by-Side Compare</div>
       <h1>Two or three meals. One clear winner.</h1>
       <p class="lead">
         Line up to three real menu items — or USDA grocery foods — next to each other and see which one gives you the most protein for the
@@ -25,13 +25,13 @@
 
     <section class="card pro-gate reveal" id="compare-gate" hidden>
       <div class="pro-gate-icon">🔒</div>
-      <h2>Side-by-side comparison is a MealMatch Pro feature</h2>
+      <h2>Side-by-side comparison is a NutriQuest Pro feature</h2>
       <p class="lead" style="max-width:62ch;margin-left:auto;margin-right:auto">
         Save up to three meals while you browse, then compare their calories, protein, protein-per-100-kcal, carbs and
         fat in one table with the best value in each row highlighted.
       </p>
       <div class="pill-group" style="justify-content:center;margin-top:22px">
-        <a class="btn btn-go-pro btn-lg" href="upgrade.html">See MealMatch Pro ✨</a>
+        <a class="btn btn-go-pro btn-lg" href="upgrade.html">See NutriQuest Pro ✨</a>
         <a class="btn btn-ghost" href="meals.html">Back to meals</a>
       </div>
       <p class="helper-note" id="compare-gate-note" style="margin-top:16px"></p>
@@ -68,7 +68,7 @@
   <script src="billing.js"></script>
   <script src="compare.js"></script>
   <script>
-    MealMatch.renderHeader("compare");
+    NutriQuest.renderHeader("compare");
 
     const gate = document.getElementById("compare-gate");
     const gateNote = document.getElementById("compare-gate-note");
@@ -80,11 +80,11 @@
 
     // Restaurant menu items + USDA grocery foods (per 100 g, clearly labelled in the table's
     // "Serving basis" row) so grocery items added from Find Meals can be compared too.
-    const ALL_ITEMS = [...MealMatchAPI.getAllChainMenuItems(), ...MealMatchAPI.getGroceryItems()];
+    const ALL_ITEMS = [...NutriQuestAPI.getAllChainMenuItems(), ...NutriQuestAPI.getGroceryItems()];
     let query = "";
 
     function esc(s) {
-      return MealMatch.escapeHtml(s);
+      return NutriQuest.escapeHtml(s);
     }
 
     function fmt(n) {
@@ -107,7 +107,7 @@
     function findItem(id) {
       const direct = ALL_ITEMS.find((m) => m && m.id === id);
       if (direct) return direct;
-      const st = MealMatch.loadState();
+      const st = NutriQuest.loadState();
       const cached = st.localMenus || {};
       for (const key of Object.keys(cached)) {
         const items = (cached[key] && cached[key].items) || [];
@@ -132,16 +132,16 @@
 
     // ---------- gate ----------
     function renderGate() {
-      const isPro = MealMatch.pro.isPro();
+      const isPro = NutriQuest.pro.isPro();
       gate.hidden = isPro;
       app.hidden = !isPro;
       if (!isPro) {
-        const st = MealMatch.loadState();
+        const st = NutriQuest.loadState();
         gateNote.textContent = !st.user
-          ? "Sign in with a MealMatch account, then upgrade to Pro to compare meals."
+          ? "Sign in with a NutriQuest account, then upgrade to Pro to compare meals."
           : st.user.mode !== "supabase"
-            ? "You're signed in with demo mode (local only). Create a real MealMatch account to go Pro."
-            : "Comparing meals unlocks as soon as your account has MealMatch Pro.";
+            ? "You're signed in with demo mode (local only). Create a real NutriQuest account to go Pro."
+            : "Comparing meals unlocks as soon as your account has NutriQuest Pro.";
       }
     }
 
@@ -231,7 +231,7 @@
         btn.addEventListener("click", () => {
           MealCompare.remove(btn.dataset.compareRemove);
           renderBoard();
-          MealMatch.toast("Removed from compare");
+          NutriQuest.toast("Removed from compare");
         });
       });
     }
@@ -295,20 +295,20 @@
       MealCompare.clear();
       showMessage("");
       renderBoard();
-      MealMatch.toast("Comparison cleared");
+      NutriQuest.toast("Comparison cleared");
     });
 
     function renderAll() {
       renderGate();
-      if (MealMatch.pro.isPro()) renderBoard();
+      if (NutriQuest.pro.isPro()) renderBoard();
     }
 
     renderGate();
-    MealMatch.auth.init()
+    NutriQuest.auth.init()
       .catch(() => null)
       .then(renderAll);
     if (typeof document.addEventListener === "function") {
-      document.addEventListener("mealmatch:plan", renderAll);
+      document.addEventListener("nutriquest:plan", renderAll);
     }
   </script>
 </body>

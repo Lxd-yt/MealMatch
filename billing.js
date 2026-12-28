@@ -1,9 +1,9 @@
-// MealMatch Pro — plan checks and Stripe billing (Checkout + customer portal).
+// NutriQuest Pro — plan checks and Stripe billing (Checkout + customer portal).
 //
 // The browser never sees a Stripe key. The "billing" Supabase Edge Function (supabase/functions/billing)
 // creates Checkout / portal sessions with the user's Supabase session, and Stripe's webhook writes
 // the result into the read-only `subscriptions` table. This file only reads that table's copy
-// (through MealMatch.auth.pullSubscription) and asks the function for links.
+// (through NutriQuest.auth.pullSubscription) and asks the function for links.
 
 (function () {
   const DEFAULT_PRICES = { monthly: "$4.99", yearly: "$39.99" };
@@ -18,28 +18,28 @@
     return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
   }
 
-  window.MealMatch.pro = {
+  window.NutriQuest.pro = {
     subscription() {
-      const state = MealMatch.loadState();
+      const state = NutriQuest.loadState();
       return { ...DEFAULT_SUB, ...(state.subscription || {}) };
     },
 
     // Pro features are on only for a signed-in Supabase account whose read-only row says pro.
     isPro() {
-      const state = MealMatch.loadState();
+      const state = NutriQuest.loadState();
       return Boolean(
         state.user && state.user.mode === "supabase" && state.subscription && state.subscription.plan === "pro"
       );
     },
 
     prices() {
-      const cfg = (window.MEALMATCH_SUPABASE && window.MEALMATCH_SUPABASE.billing) || {};
+      const cfg = (window.NUTRIQUEST_SUPABASE && window.NUTRIQUEST_SUPABASE.billing) || {};
       return { monthly: cfg.monthly || DEFAULT_PRICES.monthly, yearly: cfg.yearly || DEFAULT_PRICES.yearly };
     },
 
     // Human-readable plan summary for the billing page.
     describe() {
-      const state = MealMatch.loadState();
+      const state = NutriQuest.loadState();
       const sub = { ...DEFAULT_SUB, ...(state.subscription || {}) };
       if (!state.user) return { label: "Not signed in", detail: "Sign in to see or change your plan." };
       if (state.user.mode !== "supabase") {
@@ -64,16 +64,16 @@
     }
   };
 
-  window.MealMatch.billing = {
+  window.NutriQuest.billing = {
     // Calls the single "billing" Edge Function with the signed-in user's session.
     // -> { ok: true, url } | { ok: true, alreadySubscribed: true } | { ok: false, error }
     async invoke(payload) {
-      const state = MealMatch.loadState();
+      const state = NutriQuest.loadState();
       if (!state.user || state.user.mode !== "supabase") {
-        return { ok: false, error: "Sign in with a MealMatch account first — Pro plans are tied to your account." };
+        return { ok: false, error: "Sign in with a NutriQuest account first — Pro plans are tied to your account." };
       }
-      const client = MealMatch.auth.ensureClient();
-      if (!client) return { ok: false, error: MealMatch.auth.unavailableMessage() };
+      const client = NutriQuest.auth.ensureClient();
+      if (!client) return { ok: false, error: NutriQuest.auth.unavailableMessage() };
       if (!client.functions || typeof client.functions.invoke !== "function") {
         return { ok: false, error: "Payments need the Supabase library to be loaded — check your connection and reload." };
       }
@@ -96,12 +96,12 @@
           if (/not found|not deployed|failed to send a request/i.test(detail + " " + code)) {
             return { ok: false, error: NOT_CONFIGURED };
           }
-          console.warn("MealMatch: billing function error", code, detail);
+          console.warn("NutriQuest: billing function error", code, detail);
           return { ok: false, error: detail || "Couldn't reach the payment service. Please try again." };
         }
         return { ok: true, ...(data || {}) };
       } catch (err) {
-        console.warn("MealMatch: billing request failed", err);
+        console.warn("NutriQuest: billing request failed", err);
         return { ok: false, error: NOT_CONFIGURED };
       }
     },
@@ -131,9 +131,9 @@
 
     // Re-reads the read-only subscriptions row for the signed-in user.
     async refresh() {
-      const state = MealMatch.loadState();
+      const state = NutriQuest.loadState();
       if (!state.user) return null;
-      return MealMatch.auth.pullSubscription(state.user);
+      return NutriQuest.auth.pullSubscription(state.user);
     }
   };
 })();

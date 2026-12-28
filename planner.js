@@ -1,4 +1,4 @@
-// MealMatch Pro — meal planner logic (pure functions, no DOM). Loaded on plan.html.
+// NutriQuest Pro — meal planner logic (pure functions, no DOM). Loaded on plan.html.
 //
 // Builds multi-day plans ONLY from real items already in the verified menu data: every meal in a
 // plan is an actual item with its published kcal/protein/carbs/fat. No estimates, no invented foods.
@@ -324,7 +324,7 @@
   function planSummaryText(plan, fmtDate) {
     const names = slotNames(plan.mealsPerDay);
     const lines = [];
-    lines.push("MealMatch Pro meal plan" + (plan.name ? " — " + plan.name : ""));
+    lines.push("NutriQuest Pro meal plan" + (plan.name ? " — " + plan.name : ""));
     lines.push(
       plan.days + " days · " + plan.mealsPerDay + " meals a day · target " + plan.dailyKcal + " kcal and " + plan.dailyProtein + "g+ protein per day"
     );

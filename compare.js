@@ -1,15 +1,16 @@
-// MealMatch Pro — side-by-side meal comparison helpers (no DOM).
+// NutriQuest Pro — side-by-side meal comparison helpers (no DOM).
 //
 // The chosen meal ids live in this browser only (localStorage key below), so they don't
 // touch the account profile. compare.html resolves those ids against the real menu data.
 
 (function () {
-  const KEY = "mealmatch_compare_v1";
+  const KEY = "nutriquest_compare_v1";
+  const LEGACY_KEY = "mealmatch_compare_v1"; // pre-rename key, read so old picks carry over
   const MAX = 3;
 
   function read() {
     try {
-      const raw = localStorage.getItem(KEY);
+      const raw = localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY);
       const parsed = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(parsed)) return [];
       // Same rules as write(): strings only, no duplicates, at most MAX entries.
@@ -107,6 +108,6 @@
     rows,
     highlights
   };
-  // Also reachable under the MealMatch namespace (meals.html reads MealMatch.compare).
-  if (window.MealMatch) window.MealMatch.compare = window.MealCompare;
+  // Also reachable under the NutriQuest namespace (meals.html reads NutriQuest.compare).
+  if (window.NutriQuest) window.NutriQuest.compare = window.MealCompare;
 })();

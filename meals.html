@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MealMatch — Find Real Meals</title>
+  <title>NutriQuest — Find Real Meals</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -48,17 +48,17 @@
         <button class="chip" type="button" data-sort="favorites">Saved ♥</button>
       </div>
       <div class="toolbar-right" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <button class="chip pro-sort-chip" type="button" data-sort="density" id="pro-sort-density" title="MealMatch Pro: grams of protein per 100 kcal">🥩 Protein per 100 kcal <span class="pro-chip-mark">PRO</span></button>
-        <button class="chip pro-sort-chip" type="button" data-sort="carbs" id="pro-sort-carbs" title="MealMatch Pro: lowest carbs first">🥖 Lowest Carbs <span class="pro-chip-mark">PRO</span></button>
-        <button class="chip pro-sort-chip" type="button" data-sort="fat" id="pro-sort-fat" title="MealMatch Pro: lowest fat first">🥑 Lowest Fat <span class="pro-chip-mark">PRO</span></button>
+        <button class="chip pro-sort-chip" type="button" data-sort="density" id="pro-sort-density" title="NutriQuest Pro: grams of protein per 100 kcal">🥩 Protein per 100 kcal <span class="pro-chip-mark">PRO</span></button>
+        <button class="chip pro-sort-chip" type="button" data-sort="carbs" id="pro-sort-carbs" title="NutriQuest Pro: lowest carbs first">🥖 Lowest Carbs <span class="pro-chip-mark">PRO</span></button>
+        <button class="chip pro-sort-chip" type="button" data-sort="fat" id="pro-sort-fat" title="NutriQuest Pro: lowest fat first">🥑 Lowest Fat <span class="pro-chip-mark">PRO</span></button>
         <span class="api-pill" id="api-status">Loading real data…</span>
       </div>
     </section>
 
-    <!-- MealMatch Pro: advanced filters (unlocked with Pro, prompt for everyone else) -->
+    <!-- NutriQuest Pro: advanced filters (unlocked with Pro, prompt for everyone else) -->
     <section class="card pro-panel reveal reveal-delay-1" id="pro-panel"></section>
 
-    <!-- MealMatch Pro: side-by-side comparison tray -->
+    <!-- NutriQuest Pro: side-by-side comparison tray -->
     <section class="compare-tray reveal" id="compare-tray" hidden></section>
 
     <!-- Category Filters (built from the loaded menu) -->
@@ -129,9 +129,9 @@
   <script src="compare.js"></script>
   <script src="food-check.js"></script>
   <script>
-    MealMatch.renderHeader("meals");
+    NutriQuest.renderHeader("meals");
 
-    const state = MealMatch.loadState();
+    const state = NutriQuest.loadState();
     const prefs = state.preferences;
     const loc = state.location;
     // Grocery mode: the Location step's store type decides which pool is shown — USDA grocery
@@ -153,7 +153,7 @@
 
     // Grocery mode wording: the pool is USDA grocery foods (per 100 g) instead of restaurant menus.
     if (isGrocery) {
-      const groceryItems = MealMatchAPI.getGroceryItems();
+      const groceryItems = NutriQuestAPI.getGroceryItems();
       const groupCount = new Set(groceryItems.map((m) => m.category)).size;
       document.getElementById("meals-title").textContent = "Real grocery foods. USDA-verified.";
       document.getElementById("meals-lead").innerHTML = `Browse <strong>${groceryItems.length} real grocery foods</strong> with nutrition from <strong>USDA FoodData Central</strong> (per 100 g — scale it to the portion you actually eat) across ${groupCount} food groups. Pick a grocery store on the Location step, or just search below. Ordering hands off to that store's own app, Instacart, Walmart, Target or Amazon — never DoorDash, Grubhub or Uber Eats.`;
@@ -163,7 +163,7 @@
       if (searchSubmit) searchSubmit.textContent = "Search";
     }
 
-    // ---------- MealMatch Pro: advanced filters, Pro sorts, compare tray ----------
+    // ---------- NutriQuest Pro: advanced filters, Pro sorts, compare tray ----------
     const PRO_SORTS = new Set(["density", "carbs", "fat"]);
     let proFilters = { maxCarbs: null, maxFat: null, minDensity: null, hideDislikes: false };
 
@@ -181,7 +181,7 @@
 
     function renderProPanel() {
       if (!proPanel) return;
-      if (!MealMatch.pro.isPro()) {
+      if (!NutriQuest.pro.isPro()) {
         proPanel.innerHTML = `
           <div class="pro-panel-row">
             <div>
@@ -244,7 +244,7 @@
             hideDislikes: Boolean(hide && hide.checked)
           };
           renderMeals();
-          MealMatch.toast(hasActiveProFilters() ? "Pro filters applied" : "No Pro filters set");
+          NutriQuest.toast(hasActiveProFilters() ? "Pro filters applied" : "No Pro filters set");
         });
       }
       const resetBtn = document.getElementById("pro-reset-btn");
@@ -253,16 +253,16 @@
           proFilters = { maxCarbs: null, maxFat: null, minDensity: null, hideDislikes: false };
           renderProPanel();
           renderMeals();
-          MealMatch.toast("Pro filters reset");
+          NutriQuest.toast("Pro filters reset");
         });
       }
     }
 
     // Called by the sort chips (and directly testable).
     function applySort(sortKey) {
-      if (PRO_SORTS.has(sortKey) && !MealMatch.pro.isPro()) {
-        MealMatch.toast("Protein-per-100-kcal, lowest carbs and lowest fat sorts are part of MealMatch Pro.");
-        MealMatch.go("upgrade.html");
+      if (PRO_SORTS.has(sortKey) && !NutriQuest.pro.isPro()) {
+        NutriQuest.toast("Protein-per-100-kcal, lowest carbs and lowest fat sorts are part of NutriQuest Pro.");
+        NutriQuest.go("upgrade.html");
         return false;
       }
       currentSort = sortKey;
@@ -272,7 +272,7 @@
 
     function renderCompareTray() {
       if (!compareTray) return;
-      const ids = MealMatch.compare ? MealMatch.compare.list() : [];
+      const ids = NutriQuest.compare ? NutriQuest.compare.list() : [];
       if (!ids.length) {
         compareTray.hidden = true;
         compareTray.innerHTML = "";
@@ -281,14 +281,14 @@
       const names = ids.map((id) => {
         const m =
           currentMeals.find((x) => x.id === id) ||
-          MealMatchAPI.getAllChainMenuItems().find((x) => x.id === id) ||
-          MealMatchAPI.getGroceryItems().find((x) => x.id === id);
-        return `<span class="compare-tray-item">${MealMatch.escapeHtml(m ? m.name : id)}</span>`;
+          NutriQuestAPI.getAllChainMenuItems().find((x) => x.id === id) ||
+          NutriQuestAPI.getGroceryItems().find((x) => x.id === id);
+        return `<span class="compare-tray-item">${NutriQuest.escapeHtml(m ? m.name : id)}</span>`;
       });
       compareTray.hidden = false;
       compareTray.innerHTML = `
         <div class="compare-tray-inner">
-          <div class="compare-tray-list"><strong>⚖️ Compare (${ids.length}/${MealMatch.compare.MAX}):</strong> ${names.join("")}</div>
+          <div class="compare-tray-list"><strong>⚖️ Compare (${ids.length}/${NutriQuest.compare.MAX}):</strong> ${names.join("")}</div>
           <div class="compare-tray-actions">
             <a class="btn btn-primary btn-sm" href="compare.html">Compare side by side →</a>
             <button class="btn btn-ghost btn-sm" id="compare-clear-btn" type="button">Clear</button>
@@ -297,7 +297,7 @@
       const clearBtn = document.getElementById("compare-clear-btn");
       if (clearBtn) {
         clearBtn.addEventListener("click", () => {
-          MealMatch.compare.clear();
+          NutriQuest.compare.clear();
           renderCompareTray();
           renderMeals();
         });
@@ -307,8 +307,8 @@
     // When browsing all chains at once we render the best DEFAULT_CAP cards; a single
     // restaurant's menu is always shown in full (every item, no cap).
     const DEFAULT_CAP = 300;
-    const CHAIN_COUNT = MealMatchAPI.CHAIN_DEFS.length;
-    const ALL_ITEMS_COUNT = MealMatchAPI.getAllChainMenuItems().length;
+    const CHAIN_COUNT = NutriQuestAPI.CHAIN_DEFS.length;
+    const ALL_ITEMS_COUNT = NutriQuestAPI.getAllChainMenuItems().length;
     const introChainEl = document.getElementById("intro-chain-count");
     const introItemEl = document.getElementById("intro-item-count");
     if (introChainEl) introChainEl.textContent = CHAIN_COUNT.toLocaleString();
@@ -325,7 +325,7 @@
       if (meal.image) {
         return { src: meal.image, badge: "Official image" };
       }
-      const uploaded = MealMatch.loadState().uploadedImages?.[meal.id];
+      const uploaded = NutriQuest.loadState().uploadedImages?.[meal.id];
       if (uploaded?.dataUrl) {
         return { src: uploaded.dataUrl, badge: `Approved · ${uploaded.label}` };
       }
@@ -336,8 +336,8 @@
       const info = getMealImageInfo(meal);
       if (info) {
         return `
-          <img src="${MealMatch.escapeHtml(info.src)}" alt="${MealMatch.escapeHtml(meal.name)}" ${forModal ? "" : 'loading="lazy"'} />
-          <span class="approved-photo-badge">${MealMatch.escapeHtml(info.badge)}</span>
+          <img src="${NutriQuest.escapeHtml(info.src)}" alt="${NutriQuest.escapeHtml(meal.name)}" ${forModal ? "" : 'loading="lazy"'} />
+          <span class="approved-photo-badge">${NutriQuest.escapeHtml(info.badge)}</span>
         `;
       }
       return `
@@ -355,20 +355,20 @@
         `<span class="tag protein">💪 ${prefs.protein}g+ protein</span>`
       ];
       if (prefs.diets?.length) {
-        tags.push(`<span class="tag">🥗 ${MealMatch.escapeHtml(prefs.diets.slice(0, 2).join(", "))}</span>`);
+        tags.push(`<span class="tag">🥗 ${NutriQuest.escapeHtml(prefs.diets.slice(0, 2).join(", "))}</span>`);
       }
       if (selectedRestaurant) {
-        tags.push(`<span class="tag like">${isGrocery ? "🛒" : "📍"} ${MealMatch.escapeHtml(selectedRestaurant.name)}</span>`);
+        tags.push(`<span class="tag like">${isGrocery ? "🛒" : "📍"} ${NutriQuest.escapeHtml(selectedRestaurant.name)}</span>`);
       } else if (loc.city) {
-        tags.push(`<span class="tag">${isGrocery ? "🛒" : "📍"} ${MealMatch.escapeHtml(loc.city)}, ${MealMatch.escapeHtml(loc.state)}</span>`);
+        tags.push(`<span class="tag">${isGrocery ? "🛒" : "📍"} ${NutriQuest.escapeHtml(loc.city)}, ${NutriQuest.escapeHtml(loc.state)}</span>`);
       } else if (isGrocery) {
         tags.push(`<span class="tag">🛒 Grocery mode</span>`);
       }
       if (prefs.likes?.length) {
-        tags.push(`<span class="tag like">♥ ${MealMatch.escapeHtml(prefs.likes.slice(0, 3).join(", "))}</span>`);
+        tags.push(`<span class="tag like">♥ ${NutriQuest.escapeHtml(prefs.likes.slice(0, 3).join(", "))}</span>`);
       }
       if (prefs.dislikes?.length) {
-        tags.push(`<span class="tag dislike">✕ Skip: ${MealMatch.escapeHtml(prefs.dislikes.slice(0, 2).join(", "))}</span>`);
+        tags.push(`<span class="tag dislike">✕ Skip: ${NutriQuest.escapeHtml(prefs.dislikes.slice(0, 2).join(", "))}</span>`);
       }
       document.getElementById("summary-tags").innerHTML = tags.join("");
     }
@@ -381,11 +381,11 @@
     }
 
     function isFavorite(id) {
-      return MealMatch.loadState().favorites.includes(id);
+      return NutriQuest.loadState().favorites.includes(id);
     }
 
     function toggleFavorite(id, btn) {
-      const updated = MealMatch.updateState((s) => {
+      const updated = NutriQuest.updateState((s) => {
         if (s.favorites.includes(id)) {
           s.favorites = s.favorites.filter((f) => f !== id);
         } else {
@@ -394,7 +394,7 @@
       });
       const fav = updated.favorites.includes(id);
       if (btn) btn.textContent = fav ? "❤️" : "🤍";
-      MealMatch.toast(fav ? "Saved to favorites" : "Removed from favorites");
+      NutriQuest.toast(fav ? "Saved to favorites" : "Removed from favorites");
       if (currentSort === "favorites") renderMeals();
     }
 
@@ -404,7 +404,7 @@
 
     function clearRestaurantSelection() {
       selectedRestaurant = null;
-      MealMatch.updateState((s) => {
+      NutriQuest.updateState((s) => {
         if (isGrocery) s.location.selectedGroceryStore = null;
         else s.location.selectedRestaurant = null;
       });
@@ -427,7 +427,7 @@
         `<button class="chip ${currentCategory === "All" ? "selected-diet" : ""}" type="button" data-cat="All">All (${currentMeals.length})</button>`,
         ...cats.map(
           ([c, n]) =>
-            `<button class="chip ${currentCategory === c ? "selected-diet" : ""}" type="button" data-cat="${MealMatch.escapeHtml(c)}">${MealMatch.escapeHtml(c)} (${n})</button>`
+            `<button class="chip ${currentCategory === c ? "selected-diet" : ""}" type="button" data-cat="${NutriQuest.escapeHtml(c)}">${NutriQuest.escapeHtml(c)} (${n})</button>`
         )
       ];
       categoryPills.innerHTML = pills.join("");
@@ -447,7 +447,7 @@
       if (currentCategory !== "All") {
         list = list.filter((m) => mealCategory(m) === currentCategory);
       }
-      const proActive = MealMatch.pro.isPro();
+      const proActive = NutriQuest.pro.isPro();
       // Pro filters only apply while Pro is active; anything else ignores them.
       if (proActive && hasActiveProFilters()) {
         if (proFilters.hideDislikes) list = list.filter((m) => !m.hasDislike);
@@ -457,7 +457,7 @@
       }
       const sort = PRO_SORTS.has(currentSort) && !proActive ? "match" : currentSort;
       if (sort === "favorites") {
-        const favs = MealMatch.loadState().favorites;
+        const favs = NutriQuest.loadState().favorites;
         list = list.filter((m) => favs.includes(m.id));
       } else if (sort === "protein") {
         list.sort((a, b) => b.protein - a.protein);
@@ -505,12 +505,12 @@
                 ${
                   activeQuery
                     ? isGrocery
-                      ? `No USDA grocery foods matched “${MealMatch.escapeHtml(activeQuery)}”. Try a broader word (like “chicken”, “oats” or “cheese”) or browse all grocery foods.`
-                      : `No real menu items matched “${MealMatch.escapeHtml(activeQuery)}”. Try a different search or browse the chain menus.`
+                      ? `No USDA grocery foods matched “${NutriQuest.escapeHtml(activeQuery)}”. Try a broader word (like “chicken”, “oats” or “cheese”) or browse all grocery foods.`
+                      : `No real menu items matched “${NutriQuest.escapeHtml(activeQuery)}”. Try a different search or browse the chain menus.`
                     : isGrocery
                       ? "No USDA grocery foods are available right now."
                       : selectedRestaurant
-                        ? `We couldn't find a real published menu for <strong>${MealMatch.escapeHtml(selectedRestaurant.name)}</strong> right now.`
+                        ? `We couldn't find a real published menu for <strong>${NutriQuest.escapeHtml(selectedRestaurant.name)}</strong> right now.`
                         : "No real menu items are available right now."
                 }
               </p>
@@ -562,7 +562,7 @@
         countNote.style.display = "block";
         countNote.innerHTML = `
           Showing the top <strong>${DEFAULT_CAP}</strong> of <strong>${totalInView.toLocaleString()}</strong> real items
-          ${selectedRestaurant ? "" : `across ${chainsInView} ${isGrocery ? "food groups" : "chains"}`}${currentCategory !== "All" ? ` in ${MealMatch.escapeHtml(currentCategory)}` : ""}${activeQuery ? ` for “${MealMatch.escapeHtml(activeQuery)}”` : ""}.
+          ${selectedRestaurant ? "" : `across ${chainsInView} ${isGrocery ? "food groups" : "chains"}`}${currentCategory !== "All" ? ` in ${NutriQuest.escapeHtml(currentCategory)}` : ""}${activeQuery ? ` for “${NutriQuest.escapeHtml(activeQuery)}”` : ""}.
           <a href="location.html">Pick a restaurant</a> to see its complete menu, or narrow things down with the category filters.
         `;
       } else {
@@ -572,19 +572,19 @@
       mealsContainer.innerHTML = `<div class="meals-grid">${list
         .map((m, idx) => {
           const fav = isFavorite(m.id);
-          const inCompare = MealMatch.compare ? MealMatch.compare.has(m.id) : false;
+          const inCompare = NutriQuest.compare ? NutriQuest.compare.has(m.id) : false;
           const ingPreview = (m.ingredients || []).slice(0, 4).map((i) => i.name).join(", ");
           return `
-            <article class="meal-card" style="animation-delay:${Math.min(idx * 40, 360)}ms" data-meal-id="${MealMatch.escapeHtml(m.id)}">
+            <article class="meal-card" style="animation-delay:${Math.min(idx * 40, 360)}ms" data-meal-id="${NutriQuest.escapeHtml(m.id)}">
               <div class="meal-media">
                 ${renderMediaHtml(m, false)}
                 <span class="match-badge ${m.matchScore >= 82 ? "high" : ""}">${m.matchScore}% match</span>
-                <button class="fav-btn" type="button" data-fav-id="${MealMatch.escapeHtml(m.id)}" aria-label="Save meal">${fav ? "❤️" : "🤍"}</button>
+                <button class="fav-btn" type="button" data-fav-id="${NutriQuest.escapeHtml(m.id)}" aria-label="Save meal">${fav ? "❤️" : "🤍"}</button>
               </div>
               <div class="meal-body">
                 <div>
-                  <div class="meal-restaurant">${MealMatch.escapeHtml(m.chain || m.source)} · ${MealMatch.escapeHtml(m.serving || "")}</div>
-                  <h3 style="margin-top:3px;font-size:1.06rem">${MealMatch.escapeHtml(m.name)}</h3>
+                  <div class="meal-restaurant">${NutriQuest.escapeHtml(m.chain || m.source)} · ${NutriQuest.escapeHtml(m.serving || "")}</div>
+                  <h3 style="margin-top:3px;font-size:1.06rem">${NutriQuest.escapeHtml(m.name)}</h3>
                 </div>
                 <div class="macro-row">
                   <div class="macro-box kcal"><strong>${m.kcal}</strong><span>kcal</span></div>
@@ -593,13 +593,13 @@
                   <div class="macro-box"><strong>${m.fat}g</strong><span>fat</span></div>
                 </div>
                 <div class="meal-ingredients-preview">
-                  ${m.hasDislike ? `<span style="color:#be123c;font-weight:700">⚠ Contains ${MealMatch.escapeHtml(m.dislikeHits[0])} · </span>` : ""}
-                  ${MealMatch.escapeHtml(ingPreview)}
+                  ${m.hasDislike ? `<span style="color:#be123c;font-weight:700">⚠ Contains ${NutriQuest.escapeHtml(m.dislikeHits[0])} · </span>` : ""}
+                  ${NutriQuest.escapeHtml(ingPreview)}
                 </div>
                 <div class="meal-foot">
-                  <span class="api-pill">${MealMatch.escapeHtml(m.source)}</span>
+                  <span class="api-pill">${NutriQuest.escapeHtml(m.source)}</span>
                   <span class="meal-foot-actions">
-                    ${MealMatch.compare ? `<button class="compare-toggle ${inCompare ? "on" : ""}" type="button" data-compare-id="${MealMatch.escapeHtml(m.id)}" aria-pressed="${inCompare ? "true" : "false"}" title="Add to side-by-side comparison (Pro)">${inCompare ? "✓ In compare" : "＋ Compare"}</button>` : ""}
+                    ${NutriQuest.compare ? `<button class="compare-toggle ${inCompare ? "on" : ""}" type="button" data-compare-id="${NutriQuest.escapeHtml(m.id)}" aria-pressed="${inCompare ? "true" : "false"}" title="Add to side-by-side comparison (Pro)">${inCompare ? "✓ In compare" : "＋ Compare"}</button>` : ""}
                     <span class="view-details">View details →</span>
                   </span>
                 </div>
@@ -619,13 +619,13 @@
       mealsContainer.querySelectorAll(".compare-toggle").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
-          const res = MealMatch.compare.toggle(btn.dataset.compareId);
+          const res = NutriQuest.compare.toggle(btn.dataset.compareId);
           if (!res.ok) {
-            MealMatch.toast(`You can compare up to ${MealMatch.compare.MAX} meals — remove one first.`);
+            NutriQuest.toast(`You can compare up to ${NutriQuest.compare.MAX} meals — remove one first.`);
             return;
           }
           renderMeals();
-          MealMatch.toast(res.added ? "Added to compare" : "Removed from compare");
+          NutriQuest.toast(res.added ? "Added to compare" : "Removed from compare");
         });
       });
 
@@ -652,9 +652,9 @@
 
       const uploadStatus = document.getElementById("upload-status");
       const removeBtn = document.getElementById("remove-photo-btn");
-      const savedUpload = MealMatch.loadState().uploadedImages?.[meal.id];
+      const savedUpload = NutriQuest.loadState().uploadedImages?.[meal.id];
       uploadStatus.innerHTML = savedUpload
-        ? `<div class="upload-status approved">✓ User photo approved (detected: ${MealMatch.escapeHtml(savedUpload.label)}, ${savedUpload.confidence}%).</div>`
+        ? `<div class="upload-status approved">✓ User photo approved (detected: ${NutriQuest.escapeHtml(savedUpload.label)}, ${savedUpload.confidence}%).</div>`
         : "";
       removeBtn.style.display = savedUpload ? "inline-flex" : "none";
 
@@ -670,8 +670,8 @@
         : "Click “Macros” on any ingredient to query Open Food Facts live (per 100g).";
 
       const tagsHtml = [
-        ...(meal.reasons || []).map((r) => `<span class="tag like">${MealMatch.escapeHtml(r)}</span>`),
-        ...(meal.tags || []).slice(0, 4).map((t) => `<span class="tag">${MealMatch.escapeHtml(t)}</span>`)
+        ...(meal.reasons || []).map((r) => `<span class="tag like">${NutriQuest.escapeHtml(r)}</span>`),
+        ...(meal.tags || []).slice(0, 4).map((t) => `<span class="tag">${NutriQuest.escapeHtml(t)}</span>`)
       ].join("");
       document.getElementById("modal-tags").innerHTML = tagsHtml;
 
@@ -690,8 +690,8 @@
         .map(
           (i) => `
           <div class="ingredient-item">
-            <span><strong>${MealMatch.escapeHtml(i.name)}</strong> ${i.measure ? `· ${MealMatch.escapeHtml(i.measure)}` : ""}</span>
-            <button type="button" data-lookup="${MealMatch.escapeHtml(i.name)}">Macros</button>
+            <span><strong>${NutriQuest.escapeHtml(i.name)}</strong> ${i.measure ? `· ${NutriQuest.escapeHtml(i.measure)}` : ""}</span>
+            <button type="button" data-lookup="${NutriQuest.escapeHtml(i.name)}">Macros</button>
           </div>
         `
         )
@@ -700,18 +700,18 @@
       ingBox.querySelectorAll("[data-lookup]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const name = btn.dataset.lookup;
-          lookupResult.innerHTML = `<div class="nutrition-lookup-box">Checking Open Food Facts for <strong>${MealMatch.escapeHtml(name)}</strong>…</div>`;
+          lookupResult.innerHTML = `<div class="nutrition-lookup-box">Checking Open Food Facts for <strong>${NutriQuest.escapeHtml(name)}</strong>…</div>`;
           try {
-            const info = await MealMatchAPI.lookupIngredientNutrition(name);
+            const info = await NutriQuestAPI.lookupIngredientNutrition(name);
             if (!info) {
-              lookupResult.innerHTML = `<div class="nutrition-lookup-box">No exact Open Food Facts match found for <strong>${MealMatch.escapeHtml(name)}</strong>.</div>`;
+              lookupResult.innerHTML = `<div class="nutrition-lookup-box">No exact Open Food Facts match found for <strong>${NutriQuest.escapeHtml(name)}</strong>.</div>`;
               return;
             }
             lookupResult.innerHTML = `
               <div class="nutrition-lookup-box">
-                <strong>${MealMatch.escapeHtml(info.product)}</strong> — per 100 g via Open Food Facts:
+                <strong>${NutriQuest.escapeHtml(info.product)}</strong> — per 100 g via Open Food Facts:
                 <strong>${info.kcal} kcal</strong> · ${info.protein}g protein · ${info.carbs}g carbs · ${info.fat}g fat
-                ${info.basis ? `<div class="section-sub" style="font-size:0.76rem;margin-top:4px">Matched product serving basis: ${MealMatch.escapeHtml(info.basis)}</div>` : ""}
+                ${info.basis ? `<div class="section-sub" style="font-size:0.76rem;margin-top:4px">Matched product serving basis: ${NutriQuest.escapeHtml(info.basis)}</div>` : ""}
               </div>
             `;
           } catch {
@@ -725,7 +725,7 @@
       //   Restaurants: DoorDash, Grubhub, Uber Eats.
       //   Groceries:   the store's own app (e.g. Kroger), Instacart, Walmart, Target, Amazon… —
       //                never DoorDash/Grubhub/Uber Eats, which don't sell groceries.
-      const connections = MealMatch.loadState().connections;
+      const connections = NutriQuest.loadState().connections;
       const storeSnapshot = selectedRestaurant
         ? {
             id: selectedRestaurant.id || "",
@@ -734,7 +734,7 @@
             local: Boolean(selectedRestaurant.local)
           }
         : null;
-      const groceryProviders = isGrocery ? MealMatchAPI.groceryProvidersFor(selectedRestaurant) : [];
+      const groceryProviders = isGrocery ? NutriQuestAPI.groceryProvidersFor(selectedRestaurant) : [];
       const modalApps = isGrocery
         ? groceryProviders.map((p) => ({ key: p.key, name: p.name }))
         : [
@@ -745,25 +745,25 @@
       const appLinks = modalApps
         .map(
           (app) => `
-          <a class="btn btn-soft btn-sm" href="${MealMatch.escapeHtml(
-            MealMatchAPI.handoffUrl(app.key, meal, isGrocery ? { storeType: "grocery", store: storeSnapshot } : undefined)
+          <a class="btn btn-soft btn-sm" href="${NutriQuest.escapeHtml(
+            NutriQuestAPI.handoffUrl(app.key, meal, isGrocery ? { storeType: "grocery", store: storeSnapshot } : undefined)
           )}" target="_blank" rel="noopener">
-            <span class="dot-badge dot-${app.key}"></span> ${MealMatch.escapeHtml(app.name)}${connections[app.key] ? " ✓" : ""}
+            <span class="dot-badge dot-${app.key}"></span> ${NutriQuest.escapeHtml(app.name)}${connections[app.key] ? " ✓" : ""}
           </a>`
         )
         .join("");
 
-      const noOnlineChain = isGrocery ? MealMatchAPI.matchGroceryChain((selectedRestaurant && selectedRestaurant.name) || "") : null;
+      const noOnlineChain = isGrocery ? NutriQuestAPI.matchGroceryChain((selectedRestaurant && selectedRestaurant.name) || "") : null;
       const noOnlineNote = noOnlineChain && noOnlineChain.noOnlineNote ? noOnlineChain.noOnlineNote : "";
 
       if (isGrocery && !groceryProviders.length) {
         // e.g. Trader Joe's: no delivery or online ordering, so there is no app to hand off to.
         document.getElementById("modal-actions").innerHTML = `
-          <div class="grocery-warning" style="flex-basis:100%;margin:0">${MealMatch.escapeHtml(noOnlineNote || "This store has no online ordering MealMatch can hand off to.")}</div>
+          <div class="grocery-warning" style="flex-basis:100%;margin:0">${NutriQuest.escapeHtml(noOnlineNote || "This store has no online ordering NutriQuest can hand off to.")}</div>
           <a class="btn btn-soft btn-sm" href="location.html">Pick Another Store</a>
           <a class="btn btn-ghost btn-sm" href="location.html">Browse stores without a selection</a>
           <p class="helper-note" style="margin:0;flex-basis:100%">
-            You can still use this nutrition data to plan — just buy the item in person. With no store selected, MealMatch offers
+            You can still use this nutrition data to plan — just buy the item in person. With no store selected, NutriQuest offers
             Instacart, Kroger, Walmart, Target and Amazon instead.
           </p>
         `;
@@ -782,8 +782,8 @@
           </div>
           <p class="helper-note" style="margin:0;flex-basis:100%">
             “Order This Grocery Item” opens a confirmation page where you pick the grocery app and confirm your address.
-            The app buttons open ${MealMatch.escapeHtml(appListText)} already searching for <strong>${MealMatch.escapeHtml(MealMatchAPI.groceryHandoffQuery(meal))}</strong> — you pick the exact product and size there.
-            You finish and pay in the app with the card already on file there — MealMatch never sees card numbers.
+            The app buttons open ${NutriQuest.escapeHtml(appListText)} already searching for <strong>${NutriQuest.escapeHtml(NutriQuestAPI.groceryHandoffQuery(meal))}</strong> — you pick the exact product and size there.
+            You finish and pay in the app with the card already on file there — NutriQuest never sees card numbers.
             Ordering is handed off to grocery apps only (never DoorDash, Grubhub or Uber Eats).
           </p>
         `
@@ -796,12 +796,12 @@
           <p class="helper-note" style="margin:0;flex-basis:100%">
             “Order This Meal” opens a confirmation page where you pick the delivery app and confirm your address.
             The app buttons open DoorDash, Grubhub or Uber Eats already searching for this dish.
-            You finish and pay in the app with the card already on file there — MealMatch never sees card numbers.
+            You finish and pay in the app with the card already on file there — NutriQuest never sees card numbers.
           </p>
         `;
 
         document.getElementById("order-meal-btn").addEventListener("click", () => {
-          MealMatch.updateState((s) => {
+          NutriQuest.updateState((s) => {
             s.pendingOrder = {
               mealId: meal.id,
               name: meal.name,
@@ -820,7 +820,7 @@
               createdAt: new Date().toISOString()
             };
           });
-          MealMatch.go("order.html");
+          NutriQuest.go("order.html");
         });
       }
 
@@ -840,9 +840,9 @@
       uploadStatus.innerHTML = `<div class="upload-status checking">Analyzing image to verify it’s food (first check loads the AI model)…</div>`;
 
       try {
-        const result = await MealMatchFoodCheck.verifyAndPrepare(file);
+        const result = await NutriQuestFoodCheck.verifyAndPrepare(file);
         if (result.approved) {
-          MealMatch.updateState((s) => {
+          NutriQuest.updateState((s) => {
             s.uploadedImages[activeMealId] = {
               dataUrl: result.dataUrl,
               label: result.label,
@@ -850,31 +850,31 @@
               approvedAt: new Date().toISOString()
             };
           });
-          uploadStatus.innerHTML = `<div class="upload-status approved">✓ Approved! Detected food: <strong>${MealMatch.escapeHtml(result.label)}</strong> (${result.confidence}%). Saved to this item.</div>`;
+          uploadStatus.innerHTML = `<div class="upload-status approved">✓ Approved! Detected food: <strong>${NutriQuest.escapeHtml(result.label)}</strong> (${result.confidence}%). Saved to this item.</div>`;
           removeBtn.style.display = "inline-flex";
           renderModalHero(meal);
           renderMeals();
-          MealMatch.toast("Food photo approved!");
+          NutriQuest.toast("Food photo approved!");
         } else {
-          uploadStatus.innerHTML = `<div class="upload-status declined">✕ Declined: This doesn’t appear to be food (looks like <strong>${MealMatch.escapeHtml(result.label)}</strong>, ${result.confidence}%). Please upload a clear photo of the meal.</div>`;
-          MealMatch.toast("Photo declined — not detected as food");
+          uploadStatus.innerHTML = `<div class="upload-status declined">✕ Declined: This doesn’t appear to be food (looks like <strong>${NutriQuest.escapeHtml(result.label)}</strong>, ${result.confidence}%). Please upload a clear photo of the meal.</div>`;
+          NutriQuest.toast("Photo declined — not detected as food");
         }
       } catch (err) {
-        uploadStatus.innerHTML = `<div class="upload-status declined">Could not verify this image: ${MealMatch.escapeHtml(err.message)}. Photos aren’t approved without passing the food check.</div>`;
+        uploadStatus.innerHTML = `<div class="upload-status declined">Could not verify this image: ${NutriQuest.escapeHtml(err.message)}. Photos aren’t approved without passing the food check.</div>`;
       }
     });
 
     document.getElementById("remove-photo-btn").addEventListener("click", () => {
       if (!activeMealId) return;
       const meal = currentMeals.find((m) => m.id === activeMealId);
-      MealMatch.updateState((s) => {
+      NutriQuest.updateState((s) => {
         delete s.uploadedImages[activeMealId];
       });
       document.getElementById("upload-status").innerHTML = "";
       document.getElementById("remove-photo-btn").style.display = "none";
       if (meal) renderModalHero(meal);
       renderMeals();
-      MealMatch.toast("Uploaded photo removed");
+      NutriQuest.toast("Uploaded photo removed");
     });
 
     modal.addEventListener("click", (e) => {
@@ -896,8 +896,8 @@
     renderProPanel();
     // When the account's Pro row finishes loading (or changes), redraw the Pro UI.
     if (typeof document.addEventListener === "function") {
-      document.addEventListener("mealmatch:plan", () => {
-        if (!MealMatch.pro.isPro() && PRO_SORTS.has(currentSort)) currentSort = "match";
+      document.addEventListener("nutriquest:plan", () => {
+        if (!NutriQuest.pro.isPro() && PRO_SORTS.has(currentSort)) currentSort = "match";
         renderProPanel();
         renderMeals();
       });
@@ -919,12 +919,12 @@
       categoryRow.style.display = "none";
       countNote.style.display = "none";
       try {
-        const { meals, sourceLabel, found } = await MealMatchAPI.fetchMeals({
+        const { meals, sourceLabel, found } = await NutriQuestAPI.fetchMeals({
           selectedRestaurant,
           customQuery: activeQuery,
           storeType: isGrocery ? "grocery" : "restaurant"
         });
-        currentMeals = (meals || []).map((m) => MealMatchAPI.scoreMeal(m, prefs));
+        currentMeals = (meals || []).map((m) => NutriQuestAPI.scoreMeal(m, prefs));
         lastFound = Boolean(found && currentMeals.length);
         currentCategory = "All";
         apiStatus.textContent = sourceLabel;
@@ -933,7 +933,7 @@
       } catch (err) {
         lastFound = false;
         apiStatus.textContent = "Live lookup busy";
-        mealsContainer.innerHTML = `<div class="empty-state"><h3>${MealMatch.escapeHtml(err.message)}</h3></div>`;
+        mealsContainer.innerHTML = `<div class="empty-state"><h3>${NutriQuest.escapeHtml(err.message)}</h3></div>`;
       }
     }
 

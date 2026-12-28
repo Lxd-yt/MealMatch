@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MealMatch — Confirm Your Order</title>
+  <title>NutriQuest — Confirm Your Order</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,7 +19,7 @@
       <p class="lead" id="order-lead">
         Check the meal, pick the delivery app you want to order from, confirm your delivery address, and review everything once more.
         When you confirm, we open that app's site in a new tab so you finish with the account and card already on file there —
-        MealMatch never sees or stores card numbers.
+        NutriQuest never sees or stores card numbers.
       </p>
     </section>
 
@@ -127,7 +127,7 @@
           <button class="btn btn-ghost" id="confirm-cancel-btn" type="button">Back</button>
         </div>
         <p class="helper-note" id="confirm-helper">
-          MealMatch doesn't charge your card and never asks for card numbers or delivery-app passwords. You'll sign in to the
+          NutriQuest doesn't charge your card and never asks for card numbers or delivery-app passwords. You'll sign in to the
           delivery app (if needed) and pay with its saved card to complete the order.
         </p>
       </div>
@@ -140,9 +140,9 @@
   <script src="app.js"></script>
   <script src="billing.js"></script>
   <script>
-    MealMatch.renderHeader("meals");
+    NutriQuest.renderHeader("meals");
 
-    // Search links come from MealMatchAPI.handoffUrl so this page and the meals page
+    // Search links come from NutriQuestAPI.handoffUrl so this page and the meals page
     // always open the same item-focused search in each app.
     //   Restaurant orders → DoorDash, Grubhub, Uber Eats.
     //   Grocery orders    → the store's own app (e.g. Kroger) then Instacart, or Instacart /
@@ -163,9 +163,9 @@
       { id: "addr-notes", key: "notes" }
     ];
 
-    const esc = (v) => MealMatch.escapeHtml(v);
+    const esc = (v) => NutriQuest.escapeHtml(v);
 
-    let order = MealMatch.loadState().pendingOrder;
+    let order = NutriQuest.loadState().pendingOrder;
     const isGroceryOrder = Boolean(order && order.storeType === "grocery");
     const orderStore = isGroceryOrder ? order.store || null : null;
 
@@ -173,7 +173,7 @@
     const PROVIDERS = {};
     const PROVIDER_ORDER = [];
     if (isGroceryOrder) {
-      MealMatchAPI.groceryProvidersFor(orderStore).forEach((p) => {
+      NutriQuestAPI.groceryProvidersFor(orderStore).forEach((p) => {
         PROVIDERS[p.key] = { key: p.key, name: p.name, note: p.note || "" };
         PROVIDER_ORDER.push(p.key);
       });
@@ -224,7 +224,7 @@
 
     function saveAddress() {
       const addr = readAddress();
-      MealMatch.updateState((s) => {
+      NutriQuest.updateState((s) => {
         s.deliveryAddress = { ...s.deliveryAddress, ...addr };
       });
       refreshSummary();
@@ -253,7 +253,7 @@
       const p = PROVIDERS[key];
       if (!p) return;
       selectedProvider = key;
-      const s = MealMatch.loadState();
+      const s = NutriQuest.loadState();
       const hint = document.getElementById("provider-hint");
       if (s.connections && s.connections[key]) {
         hint.textContent = `${p.name} is marked as connected on this device. When you confirm, a ${p.name} tab opens — sign in if needed and finish with your saved card.`;
@@ -271,8 +271,8 @@
       if (!grid) return;
       if (isGroceryOrder && !PROVIDER_ORDER.length) {
         // e.g. Trader Joe's — no delivery or online ordering exists to hand off to.
-        const chain = MealMatchAPI.matchGroceryChain((orderStore && orderStore.name) || order.chain || "");
-        const note = (chain && chain.noOnlineNote) || "This store has no online ordering MealMatch can hand off to.";
+        const chain = NutriQuestAPI.matchGroceryChain((orderStore && orderStore.name) || order.chain || "");
+        const note = (chain && chain.noOnlineNote) || "This store has no online ordering NutriQuest can hand off to.";
         grid.innerHTML = `<div class="grocery-warning" style="grid-column:1/-1;margin:0">${esc(note)}</div>`;
         return;
       }
@@ -301,7 +301,7 @@
       };
       setText("order-title", "Confirm your grocery order.");
       document.getElementById("order-lead").textContent =
-        `Check the item${orderStore && orderStore.name ? ` and the store (${orderStore.name})` : ""}, pick the grocery app you want to order from (Instacart, that store's own app, Walmart, Target or Amazon), confirm your delivery address, and review everything once more. When you confirm, we open that grocery app in a new tab so you pick the exact product and size and finish with the account and card already on file there — MealMatch never sees or stores card numbers.`;
+        `Check the item${orderStore && orderStore.name ? ` and the store (${orderStore.name})` : ""}, pick the grocery app you want to order from (Instacart, that store's own app, Walmart, Target or Amazon), confirm your delivery address, and review everything once more. When you confirm, we open that grocery app in a new tab so you pick the exact product and size and finish with the account and card already on file there — NutriQuest never sees or stores card numbers.`;
       setText("step2-title", "Grocery app & payment");
       setText(
         "step2-sub",
@@ -319,7 +319,7 @@
       setText("confirm-sub", "Double-check the details. The next step opens the grocery app in a new tab.");
       setText(
         "confirm-helper",
-        "MealMatch doesn't charge your card and never asks for card numbers or grocery-app passwords. You'll sign in to the grocery app (if needed), pick the exact product and size, and pay with its saved card to complete the order."
+        "NutriQuest doesn't charge your card and never asks for card numbers or grocery-app passwords. You'll sign in to the grocery app (if needed), pick the exact product and size, and pay with its saved card to complete the order."
       );
       const emptyTitle = document.querySelector("#order-empty h3");
       if (emptyTitle) emptyTitle.textContent = "No item selected for ordering yet";
@@ -360,7 +360,7 @@
     function renderOrder() {
       document.getElementById("order-empty").style.display = "none";
       document.getElementById("order-wrap").style.display = "";
-      const s = MealMatch.loadState();
+      const s = NutriQuest.loadState();
 
       renderProviders();
       applyOrderCopy();
@@ -446,32 +446,32 @@
       if (!order) return;
       if (!selectedProvider) {
         if (isGroceryOrder) {
-          MealMatch.toast(
+          NutriQuest.toast(
             PROVIDER_ORDER.length
               ? `Choose ${providerNamesText()} first.`
               : "This store has no online ordering — pick another store on the Location page."
           );
         } else {
-          MealMatch.toast("Choose DoorDash, Grubhub or Uber Eats first.");
+          NutriQuest.toast("Choose DoorDash, Grubhub or Uber Eats first.");
         }
         return;
       }
       const addr = readAddress();
       const problem = validateAddress(addr);
       if (problem) {
-        MealMatch.toast(problem.message);
+        NutriQuest.toast(problem.message);
         const el = document.getElementById(problem.field);
         if (el && el.focus) el.focus();
         refreshSummary();
         return;
       }
       if (!document.getElementById("confirm-check").checked) {
-        MealMatch.toast("Tick the confirmation box first.");
+        NutriQuest.toast("Tick the confirmation box first.");
         refreshSummary();
         return;
       }
 
-      MealMatch.updateState((st) => {
+      NutriQuest.updateState((st) => {
         st.deliveryAddress = { ...st.deliveryAddress, ...addr };
       });
 
@@ -484,7 +484,7 @@
         address: addr,
         // Grocery orders dispatch to groceryHandoffUrl (store's own app / Instacart / …), never
         // DoorDash/Grubhub/Uber Eats. Restaurant orders keep the existing dish-search links.
-        handoffUrl: MealMatchAPI.handoffUrl(
+        handoffUrl: NutriQuestAPI.handoffUrl(
           provider.key,
           order,
           isGroceryOrder ? { storeType: "grocery", store: orderStore } : undefined
@@ -521,7 +521,7 @@
       // Must run synchronously inside the click so the browser treats it as a user gesture (popup-safe).
       const win = window.open(handoff.handoffUrl, "_blank", "noopener,noreferrer");
 
-      MealMatch.updateState((st) => {
+      NutriQuest.updateState((st) => {
         st.lastOrder = placed;
         st.deliveryAddress = { ...st.deliveryAddress, ...handoff.address };
         st.pendingOrder = { ...order, handedOffAt: placed.confirmedAt };
@@ -532,7 +532,7 @@
       document.getElementById("confirm-check").checked = false;
       closeConfirm();
       showHandoff(placed, true);
-      MealMatch.toast(
+      NutriQuest.toast(
         win
           ? placed.storeType === "grocery"
             ? `Opening ${placed.providerName} — find the item, pick a size and pay with your saved card there.`

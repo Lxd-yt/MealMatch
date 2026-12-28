@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""MealMatch partner-order hook (placeholder server).
+"""NutriQuest partner-order hook (placeholder server).
 
-MealMatch is a static site: the browser builds the confirmed order and opens the
+NutriQuest is a static site: the browser builds the confirmed order and opens the
 delivery app for the user to finish. This file is the "for later" server side.
 
 What it is
 ----------
-A tiny standard-library HTTP server that defines the contract MealMatch would
+A tiny standard-library HTTP server that defines the contract NutriQuest would
 use if you ever get access to a provider's *official partner ordering API*
 (DoorDash Developer Platform, Grubhub partner APIs, Uber Eats Marketplace API).
 
@@ -29,11 +29,11 @@ Run
 Environment variables (all optional)
 ------------------------------------
     PARTNER_ORDER_PORT             port to listen on (default 8787)
-    MEALMATCH_ALLOWED_ORIGIN       CORS origin allowed to call this server
+    NUTRIQUEST_ALLOWED_ORIGIN       CORS origin allowed to call this server
                                    (default "*"; set to e.g. http://localhost:8000)
-    MEALMATCH_PARTNER_DOORDASH_KEY
-    MEALMATCH_PARTNER_GRUBHUB_KEY
-    MEALMATCH_PARTNER_UBEREATS_KEY  presence is only checked, values are never
+    NUTRIQUEST_PARTNER_DOORDASH_KEY
+    NUTRIQUEST_PARTNER_GRUBHUB_KEY
+    NUTRIQUEST_PARTNER_UBEREATS_KEY  presence is only checked, values are never
                                     printed, logged or returned
 
 Endpoints
@@ -58,13 +58,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 # off to each grocery app's public search page from the browser (see GROCERY_HANDOFF_PROVIDERS in
 # api.js) and are deliberately not covered by this placeholder server.
 PROVIDERS = {
-    "doordash": {"name": "DoorDash", "env": "MEALMATCH_PARTNER_DOORDASH_KEY"},
-    "grubhub": {"name": "Grubhub", "env": "MEALMATCH_PARTNER_GRUBHUB_KEY"},
-    "ubereats": {"name": "Uber Eats", "env": "MEALMATCH_PARTNER_UBEREATS_KEY"},
+    "doordash": {"name": "DoorDash", "env": "NUTRIQUEST_PARTNER_DOORDASH_KEY"},
+    "grubhub": {"name": "Grubhub", "env": "NUTRIQUEST_PARTNER_GRUBHUB_KEY"},
+    "ubereats": {"name": "Uber Eats", "env": "NUTRIQUEST_PARTNER_UBEREATS_KEY"},
 }
 
 MAX_BODY_BYTES = 16_384
-ALLOWED_ORIGIN = os.environ.get("MEALMATCH_ALLOWED_ORIGIN", "*")
+ALLOWED_ORIGIN = os.environ.get("NUTRIQUEST_ALLOWED_ORIGIN", "*")
 
 
 def credentials_configured(provider_key):
@@ -110,7 +110,7 @@ def order_response(body):
             "message": (
                 f"No {provider['name']} partner credentials are configured. "
                 "Real ordering needs an approved partner agreement; until then, "
-                "MealMatch hands the order off to the provider's own site or app."
+                "NutriQuest hands the order off to the provider's own site or app."
             ),
         }
 
@@ -130,7 +130,7 @@ def order_response(body):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "MealMatchPartnerHook/0.1"
+    server_version = "NutriQuestPartnerHook/0.1"
 
     def _cors(self):
         self.send_header("Access-Control-Allow-Origin", ALLOWED_ORIGIN)
@@ -156,7 +156,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/health":
             self._send_json(200, {
                 "ok": True,
-                "service": "mealmatch-partner-order-hook",
+                "service": "nutriquest-partner-order-hook",
                 "notice": "Placeholder only: no real orders are placed.",
                 "providers": {
                     key: {
@@ -201,7 +201,7 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     port = int(os.environ.get("PARTNER_ORDER_PORT", "8787"))
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"MealMatch partner-order hook (placeholder, no real orders) on http://localhost:{port}")
+    print(f"NutriQuest partner-order hook (placeholder, no real orders) on http://localhost:{port}")
     print("  GET  /health")
     print("  POST /api/partner-order")
     print("Press Ctrl+C to stop.")

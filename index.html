@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MealMatch — Sign In</title>
+  <title>NutriQuest — Sign In</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,7 +18,7 @@
         <div class="eyebrow">✨ Smart Meal Discovery</div>
         <h1>Find meals near you that actually fit your goals.</h1>
         <p class="lead">
-          Tell MealMatch what you love, what to skip, your target calories and protein,
+          Tell NutriQuest what you love, what to skip, your target calories and protein,
           and your ZIP code. We match you with live meal photos, ingredients, macros, and nearby spots.
         </p>
 
@@ -124,8 +124,8 @@
         <p class="helper-note">
           These buttons only remember which delivery and grocery apps you use — they don't sign in to DoorDash, Grubhub,
           Uber Eats, Instacart, Kroger, Walmart, Target or Amazon. Those apps don't let outside sites sign in to your
-          account, so MealMatch never asks for your app password or card number. When you order, MealMatch opens the app
-          you pick and you finish there with the account and card already on file. Your MealMatch email and password are
+          account, so NutriQuest never asks for your app password or card number. When you order, NutriQuest opens the app
+          you pick and you finish there with the account and card already on file. Your NutriQuest email and password are
           handled by Supabase (our account provider) — this site never stores them.
         </p>
       </div>
@@ -138,11 +138,11 @@
   <script src="app.js"></script>
   <script src="billing.js"></script>
   <script>
-    MealMatch.renderHeader("signin");
+    NutriQuest.renderHeader("signin");
 
     // "ready" = real Supabase accounts, "unavailable" = Supabase settings exist but the
     // library didn't load, "demo" = no Supabase settings (local-only fallback).
-    const authMode = MealMatch.auth.mode();
+    const authMode = NutriQuest.auth.mode();
     const arrivedFromEmailLink = /(?:^|[#&?])(access_token|code)=/.test(window.location.hash + window.location.search);
 
     let mode = "signin";
@@ -190,7 +190,7 @@
       if (!email || resendBtn.disabled) return;
       resendBtn.disabled = true;
       resendBtn.textContent = "Sending…";
-      const result = await MealMatch.auth.resendConfirmation(email);
+      const result = await NutriQuest.auth.resendConfirmation(email);
       resendBtn.disabled = false;
       resendBtn.textContent = "Resend confirmation email";
       if (!result.ok) {
@@ -223,7 +223,7 @@
     }
 
     function syncDeliveryButtons() {
-      const s = MealMatch.loadState();
+      const s = NutriQuest.loadState();
       deliveryButtons.forEach(({ key, name, btn, label }) => {
         btn.classList.toggle("connected", Boolean(s.connections[key]));
         label.textContent = s.connections[key] ? `${name} ✓` : name;
@@ -233,11 +233,11 @@
 
     deliveryButtons.forEach(({ key, name, btn }) => {
       btn.addEventListener("click", () => {
-        const updated = MealMatch.updateState((s) => {
+        const updated = NutriQuest.updateState((s) => {
           s.connections[key] = !s.connections[key];
         });
         syncDeliveryButtons();
-        MealMatch.toast(
+        NutriQuest.toast(
           updated.connections[key] ? `${name} marked as connected` : `${name} disconnected`
         );
       });
@@ -257,28 +257,28 @@
     }
 
     if (authMode === "demo") {
-      const state = MealMatch.loadState();
+      const state = NutriQuest.loadState();
       if (state.user?.email) emailInput.value = state.user.email;
       refreshButton();
     } else if (authMode === "unavailable") {
-      showMessage(MealMatch.auth.unavailableMessage(), "error");
+      showMessage(NutriQuest.auth.unavailableMessage(), "error");
       refreshButton();
     } else {
       refreshButton();
       // Check for an existing session, or tokens handed back by the "confirm your email" link.
-      MealMatch.auth.init().then((result) => {
+      NutriQuest.auth.init().then((result) => {
         if (!result.ok) {
           showMessage(result.reason || "Accounts are unavailable right now.", "error");
           refreshButton();
           return;
         }
         if (!result.signedIn) return;
-        const email = (MealMatch.loadState().user || {}).email || "";
+        const email = (NutriQuest.loadState().user || {}).email || "";
         onSignedIn(email, arrivedFromEmailLink
           ? { message: "Email confirmed — you're signed in. Taking you to your preferences…" }
           : {});
         if (arrivedFromEmailLink) {
-          setTimeout(() => MealMatch.go("preferences.html"), 900);
+          setTimeout(() => NutriQuest.go("preferences.html"), 900);
         }
       });
     }
@@ -292,12 +292,12 @@
 
       // Already signed in: no need to ask again — just move on. (Sign out in the header to switch.)
       if (signedIn) {
-        MealMatch.go("preferences.html");
+        NutriQuest.go("preferences.html");
         return;
       }
 
       if (authMode === "unavailable") {
-        showMessage(MealMatch.auth.unavailableMessage(), "error");
+        showMessage(NutriQuest.auth.unavailableMessage(), "error");
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -315,12 +315,12 @@
 
       if (authMode === "demo") {
         // Local-only fallback (no Supabase settings on the page): nothing leaves this browser.
-        MealMatch.updateState((s) => {
+        NutriQuest.updateState((s) => {
           s.user = { email, name: email.split("@")[0], mode: "demo", signedInAt: new Date().toISOString() };
         });
         signedIn = true;
-        MealMatch.toast(mode === "signup" ? "Account created! Setting up your taste…" : "Welcome back!");
-        setTimeout(() => MealMatch.go("preferences.html"), 260);
+        NutriQuest.toast(mode === "signup" ? "Account created! Setting up your taste…" : "Welcome back!");
+        setTimeout(() => NutriQuest.go("preferences.html"), 260);
         return;
       }
 
@@ -329,8 +329,8 @@
       submitBtn.textContent = action;
 
       const result = mode === "signup"
-        ? await MealMatch.auth.signUp(email, password)
-        : await MealMatch.auth.signIn(email, password);
+        ? await NutriQuest.auth.signUp(email, password)
+        : await NutriQuest.auth.signIn(email, password);
 
       if (!result.ok) {
         showMessage(result.error || "Something went wrong. Please try again.", "error");
@@ -346,9 +346,9 @@
         passwordInput.value = "";
         signedIn = true;
         syncDeliveryButtons();
-        MealMatch.toast(mode === "signup" ? "Account created! Setting up your taste…" : "Welcome back!");
+        NutriQuest.toast(mode === "signup" ? "Account created! Setting up your taste…" : "Welcome back!");
         submitBtn.textContent = "Signed in ✓";
-        setTimeout(() => MealMatch.go("preferences.html"), 300);
+        setTimeout(() => NutriQuest.go("preferences.html"), 300);
         return;
       }
 

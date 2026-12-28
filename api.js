@@ -1,4 +1,4 @@
-// Real API & verified nutrition integrations for MealMatch
+// Real API & verified nutrition integrations for NutriQuest
 // - Zippopotam.us: US ZIP code -> City, State, Lat/Lon (no key required)
 // - OpenStreetMap Overpass API: Real nearby restaurants by Lat/Lon (no key required)
 // - Open Food Facts Search-a-licious: Live branded product/menu search (no key required)
@@ -822,7 +822,7 @@
 
   // DoorDash, Grubhub and Uber Eats only offer a public *search* URL. A link straight to
   // a dish's own page on those apps needs the store ID + item ID their partner APIs issue
-  // for a given address, which MealMatch does not have — so the hand-off opens the app's
+  // for a given address, which NutriQuest does not have — so the hand-off opens the app's
   // search for the exact dish ("Chain Dish Name") and the item is what the results show.
   const HANDOFF_PROVIDERS = {
     doordash: { name: "DoorDash", searchUrl: (q) => `https://www.doordash.com/search/store/${encodeURIComponent(q)}/` },
@@ -855,9 +855,9 @@
 
   /* ============ Grocery apps: chains, providers and item hand-off ============ */
 
-  // Grocery stores are ordered the same way as restaurants: MealMatch opens the grocery app's
+  // Grocery stores are ordered the same way as restaurants: NutriQuest opens the grocery app's
   // public *search* for the item and you pick the exact product, size and store there. Links
-  // straight to a product page would need Instacart/Kroger partner IDs MealMatch does not have.
+  // straight to a product page would need Instacart/Kroger partner IDs NutriQuest does not have.
   //
   // Each provider's search URL was checked against the live site on 2026-12-28, except where a
   // site blocks scripted requests (bot protection) — those use the documented public format.
@@ -940,13 +940,13 @@
     }
   };
 
-  // Used when the store is an independent grocer MealMatch can't match to a chain (or none was picked).
+  // Used when the store is an independent grocer NutriQuest can't match to a chain (or none was picked).
   const DEFAULT_GROCERY_PROVIDERS = ["instacart", "kroger", "walmart", "target", "amazon"];
 
   // Recognised US grocery chains. "instacart" is the verified Instacart storefront slug (absent when
-  // the chain has none MealMatch could confirm → Instacart's general search is used). Keys match
+  // the chain has none NutriQuest could confirm → Instacart's general search is used). Keys match
   // whole words, longest key first, just like restaurant chains. Trader Joe's has no providers on
-  // purpose: it does not offer delivery or online ordering, so MealMatch says so instead of
+  // purpose: it does not offer delivery or online ordering, so NutriQuest says so instead of
   // sending you to an app that doesn't carry it.
   const GROCERY_CHAINS = [
     { label: "Kroger", keys: ["kroger", "kroger marketplace"], category: "Supermarket", providers: ["kroger", "instacart"], instacart: "kroger" },
@@ -1397,7 +1397,7 @@
 
   /* ============ Public API ============ */
 
-  window.MealMatchAPI = {
+  window.NutriQuestAPI = {
     matchKnownChain,
     handoffUrl,
     handoffQuery,
@@ -1577,7 +1577,7 @@
         ? restaurant.chainMatch || matchKnownChain(restaurant.name)
         : matchKnownChain(restaurant.name);
 
-      const cached = window.MealMatch?.loadState().localMenus?.[key];
+      const cached = window.NutriQuest?.loadState().localMenus?.[key];
       if (cached && cached.found && cached.items?.length && cached.cacheVersion === MENU_CACHE_VERSION) {
         return { items: cached.items, sourceLabel: cached.sourceLabel, found: true };
       }
@@ -1618,7 +1618,7 @@
 
       // Only cache successful lookups (never trap users with failed/empty caches)
       if (found) {
-        window.MealMatch?.updateState((s) => {
+        window.NutriQuest?.updateState((s) => {
           s.localMenus[key] = {
             name: restaurant.name,
             items: combined,

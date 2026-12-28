@@ -1,6 +1,8 @@
-// Shared state, account sync (Supabase), header renderer, and UI helpers for MealMatch
+// Shared state, account sync (Supabase), header renderer, and UI helpers for NutriQuest
 
-const STORAGE_KEY = "mealmatch_state_v1";
+const STORAGE_KEY = "nutriquest_state_v1";
+// The app was called MealMatch before; read the old key once so local preferences carry over.
+const LEGACY_STORAGE_KEY = "mealmatch_state_v1";
 
 const DEFAULT_STATE = {
   user: null, // { id, email, name, mode: "supabase" | "demo" }
@@ -53,7 +55,7 @@ const DEFAULT_STATE = {
 };
 
 function getSupabaseConfig() {
-  const cfg = window.MEALMATCH_SUPABASE;
+  const cfg = window.NUTRIQUEST_SUPABASE;
   return cfg && cfg.url && cfg.publishableKey ? cfg : null;
 }
 
@@ -92,7 +94,7 @@ function friendlyAuthError(error) {
   return msg ? `Couldn't complete that: ${error.message || msg}` : "Something went wrong. Please try again.";
 }
 
-window.MealMatch = {
+window.NutriQuest = {
   // ------------------------------------------------------------------ accounts
   auth: {
     client: null,
@@ -164,10 +166,10 @@ window.MealMatch = {
       }
     },
 
-    // Make the signed-in session the active MealMatch user and load their profile.
+    // Make the signed-in session the active NutriQuest user and load their profile.
     async adoptSession(session) {
       const user = session.user;
-      const state = MealMatch.loadState();
+      const state = NutriQuest.loadState();
       state.user = {
         id: user.id,
         email: user.email,
@@ -178,10 +180,10 @@ window.MealMatch = {
       this._profileLoaded = false;
       // Never carry a previous account's Pro status over to the next sign-in.
       state.subscription = { ...DEFAULT_STATE.subscription };
-      MealMatch.saveState(state, { skipSync: true });
+      NutriQuest.saveState(state, { skipSync: true });
       await this.pullProfile(user);
       await this.pullSubscription(state.user);
-      MealMatch.renderHeader(this._activeStep);
+      NutriQuest.renderHeader(this._activeStep);
     },
 
     // What gets stored in the profiles row. localMenus and uploaded images stay
@@ -206,7 +208,7 @@ window.MealMatch = {
     async pullSubscription(user) {
       const client = this.client;
       if (!client || !user || user.mode !== "supabase" || !user.id) return null;
-      const state = MealMatch.loadState();
+      const state = NutriQuest.loadState();
       let sub = { ...DEFAULT_STATE.subscription };
       try {
         const res = await client
@@ -226,16 +228,16 @@ window.MealMatch = {
         }
       } catch (err) {
         // Billing table not created yet (owner hasn't run the billing SQL) or offline.
-        console.warn("MealMatch: couldn't load the Pro plan", err);
+        console.warn("NutriQuest: couldn't load the Pro plan", err);
       }
-      const latest = MealMatch.loadState();
+      const latest = NutriQuest.loadState();
       latest.subscription = sub;
-      MealMatch.saveState(latest, { skipSync: true });
-      MealMatch.renderHeader(this._activeStep);
+      NutriQuest.saveState(latest, { skipSync: true });
+      NutriQuest.renderHeader(this._activeStep);
       // Let the open page redraw Pro-only UI as soon as the plan is known or changes.
       try {
         if (typeof CustomEvent === "function" && typeof document.dispatchEvent === "function") {
-          document.dispatchEvent(new CustomEvent("mealmatch:plan", { detail: sub }));
+          document.dispatchEvent(new CustomEvent("nutriquest:plan", { detail: sub }));
         }
       } catch (_) {}
       return sub;
@@ -252,10 +254,10 @@ window.MealMatch = {
       } catch (err) {
         // Leave sync off until a later page load manages to read the profile, so this
         // device's copy can never overwrite what's saved on the account.
-        console.warn("MealMatch: couldn't load the saved profile", err);
+        console.warn("NutriQuest: couldn't load the saved profile", err);
         return;
       }
-      const state = MealMatch.loadState();
+      const state = NutriQuest.loadState();
       const prefs = row && row.prefs && typeof row.prefs === "object" ? row.prefs : {};
       const favorites = row && Array.isArray(row.favorites) ? row.favorites : [];
       const serverHasData = Object.keys(prefs).length > 0 || favorites.length > 0;
@@ -273,14 +275,14 @@ window.MealMatch = {
       state.planner = { ...DEFAULT_STATE.planner, ...(prefs.planner || {}) };
       state.mealPlans = Array.isArray(prefs.mealPlans) ? prefs.mealPlans : [];
       state.favorites = favorites;
-      MealMatch.saveState(state, { skipSync: true });
+      NutriQuest.saveState(state, { skipSync: true });
       this._lastSynced = JSON.stringify(this.profileFromState(state));
       this._profileLoaded = true;
     },
 
     async pushProfile(force = false) {
       const client = this.client;
-      const state = MealMatch.loadState();
+      const state = NutriQuest.loadState();
       const user = state.user;
       if (!client || !user || user.mode !== "supabase" || !user.id) return false;
       const payload = this.profileFromState(state);
@@ -301,13 +303,13 @@ window.MealMatch = {
         return true;
       } catch (err) {
         // Keep the local copy; the next change or page load tries again. No toast spam.
-        console.warn("MealMatch: couldn't save the profile", err);
+        console.warn("NutriQuest: couldn't save the profile", err);
         return false;
       }
     },
 
     scheduleSync() {
-      const user = MealMatch.loadState().user;
+      const user = NutriQuest.loadState().user;
       if (!this.client || !this._profileLoaded || !user || user.mode !== "supabase") return;
       clearTimeout(this._syncTimer);
       this._syncTimer = setTimeout(() => { this.pushProfile(); }, 700);
@@ -383,42 +385,42 @@ window.MealMatch = {
       try {
         if (this.client) await this.client.auth.signOut();
       } catch (err) {
-        console.warn("MealMatch: sign-out request failed", err);
+        console.warn("NutriQuest: sign-out request failed", err);
       }
       this._wipeLocalAccount();
     },
 
     // Cached user only — used when Supabase reports there is no live session.
     _forgetLocalUser() {
-      const state = MealMatch.loadState();
+      const state = NutriQuest.loadState();
       if (!state.user) return;
       state.user = null;
       state.subscription = { ...DEFAULT_STATE.subscription };
-      MealMatch.saveState(state, { skipSync: true });
+      NutriQuest.saveState(state, { skipSync: true });
       this._lastSynced = null;
       this._profileLoaded = false;
-      MealMatch.renderHeader(this._activeStep);
+      NutriQuest.renderHeader(this._activeStep);
     },
 
     // Explicit sign-out: take this account's preferences, favourites, address and
     // photos off the device so the next person who signs in here starts clean.
     // Public menu caches (localMenus) are kept.
     _wipeLocalAccount() {
-      const state = MealMatch.loadState();
+      const state = NutriQuest.loadState();
       const fresh = structuredClone(DEFAULT_STATE);
       fresh.localMenus = state.localMenus || {};
       localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
       this._lastSynced = null;
       this._profileLoaded = false;
       clearTimeout(this._syncTimer);
-      MealMatch.renderHeader(this._activeStep);
+      NutriQuest.renderHeader(this._activeStep);
     }
   },
 
   // ------------------------------------------------------------------ state
   loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
       if (!raw) return structuredClone(DEFAULT_STATE);
       const parsed = JSON.parse(raw);
       return {
@@ -454,10 +456,10 @@ window.MealMatch = {
   },
 
   toast(message) {
-    let el = document.getElementById("mm-toast");
+    let el = document.getElementById("nq-toast");
     if (!el) {
       el = document.createElement("div");
-      el.id = "mm-toast";
+      el.id = "nq-toast";
       el.className = "toast";
       document.body.appendChild(el);
     }
@@ -502,9 +504,9 @@ window.MealMatch = {
           <span class="email-text">${this.escapeHtml(state.user.email)}</span>
         </div>
         ${isPro
-          ? `<a class="pro-pill" href="upgrade.html" title="MealMatch Pro — view or manage your plan">★ PRO</a>`
-          : `<a class="btn btn-go-pro btn-sm" href="upgrade.html" title="See what MealMatch Pro includes">Go Pro ✨</a>`}
-        <button class="btn btn-soft btn-sm" id="mm-signout-btn" type="button">Sign out</button>
+          ? `<a class="pro-pill" href="upgrade.html" title="NutriQuest Pro — view or manage your plan">★ PRO</a>`
+          : `<a class="btn btn-go-pro btn-sm" href="upgrade.html" title="See what NutriQuest Pro includes">Go Pro ✨</a>`}
+        <button class="btn btn-soft btn-sm" id="nq-signout-btn" type="button">Sign out</button>
       `
       : `<a class="btn btn-ghost btn-sm" href="index.html">Sign in</a>`;
 
@@ -526,7 +528,7 @@ window.MealMatch = {
       <div class="header-inner">
         <a class="brand" href="index.html">
           <span class="brand-mark">🥗</span>
-          <span>MealMatch</span>
+          <span>NutriQuest</span>
         </a>
         <nav class="stepper" aria-label="Progress">
           ${stepHtml}
@@ -540,7 +542,7 @@ window.MealMatch = {
       </nav>
     `;
 
-    const signOutBtn = document.getElementById("mm-signout-btn");
+    const signOutBtn = document.getElementById("nq-signout-btn");
     if (signOutBtn) {
       signOutBtn.addEventListener("click", async () => {
         signOutBtn.disabled = true;
@@ -573,8 +575,8 @@ window.MealMatch = {
 };
 
 // Start checking for a signed-in account as soon as the page loads (no-op in the
-// local-only demo mode). Pages can `await MealMatch.auth.init()` when they care
+// local-only demo mode). Pages can `await NutriQuest.auth.init()` when they care
 // about the result; everyone else just gets the header refreshed in place.
-if (window.MealMatch.auth.mode() !== "demo") {
-  window.MealMatch.auth.init();
+if (window.NutriQuest.auth.mode() !== "demo") {
+  window.NutriQuest.auth.init();
 }

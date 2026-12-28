@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MealMatch Pro — Meal Planner</title>
+  <title>NutriQuest Pro — Meal Planner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,7 +14,7 @@
 
   <main class="page-shell">
     <section class="page-intro reveal">
-      <div class="eyebrow">MealMatch Pro · Meal Planner</div>
+      <div class="eyebrow">NutriQuest Pro · Meal Planner</div>
       <h1>Your week of real meals, planned in one click.</h1>
       <p class="lead">
         Build a multi-day plan from real menu items that fit your calorie and protein targets. Disliked ingredients are
@@ -25,13 +25,13 @@
     <!-- Paywall for non-Pro visitors -->
     <section class="card pro-gate reveal" id="plan-gate" hidden>
       <div class="pro-gate-icon">🔒</div>
-      <h2>The meal planner is a MealMatch Pro feature</h2>
+      <h2>The meal planner is a NutriQuest Pro feature</h2>
       <p class="lead" style="max-width:62ch;margin-left:auto;margin-right:auto">
         Pro builds a 7-day plan around your goals from real menu items, swaps any meal that doesn't appeal, saves up to
         five plans to your account, and copies or prints the whole thing.
       </p>
       <div class="pill-group" style="justify-content:center;margin-top:22px">
-        <a class="btn btn-go-pro btn-lg" href="upgrade.html">See MealMatch Pro ✨</a>
+        <a class="btn btn-go-pro btn-lg" href="upgrade.html">See NutriQuest Pro ✨</a>
         <a class="btn btn-ghost" href="meals.html">Back to meals</a>
       </div>
       <p class="helper-note" id="plan-gate-note" style="margin-top:16px"></p>
@@ -106,7 +106,7 @@
   <script src="compare.js"></script>
   <script src="planner.js"></script>
   <script>
-    MealMatch.renderHeader("plan");
+    NutriQuest.renderHeader("plan");
 
     const gate = document.getElementById("plan-gate");
     const gateNote = document.getElementById("plan-gate-note");
@@ -116,7 +116,7 @@
     const savedList = document.getElementById("saved-plans-list");
     const savedCount = document.getElementById("saved-plans-count");
 
-    const ALL_ITEMS = MealMatchAPI.getAllChainMenuItems();
+    const ALL_ITEMS = NutriQuestAPI.getAllChainMenuItems();
     let currentPlan = null;
 
     function showMessage(text, kind) {
@@ -136,27 +136,27 @@
     }
 
     function esc(s) {
-      return MealMatch.escapeHtml(s);
+      return NutriQuest.escapeHtml(s);
     }
 
     // ---------- gate ----------
     function renderGate() {
-      const isPro = MealMatch.pro.isPro();
+      const isPro = NutriQuest.pro.isPro();
       gate.hidden = isPro;
       app.hidden = !isPro;
       if (!isPro) {
-        const st = MealMatch.loadState();
+        const st = NutriQuest.loadState();
         gateNote.textContent = !st.user
-          ? "Sign in with a MealMatch account, then upgrade to Pro to use the planner."
+          ? "Sign in with a NutriQuest account, then upgrade to Pro to use the planner."
           : st.user.mode !== "supabase"
-            ? "You're signed in with demo mode (local only). Create a real MealMatch account to go Pro."
-            : "The planner unlocks as soon as your account has MealMatch Pro.";
+            ? "You're signed in with demo mode (local only). Create a real NutriQuest account to go Pro."
+            : "The planner unlocks as soon as your account has NutriQuest Pro.";
       }
     }
 
     // ---------- saved plans ----------
     function renderSavedPlans() {
-      const plans = MealMatch.loadState().mealPlans || [];
+      const plans = NutriQuest.loadState().mealPlans || [];
       savedCount.textContent = `${plans.length} / ${MealPlanner.MAX_SAVED_PLANS}`;
       if (!plans.length) {
         savedList.innerHTML = `<p class="section-sub" style="margin:0">No saved plans yet. Generate one above and press <strong>Save plan</strong>.</p>`;
@@ -181,7 +181,7 @@
 
       savedList.querySelectorAll("[data-load-plan]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const plansNow = MealMatch.loadState().mealPlans || [];
+          const plansNow = NutriQuest.loadState().mealPlans || [];
           const plan = plansNow[Number(btn.dataset.loadPlan)];
           if (!plan) return;
           currentPlan = JSON.parse(JSON.stringify(plan));
@@ -193,11 +193,11 @@
       savedList.querySelectorAll("[data-delete-plan]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.dataset.deletePlan);
-          MealMatch.updateState((s) => {
+          NutriQuest.updateState((s) => {
             s.mealPlans = (s.mealPlans || []).filter((_, i) => i !== idx);
           });
           renderSavedPlans();
-          MealMatch.toast("Plan deleted");
+          NutriQuest.toast("Plan deleted");
         });
       });
     }
@@ -291,10 +291,10 @@
           if (!meal || !window.MealCompare) return;
           const res = MealCompare.toggle(meal.mealId);
           if (!res.ok) {
-            MealMatch.toast(`You can compare up to ${MealCompare.MAX} meals — remove one on the compare page first.`);
+            NutriQuest.toast(`You can compare up to ${MealCompare.MAX} meals — remove one on the compare page first.`);
             return;
           }
-          MealMatch.toast(res.added ? `Added ${meal.name} to compare (${res.ids.length}/${MealCompare.MAX})` : "Removed from compare");
+          NutriQuest.toast(res.added ? `Added ${meal.name} to compare (${res.ids.length}/${MealCompare.MAX})` : "Removed from compare");
         });
       });
     }
@@ -326,7 +326,7 @@
     }
 
     function applySettingsFromState() {
-      const st = MealMatch.loadState();
+      const st = NutriQuest.loadState();
       const p = { ...MealPlanner.DEFAULT_SETTINGS, ...(st.planner || {}) };
       writeSettings({
         days: [3, 5, 7, 14].includes(Number(p.days)) ? Number(p.days) : 7,
@@ -337,20 +337,20 @@
     }
 
     function persistSettings(settings) {
-      MealMatch.updateState((s) => {
+      NutriQuest.updateState((s) => {
         s.planner = { ...s.planner, ...settings };
       });
     }
 
     // ---------- actions ----------
     function generate(seed) {
-      if (!MealMatch.pro.isPro()) {
+      if (!NutriQuest.pro.isPro()) {
         renderGate();
         return null;
       }
       const settings = readSettings();
       persistSettings(settings);
-      const prefs = MealMatch.loadState().preferences;
+      const prefs = NutriQuest.loadState().preferences;
       const res = MealPlanner.generatePlan({
         items: ALL_ITEMS,
         preferences: prefs,
@@ -387,11 +387,11 @@
       }
       currentPlan = res.plan;
       renderPlan();
-      MealMatch.toast(res.replaced ? "Swapped " + res.replaced : "Meal added");
+      NutriQuest.toast(res.replaced ? "Swapped " + res.replaced : "Meal added");
     }
 
     function savePlan() {
-      if (!MealMatch.pro.isPro()) return;
+      if (!NutriQuest.pro.isPro()) return;
       if (!currentPlan) {
         showMessage("Generate a plan first, then save it.", "error");
         return;
@@ -399,11 +399,11 @@
       const nameEl = document.getElementById("plan-name-input");
       const name = ((nameEl && nameEl.value) || currentPlan.name || "").trim() || `Plan ${new Date().toLocaleDateString()}`;
       currentPlan.name = name;
-      const existing = MealMatch.loadState().mealPlans || [];
+      const existing = NutriQuest.loadState().mealPlans || [];
       const idx = existing.findIndex((p) => p && p.id === currentPlan.id);
       let saved = false;
       if (idx >= 0) {
-        MealMatch.updateState((s) => {
+        NutriQuest.updateState((s) => {
           s.mealPlans = s.mealPlans.map((p, i) => (i === idx ? JSON.parse(JSON.stringify(currentPlan)) : p));
         });
         saved = true;
@@ -412,7 +412,7 @@
         showMessage(`You already have ${MealPlanner.MAX_SAVED_PLANS} saved plans — delete one below to make room.`, "error");
         return;
       } else {
-        MealMatch.updateState((s) => {
+        NutriQuest.updateState((s) => {
           s.mealPlans = [...(s.mealPlans || []), JSON.parse(JSON.stringify(currentPlan))];
         });
         saved = true;
@@ -421,7 +421,7 @@
       if (saved) {
         renderSavedPlans();
         renderPlan();
-        MealMatch.toast("Plan saved");
+        NutriQuest.toast("Plan saved");
       }
     }
 
@@ -431,7 +431,7 @@
         return;
       }
       const text = MealPlanner.planSummaryText(currentPlan);
-      const done = () => MealMatch.toast("Plan copied as text");
+      const done = () => NutriQuest.toast("Plan copied as text");
       if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
       } else {
@@ -458,11 +458,11 @@
     // ---------- bindings ----------
     document.getElementById("generate-btn").addEventListener("click", () => {
       const plan = generate();
-      if (plan) MealMatch.toast("Plan generated");
+      if (plan) NutriQuest.toast("Plan generated");
     });
     document.getElementById("regenerate-btn").addEventListener("click", () => {
       const plan = generate();
-      if (plan) MealMatch.toast("New picks ready");
+      if (plan) NutriQuest.toast("New picks ready");
     });
     document.getElementById("save-plan-btn").addEventListener("click", savePlan);
     document.getElementById("copy-plan-btn").addEventListener("click", copyText);
@@ -477,20 +477,20 @@
 
     renderGate();
     // Wait briefly for the account's Pro row before asking the planner to draw.
-    MealMatch.auth.init()
+    NutriQuest.auth.init()
       .catch(() => null)
       .then(() => {
         renderGate();
-        if (MealMatch.pro.isPro()) {
+        if (NutriQuest.pro.isPro()) {
           applySettingsFromState();
           if (!currentPlan) renderPlan();
           renderSavedPlans();
         }
       });
     if (typeof document.addEventListener === "function") {
-      document.addEventListener("mealmatch:plan", () => {
+      document.addEventListener("nutriquest:plan", () => {
         renderGate();
-        if (MealMatch.pro.isPro()) {
+        if (NutriQuest.pro.isPro()) {
           applySettingsFromState();
           if (!currentPlan) renderPlan();
           renderSavedPlans();

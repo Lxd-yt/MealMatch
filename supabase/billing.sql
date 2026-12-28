@@ -1,4 +1,4 @@
--- MealMatch Pro billing schema. Run once in Supabase → SQL Editor (safe to re-run).
+-- NutriQuest Pro billing schema. Run once in Supabase → SQL Editor (safe to re-run).
 --
 -- `subscriptions` is READ-ONLY for the browser. Users may read only their own row, and there are
 -- no insert/update/delete policies or grants: only the `billing` Edge Function's service-role

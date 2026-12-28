@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MealMatch — Location</title>
+  <title>NutriQuest — Location</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -119,15 +119,15 @@
   <script src="app.js"></script>
   <script src="billing.js"></script>
   <script>
-    MealMatch.renderHeader("location");
+    NutriQuest.renderHeader("location");
 
     // Live counts from the menu database (chunk definitions + items actually present)
-    const LOC_CHAIN_COUNT = MealMatchAPI.CHAIN_DEFS.length;
-    const LOC_ITEM_COUNT = MealMatchAPI.getAllChainMenuItems().length;
+    const LOC_CHAIN_COUNT = NutriQuestAPI.CHAIN_DEFS.length;
+    const LOC_ITEM_COUNT = NutriQuestAPI.getAllChainMenuItems().length;
     document.querySelectorAll(".loc-chain-count").forEach((el) => { el.textContent = LOC_CHAIN_COUNT.toLocaleString(); });
     document.querySelectorAll(".loc-item-count").forEach((el) => { el.textContent = LOC_ITEM_COUNT.toLocaleString(); });
 
-    const state = MealMatch.loadState();
+    const state = NutriQuest.loadState();
     const zipInput = document.getElementById("zip-input");
     const zipBtn = document.getElementById("zip-search-btn");
     const zipBanner = document.getElementById("zip-banner");
@@ -220,10 +220,10 @@
       if (chainIndex) return chainIndex;
       const offMenus = window.OFF_CHAIN_MENUS || {};
       const curated = window.REAL_CHAIN_MENUS || [];
-      const categories = MealMatchAPI.CHAIN_CATEGORIES || {};
+      const categories = NutriQuestAPI.CHAIN_CATEGORIES || {};
       const seen = new Set();
       chainIndex = [];
-      (MealMatchAPI.CHAIN_DEFS || []).forEach((def) => {
+      (NutriQuestAPI.CHAIN_DEFS || []).forEach((def) => {
         if (!def || !def.label || seen.has(def.label)) return;
         seen.add(def.label);
         const offItems = offMenus[def.label] || [];
@@ -341,8 +341,8 @@
 
     /* ============ Grocery mode (chains + nearby stores) ============ */
 
-    const GROCERY_CHAINS = MealMatchAPI.GROCERY_CHAINS || [];
-    const GROCERY_PROVIDERS = MealMatchAPI.GROCERY_HANDOFF_PROVIDERS || {};
+    const GROCERY_CHAINS = NutriQuestAPI.GROCERY_CHAINS || [];
+    const GROCERY_PROVIDERS = NutriQuestAPI.GROCERY_HANDOFF_PROVIDERS || {};
 
     function providerNames(keys) {
       return (keys || []).map((k) => (GROCERY_PROVIDERS[k] && GROCERY_PROVIDERS[k].name) || k);
@@ -426,7 +426,7 @@
         if (b.dataset.filter === "all") b.classList.add("selected-diet");
         else b.classList.remove("selected-diet");
       });
-      MealMatch.updateState((s) => {
+      NutriQuest.updateState((s) => {
         s.location.storeType = storeType;
       });
       applyLocationLabels();
@@ -516,14 +516,14 @@
       const found = source.find((r) => r.id === id);
       if (!found) return;
       selectedGroceryStore = found;
-      MealMatch.updateState((s) => {
+      NutriQuest.updateState((s) => {
         s.location.selectedGroceryStore = selectedGroceryStore;
         s.location.storeType = "grocery";
       });
       renderRestaurants();
-      const chain = MealMatchAPI.matchGroceryChain(found.name);
-      if (chain && chain.noOnlineNote) MealMatch.toast(chain.noOnlineNote);
-      else MealMatch.toast(`${found.name} selected — grocery items use USDA data per 100 g`);
+      const chain = NutriQuestAPI.matchGroceryChain(found.name);
+      if (chain && chain.noOnlineNote) NutriQuest.toast(chain.noOnlineNote);
+      else NutriQuest.toast(`${found.name} selected — grocery items use USDA data per 100 g`);
     }
 
     function groceryInitialEmptyHtml() {
@@ -555,12 +555,12 @@
     }
 
     function groceryBadges(r) {
-      const chain = MealMatchAPI.matchGroceryChain(r.name) || (r.chainMatch ? GROCERY_CHAINS.find((c) => c.label === r.chainMatch) : null);
+      const chain = NutriQuestAPI.matchGroceryChain(r.name) || (r.chainMatch ? GROCERY_CHAINS.find((c) => c.label === r.chainMatch) : null);
       if (chain && (!chain.providers || !chain.providers.length)) {
         return `<span class="service-badge menu-failed">In store only</span>`;
       }
-      const keys = chain ? chain.providers : MealMatchAPI.DEFAULT_GROCERY_PROVIDERS;
-      const labels = keys.map((k) => `<span class="service-badge grocery">${MealMatch.escapeHtml(providerBadgeLabel(k))}</span>`);
+      const keys = chain ? chain.providers : NutriQuestAPI.DEFAULT_GROCERY_PROVIDERS;
+      const labels = keys.map((k) => `<span class="service-badge grocery">${NutriQuest.escapeHtml(providerBadgeLabel(k))}</span>`);
       if (!chain) labels.unshift(`<span class="service-badge menu-ready">Order via</span>`);
       return labels.join("");
     }
@@ -590,11 +590,11 @@
 
       if (!filtered.length) {
         if (searching) {
-          const q = MealMatch.escapeHtml(groceryActiveSearch);
+          const q = NutriQuest.escapeHtml(groceryActiveSearch);
           container.innerHTML = `
             <div class="empty-state">
               <h3>No grocery chains match “${q}”</h3>
-              <p style="margin-top:8px">MealMatch knows ${GROCERY_CHAINS.length} US grocery chains. You can still press <strong>Find Grocery Items</strong> to browse the USDA grocery foods and order them through Instacart, Kroger, Walmart, Target or Amazon.</p>
+              <p style="margin-top:8px">NutriQuest knows ${GROCERY_CHAINS.length} US grocery chains. You can still press <strong>Find Grocery Items</strong> to browse the USDA grocery foods and order them through Instacart, Kroger, Walmart, Target or Amazon.</p>
               <div class="pill-group" style="justify-content:center;margin-top:18px">
                 <button class="btn btn-soft btn-sm" type="button" id="clear-search-empty-btn">Clear Search</button>
               </div>
@@ -615,31 +615,31 @@
       container.innerHTML = `<div class="restaurant-grid">${filtered
         .map((r, i) => {
           const isSelected = selectedGroceryStore && selectedGroceryStore.id === r.id;
-          const chain = MealMatchAPI.matchGroceryChain(r.name);
+          const chain = NutriQuestAPI.matchGroceryChain(r.name);
           let meta;
           if (r.fromSearch) {
             const keys = chain ? chain.providers : r.providers || [];
-            const orderText = keys.length ? `Order via ${MealMatch.escapeHtml(providerNames(keys).join(", "))}` : "No delivery or online ordering";
-            meta = `<span>${MealMatch.escapeHtml(r.category || "Grocery chain")}</span><span>•</span><span>${orderText}</span>`;
+            const orderText = keys.length ? `Order via ${NutriQuest.escapeHtml(providerNames(keys).join(", "))}` : "No delivery or online ordering";
+            meta = `<span>${NutriQuest.escapeHtml(r.category || "Grocery chain")}</span><span>•</span><span>${orderText}</span>`;
           } else {
-            meta = `<span>${MealMatch.escapeHtml(r.cuisine || "Grocery store")}</span><span>•</span><span>${r.distance} mi away</span>`;
+            meta = `<span>${NutriQuest.escapeHtml(r.cuisine || "Grocery store")}</span><span>•</span><span>${r.distance} mi away</span>`;
           }
-          const note = chain && chain.noOnlineNote ? `<div class="grocery-warning">${MealMatch.escapeHtml(chain.noOnlineNote)}</div>` : "";
+          const note = chain && chain.noOnlineNote ? `<div class="grocery-warning">${NutriQuest.escapeHtml(chain.noOnlineNote)}</div>` : "";
           return `
-            <article class="restaurant-card ${isSelected ? "selected" : ""}" style="animation-delay:${Math.min(i * 40, 360)}ms" data-grocery-id="${MealMatch.escapeHtml(r.id)}">
+            <article class="restaurant-card ${isSelected ? "selected" : ""}" style="animation-delay:${Math.min(i * 40, 360)}ms" data-grocery-id="${NutriQuest.escapeHtml(r.id)}">
               <div class="rest-top">
                 <div>
-                  <h3>${MealMatch.escapeHtml(r.name)}</h3>
+                  <h3>${NutriQuest.escapeHtml(r.name)}</h3>
                   <div class="rest-meta" style="margin-top:4px">
                     ${meta}
                   </div>
-                  ${r.address ? `<div class="rest-meta" style="margin-top:4px">${MealMatch.escapeHtml(r.address)}</div>` : ""}
+                  ${r.address ? `<div class="rest-meta" style="margin-top:4px">${NutriQuest.escapeHtml(r.address)}</div>` : ""}
                 </div>
               </div>
               ${note}
               <div class="service-badges">
                 ${groceryBadges(r)}
-                <span class="source-tag">${isSelected ? "✓ Selected" : r.fromSearch ? "MealMatch grocery chains" : "OpenStreetMap"}</span>
+                <span class="source-tag">${isSelected ? "✓ Selected" : r.fromSearch ? "NutriQuest grocery chains" : "OpenStreetMap"}</span>
               </div>
             </article>
           `;
@@ -660,9 +660,9 @@
     }
 
     function getCachedMenu(r) {
-      const hit = MealMatch.loadState().localMenus?.[menuKey(r)];
+      const hit = NutriQuest.loadState().localMenus?.[menuKey(r)];
       // Menus cached by an older chain matcher are ignored so a wrong match can't stick.
-      return hit && hit.cacheVersion === MealMatchAPI.MENU_CACHE_VERSION ? hit : null;
+      return hit && hit.cacheVersion === NutriQuestAPI.MENU_CACHE_VERSION ? hit : null;
     }
 
     function renderBanner(loc, live, error) {
@@ -673,7 +673,7 @@
             : `You can still browse all <span class="loc-chain-count">500+</span> US chains on the next step →`;
         zipBanner.innerHTML = `
           <div class="zip-result-banner" style="background:var(--kcal-soft);border-color:#fde68a;color:#92400e">
-            <span>📍 ${MealMatch.escapeHtml(loc.city)}, ${MealMatch.escapeHtml(loc.state)} (${MealMatch.escapeHtml(loc.zip)}) — ${MealMatch.escapeHtml(error || "OpenStreetMap is temporarily busy.")}</span>
+            <span>📍 ${NutriQuest.escapeHtml(loc.city)}, ${NutriQuest.escapeHtml(loc.state)} (${NutriQuest.escapeHtml(loc.zip)}) — ${NutriQuest.escapeHtml(error || "OpenStreetMap is temporarily busy.")}</span>
             <span class="source-tag">${fallback}</span>
           </div>
         `;
@@ -681,7 +681,7 @@
       }
       zipBanner.innerHTML = `
         <div class="zip-result-banner">
-          <span>📍 ${MealMatch.escapeHtml(loc.city)}, ${MealMatch.escapeHtml(loc.state)} (${MealMatch.escapeHtml(loc.zip)})</span>
+          <span>📍 ${NutriQuest.escapeHtml(loc.city)}, ${NutriQuest.escapeHtml(loc.state)} (${NutriQuest.escapeHtml(loc.zip)})</span>
           <span class="source-tag">Live OpenStreetMap data</span>
         </div>
       `;
@@ -743,7 +743,7 @@
       const found = displayedList.find((r) => r.id === id);
       if (!found) return;
       selectedRestaurant = found;
-      MealMatch.updateState((s) => {
+      NutriQuest.updateState((s) => {
         s.location.selectedRestaurant = selectedRestaurant;
       });
       renderRestaurants();
@@ -751,7 +751,7 @@
     }
 
     function searchMoreHtml() {
-      const q = MealMatch.escapeHtml(activeSearch);
+      const q = NutriQuest.escapeHtml(activeSearch);
       return `
         <div class="search-more">
           <span>Can't find <strong>${q}</strong>? We can look up any restaurant name live in Open Food Facts — it only returns real items with nutrition.</span>
@@ -773,7 +773,7 @@
       const clean = String(name || "").trim();
       if (!clean) return;
       const id = `search-${slugify(clean).slice(0, 48)}`;
-      const chainMatch = MealMatchAPI.matchKnownChain(clean) || null;
+      const chainMatch = NutriQuestAPI.matchKnownChain(clean) || null;
       let localCount = 0;
       let category = "";
       if (chainMatch) {
@@ -821,7 +821,7 @@
 
       if (!filtered.length) {
         if (searching) {
-          const q = MealMatch.escapeHtml(activeSearch);
+          const q = NutriQuest.escapeHtml(activeSearch);
           container.innerHTML = `
             <div class="empty-state">
               <h3>No restaurants match “${q}”</h3>
@@ -856,30 +856,30 @@
           } else if (failedMenuIds.has(r.id)) {
             menuBadge = `<span class="service-badge menu-failed">No menu found · click to try again</span>`;
           } else if (r.chainMatch) {
-            menuBadge = `<span class="service-badge menu-ready">${MealMatch.escapeHtml(r.chainMatch)} · click to load full menu</span>`;
+            menuBadge = `<span class="service-badge menu-ready">${NutriQuest.escapeHtml(r.chainMatch)} · click to load full menu</span>`;
           } else {
             menuBadge = `<span class="service-badge menu-ready">Local spot · click for a real menu lookup</span>`;
           }
           const meta = r.fromSearch
-            ? `<span>${MealMatch.escapeHtml(r.category || "Restaurant chain")}</span><span>•</span><span>${r.localCount ? `${r.localCount} ${r.localCount === 1 ? "item" : "items"} in database` : "live lookup only"}</span>`
-            : `<span>${MealMatch.escapeHtml(r.cuisine)}</span><span>•</span><span>${r.distance} mi away</span>`;
-          const sourceTag = r.fromSearch ? "MealMatch menu database" : "OpenStreetMap";
+            ? `<span>${NutriQuest.escapeHtml(r.category || "Restaurant chain")}</span><span>•</span><span>${r.localCount ? `${r.localCount} ${r.localCount === 1 ? "item" : "items"} in database` : "live lookup only"}</span>`
+            : `<span>${NutriQuest.escapeHtml(r.cuisine)}</span><span>•</span><span>${r.distance} mi away</span>`;
+          const sourceTag = r.fromSearch ? "NutriQuest menu database" : "OpenStreetMap";
           // Independent spot with a website/menu page listed on OpenStreetMap: a real link to their
-          // own menu (never a guessed one). MealMatch only has item-by-item data when a real
+          // own menu (never a guessed one). NutriQuest only has item-by-item data when a real
           // lookup finds it, so this is the honest way to see an independent restaurant's menu.
           const siteHref = r.menuUrl || r.website || "";
           const siteLink = siteHref
-            ? `<a class="local-site-link" href="${MealMatch.escapeHtml(siteHref)}" target="_blank" rel="noopener">${r.menuUrl ? "Menu on their site ↗" : "Their website ↗"}</a>`
+            ? `<a class="local-site-link" href="${NutriQuest.escapeHtml(siteHref)}" target="_blank" rel="noopener">${r.menuUrl ? "Menu on their site ↗" : "Their website ↗"}</a>`
             : "";
           return `
-            <article class="restaurant-card ${isSelected ? "selected" : ""}" style="animation-delay:${Math.min(i * 40, 360)}ms" data-id="${MealMatch.escapeHtml(r.id)}">
+            <article class="restaurant-card ${isSelected ? "selected" : ""}" style="animation-delay:${Math.min(i * 40, 360)}ms" data-id="${NutriQuest.escapeHtml(r.id)}">
               <div class="rest-top">
                 <div>
-                  <h3>${MealMatch.escapeHtml(r.name)}</h3>
+                  <h3>${NutriQuest.escapeHtml(r.name)}</h3>
                   <div class="rest-meta" style="margin-top:4px">
                     ${meta}
                   </div>
-                  ${r.address ? `<div class="rest-meta" style="margin-top:4px">${MealMatch.escapeHtml(r.address)}</div>` : ""}
+                  ${r.address ? `<div class="rest-meta" style="margin-top:4px">${NutriQuest.escapeHtml(r.address)}</div>` : ""}
                 </div>
               </div>
               <div class="service-badges">
@@ -906,27 +906,27 @@
       if (!r || loadingMenuIds.has(r.id)) return;
       const cached = getCachedMenu(r);
       if (cached && cached.items && cached.items.length) {
-        if (!silent) MealMatch.toast(`${cached.items.length} real menu items ready for ${r.name}`);
+        if (!silent) NutriQuest.toast(`${cached.items.length} real menu items ready for ${r.name}`);
         return;
       }
       loadingMenuIds.add(r.id);
       failedMenuIds.delete(r.id);
       renderRestaurants();
-      if (!silent) MealMatch.toast(`Checking menu for ${r.name}…`);
+      if (!silent) NutriQuest.toast(`Checking menu for ${r.name}…`);
       let menu = null;
       try {
-        menu = await MealMatchAPI.fetchRestaurantMenu(r);
+        menu = await NutriQuestAPI.fetchRestaurantMenu(r);
       } catch {
         menu = null;
       }
       loadingMenuIds.delete(r.id);
       if (menu && menu.found) {
         failedMenuIds.delete(r.id);
-        MealMatch.toast(`${menu.items.length} real menu ${menu.items.length === 1 ? "item" : "items"} added for ${r.name}`);
+        NutriQuest.toast(`${menu.items.length} real menu ${menu.items.length === 1 ? "item" : "items"} added for ${r.name}`);
       } else {
         failedMenuIds.add(r.id);
         if (!silent) {
-          MealMatch.toast(
+          NutriQuest.toast(
             r.local
               ? `No published menu found online for ${r.name}${r.website || r.menuUrl ? " — use their website link on the card" : ""}.`
               : "Oops... We couldn't find your next meal here."
@@ -951,8 +951,8 @@
         </div>
       `;
       try {
-        const loc = await MealMatchAPI.lookupZip(zip);
-        const { stores, live, error } = await MealMatchAPI.fetchNearbyGroceryStores(loc.lat, loc.lon);
+        const loc = await NutriQuestAPI.lookupZip(zip);
+        const { stores, live, error } = await NutriQuestAPI.fetchNearbyGroceryStores(loc.lat, loc.lon);
         allGroceryStores = stores;
 
         // A grocery chain picked from the search stays selected even if it isn't near this ZIP.
@@ -963,7 +963,7 @@
           selectedGroceryStore = allGroceryStores.find((r) => r.chainMatch) || allGroceryStores[0];
         }
 
-        MealMatch.updateState((s) => {
+        NutriQuest.updateState((s) => {
           s.location = {
             ...s.location,
             ...loc,
@@ -974,11 +974,11 @@
 
         renderBanner(loc, live, error);
         renderRestaurants();
-        if (stores.length) MealMatch.toast(`Found ${stores.length} grocery ${stores.length === 1 ? "store" : "stores"} near ${loc.city}!`);
+        if (stores.length) NutriQuest.toast(`Found ${stores.length} grocery ${stores.length === 1 ? "store" : "stores"} near ${loc.city}!`);
       } catch (err) {
         zipBanner.innerHTML = `
           <div class="zip-result-banner" style="background:var(--dislike-soft);border-color:var(--dislike-border);color:#be123c">
-            <span>${MealMatch.escapeHtml(err.message)}</span>
+            <span>${NutriQuest.escapeHtml(err.message)}</span>
           </div>
         `;
         container.innerHTML = `<div class="empty-state"><h3>Try another 5-digit US ZIP code</h3></div>`;
@@ -1007,8 +1007,8 @@
       `;
 
       try {
-        const loc = await MealMatchAPI.lookupZip(zip);
-        const { restaurants, live, error } = await MealMatchAPI.fetchNearbyRestaurants(loc.lat, loc.lon);
+        const loc = await NutriQuestAPI.lookupZip(zip);
+        const { restaurants, live, error } = await NutriQuestAPI.fetchNearbyRestaurants(loc.lat, loc.lon);
         allRestaurants = restaurants;
 
         // A restaurant picked from the chain search stays selected even if it isn't near this ZIP.
@@ -1019,7 +1019,7 @@
           selectedRestaurant = allRestaurants.find((r) => r.chainMatch) || allRestaurants[0];
         }
 
-        MealMatch.updateState((s) => {
+        NutriQuest.updateState((s) => {
           s.location = {
             ...s.location,
             ...loc,
@@ -1030,7 +1030,7 @@
         renderBanner(loc, live, error);
         renderRestaurants();
         if (restaurants.length) {
-          MealMatch.toast(`Found ${restaurants.length} real spots near ${loc.city}!`);
+          NutriQuest.toast(`Found ${restaurants.length} real spots near ${loc.city}!`);
           if (selectedRestaurant && selectedRestaurant.chainMatch) {
             loadMenuFor(selectedRestaurant, true);
           }
@@ -1038,7 +1038,7 @@
       } catch (err) {
         zipBanner.innerHTML = `
           <div class="zip-result-banner" style="background:var(--dislike-soft);border-color:var(--dislike-border);color:#be123c">
-            <span>${MealMatch.escapeHtml(err.message)}</span>
+            <span>${NutriQuest.escapeHtml(err.message)}</span>
           </div>
         `;
         container.innerHTML = `<div class="empty-state"><h3>Try another 5-digit US ZIP code</h3></div>`;
@@ -1083,7 +1083,7 @@
     });
 
     document.getElementById("find-meals-btn").addEventListener("click", () => {
-      MealMatch.go("meals.html");
+      NutriQuest.go("meals.html");
     });
 
     if (state.location.zip) {

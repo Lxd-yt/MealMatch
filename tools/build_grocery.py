@@ -268,7 +268,7 @@ def build_item(entry, rec):
         for label in DIET_LABEL.get(ch, ()):
             if label not in tags:
                 tags.append(label)
-    # Derived from the per-100 g numbers (same thresholds as the rest of MealMatch, scaled to 100 g).
+    # Derived from the per-100 g numbers (same thresholds as the rest of NutriQuest, scaled to 100 g).
     if protein_r >= 10:
         tags.append("High Protein")
     if carbs_r <= 5 and category != "Drinks":

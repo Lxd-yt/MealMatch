@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MealMatch — Preferences</title>
+  <title>NutriQuest — Preferences</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -124,18 +124,18 @@
   <script src="app.js"></script>
   <script src="billing.js"></script>
   <script>
-    MealMatch.renderHeader("preferences");
+    NutriQuest.renderHeader("preferences");
 
-    const state = MealMatch.loadState();
+    const state = NutriQuest.loadState();
     let likes = new Set(state.preferences.likes || []);
     let dislikes = new Set(state.preferences.dislikes || []);
     let diets = new Set(state.preferences.diets || []);
     let calories = Number(state.preferences.calories || 600);
     let protein = Number(state.preferences.protein || 40);
 
-    const likeOptions = [...new Set([...MEALMATCH_OPTIONS.likes, ...likes])];
-    const dislikeOptions = [...new Set([...MEALMATCH_OPTIONS.dislikes, ...dislikes])];
-    const dietOptions = [...MEALMATCH_OPTIONS.diets];
+    const likeOptions = [...new Set([...NUTRIQUEST_OPTIONS.likes, ...likes])];
+    const dislikeOptions = [...new Set([...NUTRIQUEST_OPTIONS.dislikes, ...dislikes])];
+    const dietOptions = [...NUTRIQUEST_OPTIONS.diets];
 
     const kcalRange = document.getElementById("kcal-range");
     const kcalValue = document.getElementById("kcal-value");
@@ -152,7 +152,7 @@
       likesGrid.innerHTML = likeOptions
         .map((item) => {
           const active = likes.has(item);
-          return `<button type="button" class="chip ${active ? "selected-like" : ""}" data-like="${MealMatch.escapeHtml(item)}">${active ? "♥ " : ""}${MealMatch.escapeHtml(item)}</button>`;
+          return `<button type="button" class="chip ${active ? "selected-like" : ""}" data-like="${NutriQuest.escapeHtml(item)}">${active ? "♥ " : ""}${NutriQuest.escapeHtml(item)}</button>`;
         })
         .join("");
 
@@ -160,7 +160,7 @@
       dislikesGrid.innerHTML = dislikeOptions
         .map((item) => {
           const active = dislikes.has(item);
-          return `<button type="button" class="chip ${active ? "selected-dislike" : ""}" data-dislike="${MealMatch.escapeHtml(item)}">${active ? "✕ " : ""}${MealMatch.escapeHtml(item)}</button>`;
+          return `<button type="button" class="chip ${active ? "selected-dislike" : ""}" data-dislike="${NutriQuest.escapeHtml(item)}">${active ? "✕ " : ""}${NutriQuest.escapeHtml(item)}</button>`;
         })
         .join("");
 
@@ -168,7 +168,7 @@
       dietsGrid.innerHTML = dietOptions
         .map((item) => {
           const active = diets.has(item);
-          return `<button type="button" class="chip ${active ? "selected-diet" : ""}" data-diet="${MealMatch.escapeHtml(item)}">${active ? "✓ " : ""}${MealMatch.escapeHtml(item)}</button>`;
+          return `<button type="button" class="chip ${active ? "selected-diet" : ""}" data-diet="${NutriQuest.escapeHtml(item)}">${active ? "✓ " : ""}${NutriQuest.escapeHtml(item)}</button>`;
         })
         .join("");
 
@@ -185,7 +185,7 @@
             likes.add(val);
             if (dislikes.has(val)) {
               dislikes.delete(val);
-              MealMatch.toast(`Moved "${val}" to likes`);
+              NutriQuest.toast(`Moved "${val}" to likes`);
             }
           }
           renderChips();
@@ -201,7 +201,7 @@
             dislikes.add(val);
             if (likes.has(val)) {
               likes.delete(val);
-              MealMatch.toast(`Moved "${val}" to dislikes`);
+              NutriQuest.toast(`Moved "${val}" to dislikes`);
             }
           }
           renderChips();
@@ -238,7 +238,7 @@
       dislikes.delete(val);
       input.value = "";
       renderChips();
-      MealMatch.toast(`Added "${val}" to likes`);
+      NutriQuest.toast(`Added "${val}" to likes`);
     });
 
     document.getElementById("add-dislike-form").addEventListener("submit", (e) => {
@@ -253,7 +253,7 @@
       likes.delete(val);
       input.value = "";
       renderChips();
-      MealMatch.toast(`Added "${val}" to dislikes`);
+      NutriQuest.toast(`Added "${val}" to dislikes`);
     });
 
     kcalRange.addEventListener("input", () => {
@@ -283,7 +283,7 @@
     });
 
     document.getElementById("save-next-btn").addEventListener("click", () => {
-      MealMatch.updateState((s) => {
+      NutriQuest.updateState((s) => {
         s.preferences = {
           likes: Array.from(likes),
           dislikes: Array.from(dislikes),
@@ -292,8 +292,8 @@
           diets: Array.from(diets)
         };
       });
-      MealMatch.toast("Preferences saved!");
-      setTimeout(() => MealMatch.go("location.html"), 220);
+      NutriQuest.toast("Preferences saved!");
+      setTimeout(() => NutriQuest.go("location.html"), 220);
     });
   </script>
 </body>

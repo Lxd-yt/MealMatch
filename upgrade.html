@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MealMatch Pro — Upgrade</title>
+  <title>NutriQuest Pro — Upgrade</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,10 +14,10 @@
 
   <main class="page-shell">
     <section class="page-intro reveal">
-      <div class="eyebrow">MealMatch Pro</div>
+      <div class="eyebrow">NutriQuest Pro</div>
       <h1>Hit your goals on autopilot.</h1>
       <p class="lead">
-        MealMatch Pro plans your week from real menu items, filters down to exactly the macros you want, and lines up
+        NutriQuest Pro plans your week from real menu items, filters down to exactly the macros you want, and lines up
         meals side by side so the choice is obvious. Cancel anytime from the billing portal.
       </p>
     </section>
@@ -42,13 +42,13 @@
     <div class="billing-message" id="billing-message" role="status" aria-live="polite" hidden></div>
 
     <!-- Pricing -->
-    <section id="plan-options" aria-label="MealMatch Pro plans"></section>
+    <section id="plan-options" aria-label="NutriQuest Pro plans"></section>
 
     <!-- What's included -->
     <section class="pro-features reveal">
       <div class="section-head">
         <div>
-          <h2>Everything in MealMatch Pro</h2>
+          <h2>Everything in NutriQuest Pro</h2>
           <p class="section-sub">Built on the same real menu data as the free app — no made-up foods or estimated macros.</p>
         </div>
       </div>
@@ -85,7 +85,7 @@
         <div class="pro-feature-card static">
           <span class="pro-feature-icon">🔐</span>
           <h3>Secure Stripe billing</h3>
-          <p>Payment happens on Stripe's hosted Checkout page — MealMatch never sees or stores your card number. Update your card, cancel or resume anytime from Manage billing.</p>
+          <p>Payment happens on Stripe's hosted Checkout page — NutriQuest never sees or stores your card number. Update your card, cancel or resume anytime from Manage billing.</p>
         </div>
       </div>
     </section>
@@ -100,7 +100,7 @@
         </details>
         <details>
           <summary>Is my card safe?</summary>
-          <p>Yes. Checkout and card management are handled entirely by Stripe on their own pages. MealMatch's website and database never receive your card number, and no Stripe secret key is ever placed in the website files.</p>
+          <p>Yes. Checkout and card management are handled entirely by Stripe on their own pages. NutriQuest's website and database never receive your card number, and no Stripe secret key is ever placed in the website files.</p>
         </details>
         <details>
           <summary>What happens to my saved plans if I cancel?</summary>
@@ -108,7 +108,7 @@
         </details>
         <details>
           <summary>Do Pro features work in demo mode?</summary>
-          <p>No — demo sign-in is local-only, so Pro plans need a real MealMatch account (email + password). <a href="index.html" style="text-decoration:underline">Create one here</a>.</p>
+          <p>No — demo sign-in is local-only, so Pro plans need a real NutriQuest account (email + password). <a href="index.html" style="text-decoration:underline">Create one here</a>.</p>
         </details>
         <details>
           <summary>Can I get Pro without paying, for testing?</summary>
@@ -118,7 +118,7 @@
     </section>
 
     <p class="helper-note" style="margin-top:22px">
-      MealMatch Pro is a subscription for MealMatch's own planning and comparison tools. It does not place delivery orders or
+      NutriQuest Pro is a subscription for NutriQuest's own planning and comparison tools. It does not place delivery orders or
       pay for food — you still order through DoorDash, Grubhub or Uber Eats as before.
     </p>
   </main>
@@ -128,7 +128,7 @@
   <script src="app.js"></script>
   <script src="billing.js"></script>
   <script>
-    MealMatch.renderHeader("upgrade");
+    NutriQuest.renderHeader("upgrade");
 
     const noticeEl = document.getElementById("billing-notice");
     const messageEl = document.getElementById("billing-message");
@@ -140,7 +140,7 @@
     const refreshBtn = document.getElementById("refresh-status-btn");
 
     function esc(s) {
-      return MealMatch.escapeHtml(s);
+      return NutriQuest.escapeHtml(s);
     }
 
     // Small query-string reader (no URLSearchParams needed).
@@ -170,9 +170,9 @@
     }
 
     function renderStatus() {
-      const st = MealMatch.loadState();
-      const d = MealMatch.pro.describe();
-      const isPro = MealMatch.pro.isPro();
+      const st = NutriQuest.loadState();
+      const d = NutriQuest.pro.describe();
+      const isPro = NutriQuest.pro.isPro();
       const realUser = Boolean(st.user && st.user.mode === "supabase");
       statusLabel.textContent = d.label;
       statusDetail.textContent = d.detail;
@@ -184,9 +184,9 @@
 
     function renderPlans() {
       if (!optionsEl) return;
-      const prices = MealMatch.pro.prices();
-      const st = MealMatch.loadState();
-      const isPro = MealMatch.pro.isPro();
+      const prices = NutriQuest.pro.prices();
+      const st = NutriQuest.loadState();
+      const isPro = NutriQuest.pro.isPro();
       const realUser = Boolean(st.user && st.user.mode === "supabase");
       const monthlyN = parseFloat(String(prices.monthly).replace(/[^0-9.]/g, ""));
       const yearlyN = parseFloat(String(prices.yearly).replace(/[^0-9.]/g, ""));
@@ -241,21 +241,21 @@
     }
 
     async function handleCheckout(interval, btn) {
-      const st = MealMatch.loadState();
+      const st = NutriQuest.loadState();
       if (!st.user || st.user.mode !== "supabase") {
-        MealMatch.toast(
-          st.user ? "Demo accounts can't be upgraded — create a real MealMatch account." : "Sign in with a MealMatch account first."
+        NutriQuest.toast(
+          st.user ? "Demo accounts can't be upgraded — create a real NutriQuest account." : "Sign in with a NutriQuest account first."
         );
-        MealMatch.go("index.html");
+        NutriQuest.go("index.html");
         return;
       }
-      if (MealMatch.pro.isPro()) {
+      if (NutriQuest.pro.isPro()) {
         await handlePortal(btn);
         return;
       }
       setMessage("Opening secure Stripe Checkout…", "info");
       if (btn) btn.disabled = true;
-      const res = await MealMatch.billing.startCheckout(interval);
+      const res = await NutriQuest.billing.startCheckout(interval);
       if (res && res.ok) return; // redirected to Stripe (or the billing portal if already subscribed)
       setMessage((res && res.error) || "Couldn't start checkout. Please try again.", "error");
       renderStatus();
@@ -263,15 +263,15 @@
     }
 
     async function handlePortal(btn) {
-      const st = MealMatch.loadState();
+      const st = NutriQuest.loadState();
       if (!st.user || st.user.mode !== "supabase") {
-        MealMatch.toast("Sign in with a MealMatch account first.");
-        MealMatch.go("index.html");
+        NutriQuest.toast("Sign in with a NutriQuest account first.");
+        NutriQuest.go("index.html");
         return;
       }
       setMessage("Opening the billing portal…", "info");
       if (btn) btn.disabled = true;
-      const res = await MealMatch.billing.openPortal();
+      const res = await NutriQuest.billing.openPortal();
       if (res && res.ok) return;
       setMessage((res && res.error) || "Couldn't open the billing portal. Please try again.", "error");
       renderStatus();
@@ -281,13 +281,13 @@
     // After Stripe Checkout, the plan changes when Stripe's webhook reaches the Edge Function.
     // Poll the read-only row a few times so the page flips to Pro without a manual reload.
     function pollForPro(attempt) {
-      MealMatch.billing
+      NutriQuest.billing
         .refresh()
         .then(() => {
           renderStatus();
           renderPlans();
-          if (MealMatch.pro.isPro()) {
-            showNotice("success", "You're on MealMatch Pro 🎉 The planner, Pro filters and compare tools are unlocked.");
+          if (NutriQuest.pro.isPro()) {
+            showNotice("success", "You're on NutriQuest Pro 🎉 The planner, Pro filters and compare tools are unlocked.");
             return;
           }
           if (attempt >= 8) {
@@ -305,11 +305,11 @@
     manageBtn.addEventListener("click", () => handlePortal(manageBtn));
     refreshBtn.addEventListener("click", async () => {
       refreshBtn.disabled = true;
-      await MealMatch.billing.refresh();
+      await NutriQuest.billing.refresh();
       renderStatus();
       renderPlans();
       refreshBtn.disabled = false;
-      MealMatch.toast("Plan status refreshed");
+      NutriQuest.toast("Plan status refreshed");
     });
 
     const checkoutState = param("checkout");
@@ -321,20 +321,20 @@
 
     renderStatus();
     renderPlans();
-    MealMatch.auth
+    NutriQuest.auth
       .init()
       .catch(() => null)
       .then(() => {
         renderStatus();
         renderPlans();
-        if (checkoutState === "success" && MealMatch.pro.isPro()) {
-          showNotice("success", "You're on MealMatch Pro 🎉 The planner, Pro filters and compare tools are unlocked.");
+        if (checkoutState === "success" && NutriQuest.pro.isPro()) {
+          showNotice("success", "You're on NutriQuest Pro 🎉 The planner, Pro filters and compare tools are unlocked.");
         } else if (checkoutState === "success") {
           pollForPro(0);
         }
       });
     if (typeof document.addEventListener === "function") {
-      document.addEventListener("mealmatch:plan", () => {
+      document.addEventListener("nutriquest:plan", () => {
         renderStatus();
         renderPlans();
       });

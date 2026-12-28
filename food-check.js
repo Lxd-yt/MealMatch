@@ -88,7 +88,7 @@
     return FOOD_KEYWORDS.some((kw) => lower.includes(kw));
   }
 
-  window.MealMatchFoodCheck = {
+  window.NutriQuestFoodCheck = {
     async verifyAndPrepare(file) {
       const { img, dataUrl } = await readAndResizeImage(file);
       const model = await ensureModel();

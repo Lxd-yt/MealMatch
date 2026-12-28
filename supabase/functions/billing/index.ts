@@ -1,4 +1,4 @@
-// MealMatch billing — one Supabase Edge Function for everything Stripe:
+// NutriQuest billing — one Supabase Edge Function for everything Stripe:
 //
 //   Browser (signed-in user, JSON body):
 //     { action: "checkout", interval: "month" | "year" }  -> { url }   Stripe Checkout (hosted page)
@@ -16,7 +16,7 @@
 //   STRIPE_SECRET_KEY        sk_live_... or sk_test_...  (never put this in the website files)
 //   STRIPE_WEBHOOK_SECRET    whsec_...  from the Stripe webhook endpoint pointing at this function
 // Optional:
-//   SITE_URL                 default https://lxd-yt.github.io/MealMatch/
+//   SITE_URL                 default https://lxd-yt.github.io/NutriQuest/
 //   STRIPE_PRICE_MONTHLY / STRIPE_PRICE_YEARLY   use Stripe Dashboard prices instead of the
 //                            built-in amounts below (e.g. price_123...)
 //
@@ -48,7 +48,7 @@ function env(name: string): string {
 }
 
 function siteUrl(): string {
-  const raw = env("SITE_URL") || "https://lxd-yt.github.io/MealMatch/";
+  const raw = env("SITE_URL") || "https://lxd-yt.github.io/NutriQuest/";
   return raw.endsWith("/") ? raw : raw + "/";
 }
 
@@ -199,7 +199,7 @@ async function syncSubscription(supabase: any, subscription: any): Promise<void>
     if (data) userId = data.id;
   }
   if (!userId) {
-    console.warn("MealMatch billing: no user found for subscription", info.subscriptionId);
+    console.warn("NutriQuest billing: no user found for subscription", info.subscriptionId);
     return;
   }
   const row: Record<string, unknown> = {
@@ -214,7 +214,7 @@ async function syncSubscription(supabase: any, subscription: any): Promise<void>
   };
   if (info.customerId) row.stripe_customer_id = info.customerId;
   const { error } = await supabase.from("subscriptions").upsert(row, { onConflict: "id" });
-  if (error) console.error("MealMatch billing: couldn't save subscription", error);
+  if (error) console.error("NutriQuest billing: couldn't save subscription", error);
 }
 
 // ---------------------------------------------------------------- actions
@@ -269,7 +269,7 @@ async function handleCheckout(user: { id: string; email?: string }, body: any, s
       params["line_items[0][price_data][currency]"] = "usd";
       params["line_items[0][price_data][unit_amount]"] = String(plan.amount);
       params["line_items[0][price_data][recurring][interval]"] = plan.interval;
-      params["line_items[0][price_data][product_data][name]"] = "MealMatch Pro";
+      params["line_items[0][price_data][product_data][name]"] = "NutriQuest Pro";
     }
     return params;
   };
@@ -373,7 +373,7 @@ Deno.serve(async (req: Request) => {
     if (action === "portal") return await handlePortal(user, supabase);
     return json({ error: "bad_action", message: "Unknown billing action." }, 400);
   } catch (err) {
-    console.error("MealMatch billing error", err);
+    console.error("NutriQuest billing error", err);
     const message = err instanceof Error ? err.message : "Unexpected billing error";
     if (err instanceof StripeError && (err.code === "api_key_invalid" || err.code === "not_configured")) {
       return json({ error: "not_configured", message }, 500);

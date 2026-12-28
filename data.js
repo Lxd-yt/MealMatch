@@ -1,7 +1,7 @@
-// Shared preference options & REAL published restaurant menu items for MealMatch
+// Shared preference options & REAL published restaurant menu items for NutriQuest
 // Nutrition figures are based on published US chain nutrition guides (standard single serving).
 
-window.MEALMATCH_OPTIONS = {
+window.NUTRIQUEST_OPTIONS = {
   likes: [
     "Chicken", "Salmon", "Steak", "Beef", "Turkey",
     "Tofu", "Falafel", "Avocado", "Rice", "Beans",
