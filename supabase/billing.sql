@@ -29,6 +29,11 @@ create policy "read own subscription" on public.subscriptions
 revoke all on table public.subscriptions from anon, authenticated;
 grant select on table public.subscriptions to authenticated;
 
+-- The billing Edge Function writes with the service role. Supabase stopped granting new tables
+-- in `public` to service_role automatically (30 Oct 2026), so grant it explicitly. Without this
+-- Checkout fails with "Couldn't save the billing profile: permission denied for table subscriptions".
+grant select, insert, update, delete on table public.subscriptions to service_role;
+
 -- One row per existing user (backfill), and a row for every new user.
 insert into public.subscriptions (id) select id from auth.users on conflict (id) do nothing;
 
