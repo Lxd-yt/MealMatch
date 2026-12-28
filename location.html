@@ -16,15 +16,19 @@
     <section class="page-intro reveal">
       <div class="eyebrow">Step 3 of 4 · Real Nearby Spots</div>
       <h1>Where should we look?</h1>
-      <p class="lead">
+      <p class="lead" id="loc-lead">
         Enter your 5-digit US ZIP code to pull real nearby restaurants directly from OpenStreetMap — or search for a restaurant by name. Tap any spot to load its full real menu (<span class="loc-chain-count">500+</span> US chains, <span class="loc-item-count">10,000+</span> items).
       </p>
     </section>
 
     <section class="card reveal">
+      <div class="segmented" role="tablist" aria-label="What to find near you">
+        <button class="segmented-btn active" type="button" role="tab" aria-selected="true" data-store-type="restaurant" id="seg-restaurant">🍽️ Restaurants</button>
+        <button class="segmented-btn" type="button" role="tab" aria-selected="false" data-store-type="grocery" id="seg-grocery">🛒 Groceries</button>
+      </div>
       <form class="zip-search-card" id="zip-form">
         <div class="zip-input-wrap field" style="margin-bottom:0">
-          <label for="zip-input">US ZIP code</label>
+          <label for="zip-input" id="zip-label">US ZIP code</label>
           <input class="input" id="zip-input" type="text" inputmode="numeric" pattern="\d{5}" maxlength="5" placeholder="e.g. 90210, 10001, 60611" required />
         </div>
         <button class="btn btn-primary btn-lg" id="zip-search-btn" type="submit">
@@ -34,11 +38,11 @@
 
       <div id="zip-banner"></div>
 
-      <div class="loc-divider"><span>or skip the ZIP and search for a restaurant by name or food category</span></div>
+      <div class="loc-divider"><span id="loc-divider-text">or skip the ZIP and search for a restaurant by name or food category</span></div>
 
       <form class="zip-search-card" id="restaurant-search-form" role="search">
         <div class="zip-input-wrap field" style="margin-bottom:0">
-          <label for="restaurant-search-input">Search restaurants</label>
+          <label for="restaurant-search-input" id="search-label">Search restaurants</label>
           <input class="input" id="restaurant-search-input" type="text" autocomplete="off" placeholder="e.g. Chipotle, Detroit Wing Company, burgers, tacos, breakfast…" />
         </div>
         <button class="btn btn-soft btn-lg" id="restaurant-search-btn" type="submit">
@@ -51,12 +55,17 @@
       <p class="helper-note" id="restaurant-search-hint" style="margin:12px 0 0">
         Searches by restaurant name or food category (burgers, wings, pizza, tacos, sandwiches, salads, asian, breakfast, desserts…) across <span class="loc-chain-count">500+</span> recognised US chains and any nearby spots already loaded — or type any other restaurant name to look it up live.
       </p>
+      <p class="helper-note" id="grocery-note" style="margin:12px 0 0;display:none">
+        Grocery items come from USDA FoodData Central with nutrition per 100 g — scale the portion to what you actually eat. Ordering hands off to the store's own app or Instacart (never DoorDash, Grubhub or Uber Eats). Local grocers that aren't chains are listed too; their item links open Instacart, Kroger, Walmart, Target or Amazon.
+      </p>
     </section>
 
     <div class="filter-row" id="filter-row" style="display:none">
       <div class="pill-group">
         <button class="chip selected-diet" type="button" data-filter="all">All Real Spots</button>
         <button class="chip" type="button" data-filter="menu">Has Full Menu</button>
+        <button class="chip" type="button" data-filter="local" id="local-filter-chip">Local restaurants</button>
+        <button class="chip" type="button" data-filter="chain" id="chain-filter-chip" style="display:none">Chain stores</button>
       </div>
       <span class="count-badge" id="rest-count">0 restaurants</span>
     </div>
@@ -130,10 +139,23 @@
     const restSearchClear = document.getElementById("restaurant-search-clear");
     const filterAllChip = filterRow.querySelector('[data-filter="all"]');
     const filterMenuChip = filterRow.querySelector('[data-filter="menu"]');
+    const filterLocalChip = document.getElementById("local-filter-chip");
+    const filterChainChip = document.getElementById("chain-filter-chip");
+    const zipLabel = document.getElementById("zip-label");
+    const locDividerText = document.getElementById("loc-divider-text");
+    const searchLabel = document.getElementById("search-label");
+    const searchSubmitBtn = document.getElementById("restaurant-search-btn");
+    const searchHint = document.getElementById("restaurant-search-hint");
+    const groceryNote = document.getElementById("grocery-note");
+    const locLead = document.getElementById("loc-lead");
+    const segButtons = Array.from(document.querySelectorAll("[data-store-type]"));
 
     // Chain search shows this many chain cards at most; nearby ZIP matches are always shown first.
     const SEARCH_CAP = 60;
 
+    // "restaurant" (default) or "grocery". Grocery mode keeps its own nearby-store list, search
+    // results and selection so switching back and forth never loses the other choice.
+    let storeType = state.location.storeType === "grocery" ? "grocery" : "restaurant";
     let allRestaurants = [];
     let chainIndex = null;
     let searchResults = []; // nearby matches + chain cards for the active search
@@ -142,6 +164,12 @@
     let hasSearchedZip = false; // true once a ZIP lookup has run, so clearing a restaurant search restores the right state
     let displayedList = []; // whatever the cards currently on screen came from
     let selectedRestaurant = state.location.selectedRestaurant || null;
+    let selectedGroceryStore = state.location.selectedGroceryStore || null;
+    let allGroceryStores = [];
+    let grocerySearchResults = [];
+    let grocerySearchTruncated = 0;
+    let groceryActiveSearch = "";
+    let hasSearchedGroceryZip = false;
     let modeFilter = "all";
     const loadingMenuIds = new Set();
     const failedMenuIds = new Set(); // in-memory only: failed lookups are never cached
@@ -275,6 +303,10 @@
     // Note: never writes back to the input here — this also runs on every keystroke, and
     // rewriting the value would swallow spaces while typing multi-word names ("taco bell").
     function runRestaurantSearch(query) {
+      if (storeType === "grocery") {
+        runGrocerySearch(query);
+        return;
+      }
       const q = String(query || "").trim();
       if (!q) {
         clearRestaurantSearch();
@@ -294,6 +326,10 @@
     }
 
     function clearRestaurantSearch(skipRender) {
+      if (storeType === "grocery") {
+        clearGrocerySearch(skipRender);
+        return;
+      }
       activeSearch = "";
       searchResults = [];
       searchTruncated = 0;
@@ -301,6 +337,318 @@
       restSearchClear.style.display = "none";
       if (skipRender) return;
       renderRestaurants();
+    }
+
+    /* ============ Grocery mode (chains + nearby stores) ============ */
+
+    const GROCERY_CHAINS = MealMatchAPI.GROCERY_CHAINS || [];
+    const GROCERY_PROVIDERS = MealMatchAPI.GROCERY_HANDOFF_PROVIDERS || {};
+
+    function providerNames(keys) {
+      return (keys || []).map((k) => (GROCERY_PROVIDERS[k] && GROCERY_PROVIDERS[k].name) || k);
+    }
+
+    function providerBadgeLabel(key) {
+      const p = GROCERY_PROVIDERS[key];
+      if (!p) return key;
+      return key === "instacart" ? p.name : `${p.name} app`;
+    }
+
+    // Text that differs between restaurant mode and grocery mode.
+    const MODE_TEXT = {
+      restaurant: {
+        zipLabel: "US ZIP code",
+        zipBtn: "Find Real Restaurants",
+        divider: "or skip the ZIP and search for a restaurant by name or food category",
+        searchLabel: "Search restaurants",
+        searchPlaceholder: "e.g. Chipotle, Detroit Wing Company, burgers, tacos, breakfast…",
+        searchBtn: "Search Restaurants",
+        allChip: "All Real Spots",
+        menuChip: "Has Full Menu",
+        findBtn: "Find Real Meals →"
+      },
+      grocery: {
+        zipLabel: "US ZIP code — find grocery stores near you",
+        zipBtn: "Find Grocery Stores",
+        divider: "or skip the ZIP and search for a grocery chain by name",
+        searchLabel: "Search grocery chains",
+        searchPlaceholder: "e.g. Kroger, Costco, Publix, ALDI, Trader Joe's, Whole Foods…",
+        searchBtn: "Search Grocery Chains",
+        allChip: "All Stores",
+        menuChip: "Nearby Stores",
+        findBtn: "Find Grocery Items →"
+      }
+    };
+
+    function applyLocationLabels() {
+      const t = MODE_TEXT[storeType];
+      const grocery = storeType === "grocery";
+      segButtons.forEach((b) => {
+        const on = b.dataset.storeType === storeType;
+        b.classList.toggle("active", on);
+        if (b.setAttribute) b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      zipLabel.textContent = t.zipLabel;
+      zipBtn.textContent = t.zipBtn;
+      locDividerText.textContent = t.divider;
+      searchLabel.textContent = t.searchLabel;
+      restSearchInput.placeholder = t.searchPlaceholder;
+      searchSubmitBtn.textContent = t.searchBtn;
+      if (filterAllChip) filterAllChip.textContent = t.allChip;
+      if (filterMenuChip) filterMenuChip.textContent = t.menuChip;
+      if (filterLocalChip) filterLocalChip.style.display = grocery ? "none" : "";
+      if (filterChainChip) filterChainChip.style.display = grocery ? "" : "none";
+      searchHint.style.display = grocery ? "none" : "";
+      groceryNote.style.display = grocery ? "" : "none";
+      const findBtn = document.getElementById("find-meals-btn");
+      if (findBtn) findBtn.textContent = t.findBtn;
+      if (locLead) {
+        locLead.innerHTML = grocery
+          ? `Enter your 5-digit US ZIP code to find real nearby grocery stores from OpenStreetMap, or search a grocery chain by name. Then browse <strong>USDA-verified grocery foods</strong> (per 100 g) and hand off to that store's own app or Instacart to buy them.`
+          : `Enter your 5-digit US ZIP code to pull real nearby restaurants directly from OpenStreetMap — or search for a restaurant by name. Tap a chain to load its full real menu (<span class="loc-chain-count">500+</span> US chains, <span class="loc-item-count">10,000+</span> items), or pick a local spot and open its own website/menu when one is listed.`;
+      }
+    }
+
+    function setStoreType(next) {
+      const target = next === "grocery" ? "grocery" : "restaurant";
+      if (target === storeType) return;
+      storeType = target;
+      activeSearch = "";
+      searchResults = [];
+      searchTruncated = 0;
+      groceryActiveSearch = "";
+      grocerySearchResults = [];
+      grocerySearchTruncated = 0;
+      restSearchInput.value = "";
+      restSearchClear.style.display = "none";
+      modeFilter = "all";
+      document.querySelectorAll("[data-filter]").forEach((b) => {
+        if (b.dataset.filter === "all") b.classList.add("selected-diet");
+        else b.classList.remove("selected-diet");
+      });
+      MealMatch.updateState((s) => {
+        s.location.storeType = storeType;
+      });
+      applyLocationLabels();
+      const zip = zipInput.value.trim();
+      if (/^\d{5}$/.test(zip)) searchZip(zip);
+      else renderRestaurants();
+    }
+
+    // Grocery chain search is local (no Open Food Facts / menu lookup): chain name + nearby stores.
+    function searchGroceryChains(query) {
+      const q = normSearch(query);
+      if (!q) return { results: [], total: 0 };
+      const tokens = q.split(" ").filter(Boolean);
+      const hits = [];
+      GROCERY_CHAINS.forEach((c) => {
+        const labelNorm = normSearch(c.label);
+        const keyNorms = (c.keys || []).map(normSearch);
+        let score = 0;
+        if (labelNorm === q) score = 100;
+        else if (labelNorm.startsWith(q + " ")) score = 84;
+        else if (labelNorm.includes(" " + q) || labelNorm.startsWith(q)) score = 64;
+        else if (labelNorm.includes(q)) score = 48;
+        if (!score) {
+          for (const k of keyNorms) {
+            if (k === q) { score = Math.max(score, 92); break; }
+            if (k.startsWith(q + " ") || k.startsWith(q)) score = Math.max(score, 70);
+            else if (k.includes(q)) score = Math.max(score, 44);
+          }
+        }
+        if (!score) {
+          const hay = " " + labelNorm + " " + keyNorms.join(" ") + " " + normSearch(c.category || "") + " ";
+          if (tokens.length && tokens.every((t) => hay.includes(t))) score = 26;
+        }
+        if (score > 0) hits.push({ c, score });
+      });
+      hits.sort((a, b) => b.score - a.score || a.c.label.localeCompare(b.c.label));
+
+      const nearbyHits = allGroceryStores.filter((r) => {
+        const n = normSearch(r.name || "");
+        return n === q || n.startsWith(q) || n.includes(q) || (tokens.length > 1 && tokens.every((t) => n.includes(t)));
+      });
+      const chainCards = hits.slice(0, SEARCH_CAP).map(({ c }) => ({
+        id: `gchain-${slugify(c.label)}`,
+        name: c.label,
+        cuisine: "Grocery chain",
+        chainMatch: c.label,
+        fromSearch: true,
+        category: c.category,
+        providers: c.providers || [],
+        noOnlineNote: c.noOnlineNote || "",
+        storeType: "grocery"
+      }));
+      return { results: [...nearbyHits, ...chainCards], total: nearbyHits.length + chainCards.length };
+    }
+
+    function runGrocerySearch(query) {
+      const q = String(query || "").trim();
+      if (!q) {
+        clearGrocerySearch();
+        return;
+      }
+      groceryActiveSearch = q;
+      const { results, total } = searchGroceryChains(q);
+      grocerySearchResults = results;
+      grocerySearchTruncated = Math.max(0, total - SEARCH_CAP);
+      restSearchClear.style.display = "inline-flex";
+      modeFilter = "all";
+      document.querySelectorAll("[data-filter]").forEach((b) => {
+        if (b.dataset.filter === "all") b.classList.add("selected-diet");
+        else b.classList.remove("selected-diet");
+      });
+      renderRestaurants();
+    }
+
+    function clearGrocerySearch(skipRender) {
+      groceryActiveSearch = "";
+      grocerySearchResults = [];
+      grocerySearchTruncated = 0;
+      restSearchInput.value = "";
+      restSearchClear.style.display = "none";
+      if (skipRender) return;
+      renderRestaurants();
+    }
+
+    function selectGroceryStoreById(id) {
+      const source = groceryActiveSearch ? grocerySearchResults : allGroceryStores;
+      const found = source.find((r) => r.id === id);
+      if (!found) return;
+      selectedGroceryStore = found;
+      MealMatch.updateState((s) => {
+        s.location.selectedGroceryStore = selectedGroceryStore;
+        s.location.storeType = "grocery";
+      });
+      renderRestaurants();
+      const chain = MealMatchAPI.matchGroceryChain(found.name);
+      if (chain && chain.noOnlineNote) MealMatch.toast(chain.noOnlineNote);
+      else MealMatch.toast(`${found.name} selected — grocery items use USDA data per 100 g`);
+    }
+
+    function groceryInitialEmptyHtml() {
+      return `
+        <div class="empty-state reveal reveal-delay-1">
+          <h3>Enter a ZIP code above to find real grocery stores</h3>
+          <p style="margin:8px 0 0">Or try a real city ZIP:</p>
+          <div class="pill-group" style="justify-content:center; margin-top:16px">
+            <button class="btn btn-soft btn-sm quick-zip" type="button" data-zip="10001">New York · 10001</button>
+            <button class="btn btn-soft btn-sm quick-zip" type="button" data-zip="94107">San Francisco · 94107</button>
+            <button class="btn btn-soft btn-sm quick-zip" type="button" data-zip="78701">Austin · 78701</button>
+          </div>
+          <p style="margin:18px 0 0">Or jump straight to a grocery chain:</p>
+          <div class="pill-group" style="justify-content:center; margin-top:12px">
+            <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="Kroger">Kroger</button>
+            <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="Walmart">Walmart</button>
+            <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="Target">Target</button>
+            <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="Costco">Costco</button>
+            <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="Publix">Publix</button>
+            <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="ALDI">ALDI</button>
+            <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="Whole Foods">Whole Foods</button>
+            <button class="btn btn-soft btn-sm quick-restaurant" type="button" data-q="Trader Joe's">Trader Joe's</button>
+          </div>
+          <p class="helper-note" style="margin-top:14px">
+            Or just press <strong>Find Grocery Items</strong> below — you don't need to pick a store to browse the USDA grocery foods.
+          </p>
+        </div>
+      `;
+    }
+
+    function groceryBadges(r) {
+      const chain = MealMatchAPI.matchGroceryChain(r.name) || (r.chainMatch ? GROCERY_CHAINS.find((c) => c.label === r.chainMatch) : null);
+      if (chain && (!chain.providers || !chain.providers.length)) {
+        return `<span class="service-badge menu-failed">In store only</span>`;
+      }
+      const keys = chain ? chain.providers : MealMatchAPI.DEFAULT_GROCERY_PROVIDERS;
+      const labels = keys.map((k) => `<span class="service-badge grocery">${MealMatch.escapeHtml(providerBadgeLabel(k))}</span>`);
+      if (!chain) labels.unshift(`<span class="service-badge menu-ready">Order via</span>`);
+      return labels.join("");
+    }
+
+    function renderGroceryStores() {
+      const searching = Boolean(groceryActiveSearch);
+      const source = searching ? grocerySearchResults : allGroceryStores;
+      const filtered = source.filter((r) => {
+        if (modeFilter === "chain") return Boolean(r.chainMatch || r.fromSearch);
+        return true;
+      });
+      displayedList = filtered;
+
+      if (!searching && !allGroceryStores.length && !hasSearchedGroceryZip) {
+        filterRow.style.display = "none";
+        container.innerHTML = groceryInitialEmptyHtml();
+        bindQuickActions();
+        return;
+      }
+
+      filterRow.style.display = searching || allGroceryStores.length ? "flex" : "none";
+      restCount.textContent = searching
+        ? `${filtered.length} ${filtered.length === 1 ? "store" : "stores"}${
+            grocerySearchTruncated ? ` · ${grocerySearchTruncated} more chain match${grocerySearchTruncated === 1 ? "" : "es"} (keep typing to narrow it down)` : ""
+          }`
+        : `${filtered.length} ${filtered.length === 1 ? "store" : "stores"}`;
+
+      if (!filtered.length) {
+        if (searching) {
+          const q = MealMatch.escapeHtml(groceryActiveSearch);
+          container.innerHTML = `
+            <div class="empty-state">
+              <h3>No grocery chains match “${q}”</h3>
+              <p style="margin-top:8px">MealMatch knows ${GROCERY_CHAINS.length} US grocery chains. You can still press <strong>Find Grocery Items</strong> to browse the USDA grocery foods and order them through Instacart, Kroger, Walmart, Target or Amazon.</p>
+              <div class="pill-group" style="justify-content:center;margin-top:18px">
+                <button class="btn btn-soft btn-sm" type="button" id="clear-search-empty-btn">Clear Search</button>
+              </div>
+            </div>
+          `;
+          bindSearchResultActions();
+          return;
+        }
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>${modeFilter === "chain" ? "No chain grocery stores in this radius" : "No grocery stores returned for this ZIP code"}</h3>
+            <p style="margin-top:8px">Search a grocery chain by name above, try another nearby ZIP code, or press <strong>Find Grocery Items</strong> to browse the USDA grocery foods anyway.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div class="restaurant-grid">${filtered
+        .map((r, i) => {
+          const isSelected = selectedGroceryStore && selectedGroceryStore.id === r.id;
+          const chain = MealMatchAPI.matchGroceryChain(r.name);
+          let meta;
+          if (r.fromSearch) {
+            const keys = chain ? chain.providers : r.providers || [];
+            const orderText = keys.length ? `Order via ${MealMatch.escapeHtml(providerNames(keys).join(", "))}` : "No delivery or online ordering";
+            meta = `<span>${MealMatch.escapeHtml(r.category || "Grocery chain")}</span><span>•</span><span>${orderText}</span>`;
+          } else {
+            meta = `<span>${MealMatch.escapeHtml(r.cuisine || "Grocery store")}</span><span>•</span><span>${r.distance} mi away</span>`;
+          }
+          const note = chain && chain.noOnlineNote ? `<div class="grocery-warning">${MealMatch.escapeHtml(chain.noOnlineNote)}</div>` : "";
+          return `
+            <article class="restaurant-card ${isSelected ? "selected" : ""}" style="animation-delay:${Math.min(i * 40, 360)}ms" data-grocery-id="${MealMatch.escapeHtml(r.id)}">
+              <div class="rest-top">
+                <div>
+                  <h3>${MealMatch.escapeHtml(r.name)}</h3>
+                  <div class="rest-meta" style="margin-top:4px">
+                    ${meta}
+                  </div>
+                  ${r.address ? `<div class="rest-meta" style="margin-top:4px">${MealMatch.escapeHtml(r.address)}</div>` : ""}
+                </div>
+              </div>
+              ${note}
+              <div class="service-badges">
+                ${groceryBadges(r)}
+                <span class="source-tag">${isSelected ? "✓ Selected" : r.fromSearch ? "MealMatch grocery chains" : "OpenStreetMap"}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join("")}</div>`;
+
+      container.querySelectorAll("[data-grocery-id]").forEach((card) => {
+        card.addEventListener("click", () => selectGroceryStoreById(card.dataset.groceryId));
+      });
     }
 
     if (state.location.zip) {
@@ -319,10 +667,14 @@
 
     function renderBanner(loc, live, error) {
       if (!live) {
+        const fallback =
+          storeType === "grocery"
+            ? `You can still press <strong>Find Grocery Items</strong> to browse the USDA grocery foods →`
+            : `You can still browse all <span class="loc-chain-count">500+</span> US chains on the next step →`;
         zipBanner.innerHTML = `
           <div class="zip-result-banner" style="background:var(--kcal-soft);border-color:#fde68a;color:#92400e">
             <span>📍 ${MealMatch.escapeHtml(loc.city)}, ${MealMatch.escapeHtml(loc.state)} (${MealMatch.escapeHtml(loc.zip)}) — ${MealMatch.escapeHtml(error || "OpenStreetMap is temporarily busy.")}</span>
-            <span class="source-tag">You can still browse all <span class="loc-chain-count">500+</span> US chains on the next step →</span>
+            <span class="source-tag">${fallback}</span>
           </div>
         `;
         return;
@@ -336,6 +688,7 @@
     }
 
     function initialEmptyHtml() {
+      if (storeType === "grocery") return groceryInitialEmptyHtml();
       return `
         <div class="empty-state reveal reveal-delay-1">
           <h3>Enter a ZIP code above to load real nearby restaurants</h3>
@@ -436,11 +789,17 @@
     }
 
     function renderRestaurants() {
+      if (storeType === "grocery") {
+        renderGroceryStores();
+        return;
+      }
       const searching = Boolean(activeSearch);
       const source = searching ? searchResults : allRestaurants;
 
       const filtered = source.filter((r) => {
         if (modeFilter === "menu") return Boolean(r.chainMatch || getCachedMenu(r));
+        // "Local restaurants": nearby spots from OpenStreetMap that are not a recognised chain.
+        if (modeFilter === "local") return Boolean(r.local || (!r.fromSearch && !r.chainMatch));
         return true;
       });
       displayedList = filtered;
@@ -499,12 +858,19 @@
           } else if (r.chainMatch) {
             menuBadge = `<span class="service-badge menu-ready">${MealMatch.escapeHtml(r.chainMatch)} · click to load full menu</span>`;
           } else {
-            menuBadge = `<span class="service-badge menu-ready">Click to look up its menu</span>`;
+            menuBadge = `<span class="service-badge menu-ready">Local spot · click for a real menu lookup</span>`;
           }
           const meta = r.fromSearch
             ? `<span>${MealMatch.escapeHtml(r.category || "Restaurant chain")}</span><span>•</span><span>${r.localCount ? `${r.localCount} ${r.localCount === 1 ? "item" : "items"} in database` : "live lookup only"}</span>`
             : `<span>${MealMatch.escapeHtml(r.cuisine)}</span><span>•</span><span>${r.distance} mi away</span>`;
           const sourceTag = r.fromSearch ? "MealMatch menu database" : "OpenStreetMap";
+          // Independent spot with a website/menu page listed on OpenStreetMap: a real link to their
+          // own menu (never a guessed one). MealMatch only has item-by-item data when a real
+          // lookup finds it, so this is the honest way to see an independent restaurant's menu.
+          const siteHref = r.menuUrl || r.website || "";
+          const siteLink = siteHref
+            ? `<a class="local-site-link" href="${MealMatch.escapeHtml(siteHref)}" target="_blank" rel="noopener">${r.menuUrl ? "Menu on their site ↗" : "Their website ↗"}</a>`
+            : "";
           return `
             <article class="restaurant-card ${isSelected ? "selected" : ""}" style="animation-delay:${Math.min(i * 40, 360)}ms" data-id="${MealMatch.escapeHtml(r.id)}">
               <div class="rest-top">
@@ -519,12 +885,16 @@
               <div class="service-badges">
                 ${menuBadge}
                 <span class="source-tag">${isSelected ? "✓ Selected" : sourceTag}</span>
+                ${siteLink}
               </div>
             </article>
           `;
         })
         .join("")}</div>${searching ? searchMoreHtml() : ""}`;
 
+      container.querySelectorAll(".local-site-link").forEach((a) => {
+        a.addEventListener("click", (e) => e.stopPropagation());
+      });
       container.querySelectorAll(".restaurant-card").forEach((card) => {
         card.addEventListener("click", () => selectRestaurantById(card.dataset.id));
       });
@@ -555,12 +925,74 @@
         MealMatch.toast(`${menu.items.length} real menu ${menu.items.length === 1 ? "item" : "items"} added for ${r.name}`);
       } else {
         failedMenuIds.add(r.id);
-        if (!silent) MealMatch.toast("Oops... We couldn't find your next meal here.");
+        if (!silent) {
+          MealMatch.toast(
+            r.local
+              ? `No published menu found online for ${r.name}${r.website || r.menuUrl ? " — use their website link on the card" : ""}.`
+              : "Oops... We couldn't find your next meal here."
+          );
+        }
       }
       renderRestaurants();
     }
 
+    // Grocery mode ZIP lookup: real nearby grocery stores from OpenStreetMap.
+    async function searchGroceryZip(zip) {
+      hasSearchedGroceryZip = true;
+      if (groceryActiveSearch) clearGrocerySearch(true);
+      zipBtn.disabled = true;
+      zipBtn.textContent = "Searching…";
+      zipBanner.innerHTML = "";
+      container.innerHTML = `
+        <div class="restaurant-grid">
+          <div class="skeleton" style="height:130px;border-radius:18px"></div>
+          <div class="skeleton" style="height:130px;border-radius:18px"></div>
+          <div class="skeleton" style="height:130px;border-radius:18px"></div>
+        </div>
+      `;
+      try {
+        const loc = await MealMatchAPI.lookupZip(zip);
+        const { stores, live, error } = await MealMatchAPI.fetchNearbyGroceryStores(loc.lat, loc.lon);
+        allGroceryStores = stores;
+
+        // A grocery chain picked from the search stays selected even if it isn't near this ZIP.
+        if (selectedGroceryStore && !selectedGroceryStore.fromSearch && !allGroceryStores.some((r) => r.id === selectedGroceryStore.id)) {
+          selectedGroceryStore = null;
+        }
+        if (!selectedGroceryStore && allGroceryStores.length) {
+          selectedGroceryStore = allGroceryStores.find((r) => r.chainMatch) || allGroceryStores[0];
+        }
+
+        MealMatch.updateState((s) => {
+          s.location = {
+            ...s.location,
+            ...loc,
+            storeType: "grocery",
+            selectedGroceryStore
+          };
+        });
+
+        renderBanner(loc, live, error);
+        renderRestaurants();
+        if (stores.length) MealMatch.toast(`Found ${stores.length} grocery ${stores.length === 1 ? "store" : "stores"} near ${loc.city}!`);
+      } catch (err) {
+        zipBanner.innerHTML = `
+          <div class="zip-result-banner" style="background:var(--dislike-soft);border-color:var(--dislike-border);color:#be123c">
+            <span>${MealMatch.escapeHtml(err.message)}</span>
+          </div>
+        `;
+        container.innerHTML = `<div class="empty-state"><h3>Try another 5-digit US ZIP code</h3></div>`;
+      } finally {
+        zipBtn.disabled = false;
+        zipBtn.textContent = MODE_TEXT[storeType].zipBtn;
+      }
+    }
+
     async function searchZip(zip) {
+      if (storeType === "grocery") {
+        await searchGroceryZip(zip);
+        return;
+      }
       hasSearchedZip = true;
       if (activeSearch) clearRestaurantSearch(true);
       zipBtn.disabled = true;
@@ -612,7 +1044,7 @@
         container.innerHTML = `<div class="empty-state"><h3>Try another 5-digit US ZIP code</h3></div>`;
       } finally {
         zipBtn.disabled = false;
-        zipBtn.textContent = "Find Real Restaurants";
+        zipBtn.textContent = MODE_TEXT[storeType].zipBtn;
       }
     }
 
@@ -620,6 +1052,11 @@
       e.preventDefault();
       searchZip(zipInput.value.trim());
     });
+
+    segButtons.forEach((btn) => {
+      btn.addEventListener("click", () => setStoreType(btn.dataset.storeType));
+    });
+    applyLocationLabels();
 
     restSearchForm.addEventListener("submit", (e) => {
       e.preventDefault();

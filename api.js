@@ -843,10 +843,246 @@
     return `${chain} ${name}`.trim();
   }
 
-  function handoffUrl(provider, meal) {
-    const p = HANDOFF_PROVIDERS[String(provider || "").toLowerCase()];
+  function handoffUrl(provider, meal, ctx) {
+    const key = String(provider || "").toLowerCase();
+    if ((ctx && ctx.storeType === "grocery") || (meal && meal.storeType === "grocery")) {
+      return groceryHandoffUrl(key, meal, ctx && ctx.store);
+    }
+    const p = HANDOFF_PROVIDERS[key];
     if (!p) return "";
     return p.searchUrl(handoffQuery(meal));
+  }
+
+  /* ============ Grocery apps: chains, providers and item hand-off ============ */
+
+  // Grocery stores are ordered the same way as restaurants: MealMatch opens the grocery app's
+  // public *search* for the item and you pick the exact product, size and store there. Links
+  // straight to a product page would need Instacart/Kroger partner IDs MealMatch does not have.
+  //
+  // Each provider's search URL was checked against the live site on 2026-12-28, except where a
+  // site blocks scripted requests (bot protection) — those use the documented public format.
+  function krogerSearch(host) {
+    return (q) => `https://www.${host}/search?query=${encodeURIComponent(q)}`;
+  }
+  function albertsonsSearch(host) {
+    return (q) => `https://www.${host}/shop/search-results.html?q=${encodeURIComponent(q)}`;
+  }
+
+  const GROCERY_HANDOFF_PROVIDERS = {
+    instacart: {
+      name: "Instacart",
+      note: "Groceries delivered from local stores — availability varies by store and ZIP.",
+      // A verified storefront (/store/<slug>/search) when the chain has one, otherwise Instacart's general search.
+      searchUrl: (q, chain) =>
+        chain && chain.instacart
+          ? `https://www.instacart.com/store/${chain.instacart}/search?k=${encodeURIComponent(q)}`
+          : `https://www.instacart.com/store/s?k=${encodeURIComponent(q)}`
+    },
+    amazon: {
+      name: "Amazon",
+      note: "Amazon search — check the seller and delivery options at checkout.",
+      searchUrl: (q) => `https://www.amazon.com/s?k=${encodeURIComponent(q)}`
+    },
+    wholefoods: {
+      name: "Whole Foods Market",
+      note: "Product search on wholefoodsmarket.com. Online ordering is handled through Amazon.",
+      searchUrl: (q) => `https://www.wholefoodsmarket.com/grocery/search?k=${encodeURIComponent(q)}`
+    },
+    kroger: { name: "Kroger", note: "Search Kroger for pickup or delivery.", searchUrl: krogerSearch("kroger.com") },
+    ralphs: { name: "Ralphs", note: "Search Ralphs for pickup or delivery.", searchUrl: krogerSearch("ralphs.com") },
+    kingsoopers: { name: "King Soopers", note: "Search King Soopers for pickup or delivery.", searchUrl: krogerSearch("kingsoopers.com") },
+    fredmeyer: { name: "Fred Meyer", note: "Search Fred Meyer for pickup or delivery.", searchUrl: krogerSearch("fredmeyer.com") },
+    smiths: { name: "Smith's", note: "Search Smith's for pickup or delivery.", searchUrl: krogerSearch("smithsfoodanddrug.com") },
+    frys: { name: "Fry's Food Stores", note: "Search Fry's for pickup or delivery.", searchUrl: krogerSearch("frysfood.com") },
+    qfc: { name: "QFC", note: "Search QFC for pickup or delivery.", searchUrl: krogerSearch("qfc.com") },
+    dillons: { name: "Dillons", note: "Search Dillons for pickup or delivery.", searchUrl: krogerSearch("dillons.com") },
+    harristeeter: { name: "Harris Teeter", note: "Search Harris Teeter for pickup or delivery.", searchUrl: krogerSearch("harristeeter.com") },
+    walmart: {
+      name: "Walmart",
+      note: "Search Walmart for pickup, delivery or shipping — availability varies by store.",
+      searchUrl: (q) => `https://www.walmart.com/search?q=${encodeURIComponent(q)}`
+    },
+    target: {
+      name: "Target",
+      note: "Search Target for pickup, delivery or shipping.",
+      searchUrl: (q) => `https://www.target.com/s?searchTerm=${encodeURIComponent(q)}`
+    },
+    costco: {
+      name: "Costco",
+      note: "Search Costco — same-day delivery is available in many areas through Instacart.",
+      searchUrl: (q) => `https://www.costco.com/s?keyword=${encodeURIComponent(q)}`
+    },
+    samsclub: {
+      name: "Sam's Club",
+      note: "Search Sam's Club for pickup, delivery or shipping.",
+      searchUrl: (q) => `https://www.samsclub.com/s/${encodeURIComponent(q)}`
+    },
+    safeway: { name: "Safeway", note: "Search Safeway for pickup or delivery.", searchUrl: albertsonsSearch("safeway.com") },
+    albertsons: { name: "Albertsons", note: "Search Albertsons for pickup or delivery.", searchUrl: albertsonsSearch("albertsons.com") },
+    vons: { name: "Vons", note: "Search Vons for pickup or delivery.", searchUrl: albertsonsSearch("vons.com") },
+    acmemarkets: { name: "ACME Markets", note: "Search ACME Markets for pickup or delivery.", searchUrl: albertsonsSearch("acmemarkets.com") },
+    jewelosco: { name: "Jewel-Osco", note: "Search Jewel-Osco for pickup or delivery.", searchUrl: albertsonsSearch("jewelosco.com") },
+    shaws: { name: "Shaw's", note: "Search Shaw's for pickup or delivery.", searchUrl: albertsonsSearch("shaws.com") },
+    publix: {
+      name: "Publix",
+      note: "Search Publix for curbside pickup or delivery.",
+      searchUrl: (q) => `https://www.publix.com/search?searchTerm=${encodeURIComponent(q)}`
+    },
+    heb: {
+      name: "H-E-B",
+      note: "Search H-E-B for curbside pickup or delivery.",
+      searchUrl: (q) => `https://www.heb.com/search/?q=${encodeURIComponent(q)}`
+    },
+    hyvee: {
+      name: "Hy-Vee",
+      note: "Search Hy-Vee Aisles Online for pickup or delivery.",
+      searchUrl: (q) => `https://www.hy-vee.com/aisles-online/search?q=${encodeURIComponent(q)}`
+    }
+  };
+
+  // Used when the store is an independent grocer MealMatch can't match to a chain (or none was picked).
+  const DEFAULT_GROCERY_PROVIDERS = ["instacart", "kroger", "walmart", "target", "amazon"];
+
+  // Recognised US grocery chains. "instacart" is the verified Instacart storefront slug (absent when
+  // the chain has none MealMatch could confirm → Instacart's general search is used). Keys match
+  // whole words, longest key first, just like restaurant chains. Trader Joe's has no providers on
+  // purpose: it does not offer delivery or online ordering, so MealMatch says so instead of
+  // sending you to an app that doesn't carry it.
+  const GROCERY_CHAINS = [
+    { label: "Kroger", keys: ["kroger", "kroger marketplace"], category: "Supermarket", providers: ["kroger", "instacart"], instacart: "kroger" },
+    { label: "Ralphs", keys: ["ralphs"], category: "Supermarket", providers: ["ralphs", "instacart"], instacart: "ralphs" },
+    { label: "King Soopers", keys: ["king soopers"], category: "Supermarket", providers: ["kingsoopers", "instacart"], instacart: "king-soopers" },
+    { label: "Fred Meyer", keys: ["fred meyer", "fred meyer marketplace"], category: "Supercenter", providers: ["fredmeyer", "instacart"], instacart: "fred-meyer" },
+    { label: "Smith's", keys: ["smiths", "smiths food and drug", "smiths food"], category: "Supermarket", providers: ["smiths", "instacart"], instacart: "smiths" },
+    { label: "Fry's Food Stores", keys: ["frys food", "frys food stores", "frys food and drug", "frys"], category: "Supermarket", providers: ["frys", "instacart"], instacart: "frys" },
+    { label: "QFC", keys: ["qfc", "quality food centers", "quality food center"], category: "Supermarket", providers: ["qfc", "instacart"], instacart: "qfc" },
+    { label: "Dillons", keys: ["dillons", "dillons food stores"], category: "Supermarket", providers: ["dillons", "instacart"], instacart: "dillons" },
+    { label: "Harris Teeter", keys: ["harris teeter"], category: "Supermarket", providers: ["harristeeter", "instacart"], instacart: "harristeeter" },
+    { label: "Walmart", keys: ["walmart", "wal mart", "walmart supercenter", "walmart neighborhood market"], category: "Supercenter", providers: ["walmart", "instacart"] },
+    { label: "Target", keys: ["target", "super target", "supertarget"], category: "Supercenter", providers: ["target", "instacart"], instacart: "target" },
+    { label: "Costco", keys: ["costco", "costco wholesale"], category: "Warehouse club", providers: ["costco", "instacart"], instacart: "costco" },
+    { label: "Sam's Club", keys: ["sams club"], category: "Warehouse club", providers: ["samsclub", "instacart"], instacart: "sams-club" },
+    { label: "Safeway", keys: ["safeway"], category: "Supermarket", providers: ["safeway", "instacart"], instacart: "safeway" },
+    { label: "Albertsons", keys: ["albertsons", "albertsons market"], category: "Supermarket", providers: ["albertsons", "instacart"], instacart: "albertsons" },
+    { label: "Vons", keys: ["vons"], category: "Supermarket", providers: ["vons", "instacart"], instacart: "vons" },
+    { label: "Pavilions", keys: ["pavilions"], category: "Supermarket", providers: ["instacart"], instacart: "pavilions" },
+    { label: "ACME Markets", keys: ["acme markets", "acme"], category: "Supermarket", providers: ["acmemarkets", "instacart"], instacart: "acme-markets" },
+    { label: "Jewel-Osco", keys: ["jewel osco"], category: "Supermarket", providers: ["jewelosco", "instacart"], instacart: "jewel-osco" },
+    { label: "Shaw's", keys: ["shaws", "shaws star market", "star market"], category: "Supermarket", providers: ["shaws", "instacart"] },
+    { label: "Publix", keys: ["publix", "publix super market", "publix super markets"], category: "Supermarket", providers: ["publix", "instacart"], instacart: "publix" },
+    { label: "H-E-B", keys: ["h e b", "heb", "h e b plus"], category: "Supermarket", providers: ["heb", "instacart"], instacart: "h-e-b" },
+    { label: "Hy-Vee", keys: ["hy vee", "hyvee"], category: "Supermarket", providers: ["hyvee", "instacart"], instacart: "hy-vee" },
+    { label: "Meijer", keys: ["meijer", "meijer express"], category: "Supercenter", providers: ["instacart"], instacart: "meijer" },
+    { label: "ALDI", keys: ["aldi"], category: "Discount grocery", providers: ["instacart"], instacart: "aldi" },
+    { label: "Sprouts Farmers Market", keys: ["sprouts", "sprouts farmers market"], category: "Natural grocery", providers: ["instacart"], instacart: "sprouts" },
+    { label: "Wegmans", keys: ["wegmans", "wegmans food markets"], category: "Supermarket", providers: ["instacart"], instacart: "wegmans" },
+    { label: "Food Lion", keys: ["food lion"], category: "Supermarket", providers: ["instacart"], instacart: "food-lion" },
+    { label: "Stop & Shop", keys: ["stop shop", "stop and shop"], category: "Supermarket", providers: ["instacart"], instacart: "stop-shop" },
+    { label: "Giant Food", keys: ["giant food", "giant food stores", "giant supermarket", "giant"], category: "Supermarket", providers: ["instacart"], instacart: "giant" },
+    { label: "Giant Eagle", keys: ["giant eagle"], category: "Supermarket", providers: ["instacart"] },
+    { label: "Hannaford", keys: ["hannaford", "hannaford supermarkets"], category: "Supermarket", providers: ["instacart"], instacart: "hannaford" },
+    { label: "ShopRite", keys: ["shoprite", "shop rite"], category: "Supermarket", providers: ["instacart"], instacart: "shoprite" },
+    { label: "Smart & Final", keys: ["smart final", "smart and final"], category: "Warehouse grocery", providers: ["instacart"], instacart: "smart-final" },
+    { label: "Raley's", keys: ["raleys", "raley s"], category: "Supermarket", providers: ["instacart"], instacart: "raleys" },
+    { label: "Bashas'", keys: ["bashas"], category: "Supermarket", providers: ["instacart"], instacart: "bashas" },
+    { label: "Stater Bros.", keys: ["stater bros", "stater brothers"], category: "Supermarket", providers: ["instacart"], instacart: "stater-bros" },
+    { label: "Northgate Market", keys: ["northgate market", "northgate"], category: "Supermarket", providers: ["instacart"], instacart: "northgate-market" },
+    { label: "99 Ranch Market", keys: ["99 ranch market", "99 ranch"], category: "Asian supermarket", providers: ["instacart"], instacart: "99-ranch-market" },
+    { label: "H Mart", keys: ["h mart", "hmart", "h mart supermarket"], category: "Asian supermarket", providers: ["instacart"], instacart: "hmart" },
+    { label: "Whole Foods Market", keys: ["whole foods", "whole foods market", "wholefoods"], category: "Natural grocery", providers: ["wholefoods", "amazon"] },
+    { label: "Trader Joe's", keys: ["trader joes", "trader joe"], category: "Specialty grocery", providers: [], noOnlineNote: "Trader Joe's doesn't offer delivery or online ordering, so there's no app to hand off to — visit a store in person." }
+  ];
+
+  // Whole-word, longest-key matching (same rules as matchKnownChain), so "Giant Eagle" beats "Giant".
+  function matchGroceryChain(storeName) {
+    const norm = normText(storeName);
+    if (!norm) return null;
+    const padded = ` ${norm} `;
+    let best = null;
+    let bestLength = 0;
+    for (const def of GROCERY_CHAINS) {
+      for (const key of def.keys) {
+        const nk = normText(key);
+        if (nk.length > bestLength && padded.includes(` ${nk} `)) {
+          best = def;
+          bestLength = nk.length;
+        }
+      }
+    }
+    return best;
+  }
+
+  function groceryChainForStore(store) {
+    if (!store) return null;
+    const byName = matchGroceryChain(store.name || "");
+    if (byName) return byName;
+    const label = String(store.chainMatch || "").trim();
+    return label ? GROCERY_CHAINS.find((c) => c.label === label) || null : null;
+  }
+
+  // Grocery apps to offer for a store: its chain's own app (if any) then Instacart, or the
+  // general defaults for an independent / unknown store. Trader Joe's returns an empty list.
+  function groceryProvidersFor(store) {
+    const chain = groceryChainForStore(store);
+    const keys = chain ? chain.providers : DEFAULT_GROCERY_PROVIDERS;
+    return (keys || [])
+      .map((k) => {
+        const p = GROCERY_HANDOFF_PROVIDERS[k];
+        return p ? { key: k, name: p.name, note: p.note || "" } : null;
+      })
+      .filter(Boolean);
+  }
+
+  // Short, shopper-style query for the grocery app: the item's search term (never its USDA
+  // description, and never prefixed with the data source).
+  function groceryHandoffQuery(item) {
+    const term = String((item && item.searchTerm) || "").trim();
+    if (term) return term;
+    return String((item && item.name) || "").trim();
+  }
+
+  function groceryHandoffUrl(provider, item, store) {
+    const p = GROCERY_HANDOFF_PROVIDERS[String(provider || "").toLowerCase()];
+    if (!p) return "";
+    const chain = groceryChainForStore(store);
+    return p.searchUrl(groceryHandoffQuery(item), chain, item || {});
+  }
+
+  // Static grocery pool built from USDA FoodData Central by tools/build_grocery.py.
+  function getGroceryItems() {
+    const raw = Array.isArray(window.GROCERY_ITEMS) ? window.GROCERY_ITEMS : [];
+    return raw.filter(
+      (it) => it && typeof it.id === "string" && typeof it.name === "string" && it.name && Number.isFinite(Number(it.kcal)) && Number(it.kcal) > 0
+    );
+  }
+
+  function searchGroceryItems(query) {
+    const items = getGroceryItems();
+    const q = normText(query);
+    if (!q) return items;
+    const words = q.split(" ").filter(Boolean);
+    // Name / search term / tags first, so "eggs" returns egg items rather than everything in the
+    // "Dairy & Eggs" group; the food group is only consulted when nothing matches by name or tag.
+    // "-free" tags are left out for searches that don't mention "free", so "dairy" finds cheese and
+    // milk (tagged "Dairy") instead of dairy-free foods. A search like "dairy free" looks at the
+    // "-free" tags instead, so it finds Dairy-Free foods rather than dairy foods that happen to be
+    // gluten-free.
+    const wantsFree = /\bfree\b/.test(q);
+    const byName = items.filter((it) => {
+      const tagText = (it.tags || [])
+        .filter((t) => (wantsFree ? /-free$/i.test(String(t)) : !/-free$/i.test(String(t))))
+        .join(" ");
+      const hay = normText(`${it.name} ${it.searchTerm || ""} ${tagText}`);
+      return words.every((w) => hay.includes(w));
+    });
+    if (byName.length) return byName;
+    return items.filter((it) => words.every((w) => normText(it.category || "").includes(w)));
+  }
+
+  // Only absolute http(s) links from OpenStreetMap tags are ever turned into href values.
+  function httpUrl(value) {
+    const s = String(value || "").trim();
+    return /^https?:\/\/[^\s"'<>]+$/i.test(s) ? s : "";
   }
 
   function haversineMiles(lat1, lon1, lat2, lon2) {
@@ -1166,6 +1402,17 @@
     handoffUrl,
     handoffQuery,
     HANDOFF_PROVIDERS,
+    // Grocery mode
+    GROCERY_HANDOFF_PROVIDERS,
+    GROCERY_CHAINS,
+    DEFAULT_GROCERY_PROVIDERS,
+    matchGroceryChain,
+    groceryChainForStore,
+    groceryProvidersFor,
+    groceryHandoffQuery,
+    groceryHandoffUrl,
+    getGroceryItems,
+    searchGroceryItems,
     MENU_CACHE_VERSION,
     CHAIN_DEFS,
     CHAIN_CATEGORIES,
@@ -1231,13 +1478,19 @@
 
             const addrParts = [el.tags["addr:housenumber"], el.tags["addr:street"]].filter(Boolean);
             const address = addrParts.join(" ") || "";
+            const chainMatch = matchKnownChain(name);
             return {
               id: `osm-${el.id}`,
               name,
               cuisine,
               address,
               distance: Number(dist.toFixed(1)),
-              chainMatch: matchKnownChain(name),
+              chainMatch,
+              // Independent spots can still be opened honestly: their own site / menu page when
+              // OpenStreetMap lists one. Never a guessed menu.
+              local: !chainMatch,
+              website: httpUrl(el.tags.website || el.tags["contact:website"]),
+              menuUrl: httpUrl(el.tags.menu),
               source: "OpenStreetMap"
             };
           })
@@ -1249,6 +1502,65 @@
       } catch (err) {
         clearTimeout(timer);
         return { restaurants: [], live: false, error: err.message || "Could not load nearby restaurants." };
+      }
+    },
+
+    // 2b) Real nearby grocery stores via OpenStreetMap Overpass API (supermarkets, grocers, wholesale clubs)
+    async fetchNearbyGroceryStores(lat, lon) {
+      const q = `shop~"^(supermarket|grocery|wholesale)$"`;
+      const query = `[out:json][timeout:12];(node[${q}](around:6500,${lat},${lon});way[${q}](around:6500,${lat},${lon}););out center 80;`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10500);
+      try {
+        const res = await fetch("https://overpass-api.de/api/interpreter", {
+          method: "POST",
+          body: `data=${encodeURIComponent(query)}`,
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error("OpenStreetMap Overpass API is busy right now.");
+        const data = await res.json();
+
+        // Compute distance first, then keep the closest branch of each store name.
+        const mapped = (data.elements || [])
+          .filter((el) => el.tags && el.tags.name)
+          .map((el) => {
+            const elLat = el.lat ?? el.center?.lat;
+            const elLon = el.lon ?? el.center?.lon;
+            if (elLat == null || elLon == null) return null;
+            const name = String(el.tags.name).trim();
+            const dist = haversineMiles(lat, lon, elLat, elLon);
+            const addrParts = [el.tags["addr:housenumber"], el.tags["addr:street"]].filter(Boolean);
+            const chain = matchGroceryChain(name);
+            return {
+              id: `osm-${el.id}`,
+              name,
+              cuisine: chain ? chain.category : el.tags.shop === "grocery" ? "Grocery store" : el.tags.shop === "wholesale" ? "Wholesale" : "Supermarket",
+              address: addrParts.join(" ") || "",
+              distance: Number(dist.toFixed(1)),
+              chainMatch: chain ? chain.label : null,
+              storeType: "grocery",
+              website: httpUrl(el.tags.website || el.tags["contact:website"]),
+              source: "OpenStreetMap"
+            };
+          })
+          .filter(Boolean)
+          .sort((a, b) => a.distance - b.distance);
+
+        const seen = new Set();
+        const stores = [];
+        for (const s of mapped) {
+          const keyName = s.name.toLowerCase();
+          if (seen.has(keyName)) continue;
+          seen.add(keyName);
+          stores.push(s);
+          if (stores.length >= 30) break;
+        }
+        return { stores, live: true };
+      } catch (err) {
+        clearTimeout(timer);
+        return { stores: [], live: false, error: err.message || "Could not load nearby grocery stores." };
       }
     },
 
@@ -1404,8 +1716,22 @@
       };
     },
 
-    // 6) Load REAL items for the selected restaurant (or browse all chains / live search)
-    async fetchMeals({ selectedRestaurant, customQuery = "" }) {
+    // 6) Load REAL items for the selected restaurant (or browse all chains / live search).
+    //    In grocery mode the pool is the USDA grocery data (per 100 g) instead of restaurant menus.
+    async fetchMeals({ selectedRestaurant, customQuery = "", storeType = "" }) {
+      const groceryMode = storeType === "grocery" || Boolean(selectedRestaurant && selectedRestaurant.storeType === "grocery");
+      if (groceryMode) {
+        const q = customQuery.trim();
+        const items = searchGroceryItems(q);
+        return {
+          meals: items,
+          found: items.length > 0,
+          storeType: "grocery",
+          sourceLabel: q
+            ? `Grocery search “${q}”: ${items.length} real ${items.length === 1 ? "food" : "foods"} (USDA, per 100 g)`
+            : `USDA grocery foods: ${items.length} real items (per 100 g)`
+        };
+      }
       if (customQuery.trim()) {
         return this.searchLive(customQuery);
       }
@@ -1455,16 +1781,16 @@
       const targetKcal = Number(preferences?.calories || 600);
       const targetProtein = Number(preferences?.protein || 40);
 
-      const searchable = [
+      const baseParts = [
         meal.name,
         meal.chain,
         meal.cuisine,
         meal.category,
-        ...(meal.tags || []),
         ...(meal.ingredients || []).map((i) => i.name)
-      ]
-        .join(" ")
-        .toLowerCase();
+      ];
+      const searchable = [...baseParts, ...(meal.tags || [])].join(" ").toLowerCase();
+      // "Dairy-Free" / "Gluten-Free" tags must never count as containing the disliked "Dairy".
+      const dislikeSearchable = [...baseParts, ...(meal.tags || []).filter((t) => !/-free$/i.test(String(t)))].join(" ").toLowerCase();
 
       let score = 68;
       const reasons = [];
@@ -1480,7 +1806,7 @@
 
       const dislikeHits = [];
       for (const d of dislikes) {
-        if (searchable.includes(d)) {
+        if (dislikeSearchable.includes(d)) {
           dislikeHits.push(d);
           score -= 22;
         }

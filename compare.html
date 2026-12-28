@@ -17,8 +17,9 @@
       <div class="eyebrow">MealMatch Pro · Side-by-Side Compare</div>
       <h1>Two or three meals. One clear winner.</h1>
       <p class="lead">
-        Line up to three real menu items next to each other and see which one gives you the most protein for the
-        calories, the fewest carbs, or the lightest hit on your daily goals — using each item's published nutrition.
+        Line up to three real menu items — or USDA grocery foods — next to each other and see which one gives you the most protein for the
+        calories, the fewest carbs, or the lightest hit on your daily goals — using each item's published nutrition. Each column shows its
+        serving basis (restaurant serving, or per 100 g for grocery foods).
       </p>
     </section>
 
@@ -47,7 +48,7 @@
         </div>
         <label class="field" style="margin-bottom:10px">
           <span class="visually-hidden">Search meals</span>
-          <input class="input" id="compare-search" type="text" placeholder="Search by dish or restaurant (e.g. Chipotle chicken, protein shake)…" maxlength="60" />
+          <input class="input" id="compare-search" type="text" placeholder="Search by dish, food or restaurant (e.g. Chipotle chicken, chicken breast, oats)…" maxlength="60" />
         </label>
         <div class="compare-picker" id="compare-picker"></div>
         <div class="planner-message info" id="compare-message" role="status" aria-live="polite" hidden></div>
@@ -59,6 +60,7 @@
 
   <script src="data.js"></script>
   <script src="menus-data.js"></script>
+  <script src="grocery-data.js"></script>
   <script src="api.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
   <script src="supabase-config.js"></script>
@@ -76,7 +78,9 @@
     const searchInput = document.getElementById("compare-search");
     const messageEl = document.getElementById("compare-message");
 
-    const ALL_ITEMS = MealMatchAPI.getAllChainMenuItems();
+    // Restaurant menu items + USDA grocery foods (per 100 g, clearly labelled in the table's
+    // "Serving basis" row) so grocery items added from Find Meals can be compared too.
+    const ALL_ITEMS = [...MealMatchAPI.getAllChainMenuItems(), ...MealMatchAPI.getGroceryItems()];
     let query = "";
 
     function esc(s) {

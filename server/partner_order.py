@@ -54,6 +54,9 @@ import os
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+# Restaurant delivery partners only. Grocery orders (Instacart, Kroger, Walmart, ...) are handed
+# off to each grocery app's public search page from the browser (see GROCERY_HANDOFF_PROVIDERS in
+# api.js) and are deliberately not covered by this placeholder server.
 PROVIDERS = {
     "doordash": {"name": "DoorDash", "env": "MEALMATCH_PARTNER_DOORDASH_KEY"},
     "grubhub": {"name": "Grubhub", "env": "MEALMATCH_PARTNER_GRUBHUB_KEY"},

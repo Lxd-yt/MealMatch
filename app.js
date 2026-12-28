@@ -5,9 +5,16 @@ const STORAGE_KEY = "mealmatch_state_v1";
 const DEFAULT_STATE = {
   user: null, // { id, email, name, mode: "supabase" | "demo" }
   connections: {
+    // Restaurant delivery apps
     doordash: false,
     ubereats: false,
-    grubhub: false
+    grubhub: false,
+    // Grocery apps (used for the grocery ordering hand-off)
+    instacart: false,
+    kroger: false,
+    walmart: false,
+    target: false,
+    amazon: false
   },
   deliveryAddress: {
     line1: "",

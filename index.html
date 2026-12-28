@@ -97,12 +97,36 @@
           </button>
         </div>
 
+        <div class="connect-sub-label">Grocery apps — used when you order groceries</div>
+        <div class="delivery-connect-grid grocery-connect-grid">
+          <button class="btn btn-grocery" id="connect-instacart" type="button">
+            <span class="dot-badge dot-instacart"></span>
+            <span id="instacart-label">Instacart</span>
+          </button>
+          <button class="btn btn-grocery" id="connect-kroger" type="button">
+            <span class="dot-badge dot-kroger"></span>
+            <span id="kroger-label">Kroger</span>
+          </button>
+          <button class="btn btn-grocery" id="connect-walmart" type="button">
+            <span class="dot-badge dot-walmart"></span>
+            <span id="walmart-label">Walmart</span>
+          </button>
+          <button class="btn btn-grocery" id="connect-target" type="button">
+            <span class="dot-badge dot-target"></span>
+            <span id="target-label">Target</span>
+          </button>
+          <button class="btn btn-grocery" id="connect-amazon" type="button">
+            <span class="dot-badge dot-amazon"></span>
+            <span id="amazon-label">Amazon</span>
+          </button>
+        </div>
+
         <p class="helper-note">
-          These buttons only remember which delivery apps you use — they don't link to DoorDash, Grubhub or
-          Uber Eats. Those apps don't let outside sites sign in to your account, so MealMatch never asks for
-          your app password or card number. When you order, MealMatch opens the app you pick and you finish
-          there with the account and card already on file. Your MealMatch email and password are handled by
-          Supabase (our account provider) — this site never stores them.
+          These buttons only remember which delivery and grocery apps you use — they don't sign in to DoorDash, Grubhub,
+          Uber Eats, Instacart, Kroger, Walmart, Target or Amazon. Those apps don't let outside sites sign in to your
+          account, so MealMatch never asks for your app password or card number. When you order, MealMatch opens the app
+          you pick and you finish there with the account and card already on file. Your MealMatch email and password are
+          handled by Supabase (our account provider) — this site never stores them.
         </p>
       </div>
     </section>
@@ -134,7 +158,12 @@
     const deliveryButtons = [
       { key: "doordash", name: "DoorDash", btn: document.getElementById("connect-doordash"), label: document.getElementById("doordash-label") },
       { key: "grubhub", name: "Grubhub", btn: document.getElementById("connect-grubhub"), label: document.getElementById("grubhub-label") },
-      { key: "ubereats", name: "Uber Eats", btn: document.getElementById("connect-ubereats"), label: document.getElementById("ubereats-label") }
+      { key: "ubereats", name: "Uber Eats", btn: document.getElementById("connect-ubereats"), label: document.getElementById("ubereats-label") },
+      { key: "instacart", name: "Instacart", btn: document.getElementById("connect-instacart"), label: document.getElementById("instacart-label") },
+      { key: "kroger", name: "Kroger", btn: document.getElementById("connect-kroger"), label: document.getElementById("kroger-label") },
+      { key: "walmart", name: "Walmart", btn: document.getElementById("connect-walmart"), label: document.getElementById("walmart-label") },
+      { key: "target", name: "Target", btn: document.getElementById("connect-target"), label: document.getElementById("target-label") },
+      { key: "amazon", name: "Amazon", btn: document.getElementById("connect-amazon"), label: document.getElementById("amazon-label") }
     ];
 
     function showMessage(text, kind) {

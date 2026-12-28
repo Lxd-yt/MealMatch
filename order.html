@@ -14,9 +14,9 @@
 
   <main class="page-shell">
     <section class="page-intro reveal">
-      <div class="eyebrow">Order · Review &amp; Hand Off</div>
-      <h1>Confirm your order.</h1>
-      <p class="lead">
+      <div class="eyebrow" id="order-eyebrow">Order · Review &amp; Hand Off</div>
+      <h1 id="order-title">Confirm your order.</h1>
+      <p class="lead" id="order-lead">
         Check the meal, pick the delivery app you want to order from, confirm your delivery address, and review everything once more.
         When you confirm, we open that app's site in a new tab so you finish with the account and card already on file there —
         MealMatch never sees or stores card numbers.
@@ -27,7 +27,7 @@
     <div id="order-empty" class="empty-state" style="display:none">
       <div class="oops-emoji">🧾</div>
       <h3>No meal selected for ordering yet</h3>
-      <p style="margin-top:8px">Open any meal on the Find Meals page and press <strong>Order This Meal</strong> to start a confirmation.</p>
+      <p style="margin-top:8px">Open any meal (or grocery item) on the Find Meals page and press <strong>Order This Meal</strong> to start a confirmation.</p>
       <div class="pill-group" style="justify-content:center;margin-top:16px">
         <a class="btn btn-primary btn-sm" href="meals.html">Browse Real Meals</a>
         <a class="btn btn-soft btn-sm" href="location.html">Pick a Restaurant</a>
@@ -42,29 +42,13 @@
           <div id="order-meal"></div>
         </section>
 
-        <!-- 2. Delivery app -->
+        <!-- 2. Delivery app (restaurants) or grocery app (groceries) — cards are built from the order's store type -->
         <section class="card order-card reveal reveal-delay-1">
-          <div class="order-step-title"><span class="order-step-num">2</span> Delivery app &amp; payment</div>
-          <p class="section-sub" style="margin-top:6px">
+          <div class="order-step-title"><span class="order-step-num">2</span> <span id="step2-title">Delivery app &amp; payment</span></div>
+          <p class="section-sub" style="margin-top:6px" id="step2-sub">
             Pick where to place the order. The app charges the card already on file in your account there.
           </p>
-          <div class="provider-grid" id="provider-grid">
-            <button class="provider-card" id="provider-doordash" type="button" aria-pressed="false">
-              <span class="provider-top"><span class="dot-badge dot-doordash"></span><strong>DoorDash</strong></span>
-              <span class="provider-status" id="provider-status-doordash">Not connected</span>
-              <span class="provider-note">Pay with the card on file in your DoorDash account</span>
-            </button>
-            <button class="provider-card" id="provider-grubhub" type="button" aria-pressed="false">
-              <span class="provider-top"><span class="dot-badge dot-grubhub"></span><strong>Grubhub</strong></span>
-              <span class="provider-status" id="provider-status-grubhub">Not connected</span>
-              <span class="provider-note">Pay with the card on file in your Grubhub account</span>
-            </button>
-            <button class="provider-card" id="provider-ubereats" type="button" aria-pressed="false">
-              <span class="provider-top"><span class="dot-badge dot-ubereats"></span><strong>Uber Eats</strong></span>
-              <span class="provider-status" id="provider-status-ubereats">Not connected</span>
-              <span class="provider-note">Pay with the card on file in your Uber Eats account</span>
-            </button>
-          </div>
+          <div class="provider-grid" id="provider-grid"></div>
           <p class="helper-note" id="provider-hint"></p>
         </section>
 
@@ -95,7 +79,7 @@
               </div>
             </div>
             <div class="field" style="margin-bottom:0">
-              <label for="addr-notes">Driver notes <span class="optional-tag">optional</span></label>
+              <label for="addr-notes"><span id="addr-notes-label">Driver notes</span> <span class="optional-tag">optional</span></label>
               <input class="input" id="addr-notes" type="text" placeholder="Gate code, leave at door, buzzer…" />
             </div>
           </form>
@@ -110,16 +94,16 @@
           <div id="order-summary-lines" style="margin-top:12px"></div>
           <div class="order-pay-box">
             <div class="order-pay-row"><span>Payment</span><strong id="summary-payment">Choose a delivery app</strong></div>
-            <div class="order-pay-row"><span>Deliver to</span><strong id="summary-address">Add your address</strong></div>
-            <div class="order-pay-row"><span>Handled by</span><strong id="summary-provider">—</strong></div>
+            <div class="order-pay-row"><span id="summary-address-label">Deliver to</span><strong id="summary-address">Add your address</strong></div>
+            <div class="order-pay-row"><span id="summary-provider-label">Handled by</span><strong id="summary-provider">—</strong></div>
           </div>
           <label class="confirm-check" for="confirm-check">
             <input type="checkbox" id="confirm-check" />
-            <span>I confirm this order and understand I'll finish and pay in the delivery app using the card on file there.</span>
+            <span id="confirm-check-text">I confirm this order and understand I'll finish and pay in the delivery app using the card on file there.</span>
           </label>
           <button class="btn btn-accent btn-lg btn-block" id="review-order-btn" type="button">Review &amp; Confirm Order</button>
-          <a class="btn btn-ghost btn-block" href="meals.html" style="margin-top:10px">← Back to meals</a>
-          <p class="helper-note">
+          <a class="btn btn-ghost btn-block" href="meals.html" style="margin-top:10px" id="back-link">← Back to meals</a>
+          <p class="helper-note" id="side-helper">
             Not marked as connected on the Sign In step? No problem — you can still continue and sign in to the app when the tab opens.
           </p>
         </section>
@@ -136,13 +120,13 @@
       <button class="modal-close" id="confirm-close" type="button" aria-label="Close">✕</button>
       <div class="modal-body">
         <h2 id="confirm-title" style="font-size:1.45rem;padding-right:44px">Confirm your order</h2>
-        <p class="section-sub" style="margin-top:4px">Double-check the details. The next step opens the delivery app in a new tab.</p>
+        <p class="section-sub" id="confirm-sub" style="margin-top:4px">Double-check the details. The next step opens the delivery app in a new tab.</p>
         <div id="confirm-details" class="confirm-details"></div>
         <div class="confirm-actions">
           <button class="btn btn-accent btn-lg" id="confirm-place-btn" type="button">Confirm &amp; Open</button>
           <button class="btn btn-ghost" id="confirm-cancel-btn" type="button">Back</button>
         </div>
-        <p class="helper-note">
+        <p class="helper-note" id="confirm-helper">
           MealMatch doesn't charge your card and never asks for card numbers or delivery-app passwords. You'll sign in to the
           delivery app (if needed) and pay with its saved card to complete the order.
         </p>
@@ -159,13 +143,16 @@
     MealMatch.renderHeader("meals");
 
     // Search links come from MealMatchAPI.handoffUrl so this page and the meals page
-    // always open the same dish-focused search in each delivery app.
-    const PROVIDERS = {
+    // always open the same item-focused search in each app.
+    //   Restaurant orders → DoorDash, Grubhub, Uber Eats.
+    //   Grocery orders    → the store's own app (e.g. Kroger) then Instacart, or Instacart /
+    //                       Kroger / Walmart / Target / Amazon for an independent or unset store.
+    const RESTAURANT_PROVIDERS = {
       doordash: { key: "doordash", name: "DoorDash" },
       grubhub: { key: "grubhub", name: "Grubhub" },
       ubereats: { key: "ubereats", name: "Uber Eats" }
     };
-    const PROVIDER_ORDER = ["doordash", "grubhub", "ubereats"];
+    const RESTAURANT_PROVIDER_ORDER = ["doordash", "grubhub", "ubereats"];
 
     const ADDRESS_FIELDS = [
       { id: "addr-line1", key: "line1" },
@@ -179,6 +166,30 @@
     const esc = (v) => MealMatch.escapeHtml(v);
 
     let order = MealMatch.loadState().pendingOrder;
+    const isGroceryOrder = Boolean(order && order.storeType === "grocery");
+    const orderStore = isGroceryOrder ? order.store || null : null;
+
+    // Apps offered for this order, in display order.
+    const PROVIDERS = {};
+    const PROVIDER_ORDER = [];
+    if (isGroceryOrder) {
+      MealMatchAPI.groceryProvidersFor(orderStore).forEach((p) => {
+        PROVIDERS[p.key] = { key: p.key, name: p.name, note: p.note || "" };
+        PROVIDER_ORDER.push(p.key);
+      });
+    } else {
+      RESTAURANT_PROVIDER_ORDER.forEach((k) => {
+        PROVIDERS[k] = RESTAURANT_PROVIDERS[k];
+        PROVIDER_ORDER.push(k);
+      });
+    }
+    const activeProviders = () => PROVIDER_ORDER.map((k) => PROVIDERS[k]).filter(Boolean);
+    const providerNamesText = () => {
+      const names = activeProviders().map((p) => p.name);
+      if (!names.length) return "";
+      return names.length > 1 ? `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}` : names[0];
+    };
+
     let selectedProvider = null;
     let pendingHandoff = null;
 
@@ -224,11 +235,14 @@
       const provider = selectedProvider ? PROVIDERS[selectedProvider] : null;
       document.getElementById("summary-payment").textContent = provider
         ? `Card on file in ${provider.name}`
-        : "Choose a delivery app";
+        : isGroceryOrder
+          ? "Choose a grocery app"
+          : "Choose a delivery app";
       document.getElementById("summary-address").textContent = formatAddress(addr) || "Add your address";
       document.getElementById("summary-provider").textContent = provider ? provider.name : "—";
       PROVIDER_ORDER.forEach((k) => {
         const card = document.getElementById(`provider-${k}`);
+        if (!card) return;
         const isOn = selectedProvider === k;
         card.classList.toggle("selected", isOn);
         if (card.setAttribute) card.setAttribute("aria-pressed", isOn ? "true" : "false");
@@ -243,23 +257,90 @@
       const hint = document.getElementById("provider-hint");
       if (s.connections && s.connections[key]) {
         hint.textContent = `${p.name} is marked as connected on this device. When you confirm, a ${p.name} tab opens — sign in if needed and finish with your saved card.`;
+      } else if (isGroceryOrder) {
+        hint.textContent = `You haven't marked ${p.name} as connected — that's okay. You can still continue and sign in (or create an account) in the ${p.name} tab that opens.`;
       } else {
         hint.textContent = `You haven't marked ${p.name} as connected on the Sign In step — that's okay. You can still continue and sign in to ${p.name} in the tab that opens.`;
       }
       refreshSummary();
     }
 
+    // Builds the app cards for this order (restaurant delivery apps or grocery apps).
+    function renderProviders() {
+      const grid = document.getElementById("provider-grid");
+      if (!grid) return;
+      if (isGroceryOrder && !PROVIDER_ORDER.length) {
+        // e.g. Trader Joe's — no delivery or online ordering exists to hand off to.
+        const chain = MealMatchAPI.matchGroceryChain((orderStore && orderStore.name) || order.chain || "");
+        const note = (chain && chain.noOnlineNote) || "This store has no online ordering MealMatch can hand off to.";
+        grid.innerHTML = `<div class="grocery-warning" style="grid-column:1/-1;margin:0">${esc(note)}</div>`;
+        return;
+      }
+      grid.innerHTML = PROVIDER_ORDER.map((k) => {
+        const p = PROVIDERS[k];
+        const note = isGroceryOrder ? p.note || `Search ${p.name} for this item` : `Pay with the card on file in your ${p.name} account`;
+        return `
+          <button class="provider-card" id="provider-${esc(k)}" type="button" aria-pressed="false">
+            <span class="provider-top"><span class="dot-badge dot-${esc(k)}"></span><strong>${esc(p.name)}</strong></span>
+            <span class="provider-status" id="provider-status-${esc(k)}">Not connected</span>
+            <span class="provider-note">${esc(note)}</span>
+          </button>`;
+      }).join("");
+      PROVIDER_ORDER.forEach((k) => {
+        const el = document.getElementById(`provider-${k}`);
+        if (el && el.addEventListener) el.addEventListener("click", () => selectProvider(k));
+      });
+    }
+
+    // Copy that differs when the order is for groceries.
+    function applyOrderCopy() {
+      if (!isGroceryOrder) return;
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+      setText("order-title", "Confirm your grocery order.");
+      document.getElementById("order-lead").textContent =
+        `Check the item${orderStore && orderStore.name ? ` and the store (${orderStore.name})` : ""}, pick the grocery app you want to order from (Instacart, that store's own app, Walmart, Target or Amazon), confirm your delivery address, and review everything once more. When you confirm, we open that grocery app in a new tab so you pick the exact product and size and finish with the account and card already on file there — MealMatch never sees or stores card numbers.`;
+      setText("step2-title", "Grocery app & payment");
+      setText(
+        "step2-sub",
+        `Pick which grocery app to finish in. ${PROVIDER_ORDER.length ? "That app charges the card already on file in your account there." : ""} Grocery orders are never handed off to DoorDash, Grubhub or Uber Eats.`
+      );
+      setText("addr-notes-label", "Delivery or pickup notes");
+      const notes = document.getElementById("addr-notes");
+      if (notes) notes.placeholder = "Gate code, leave at door, ripe bananas, buzzer…";
+      setText("summary-address-label", "Deliver to");
+      setText("summary-provider-label", "Handed off to");
+      setText("confirm-check-text", "I confirm this order and understand I'll finish and pay in the grocery app using the card on file there.");
+      setText("back-link", "← Back to grocery items");
+      setText("side-helper", "Not marked as connected? No problem — you can still continue and sign in (or create an account) when the grocery app tab opens.");
+      setText("confirm-title", "Confirm your grocery order");
+      setText("confirm-sub", "Double-check the details. The next step opens the grocery app in a new tab.");
+      setText(
+        "confirm-helper",
+        "MealMatch doesn't charge your card and never asks for card numbers or grocery-app passwords. You'll sign in to the grocery app (if needed), pick the exact product and size, and pay with its saved card to complete the order."
+      );
+      const emptyTitle = document.querySelector("#order-empty h3");
+      if (emptyTitle) emptyTitle.textContent = "No item selected for ordering yet";
+    }
+
     function showHandoff(handoff, scroll) {
       const panel = document.getElementById("order-handoff");
+      const grocery = handoff.storeType === "grocery";
       panel.style.display = "flex";
       panel.innerHTML = `
         <div class="handoff-icon" aria-hidden="true">🎉</div>
         <div style="flex:1;min-width:220px">
           <h3 style="font-size:1.12rem">Handed off to ${esc(handoff.providerName)}</h3>
           <p class="section-sub" style="margin-top:4px">
-            Finish in the ${esc(handoff.providerName)} tab: find <strong>${esc(handoff.name)}</strong>${handoff.chain ? ` from <strong>${esc(handoff.chain)}</strong>` : ""},
+            ${
+              grocery
+                ? `Finish in the ${esc(handoff.providerName)} tab: search for <strong>${esc(handoff.name)}</strong>, set your delivery or pickup address to <strong>${esc(formatAddress(handoff.address))}</strong>, pick the exact product and size, and pay with the card on file in your ${esc(handoff.providerName)} account. Nothing is charged until you complete the order there.`
+                : `Finish in the ${esc(handoff.providerName)} tab: find <strong>${esc(handoff.name)}</strong>${handoff.chain ? ` from <strong>${esc(handoff.chain)}</strong>` : ""},
             set the delivery address to <strong>${esc(formatAddress(handoff.address))}</strong>, and pay with the card on file in your
-            ${esc(handoff.providerName)} account. Nothing is charged until you complete the order there.
+            ${esc(handoff.providerName)} account. Nothing is charged until you complete the order there.`
+            }
           </p>
           <div class="pill-group" style="margin-top:12px">
             <a class="btn btn-soft btn-sm" href="${esc(handoff.handoffUrl)}" target="_blank" rel="noopener">Open ${esc(handoff.providerName)} again ↗</a>
@@ -281,15 +362,18 @@
       document.getElementById("order-wrap").style.display = "";
       const s = MealMatch.loadState();
 
+      renderProviders();
+      applyOrderCopy();
+
       const uploaded = s.uploadedImages && s.uploadedImages[order.mealId];
       const thumb = uploaded && uploaded.dataUrl
         ? `<img src="${esc(uploaded.dataUrl)}" alt="${esc(order.name)}" />`
-        : `<span class="order-meal-emoji" aria-hidden="true">🍽️</span>`;
+        : `<span class="order-meal-emoji" aria-hidden="true">${isGroceryOrder ? "🛒" : "🍽️"}</span>`;
       document.getElementById("order-meal").innerHTML = `
         <div class="order-meal-box">
           <div class="order-meal-thumb">${thumb}</div>
           <div style="flex:1;min-width:0">
-            <div class="meal-restaurant">${esc(order.chain || order.source || "Meal")} · ${esc(order.serving || "")}</div>
+            <div class="meal-restaurant">${esc(isGroceryOrder ? order.category || order.chain || order.source || "Grocery" : order.chain || order.source || "Meal")} · ${esc(order.serving || "")}</div>
             <h3 style="margin-top:3px;font-size:1.15rem">${esc(order.name)}</h3>
             <div class="macro-row" style="margin-top:10px">
               <div class="macro-box kcal"><strong>${esc(order.kcal)}</strong><span>kcal</span></div>
@@ -309,6 +393,7 @@
 
       PROVIDER_ORDER.forEach((k) => {
         const st = document.getElementById(`provider-status-${k}`);
+        if (!st) return;
         const on = Boolean(s.connections && s.connections[k]);
         st.textContent = on ? "Connected ✓" : "Not connected";
         st.classList.toggle("on", on);
@@ -333,12 +418,18 @@
           ? "Pre-filled from your saved location — edit anything that differs for delivery. Saved in this browser only."
           : "Saved in this browser only so you don't have to retype it next time.";
 
-      // Default to the first delivery app marked as connected, if any.
+      // Default to the first app marked as connected, if any.
       const firstConnected = PROVIDER_ORDER.find((k) => s.connections && s.connections[k]);
       if (firstConnected) {
         selectProvider(firstConnected);
       } else {
-        document.getElementById("provider-hint").textContent = "Pick a delivery app above to see how payment works.";
+        document.getElementById("provider-hint").textContent = !PROVIDER_ORDER.length
+          ? isGroceryOrder
+            ? "No grocery app is available for this store. You can still use the nutrition data and buy the item in person, or pick a different store on the Location page."
+            : "Pick a delivery app above to see how payment works."
+          : isGroceryOrder
+            ? "Pick a grocery app above to see how payment works."
+            : "Pick a delivery app above to see how payment works.";
         refreshSummary();
       }
 
@@ -354,7 +445,15 @@
     function reviewOrder() {
       if (!order) return;
       if (!selectedProvider) {
-        MealMatch.toast("Choose DoorDash, Grubhub or Uber Eats first.");
+        if (isGroceryOrder) {
+          MealMatch.toast(
+            PROVIDER_ORDER.length
+              ? `Choose ${providerNamesText()} first.`
+              : "This store has no online ordering — pick another store on the Location page."
+          );
+        } else {
+          MealMatch.toast("Choose DoorDash, Grubhub or Uber Eats first.");
+        }
         return;
       }
       const addr = readAddress();
@@ -379,13 +478,29 @@
       const provider = PROVIDERS[selectedProvider];
       pendingHandoff = {
         ...order,
+        storeType: isGroceryOrder ? "grocery" : "restaurant",
         provider: provider.key,
         providerName: provider.name,
         address: addr,
-        handoffUrl: MealMatchAPI.handoffUrl(provider.key, order)
+        // Grocery orders dispatch to groceryHandoffUrl (store's own app / Instacart / …), never
+        // DoorDash/Grubhub/Uber Eats. Restaurant orders keep the existing dish-search links.
+        handoffUrl: MealMatchAPI.handoffUrl(
+          provider.key,
+          order,
+          isGroceryOrder ? { storeType: "grocery", store: orderStore } : undefined
+        )
       };
 
-      document.getElementById("confirm-details").innerHTML = `
+      document.getElementById("confirm-details").innerHTML = isGroceryOrder
+        ? `
+        <div class="confirm-row"><span>Item</span><strong>${esc(order.name)}</strong></div>
+        <div class="confirm-row"><span>Store</span><strong>${esc((orderStore && orderStore.name) || order.chain || "—")}</strong></div>
+        <div class="confirm-row"><span>Grocery app</span><strong>${esc(provider.name)}</strong></div>
+        <div class="confirm-row"><span>Deliver to</span><strong>${esc(formatAddress(addr))}</strong></div>
+        ${addr.notes ? `<div class="confirm-row"><span>Delivery notes</span><strong>${esc(addr.notes)}</strong></div>` : ""}
+        <div class="confirm-row"><span>Payment</span><strong>Card on file in ${esc(provider.name)}</strong></div>
+      `
+        : `
         <div class="confirm-row"><span>Meal</span><strong>${esc(order.name)}</strong></div>
         <div class="confirm-row"><span>Restaurant</span><strong>${esc(order.chain || order.source || "—")}</strong></div>
         <div class="confirm-row"><span>Delivery app</span><strong>${esc(provider.name)}</strong></div>
@@ -419,16 +534,16 @@
       showHandoff(placed, true);
       MealMatch.toast(
         win
-          ? `Opening ${placed.providerName} — finish and pay with your saved card there.`
+          ? placed.storeType === "grocery"
+            ? `Opening ${placed.providerName} — find the item, pick a size and pay with your saved card there.`
+            : `Opening ${placed.providerName} — finish and pay with your saved card there.`
           : `${placed.providerName} may have been blocked — use “Open ${placed.providerName} again”.`
       );
     }
 
     /* ---------- wiring ---------- */
 
-    PROVIDER_ORDER.forEach((k) => {
-      document.getElementById(`provider-${k}`).addEventListener("click", () => selectProvider(k));
-    });
+    // Provider card click handlers are attached in renderProviders() (called from renderOrder).
     ADDRESS_FIELDS.forEach(({ id }) => {
       document.getElementById(id).addEventListener("input", saveAddress);
     });

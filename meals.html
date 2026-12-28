@@ -15,8 +15,8 @@
   <main class="page-shell">
     <section class="page-intro reveal">
       <div class="eyebrow">Step 4 of 4 · Real Nutrition &amp; Menus</div>
-      <h1>Every real menu item. Nothing made up.</h1>
-      <p class="lead">
+      <h1 id="meals-title">Every real menu item. Nothing made up.</h1>
+      <p class="lead" id="meals-lead">
         Browse real menus for <span id="intro-chain-count">500+</span> US chains — <span id="intro-item-count">10,000+</span> branded items with nutrition from Open Food Facts, plus curated published menu items and live lookups. Pick a restaurant on the Location step to load its whole menu, or search any real food below.
       </p>
     </section>
@@ -26,7 +26,7 @@
       <div class="summary-tags" id="summary-tags"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn btn-soft btn-sm" href="preferences.html">Edit Goals</a>
-        <a class="btn btn-soft btn-sm" href="location.html">Change Spot</a>
+        <a class="btn btn-soft btn-sm" href="location.html" id="change-spot-link">Change Spot</a>
       </div>
     </section>
 
@@ -107,8 +107,8 @@
         <div class="macro-row" style="margin-top:18px" id="modal-macros"></div>
 
         <div style="margin-top:22px">
-          <h3>Ingredients</h3>
-          <p class="section-sub">Click “Macros” on any ingredient to query Open Food Facts live (per 100g).</p>
+          <h3 id="modal-ingredients-title">Ingredients</h3>
+          <p class="section-sub" id="modal-ingredients-sub">Click “Macros” on any ingredient to query Open Food Facts live (per 100g).</p>
           <div class="ingredient-list" id="modal-ingredients"></div>
           <div id="nutrition-lookup-result"></div>
         </div>
@@ -120,6 +120,7 @@
 
   <script src="data.js"></script>
   <script src="menus-data.js"></script>
+  <script src="grocery-data.js"></script>
   <script src="api.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
   <script src="supabase-config.js"></script>
@@ -133,7 +134,11 @@
     const state = MealMatch.loadState();
     const prefs = state.preferences;
     const loc = state.location;
-    let selectedRestaurant = loc.selectedRestaurant;
+    // Grocery mode: the Location step's store type decides which pool is shown — USDA grocery
+    // foods (per 100 g) ordered through grocery apps, or restaurant menus ordered through
+    // DoorDash / Grubhub / Uber Eats.
+    const isGrocery = loc.storeType === "grocery";
+    let selectedRestaurant = isGrocery ? loc.selectedGroceryStore : loc.selectedRestaurant;
 
     const mealsContainer = document.getElementById("meals-container");
     const apiStatus = document.getElementById("api-status");
@@ -145,6 +150,18 @@
     const countNote = document.getElementById("count-note");
     const proPanel = document.getElementById("pro-panel");
     const compareTray = document.getElementById("compare-tray");
+
+    // Grocery mode wording: the pool is USDA grocery foods (per 100 g) instead of restaurant menus.
+    if (isGrocery) {
+      const groceryItems = MealMatchAPI.getGroceryItems();
+      const groupCount = new Set(groceryItems.map((m) => m.category)).size;
+      document.getElementById("meals-title").textContent = "Real grocery foods. USDA-verified.";
+      document.getElementById("meals-lead").innerHTML = `Browse <strong>${groceryItems.length} real grocery foods</strong> with nutrition from <strong>USDA FoodData Central</strong> (per 100 g — scale it to the portion you actually eat) across ${groupCount} food groups. Pick a grocery store on the Location step, or just search below. Ordering hands off to that store's own app, Instacart, Walmart, Target or Amazon — never DoorDash, Grubhub or Uber Eats.`;
+      document.getElementById("change-spot-link").textContent = "Change Store";
+      searchInput.placeholder = "Search grocery foods (e.g. chicken breast, oats, eggs, broccoli)…";
+      const searchSubmit = document.querySelector("#usda-search-form button[type=submit]");
+      if (searchSubmit) searchSubmit.textContent = "Search";
+    }
 
     // ---------- MealMatch Pro: advanced filters, Pro sorts, compare tray ----------
     const PRO_SORTS = new Set(["density", "carbs", "fat"]);
@@ -262,7 +279,10 @@
         return;
       }
       const names = ids.map((id) => {
-        const m = currentMeals.find((x) => x.id === id) || MealMatchAPI.getAllChainMenuItems().find((x) => x.id === id);
+        const m =
+          currentMeals.find((x) => x.id === id) ||
+          MealMatchAPI.getAllChainMenuItems().find((x) => x.id === id) ||
+          MealMatchAPI.getGroceryItems().find((x) => x.id === id);
         return `<span class="compare-tray-item">${MealMatch.escapeHtml(m ? m.name : id)}</span>`;
       });
       compareTray.hidden = false;
@@ -322,7 +342,7 @@
       }
       return `
         <div class="no-image-placeholder">
-          <span class="no-img-icon">🍽️</span>
+          <span class="no-img-icon">${isGrocery ? "🛒" : "🍽️"}</span>
           <span>No image</span>
           <span class="no-img-sub">${forModal ? "Upload a food photo below" : "No official photo"}</span>
         </div>
@@ -338,9 +358,11 @@
         tags.push(`<span class="tag">🥗 ${MealMatch.escapeHtml(prefs.diets.slice(0, 2).join(", "))}</span>`);
       }
       if (selectedRestaurant) {
-        tags.push(`<span class="tag like">📍 ${MealMatch.escapeHtml(selectedRestaurant.name)}</span>`);
+        tags.push(`<span class="tag like">${isGrocery ? "🛒" : "📍"} ${MealMatch.escapeHtml(selectedRestaurant.name)}</span>`);
       } else if (loc.city) {
-        tags.push(`<span class="tag">📍 ${MealMatch.escapeHtml(loc.city)}, ${MealMatch.escapeHtml(loc.state)}</span>`);
+        tags.push(`<span class="tag">${isGrocery ? "🛒" : "📍"} ${MealMatch.escapeHtml(loc.city)}, ${MealMatch.escapeHtml(loc.state)}</span>`);
+      } else if (isGrocery) {
+        tags.push(`<span class="tag">🛒 Grocery mode</span>`);
       }
       if (prefs.likes?.length) {
         tags.push(`<span class="tag like">♥ ${MealMatch.escapeHtml(prefs.likes.slice(0, 3).join(", "))}</span>`);
@@ -383,7 +405,8 @@
     function clearRestaurantSelection() {
       selectedRestaurant = null;
       MealMatch.updateState((s) => {
-        s.location.selectedRestaurant = null;
+        if (isGrocery) s.location.selectedGroceryStore = null;
+        else s.location.selectedRestaurant = null;
       });
       renderSummary();
     }
@@ -476,20 +499,29 @@
           // No menu found for the chosen restaurant (or nothing matched the search).
           mealsContainer.innerHTML = `
             <div class="empty-state oops-state">
-              <div class="oops-emoji">🍽️</div>
-              <h3>Oops... We couldn't find your next meal here.</h3>
+              <div class="oops-emoji">${isGrocery ? "🛒" : "🍽️"}</div>
+              <h3>${isGrocery ? "No grocery foods matched that search." : "Oops... We couldn't find your next meal here."}</h3>
               <p style="margin-top:8px">
                 ${
                   activeQuery
-                    ? `No real menu items matched “${MealMatch.escapeHtml(activeQuery)}”. Try a different search or browse the chain menus.`
-                    : selectedRestaurant
-                      ? `We couldn't find a real published menu for <strong>${MealMatch.escapeHtml(selectedRestaurant.name)}</strong> right now.`
-                      : "No real menu items are available right now."
+                    ? isGrocery
+                      ? `No USDA grocery foods matched “${MealMatch.escapeHtml(activeQuery)}”. Try a broader word (like “chicken”, “oats” or “cheese”) or browse all grocery foods.`
+                      : `No real menu items matched “${MealMatch.escapeHtml(activeQuery)}”. Try a different search or browse the chain menus.`
+                    : isGrocery
+                      ? "No USDA grocery foods are available right now."
+                      : selectedRestaurant
+                        ? `We couldn't find a real published menu for <strong>${MealMatch.escapeHtml(selectedRestaurant.name)}</strong> right now.`
+                        : "No real menu items are available right now."
                 }
               </p>
               <div class="pill-group" style="justify-content:center;margin-top:18px">
-                <a class="btn btn-primary btn-sm" href="location.html">Pick Another Restaurant</a>
-                <button class="btn btn-soft btn-sm" type="button" id="browse-all-btn">Browse All Chain Menus</button>
+                ${
+                  isGrocery
+                    ? `<a class="btn btn-primary btn-sm" href="location.html">Pick Another Store</a>
+                       <button class="btn btn-soft btn-sm" type="button" id="browse-all-btn">Browse All Grocery Foods</button>`
+                    : `<a class="btn btn-primary btn-sm" href="location.html">Pick Another Restaurant</a>
+                       <button class="btn btn-soft btn-sm" type="button" id="browse-all-btn">Browse All Chain Menus</button>`
+                }
               </div>
             </div>
           `;
@@ -516,9 +548,11 @@
         return;
       }
 
-      const singleMenu = Boolean(selectedRestaurant) && !activeQuery;
+      // A chosen store (or a category filter) shows every matching item; the cap only applies
+      // when browsing the whole pool at once.
+      const singleMenu = Boolean(selectedRestaurant || isGrocery) && !activeQuery;
       const totalInView = list.length;
-      const chainsInView = new Set(list.map((m) => m.chain || m.source)).size;
+      const chainsInView = new Set(list.map((m) => (isGrocery ? m.category : m.chain || m.source))).size;
       let capped = false;
       if (!singleMenu && list.length > DEFAULT_CAP) {
         list = list.slice(0, DEFAULT_CAP);
@@ -528,7 +562,7 @@
         countNote.style.display = "block";
         countNote.innerHTML = `
           Showing the top <strong>${DEFAULT_CAP}</strong> of <strong>${totalInView.toLocaleString()}</strong> real items
-          ${selectedRestaurant ? "" : `across ${chainsInView} chains`}${currentCategory !== "All" ? ` in ${MealMatch.escapeHtml(currentCategory)}` : ""}${activeQuery ? ` for “${MealMatch.escapeHtml(activeQuery)}”` : ""}.
+          ${selectedRestaurant ? "" : `across ${chainsInView} ${isGrocery ? "food groups" : "chains"}`}${currentCategory !== "All" ? ` in ${MealMatch.escapeHtml(currentCategory)}` : ""}${activeQuery ? ` for “${MealMatch.escapeHtml(activeQuery)}”` : ""}.
           <a href="location.html">Pick a restaurant</a> to see its complete menu, or narrow things down with the category filters.
         `;
       } else {
@@ -626,8 +660,14 @@
 
       document.getElementById("modal-title").textContent = meal.name;
       document.getElementById("modal-match").textContent = `${meal.matchScore}% match`;
-      document.getElementById("modal-restaurant").textContent = `${meal.chain || meal.source} · ${meal.source}`;
+      document.getElementById("modal-restaurant").textContent = isGrocery
+        ? `${meal.category || "Grocery"} · ${meal.source}${meal.fdcId ? ` · FDC #${meal.fdcId}` : ""}`
+        : `${meal.chain || meal.source} · ${meal.source}`;
       document.getElementById("modal-serving").textContent = meal.serving ? `Serving basis: ${meal.serving}` : "";
+      document.getElementById("modal-ingredients-title").textContent = isGrocery ? "Food & nutrition basis" : "Ingredients";
+      document.getElementById("modal-ingredients-sub").textContent = isGrocery
+        ? `USDA publishes this food per 100 g${meal.usdaDescription ? ` — USDA description: “${meal.usdaDescription}”` : ""}. Scale it to the portion you actually eat. “Macros” looks up a branded product with the same name on Open Food Facts.`
+        : "Click “Macros” on any ingredient to query Open Food Facts live (per 100g).";
 
       const tagsHtml = [
         ...(meal.reasons || []).map((r) => `<span class="tag like">${MealMatch.escapeHtml(r)}</span>`),
@@ -680,52 +720,109 @@
         });
       });
 
-      // Each delivery app opens its own search for this exact dish ("Chain Dish Name") —
+      // Each delivery/grocery app opens its own public search for this exact item —
       // the most direct link those apps allow without a partner API.
+      //   Restaurants: DoorDash, Grubhub, Uber Eats.
+      //   Groceries:   the store's own app (e.g. Kroger), Instacart, Walmart, Target, Amazon… —
+      //                never DoorDash/Grubhub/Uber Eats, which don't sell groceries.
       const connections = MealMatch.loadState().connections;
-      const appLinks = [
-        { key: "doordash", name: "DoorDash" },
-        { key: "grubhub", name: "Grubhub" },
-        { key: "ubereats", name: "Uber Eats" }
-      ]
+      const storeSnapshot = selectedRestaurant
+        ? {
+            id: selectedRestaurant.id || "",
+            name: selectedRestaurant.name || "",
+            chainMatch: selectedRestaurant.chainMatch || "",
+            local: Boolean(selectedRestaurant.local)
+          }
+        : null;
+      const groceryProviders = isGrocery ? MealMatchAPI.groceryProvidersFor(selectedRestaurant) : [];
+      const modalApps = isGrocery
+        ? groceryProviders.map((p) => ({ key: p.key, name: p.name }))
+        : [
+            { key: "doordash", name: "DoorDash" },
+            { key: "grubhub", name: "Grubhub" },
+            { key: "ubereats", name: "Uber Eats" }
+          ];
+      const appLinks = modalApps
         .map(
           (app) => `
-          <a class="btn btn-soft btn-sm" href="${MealMatch.escapeHtml(MealMatchAPI.handoffUrl(app.key, meal))}" target="_blank" rel="noopener">
-            <span class="dot-badge dot-${app.key}"></span> ${app.name}${connections[app.key] ? " ✓" : ""}
+          <a class="btn btn-soft btn-sm" href="${MealMatch.escapeHtml(
+            MealMatchAPI.handoffUrl(app.key, meal, isGrocery ? { storeType: "grocery", store: storeSnapshot } : undefined)
+          )}" target="_blank" rel="noopener">
+            <span class="dot-badge dot-${app.key}"></span> ${MealMatch.escapeHtml(app.name)}${connections[app.key] ? " ✓" : ""}
           </a>`
         )
         .join("");
-      document.getElementById("modal-actions").innerHTML = `
-        <button class="btn btn-accent btn-lg btn-block" id="order-meal-btn" type="button">
-          Order This Meal — Confirm &amp; Choose App →
-        </button>
-        <div class="order-link-row">${appLinks}
-        </div>
-        <p class="helper-note" style="margin:0;flex-basis:100%">
-          “Order This Meal” opens a confirmation page where you pick the delivery app and confirm your address.
-          The app buttons open DoorDash, Grubhub or Uber Eats already searching for this dish.
-          You finish and pay in the app with the card already on file there — MealMatch never sees card numbers.
-        </p>
-      `;
 
-      document.getElementById("order-meal-btn").addEventListener("click", () => {
-        MealMatch.updateState((s) => {
-          s.pendingOrder = {
-            mealId: meal.id,
-            name: meal.name,
-            chain: meal.chain || "",
-            serving: meal.serving || "",
-            category: meal.category || "",
-            kcal: meal.kcal,
-            protein: meal.protein,
-            carbs: meal.carbs,
-            fat: meal.fat,
-            source: meal.source || "",
-            createdAt: new Date().toISOString()
-          };
+      const noOnlineChain = isGrocery ? MealMatchAPI.matchGroceryChain((selectedRestaurant && selectedRestaurant.name) || "") : null;
+      const noOnlineNote = noOnlineChain && noOnlineChain.noOnlineNote ? noOnlineChain.noOnlineNote : "";
+
+      if (isGrocery && !groceryProviders.length) {
+        // e.g. Trader Joe's: no delivery or online ordering, so there is no app to hand off to.
+        document.getElementById("modal-actions").innerHTML = `
+          <div class="grocery-warning" style="flex-basis:100%;margin:0">${MealMatch.escapeHtml(noOnlineNote || "This store has no online ordering MealMatch can hand off to.")}</div>
+          <a class="btn btn-soft btn-sm" href="location.html">Pick Another Store</a>
+          <a class="btn btn-ghost btn-sm" href="location.html">Browse stores without a selection</a>
+          <p class="helper-note" style="margin:0;flex-basis:100%">
+            You can still use this nutrition data to plan — just buy the item in person. With no store selected, MealMatch offers
+            Instacart, Kroger, Walmart, Target and Amazon instead.
+          </p>
+        `;
+      } else {
+        const providerNames = modalApps.map((a) => a.name);
+        const appListText =
+          providerNames.length > 1
+            ? `${providerNames.slice(0, -1).join(", ")} or ${providerNames[providerNames.length - 1]}`
+            : providerNames[0] || "a grocery app";
+        document.getElementById("modal-actions").innerHTML = isGrocery
+          ? `
+          <button class="btn btn-accent btn-lg btn-block" id="order-meal-btn" type="button">
+            Order This Grocery Item — Choose Grocery App →
+          </button>
+          <div class="order-link-row">${appLinks}
+          </div>
+          <p class="helper-note" style="margin:0;flex-basis:100%">
+            “Order This Grocery Item” opens a confirmation page where you pick the grocery app and confirm your address.
+            The app buttons open ${MealMatch.escapeHtml(appListText)} already searching for <strong>${MealMatch.escapeHtml(MealMatchAPI.groceryHandoffQuery(meal))}</strong> — you pick the exact product and size there.
+            You finish and pay in the app with the card already on file there — MealMatch never sees card numbers.
+            Ordering is handed off to grocery apps only (never DoorDash, Grubhub or Uber Eats).
+          </p>
+        `
+          : `
+          <button class="btn btn-accent btn-lg btn-block" id="order-meal-btn" type="button">
+            Order This Meal — Confirm &amp; Choose App →
+          </button>
+          <div class="order-link-row">${appLinks}
+          </div>
+          <p class="helper-note" style="margin:0;flex-basis:100%">
+            “Order This Meal” opens a confirmation page where you pick the delivery app and confirm your address.
+            The app buttons open DoorDash, Grubhub or Uber Eats already searching for this dish.
+            You finish and pay in the app with the card already on file there — MealMatch never sees card numbers.
+          </p>
+        `;
+
+        document.getElementById("order-meal-btn").addEventListener("click", () => {
+          MealMatch.updateState((s) => {
+            s.pendingOrder = {
+              mealId: meal.id,
+              name: meal.name,
+              chain: meal.chain || "",
+              serving: meal.serving || "",
+              category: meal.category || "",
+              kcal: meal.kcal,
+              protein: meal.protein,
+              carbs: meal.carbs,
+              fat: meal.fat,
+              source: meal.source || "",
+              storeType: isGrocery ? "grocery" : "restaurant",
+              // Grocery only: snapshot of the store the hand-off should use (null = no store picked).
+              store: isGrocery ? storeSnapshot : undefined,
+              searchTerm: isGrocery ? meal.searchTerm || "" : undefined,
+              createdAt: new Date().toISOString()
+            };
+          });
+          MealMatch.go("order.html");
         });
-        MealMatch.go("order.html");
-      });
+      }
 
       modal.classList.add("open");
     }
@@ -809,18 +906,23 @@
     async function loadMeals(customQuery = "") {
       activeQuery = customQuery.trim();
       showSkeletons();
-      apiStatus.textContent = activeQuery
-        ? "Searching live sources…"
-        : selectedRestaurant
-          ? `Loading the full menu for ${selectedRestaurant.name}…`
-          : "Loading real items…";
+      apiStatus.textContent = isGrocery
+        ? activeQuery
+          ? "Searching grocery foods…"
+          : "Loading USDA grocery foods…"
+        : activeQuery
+          ? "Searching live sources…"
+          : selectedRestaurant
+            ? `Loading the full menu for ${selectedRestaurant.name}…`
+            : "Loading real items…";
       resetSearchBtn.style.display = activeQuery ? "inline-flex" : "none";
       categoryRow.style.display = "none";
       countNote.style.display = "none";
       try {
         const { meals, sourceLabel, found } = await MealMatchAPI.fetchMeals({
           selectedRestaurant,
-          customQuery: activeQuery
+          customQuery: activeQuery,
+          storeType: isGrocery ? "grocery" : "restaurant"
         });
         currentMeals = (meals || []).map((m) => MealMatchAPI.scoreMeal(m, prefs));
         lastFound = Boolean(found && currentMeals.length);
