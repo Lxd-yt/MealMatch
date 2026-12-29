@@ -17,9 +17,9 @@
       <div class="eyebrow">NutriQuest Pro · Side-by-Side Compare</div>
       <h1>Two or three meals. One clear winner.</h1>
       <p class="lead">
-        Line up to three real menu items — or USDA grocery foods — next to each other and see which one gives you the most protein for the
+        Line up to three real menu items — or homemade recipes — next to each other and see which one gives you the most protein for the
         calories, the fewest carbs, or the lightest hit on your daily goals — using each item's published nutrition. Each column shows its
-        serving basis (restaurant serving, or per 100 g for grocery foods).
+        serving basis (restaurant serving, or per serving for a homemade recipe whose nutrition is calculated from USDA FoodData Central ingredients).
       </p>
     </section>
 
@@ -42,13 +42,13 @@
         <div class="section-head">
           <div>
             <h2>Add meals to compare</h2>
-            <p class="section-sub">Search the real menu database, or press <strong>＋ Compare</strong> on any meal card while browsing.</p>
+            <p class="section-sub">Search the real menu database and homemade recipes, or press <strong>＋ Compare</strong> on any meal or recipe card while browsing.</p>
           </div>
           <button class="btn btn-ghost btn-sm" id="compare-clear-btn" type="button">Clear all</button>
         </div>
         <label class="field" style="margin-bottom:10px">
           <span class="visually-hidden">Search meals</span>
-          <input class="input" id="compare-search" type="text" placeholder="Search by dish, food or restaurant (e.g. Chipotle chicken, chicken breast, oats)…" maxlength="60" />
+          <input class="input" id="compare-search" type="text" placeholder="Search by dish, food, recipe or restaurant (e.g. Chipotle chicken, chicken quinoa, salmon)…" maxlength="60" />
         </label>
         <div class="compare-picker" id="compare-picker"></div>
         <div class="planner-message info" id="compare-message" role="status" aria-live="polite" hidden></div>
@@ -61,6 +61,7 @@
   <script src="data.js"></script>
   <script src="menus-data.js"></script>
   <script src="grocery-data.js"></script>
+  <script src="recipes-data.js"></script>
   <script src="api.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
   <script src="supabase-config.js"></script>
@@ -78,9 +79,10 @@
     const searchInput = document.getElementById("compare-search");
     const messageEl = document.getElementById("compare-message");
 
-    // Restaurant menu items + USDA grocery foods (per 100 g, clearly labelled in the table's
-    // "Serving basis" row) so grocery items added from Find Meals can be compared too.
-    const ALL_ITEMS = [...NutriQuestAPI.getAllChainMenuItems(), ...NutriQuestAPI.getGroceryItems()];
+    // Restaurant menu items + homemade recipes (built from USDA grocery data, clearly labelled
+    // in the table's "Serving basis" row) so recipes added from Find Meals can be compared too.
+    // The raw USDA grocery foods stay in the pool so older saved comparisons still resolve.
+    const ALL_ITEMS = [...NutriQuestAPI.getAllChainMenuItems(), ...NutriQuestAPI.getRecipeMeals(), ...NutriQuestAPI.getGroceryItems()];
     let query = "";
 
     function esc(s) {
@@ -257,7 +259,7 @@
       }
       const shown = pool.slice(0, 8);
       if (!shown.length) {
-        picker.innerHTML = `<p class="section-sub" style="margin:0">No real menu items matched “${esc(query)}”. Try another name or browse Find Meals.</p>`;
+        picker.innerHTML = `<p class="section-sub" style="margin:0">No real menu items or homemade recipes matched “${esc(query)}”. Try another name or browse Find Meals.</p>`;
         return;
       }
       picker.innerHTML = shown

@@ -1079,6 +1079,259 @@
     return items.filter((it) => words.every((w) => normText(it.category || "").includes(w)));
   }
 
+  /* ============ Homemade recipes: ingredients, nutrition, shopping list ============ */
+
+  // Units Instacart's shopping-list API accepts (docs.instacart.com → Units of measurement,
+  // read 2026-12-28). supabase/functions/grocery enforces the same list — an unsupported unit
+  // makes Instacart's quantity matching fail, so anything else falls back to "1 each".
+  const INSTACART_UNITS = [
+    "each", "bunch", "bunches", "can", "cans", "ears", "head", "heads", "package", "packages", "packet",
+    "large", "lrg", "lge", "lg", "medium", "med", "md", "small", "sm",
+    "cup", "cups", "c", "tablespoon", "tablespoons", "tb", "tbs", "teaspoon", "teaspoons", "ts", "tsp", "tspn",
+    "gallon", "gallons", "gal", "gals", "milliliter", "millilitre", "milliliters", "millilitres", "ml", "mls",
+    "liter", "litre", "liters", "litres", "l", "pint", "pints", "pt", "pts", "quart", "quarts", "qt", "qts",
+    "gram", "grams", "g", "gs", "kilogram", "kilograms", "kg", "kgs", "pound", "pounds", "lb", "lbs",
+    "ounce", "ounces", "oz", "fl oz can", "fl oz container", "fl oz jar", "fl oz pouch", "fl oz ounce",
+    "lb bag", "lb can", "lb container", "per lb", "oz bag", "oz can", "oz container", "pt container"
+  ];
+
+  // Shown in the recipe modal: things no recipe lists as an ingredient.
+  const RECIPE_PANTRY_NOTE = "Not on the list: salt, pepper and water — add anything else you're out of.";
+
+  function round1(n) {
+    return Math.round(Number(n) * 10) / 10;
+  }
+
+  function fmtQty(q) {
+    const n = Number(q);
+    if (!Number.isFinite(n)) return "1";
+    return Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100);
+  }
+
+  function getRecipes() {
+    const raw = Array.isArray(window.NUTRIQUEST_RECIPES) ? window.NUTRIQUEST_RECIPES : [];
+    return raw.filter(
+      (r) =>
+        r &&
+        typeof r.id === "string" &&
+        r.id &&
+        typeof r.name === "string" &&
+        r.name &&
+        Array.isArray(r.ingredients) &&
+        r.ingredients.length > 0 &&
+        Number(r.servings) > 0
+    );
+  }
+
+  // Resolves a recipe's ingredients against the USDA grocery items. Ingredients whose item
+  // doesn't exist (or has no positive gram amount) are left out, so bad data can never turn
+  // into invented nutrition.
+  function recipeIngredients(recipe) {
+    const index = {};
+    getGroceryItems().forEach((it) => {
+      index[it.id] = it;
+    });
+    const out = [];
+    for (const ing of (recipe && recipe.ingredients) || []) {
+      const rawId = String((ing && ing.item) || "");
+      const itemId = /^grocery-/.test(rawId) ? rawId : `grocery-${rawId}`;
+      const item = index[itemId];
+      const grams = Number(ing && ing.grams);
+      if (!item || !(grams > 0)) continue;
+      const buy = Array.isArray(ing.buy) ? ing.buy : [];
+      const quantity = Number(buy[0]) > 0 ? Number(buy[0]) : 1;
+      const unit = String(buy[1] || "each").trim().toLowerCase();
+      const shopName = String(ing.shop || item.searchTerm || item.name).trim();
+      out.push({
+        itemId,
+        name: item.name,
+        shopName,
+        grams,
+        amount: String(ing.amount || `${fmtQty(grams)} g`),
+        quantity,
+        unit,
+        tags: item.tags || []
+      });
+    }
+    return out;
+  }
+
+  // Per-serving nutrition: the USDA per-100 g values of every ingredient, scaled to the grams
+  // the recipe uses, added up and divided by servings. No values are estimated.
+  function recipeTotals(recipe) {
+    const index = {};
+    getGroceryItems().forEach((it) => {
+      index[it.id] = it;
+    });
+    const items = recipeIngredients(recipe);
+    const servings = Math.max(1, Number(recipe && recipe.servings) || 1);
+    let kcal = 0;
+    let protein = 0;
+    let carbs = 0;
+    let fat = 0;
+    for (const ing of items) {
+      const it = index[ing.itemId];
+      const f = ing.grams / 100;
+      kcal += Number(it.kcal) * f;
+      protein += Number(it.protein) * f;
+      carbs += Number(it.carbs) * f;
+      fat += Number(it.fat) * f;
+    }
+    return {
+      servings,
+      kcal: Math.round(kcal / servings),
+      protein: round1(protein / servings),
+      carbs: round1(carbs / servings),
+      fat: round1(fat / servings)
+    };
+  }
+
+  // Diet tags are true only when every ingredient qualifies; "Contains …" tags flag allergens
+  // and meats. High Protein / Low Calorie / Low Carb come from the per-serving totals.
+  function recipeTags(recipe) {
+    const items = recipeIngredients(recipe);
+    const totals = recipeTotals(recipe);
+    const has = (t) => items.length > 0 && items.every((i) => (i.tags || []).includes(t));
+    const any = (t) => items.some((i) => (i.tags || []).includes(t));
+    const tags = [];
+    if (has("Vegan")) tags.push("Vegan");
+    if (has("Vegan") || has("Vegetarian")) tags.push("Vegetarian");
+    if (has("Gluten-Free")) tags.push("Gluten-Free");
+    // A Vegan ingredient contains no dairy by definition (most plain plant foods in
+    // grocery-data.js carry the Vegan flag but not the separate Dairy-Free flag), so
+    // Vegan counts as dairy-free here.
+    if (items.length > 0 && (has("Vegan") || items.every((i) => (i.tags || []).includes("Dairy-Free")))) tags.push("Dairy-Free");
+    if (totals.protein >= 20) tags.push("High Protein");
+    if (totals.kcal <= 400) tags.push("Low Calorie");
+    if (totals.carbs <= 20) tags.push("Low Carb");
+    if (any("Nuts")) tags.push("Contains Nuts");
+    if (any("Seafood")) tags.push("Contains Seafood");
+    if (any("Pork")) tags.push("Contains Pork");
+    if (any("Beef")) tags.push("Contains Beef");
+    return tags;
+  }
+
+  // Turns a recipe into the same meal shape as restaurant / grocery items, so cards, sorting,
+  // scoring, favourites and compare all work unchanged.
+  function recipeToMeal(recipe) {
+    const t = recipeTotals(recipe);
+    const items = recipeIngredients(recipe);
+    return {
+      id: recipe.id,
+      recipeId: recipe.id,
+      name: recipe.name,
+      chain: "Homemade",
+      cuisine: recipe.mealType || "Meal",
+      category: recipe.mealType || "Meal",
+      mealType: recipe.mealType || "Meal",
+      serving: `Per serving (1 of ${t.servings})`,
+      kcal: t.kcal,
+      protein: t.protein,
+      carbs: t.carbs,
+      fat: t.fat,
+      tags: recipeTags(recipe),
+      ingredients: items.map((i) => ({ name: i.name, measure: i.amount })),
+      recipeIngredients: items,
+      steps: Array.isArray(recipe.steps) ? recipe.steps.slice() : [],
+      timeMinutes: Number(recipe.timeMinutes) || 0,
+      servings: t.servings,
+      blurb: recipe.blurb || "",
+      pantryNote: RECIPE_PANTRY_NOTE,
+      isRecipe: true,
+      storeType: "grocery",
+      source: "Homemade · nutrition calculated from USDA FoodData Central",
+      image: null,
+      searchTerm: recipe.name
+    };
+  }
+
+  function getRecipeMeals() {
+    return getRecipes().map(recipeToMeal);
+  }
+
+  // Search matches the recipe name, meal type, tags, blurb and ingredients (shopper names).
+  // "-free" tags are only searched when the query mentions "free", so "dairy free" finds
+  // Dairy-Free recipes while "milk" finds recipes that use milk.
+  function searchRecipeMeals(query) {
+    const meals = getRecipeMeals();
+    const q = normText(query);
+    if (!q) return meals;
+    const words = q.split(" ").filter(Boolean);
+    const wantsFree = /\bfree\b/.test(q);
+    return meals.filter((m) => {
+      const tagText = (m.tags || [])
+        .filter((t) => (wantsFree ? /-free$/i.test(String(t)) : !/-free$/i.test(String(t))))
+        .join(" ");
+      const hay = normText(
+        [m.name, m.category, m.blurb, tagText, (m.recipeIngredients || []).map((i) => `${i.shopName} ${i.name}`).join(" ")].join(" ")
+      );
+      return words.every((w) => hay.includes(w));
+    });
+  }
+
+  // One shopping-list line with a quantity/unit a grocery app accepts (anything else becomes
+  // "1 each", never an invented amount). Shared by the recipe modal, the order page and the
+  // Instacart request so they always show and send the same numbers.
+  function recipeBuyLine(i) {
+    const unitOk = INSTACART_UNITS.includes(i.unit);
+    const quantity = unitOk ? i.quantity : 1;
+    const unit = unitOk ? i.unit : "each";
+    return {
+      itemId: i.itemId,
+      name: i.shopName,
+      displayText: `${fmtQty(quantity)} ${unit} ${i.shopName}`,
+      quantity,
+      unit,
+      searchTerm: i.shopName,
+      grams: i.grams,
+      amount: i.amount
+    };
+  }
+
+  // The shopping list handed to the grocery app: one line per ingredient the cook ticked
+  // (all of them when selectedItemIds is omitted), with the quantity/unit to buy. `name` is
+  // the shopper-style product name; `searchTerm` is what the per-item search links use.
+  // Accepts a recipe from NUTRIQUEST_RECIPES or the meal shape from recipeToMeal().
+  function recipeShoppingList(recipe, selectedItemIds) {
+    const allowed = Array.isArray(selectedItemIds) ? new Set(selectedItemIds) : null;
+    const items = recipe && Array.isArray(recipe.recipeIngredients) ? recipe.recipeIngredients : recipeIngredients(recipe);
+    return items.filter((i) => i && i.itemId && (!allowed || allowed.has(i.itemId))).map(recipeBuyLine);
+  }
+
+  // Asks the "grocery" Supabase Edge Function to create a pre-filled Instacart shopping-list
+  // page (POST /idp/v1/products/products_link on Instacart's side). The Instacart API key lives
+  // only in Supabase secrets, never here. -> { ok: true, url } | { ok: false, notConfigured?, error }
+  async function createInstacartList({ title, items }) {
+    const cfg = window.NUTRIQUEST_SUPABASE || {};
+    const base = String(cfg.url || "").replace(/\/+$/, "");
+    if (!base) return { ok: false, notConfigured: true, error: "Pre-filled grocery lists aren't switched on yet." };
+    const headers = { "Content-Type": "application/json" };
+    if (cfg.publishableKey) {
+      headers.apikey = cfg.publishableKey;
+      headers.Authorization = `Bearer ${cfg.publishableKey}`;
+    }
+    let res;
+    try {
+      res = await fetch(`${base}/functions/v1/grocery`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ title, items })
+      });
+    } catch (_) {
+      return { ok: false, notConfigured: true, error: "Couldn't reach the grocery-list service." };
+    }
+    let body = null;
+    try {
+      body = await res.json();
+    } catch (_) {}
+    const code = String((body && (body.error || body.code)) || "");
+    if (res.ok && body && /^https:\/\//i.test(String(body.url || ""))) return { ok: true, url: body.url };
+    if (res.status === 404 || res.status === 501 || code === "not_configured") {
+      return { ok: false, notConfigured: true, error: "Pre-filled grocery lists aren't switched on yet." };
+    }
+    return { ok: false, error: String((body && body.message) || "The grocery-list service didn't return a link.") };
+  }
+
   // Only absolute http(s) links from OpenStreetMap tags are ever turned into href values.
   function httpUrl(value) {
     const s = String(value || "").trim();
@@ -1413,6 +1666,19 @@
     groceryHandoffUrl,
     getGroceryItems,
     searchGroceryItems,
+    // Homemade recipes (grocery mode)
+    INSTACART_UNITS,
+    RECIPE_PANTRY_NOTE,
+    getRecipes,
+    recipeIngredients,
+    recipeTotals,
+    recipeTags,
+    recipeToMeal,
+    getRecipeMeals,
+    searchRecipeMeals,
+    recipeBuyLine,
+    recipeShoppingList,
+    createInstacartList,
     MENU_CACHE_VERSION,
     CHAIN_DEFS,
     CHAIN_CATEGORIES,
@@ -1717,19 +1983,20 @@
     },
 
     // 6) Load REAL items for the selected restaurant (or browse all chains / live search).
-    //    In grocery mode the pool is the USDA grocery data (per 100 g) instead of restaurant menus.
+    //    In grocery mode the pool is homemade recipes built from USDA grocery data instead of
+    //    restaurant menus; each recipe's per-serving nutrition comes from its USDA ingredients.
     async fetchMeals({ selectedRestaurant, customQuery = "", storeType = "" }) {
       const groceryMode = storeType === "grocery" || Boolean(selectedRestaurant && selectedRestaurant.storeType === "grocery");
       if (groceryMode) {
         const q = customQuery.trim();
-        const items = searchGroceryItems(q);
+        const meals = searchRecipeMeals(q);
         return {
-          meals: items,
-          found: items.length > 0,
+          meals,
+          found: meals.length > 0,
           storeType: "grocery",
           sourceLabel: q
-            ? `Grocery search “${q}”: ${items.length} real ${items.length === 1 ? "food" : "foods"} (USDA, per 100 g)`
-            : `USDA grocery foods: ${items.length} real items (per 100 g)`
+            ? `Recipe search “${q}”: ${meals.length} homemade ${meals.length === 1 ? "meal" : "meals"}`
+            : `Homemade recipes: ${meals.length} meals you can cook yourself`
         };
       }
       if (customQuery.trim()) {

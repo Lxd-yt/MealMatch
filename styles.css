@@ -3496,3 +3496,196 @@ a.pro-feature-card:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ---------- Homemade recipes (grocery mode) ---------- */
+
+/* Recipe modal: "Buy: …" chip next to each ingredient's recipe amount */
+.ing-buy {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  border: 1px solid var(--accent-border);
+  color: var(--accent-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Recipe modal: numbered cooking steps */
+.recipe-steps {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.recipe-steps h3 {
+  margin: 0 0 8px;
+}
+
+.recipe-steps ol {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.recipe-steps li::marker {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+/* Order page (step 1): tick-off ingredient checklist for a recipe order */
+.recipe-checklist {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+}
+
+.recipe-checklist-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-bottom: 10px;
+}
+
+.recipe-checklist-items {
+  display: grid;
+  gap: 8px;
+}
+
+.recipe-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.recipe-check-row:has(input:checked) {
+  border-color: var(--accent-border);
+  background: #fff;
+}
+
+.recipe-check-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.recipe-check-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.recipe-check-buy {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  white-space: nowrap;
+}
+
+/* Order summary: the ingredients that will be on the list */
+.summary-ingredients {
+  margin-top: 10px;
+}
+
+.summary-ingredients ul,
+.confirm-items ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.summary-ingredients li {
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.4;
+}
+
+.summary-ingredients li::before {
+  content: "•";
+  position: absolute;
+  left: 2px;
+  color: var(--accent-dark);
+}
+
+/* Confirm modal (recipe orders): the ticked ingredients */
+.confirm-items {
+  padding: 11px 14px 13px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-soft);
+  display: grid;
+  gap: 6px;
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+.confirm-items ul {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 4px 12px;
+}
+
+/* Hand-off panel (recipe orders): tick-off list with a search link per ingredient */
+.handoff-items {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.handoff-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.handoff-item-name {
+  font-weight: 650;
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .recipe-check-buy {
+    white-space: normal;
+    flex-basis: 100%;
+    padding-left: 28px;
+  }
+
+  .handoff-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .recipe-steps {
+    padding: 14px;
+  }
+}

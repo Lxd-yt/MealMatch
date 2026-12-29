@@ -1,9 +1,14 @@
-# Supabase CLI config for the `billing` Edge Function.
+# Supabase CLI config for the `billing` and `grocery` Edge Functions.
 #
-# The function checks the Supabase session itself for "checkout"/"portal" calls and checks
-# Stripe's signature for webhooks, so the platform-level JWT check is off.
-# (Deploying from the Dashboard editor: turn "Verify JWT" off in the function's settings.)
+# billing: the function checks the Supabase session itself for "checkout"/"portal" calls and
+# checks Stripe's signature for webhooks, so the platform-level JWT check is off.
+# grocery: called without signing in — it accepts only a strict, size-limited shopping list and
+# keeps the Instacart API key in Supabase secrets, so the platform-level JWT check is off too.
+# (Deploying from the Dashboard editor: turn "Verify JWT" off in each function's settings.)
 project_id = "vpaaorzqogxgwbqivosr"
 
 [functions.billing]
+verify_jwt = false
+
+[functions.grocery]
 verify_jwt = false

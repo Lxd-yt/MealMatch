@@ -111,6 +111,8 @@
           <p class="section-sub" id="modal-ingredients-sub">Click “Macros” on any ingredient to query Open Food Facts live (per 100g).</p>
           <div class="ingredient-list" id="modal-ingredients"></div>
           <div id="nutrition-lookup-result"></div>
+          <!-- Homemade recipes only: numbered cooking steps (built by the script below) -->
+          <div id="recipe-steps"></div>
         </div>
 
         <div class="modal-actions" id="modal-actions"></div>
@@ -121,6 +123,7 @@
   <script src="data.js"></script>
   <script src="menus-data.js"></script>
   <script src="grocery-data.js"></script>
+  <script src="recipes-data.js"></script>
   <script src="api.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
   <script src="supabase-config.js"></script>
@@ -134,9 +137,9 @@
     const state = NutriQuest.loadState();
     const prefs = state.preferences;
     const loc = state.location;
-    // Grocery mode: the Location step's store type decides which pool is shown — USDA grocery
-    // foods (per 100 g) ordered through grocery apps, or restaurant menus ordered through
-    // DoorDash / Grubhub / Uber Eats.
+    // Grocery mode: the Location step's store type decides which pool is shown — homemade
+    // recipes built from USDA grocery data (ingredient list handed to grocery apps), or
+    // restaurant menus ordered through DoorDash / Grubhub / Uber Eats.
     const isGrocery = loc.storeType === "grocery";
     let selectedRestaurant = isGrocery ? loc.selectedGroceryStore : loc.selectedRestaurant;
 
@@ -151,14 +154,16 @@
     const proPanel = document.getElementById("pro-panel");
     const compareTray = document.getElementById("compare-tray");
 
-    // Grocery mode wording: the pool is USDA grocery foods (per 100 g) instead of restaurant menus.
+    // Grocery mode wording: the pool is homemade recipes built from USDA grocery data instead
+    // of restaurant menus. Each recipe's per-serving nutrition is calculated from the USDA
+    // values of its ingredients (api.js recipeTotals).
     if (isGrocery) {
-      const groceryItems = NutriQuestAPI.getGroceryItems();
-      const groupCount = new Set(groceryItems.map((m) => m.category)).size;
-      document.getElementById("meals-title").textContent = "Real grocery foods. USDA-verified.";
-      document.getElementById("meals-lead").innerHTML = `Browse <strong>${groceryItems.length} real grocery foods</strong> with nutrition from <strong>USDA FoodData Central</strong> (per 100 g — scale it to the portion you actually eat) across ${groupCount} food groups. Pick a grocery store on the Location step, or just search below. Ordering hands off to that store's own app, Instacart, Walmart, Target or Amazon — never DoorDash, Grubhub or Uber Eats.`;
+      const recipes = NutriQuestAPI.getRecipeMeals();
+      const typeCount = new Set(recipes.map((m) => m.mealType)).size;
+      document.getElementById("meals-title").textContent = "Meals you can make yourself.";
+      document.getElementById("meals-lead").innerHTML = `Browse <strong>${recipes.length} homemade recipes</strong> across ${typeCount} meal types, with per-serving nutrition calculated from <strong>USDA FoodData Central</strong> ingredients. Open a recipe for the steps, then NutriQuest builds the shopping list and hands it to Instacart or the grocery app you pick — the store's own app, Walmart, Target or Amazon — never DoorDash, Grubhub or Uber Eats.`;
       document.getElementById("change-spot-link").textContent = "Change Store";
-      searchInput.placeholder = "Search grocery foods (e.g. chicken breast, oats, eggs, broccoli)…";
+      searchInput.placeholder = "Search recipes or ingredients (e.g. chicken, pasta, vegan, breakfast)…";
       const searchSubmit = document.querySelector("#usda-search-form button[type=submit]");
       if (searchSubmit) searchSubmit.textContent = "Search";
     }
@@ -282,7 +287,8 @@
         const m =
           currentMeals.find((x) => x.id === id) ||
           NutriQuestAPI.getAllChainMenuItems().find((x) => x.id === id) ||
-          NutriQuestAPI.getGroceryItems().find((x) => x.id === id);
+          NutriQuestAPI.getGroceryItems().find((x) => x.id === id) ||
+          NutriQuestAPI.getRecipeMeals().find((x) => x.id === id);
         return `<span class="compare-tray-item">${NutriQuest.escapeHtml(m ? m.name : id)}</span>`;
       });
       compareTray.hidden = false;
@@ -500,15 +506,15 @@
           mealsContainer.innerHTML = `
             <div class="empty-state oops-state">
               <div class="oops-emoji">${isGrocery ? "🛒" : "🍽️"}</div>
-              <h3>${isGrocery ? "No grocery foods matched that search." : "Oops... We couldn't find your next meal here."}</h3>
+              <h3>${isGrocery ? "No recipes matched that search." : "Oops... We couldn't find your next meal here."}</h3>
               <p style="margin-top:8px">
                 ${
                   activeQuery
                     ? isGrocery
-                      ? `No USDA grocery foods matched “${NutriQuest.escapeHtml(activeQuery)}”. Try a broader word (like “chicken”, “oats” or “cheese”) or browse all grocery foods.`
+                      ? `No homemade recipes matched “${NutriQuest.escapeHtml(activeQuery)}”. Try a broader word (like “chicken”, “pasta”, “vegan” or “breakfast”) or browse all recipes.`
                       : `No real menu items matched “${NutriQuest.escapeHtml(activeQuery)}”. Try a different search or browse the chain menus.`
                     : isGrocery
-                      ? "No USDA grocery foods are available right now."
+                      ? "No homemade recipes are available right now."
                       : selectedRestaurant
                         ? `We couldn't find a real published menu for <strong>${NutriQuest.escapeHtml(selectedRestaurant.name)}</strong> right now.`
                         : "No real menu items are available right now."
@@ -518,7 +524,7 @@
                 ${
                   isGrocery
                     ? `<a class="btn btn-primary btn-sm" href="location.html">Pick Another Store</a>
-                       <button class="btn btn-soft btn-sm" type="button" id="browse-all-btn">Browse All Grocery Foods</button>`
+                       <button class="btn btn-soft btn-sm" type="button" id="browse-all-btn">Browse All Recipes</button>`
                     : `<a class="btn btn-primary btn-sm" href="location.html">Pick Another Restaurant</a>
                        <button class="btn btn-soft btn-sm" type="button" id="browse-all-btn">Browse All Chain Menus</button>`
                 }
@@ -573,7 +579,13 @@
         .map((m, idx) => {
           const fav = isFavorite(m.id);
           const inCompare = NutriQuest.compare ? NutriQuest.compare.has(m.id) : false;
-          const ingPreview = (m.ingredients || []).slice(0, 4).map((i) => i.name).join(", ");
+          // Recipes preview what you'd buy (shopper names); restaurants preview their ingredients.
+          const previewParts = m.isRecipe
+            ? (m.recipeIngredients || []).map((i) => i.shopName)
+            : (m.ingredients || []).map((i) => i.name);
+          const ingPreview =
+            previewParts.slice(0, 4).join(", ") +
+            (m.isRecipe && previewParts.length > 4 ? ` +${previewParts.length - 4} more` : "");
           return `
             <article class="meal-card" style="animation-delay:${Math.min(idx * 40, 360)}ms" data-meal-id="${NutriQuest.escapeHtml(m.id)}">
               <div class="meal-media">
@@ -648,6 +660,8 @@
 
     function openModal(meal) {
       activeMealId = meal.id;
+      // A homemade recipe (grocery mode) has its own modal: shopping-list ingredients + steps.
+      const isRecipe = Boolean(isGrocery && meal.isRecipe && Array.isArray(meal.recipeIngredients) && meal.recipeIngredients.length);
       renderModalHero(meal);
 
       const uploadStatus = document.getElementById("upload-status");
@@ -660,14 +674,23 @@
 
       document.getElementById("modal-title").textContent = meal.name;
       document.getElementById("modal-match").textContent = `${meal.matchScore}% match`;
+      const plural = (n, word) => `${n} ${word}${Number(n) === 1 ? "" : "s"}`;
       document.getElementById("modal-restaurant").textContent = isGrocery
-        ? `${meal.category || "Grocery"} · ${meal.source}${meal.fdcId ? ` · FDC #${meal.fdcId}` : ""}`
+        ? isRecipe
+          ? `${meal.mealType || "Recipe"} · Homemade · ${plural(meal.servings, "serving")} · ${meal.timeMinutes} min`
+          : `${meal.category || "Grocery"} · ${meal.source}${meal.fdcId ? ` · FDC #${meal.fdcId}` : ""}`
         : `${meal.chain || meal.source} · ${meal.source}`;
-      document.getElementById("modal-serving").textContent = meal.serving ? `Serving basis: ${meal.serving}` : "";
-      document.getElementById("modal-ingredients-title").textContent = isGrocery ? "Food & nutrition basis" : "Ingredients";
-      document.getElementById("modal-ingredients-sub").textContent = isGrocery
-        ? `USDA publishes this food per 100 g${meal.usdaDescription ? ` — USDA description: “${meal.usdaDescription}”` : ""}. Scale it to the portion you actually eat. “Macros” looks up a branded product with the same name on Open Food Facts.`
-        : "Click “Macros” on any ingredient to query Open Food Facts live (per 100g).";
+      document.getElementById("modal-serving").textContent = isRecipe
+        ? `Serving basis: per serving (1 of ${meal.servings}) · nutrition calculated from USDA FoodData Central ingredients`
+        : meal.serving
+          ? `Serving basis: ${meal.serving}`
+          : "";
+      document.getElementById("modal-ingredients-title").textContent = isRecipe || !isGrocery ? "Ingredients" : "Food & nutrition basis";
+      document.getElementById("modal-ingredients-sub").textContent = isRecipe
+        ? `${meal.recipeIngredients.length} ingredients for ${plural(meal.servings, "serving")} — the macros above are the USDA FoodData Central values of these ingredients, added up and divided by servings. ${meal.pantryNote || ""}`
+        : isGrocery
+          ? `USDA publishes this food per 100 g${meal.usdaDescription ? ` — USDA description: “${meal.usdaDescription}”` : ""}. Scale it to the portion you actually eat. “Macros” looks up a branded product with the same name on Open Food Facts.`
+          : "Click “Macros” on any ingredient to query Open Food Facts live (per 100g).";
 
       const tagsHtml = [
         ...(meal.reasons || []).map((r) => `<span class="tag like">${NutriQuest.escapeHtml(r)}</span>`),
@@ -684,41 +707,66 @@
 
       const ingBox = document.getElementById("modal-ingredients");
       const lookupResult = document.getElementById("nutrition-lookup-result");
+      const stepsBox = document.getElementById("recipe-steps");
       lookupResult.innerHTML = "";
+      stepsBox.innerHTML = "";
 
-      ingBox.innerHTML = meal.ingredients
-        .map(
-          (i) => `
+      if (isRecipe) {
+        // Recipe: every line is a ready shopping-list entry (what the recipe uses + what to buy
+        // in a quantity/unit a grocery app understands). No Open Food Facts lookup needed — the
+        // macros already come from these exact USDA ingredients.
+        ingBox.innerHTML = NutriQuestAPI.recipeShoppingList(meal)
+          .map(
+            (i) => `
+          <div class="ingredient-item">
+            <span><strong>${NutriQuest.escapeHtml(i.name)}</strong> · ${NutriQuest.escapeHtml(i.amount)} <span class="ing-buy">Buy: ${NutriQuest.escapeHtml(i.displayText)}</span></span>
+          </div>
+        `
+          )
+          .join("");
+        const steps = Array.isArray(meal.steps) ? meal.steps : [];
+        if (steps.length) {
+          stepsBox.innerHTML = `
+          <div class="recipe-steps">
+            <h3>How to make it <span class="section-sub">· ${plural(meal.servings, "serving")} · about ${meal.timeMinutes} min</span></h3>
+            <ol>${steps.map((st) => `<li>${NutriQuest.escapeHtml(st)}</li>`).join("")}</ol>
+          </div>`;
+        }
+      } else {
+        ingBox.innerHTML = meal.ingredients
+          .map(
+            (i) => `
           <div class="ingredient-item">
             <span><strong>${NutriQuest.escapeHtml(i.name)}</strong> ${i.measure ? `· ${NutriQuest.escapeHtml(i.measure)}` : ""}</span>
             <button type="button" data-lookup="${NutriQuest.escapeHtml(i.name)}">Macros</button>
           </div>
         `
-        )
-        .join("");
+          )
+          .join("");
 
-      ingBox.querySelectorAll("[data-lookup]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const name = btn.dataset.lookup;
-          lookupResult.innerHTML = `<div class="nutrition-lookup-box">Checking Open Food Facts for <strong>${NutriQuest.escapeHtml(name)}</strong>…</div>`;
-          try {
-            const info = await NutriQuestAPI.lookupIngredientNutrition(name);
-            if (!info) {
-              lookupResult.innerHTML = `<div class="nutrition-lookup-box">No exact Open Food Facts match found for <strong>${NutriQuest.escapeHtml(name)}</strong>.</div>`;
-              return;
-            }
-            lookupResult.innerHTML = `
+        ingBox.querySelectorAll("[data-lookup]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const name = btn.dataset.lookup;
+            lookupResult.innerHTML = `<div class="nutrition-lookup-box">Checking Open Food Facts for <strong>${NutriQuest.escapeHtml(name)}</strong>…</div>`;
+            try {
+              const info = await NutriQuestAPI.lookupIngredientNutrition(name);
+              if (!info) {
+                lookupResult.innerHTML = `<div class="nutrition-lookup-box">No exact Open Food Facts match found for <strong>${NutriQuest.escapeHtml(name)}</strong>.</div>`;
+                return;
+              }
+              lookupResult.innerHTML = `
               <div class="nutrition-lookup-box">
                 <strong>${NutriQuest.escapeHtml(info.product)}</strong> — per 100 g via Open Food Facts:
                 <strong>${info.kcal} kcal</strong> · ${info.protein}g protein · ${info.carbs}g carbs · ${info.fat}g fat
                 ${info.basis ? `<div class="section-sub" style="font-size:0.76rem;margin-top:4px">Matched product serving basis: ${NutriQuest.escapeHtml(info.basis)}</div>` : ""}
               </div>
             `;
-          } catch {
-            lookupResult.innerHTML = `<div class="nutrition-lookup-box">Open Food Facts is temporarily busy. Please try again in a moment.</div>`;
-          }
+            } catch {
+              lookupResult.innerHTML = `<div class="nutrition-lookup-box">Open Food Facts is temporarily busy. Please try again in a moment.</div>`;
+            }
+          });
         });
-      });
+      }
 
       // Each delivery/grocery app opens its own public search for this exact item —
       // the most direct link those apps allow without a partner API.
@@ -773,8 +821,36 @@
           providerNames.length > 1
             ? `${providerNames.slice(0, -1).join(", ")} or ${providerNames[providerNames.length - 1]}`
             : providerNames[0] || "a grocery app";
-        document.getElementById("modal-actions").innerHTML = isGrocery
-          ? `
+        let actionsHtml;
+        if (isRecipe) {
+          // Homemade recipe: the primary action builds the ingredient shopping list. There are
+          // no per-app search links here — a recipe name means nothing to a grocery store; the
+          // order page hands over the real ingredient lines instead.
+          const hasInstacart = modalApps.some((a) => a.key === "instacart");
+          const others = providerNames.filter((n) => n !== "Instacart");
+          const othersText =
+            others.length > 1 ? `${others.slice(0, -1).join(", ")} or ${others[others.length - 1]}` : others[0] || "";
+          const prefillNote = hasInstacart
+            ? `<strong>Instacart</strong> gets the whole list pre-filled — you still pick the store, confirm the products and check out.${
+                othersText
+                  ? ` With ${NutriQuest.escapeHtml(othersText)} you get a ready-made shopping list with a pre-filled search link for each ingredient, because those apps only fill carts through a partner account.`
+                  : ""
+              }`
+            : `With ${NutriQuest.escapeHtml(appListText)} you get a ready-made shopping list with a pre-filled search link for each ingredient, because those apps only fill carts through a partner account.`;
+          actionsHtml = `
+          <button class="btn btn-accent btn-lg btn-block" id="order-meal-btn" type="button">
+            Order These Ingredients — Choose Grocery App →
+          </button>
+          <p class="helper-note" style="margin:0;flex-basis:100%">
+            “Order These Ingredients” opens a confirmation page where you tick off anything you already have, pick the grocery app and confirm your address.
+            NutriQuest builds the shopping list for all ${meal.recipeIngredients.length} ingredients automatically.
+            ${prefillNote}
+            You finish and pay in the app with the card already on file there — NutriQuest never sees card numbers.
+            Grocery apps only (never DoorDash, Grubhub or Uber Eats).
+          </p>
+        `;
+        } else if (isGrocery) {
+          actionsHtml = `
           <button class="btn btn-accent btn-lg btn-block" id="order-meal-btn" type="button">
             Order This Grocery Item — Choose Grocery App →
           </button>
@@ -786,8 +862,9 @@
             You finish and pay in the app with the card already on file there — NutriQuest never sees card numbers.
             Ordering is handed off to grocery apps only (never DoorDash, Grubhub or Uber Eats).
           </p>
-        `
-          : `
+        `;
+        } else {
+          actionsHtml = `
           <button class="btn btn-accent btn-lg btn-block" id="order-meal-btn" type="button">
             Order This Meal — Confirm &amp; Choose App →
           </button>
@@ -799,8 +876,13 @@
             You finish and pay in the app with the card already on file there — NutriQuest never sees card numbers.
           </p>
         `;
+        }
+        document.getElementById("modal-actions").innerHTML = actionsHtml;
 
         document.getElementById("order-meal-btn").addEventListener("click", () => {
+          // Recipes: the full, normalised shopping list (one line per ingredient, with the
+          // quantity/unit a grocery app accepts) travels with the order to order.html.
+          const recipeLines = isRecipe ? NutriQuestAPI.recipeShoppingList(meal) : undefined;
           NutriQuest.updateState((s) => {
             s.pendingOrder = {
               mealId: meal.id,
@@ -816,7 +898,11 @@
               storeType: isGrocery ? "grocery" : "restaurant",
               // Grocery only: snapshot of the store the hand-off should use (null = no store picked).
               store: isGrocery ? storeSnapshot : undefined,
-              searchTerm: isGrocery ? meal.searchTerm || "" : undefined,
+              searchTerm: isGrocery && !isRecipe ? meal.searchTerm || "" : undefined,
+              // Recipe orders only: the auto-built ingredient list (see order.html).
+              isRecipe: isRecipe || undefined,
+              recipeId: isRecipe ? meal.id : undefined,
+              ingredients: recipeLines,
               createdAt: new Date().toISOString()
             };
           });
@@ -908,8 +994,8 @@
       showSkeletons();
       apiStatus.textContent = isGrocery
         ? activeQuery
-          ? "Searching grocery foods…"
-          : "Loading USDA grocery foods…"
+          ? "Searching recipes…"
+          : "Loading homemade recipes…"
         : activeQuery
           ? "Searching live sources…"
           : selectedRestaurant
