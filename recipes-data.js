@@ -1874,6 +1874,621 @@ window.NUTRIQUEST_RECIPES = [
       { item: "170457", grams: 80, amount: "½ cup chopped tomatoes", buy: [1, "each"], shop: "tomatoes" }
     ]
   },
+  {
+    id: "recipe-honey-glazed-salmon-quinoa-kale",
+    name: "Honey-Glazed Salmon with Quinoa & Kale",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 25,
+    blurb: "Seared salmon lacquered with honey and lemon over fluffy quinoa and garlicky-style kale.",
+    steps: [
+      "Rinse the quinoa if needed, then simmer it with 1½ cups water for 12–15 minutes, until tender. Fluff and keep covered.",
+      "Season the salmon with salt and pepper. Heat the olive oil in a skillet over medium-high heat and cook the fillets for 3–4 minutes per side, until just cooked through.",
+      "Mix the honey with the lemon juice and brush it over the salmon. Wilt the kale in the same pan for 2 minutes, then serve with the quinoa."
+    ],
+    ingredients: [
+      { item: "175167", grams: 280, amount: "2 raw salmon fillets (about 5 oz each)", buy: [1, "lb"], shop: "atlantic salmon fillet" },
+      { item: "168917", grams: 278, amount: "1½ cups cooked quinoa", buy: [1, "lb"], shop: "quinoa" },
+      { item: "168421", grams: 134, amount: "2 cups chopped kale", buy: [1, "bunch"], shop: "kale" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-chicken-thigh-tray-bake",
+    name: "Chicken Thigh Tray Bake with Potatoes & Carrots",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 45,
+    blurb: "One tray of crisp-skinned chicken thighs roasted with potatoes, carrots and onion.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Cut the potatoes and carrots into chunks and quarter the onion, then toss with the olive oil, salt and pepper on a large sheet pan.",
+      "Nestle the chicken thighs among the vegetables, season them well and roast for 20 minutes.",
+      "Squeeze over the lemon, turn the vegetables and roast for 20–25 minutes more, until the chicken is cooked through and the potatoes are golden."
+    ],
+    ingredients: [
+      { item: "173627", grams: 440, amount: "4 raw boneless chicken thighs", buy: [1, "lb"], shop: "boneless skinless chicken thighs" },
+      { item: "170027", grams: 510, amount: "3 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "170393", grams: 183, amount: "3 medium carrots", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-beef-broccoli-stir-fry",
+    name: "Beef & Broccoli Stir-Fry over Rice",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Thin slices of beef seared with broccoli and onion, served over steamed rice.",
+    steps: [
+      "Slice the beef thinly against the grain and season with salt and pepper. Cut the broccoli into small florets and slice the onion.",
+      "Heat the canola oil in a large skillet or wok over high heat. Sear the beef for 2 minutes, then add the broccoli, onion and 2 tbsp water and cook for 4–5 minutes, until crisp-tender.",
+      "Season with a splash of soy sauce or a pinch of red pepper flakes if you have them, and serve over the warm rice."
+    ],
+    ingredients: [
+      { item: "173110", grams: 227, amount: "8 oz ground beef (93% lean)", buy: [1, "lb"], shop: "ground beef 93% lean" },
+      { item: "170379", grams: 273, amount: "3 cups broccoli florets", buy: [1, "head"], shop: "broccoli" },
+      { item: "168878", grams: 390, amount: "2 cups cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "172336", grams: 14, amount: "1 tbsp canola oil", buy: [24, "fl oz container"], shop: "canola oil" }
+    ]
+  },
+  {
+    id: "recipe-chicken-parmesan-bake-pasta",
+    name: "Chicken Parmesan Bake with Pasta",
+    mealType: "Dinner",
+    servings: 4,
+    timeMinutes: 40,
+    blurb: "Pasta baked in tomato sauce with chicken, spinach, mozzarella and parmesan.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Cut the chicken breasts into bite-size pieces and season with salt and pepper.",
+      "Cook the pasta 2 minutes short of the package time and drain. Mix it in a baking dish with the chicken, tomato sauce, spinach, half the mozzarella and half the parmesan.",
+      "Scatter with the remaining cheeses and bake for 20–25 minutes, until bubbling and golden."
+    ],
+    ingredients: [
+      { item: "171077", grams: 340, amount: "2 boneless skinless chicken breasts (about 6 oz each)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "169737", grams: 560, amount: "4 cups cooked pasta", buy: [1, "lb"], shop: "pasta" },
+      { item: "170054", grams: 490, amount: "2 cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170847", grams: 113, amount: "1 cup shredded mozzarella", buy: [8, "oz"], shop: "shredded mozzarella cheese" },
+      { item: "171247", grams: 20, amount: "4 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" }
+    ]
+  },
+  {
+    id: "recipe-turkey-oat-meatloaf",
+    name: "Turkey & Oat Meatloaf with Tomato Glaze",
+    mealType: "Dinner",
+    servings: 4,
+    timeMinutes: 55,
+    blurb: "A lighter meatloaf made with ground turkey and oats, brushed with a sweet tomato glaze.",
+    steps: [
+      "Heat the oven to 375°F (190°C). Mix the ground turkey, oats, half the tomato sauce, the finely chopped onion, eggs, salt and pepper.",
+      "Pack the mixture into a loaf pan or shape it into a loaf on a lined sheet pan.",
+      "Stir the honey into the remaining tomato sauce and brush it over the top. Bake for 40–45 minutes, until cooked through. Rest for 5 minutes before slicing."
+    ],
+    ingredients: [
+      { item: "172850", grams: 681, amount: "1½ lb ground turkey (93% lean)", buy: [1, "lb"], shop: "ground turkey" },
+      { item: "2346396", grams: 60, amount: "¾ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "170054", grams: 245, amount: "1 cup canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "171287", grams: 100, amount: "2 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-lemon-cod-couscous-zucchini",
+    name: "Lemon Cod with Couscous & Zucchini",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 25,
+    blurb: "Golden pan-seared cod on couscous with sautéed zucchini, spinach and lemon.",
+    steps: [
+      "Season the cod fillets with salt and pepper. Heat half the olive oil in a skillet over medium-high heat and cook the fish for 3–4 minutes per side, until it flakes easily. Set aside.",
+      "Add the remaining oil, the diced zucchini and 2 tbsp water to the pan and cook for 4 minutes. Stir in the spinach and couscous and warm through.",
+      "Serve the cod on the couscous with a squeeze of lemon."
+    ],
+    ingredients: [
+      { item: "174191", grams: 300, amount: "2 raw cod fillets (about 5 oz each)", buy: [1, "lb"], shop: "cod fillet" },
+      { item: "169700", grams: 314, amount: "2 cups cooked couscous", buy: [1, "lb"], shop: "couscous" },
+      { item: "169291", grams: 150, amount: "1 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" }
+    ]
+  },
+  {
+    id: "recipe-garlicky-shrimp-pasta-spinach",
+    name: "Garlicky Shrimp Pasta with Spinach",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "Shrimp tossed with pasta, spinach, butter, lemon and plenty of parmesan.",
+    steps: [
+      "Cook the pasta in salted water until al dente, saving ½ cup of the pasta water. Drain.",
+      "Melt the butter in a large skillet over medium heat and cook the shrimp for 2 minutes per side, until pink. Add the spinach and cook until wilted.",
+      "Toss in the pasta, parmesan, lemon juice and a splash of pasta water, and season with salt, pepper and a pinch of red pepper flakes."
+    ],
+    ingredients: [
+      { item: "174210", grams: 227, amount: "8 oz raw shrimp, peeled", buy: [1, "lb"], shop: "raw shrimp" },
+      { item: "169737", grams: 420, amount: "3 cups cooked pasta", buy: [1, "lb"], shop: "pasta" },
+      { item: "168462", grams: 90, amount: "3 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "173410", grams: 28, amount: "2 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "171247", grams: 15, amount: "3 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" }
+    ]
+  },
+  {
+    id: "recipe-chicken-zucchini-rice-skillet",
+    name: "One-Pan Chicken & Zucchini Rice",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 35,
+    blurb: "Seared chicken and rice simmered with zucchini, onion and tomato sauce in one skillet.",
+    steps: [
+      "Season the chicken breasts with salt and pepper and sear in a deep skillet with the olive oil for 4 minutes per side. Set aside.",
+      "Add the diced onion and zucchini to the pan and cook for 3 minutes. Stir in the tomato sauce, 1 cup water and the rice.",
+      "Nestle the chicken back in, cover and simmer for 15 minutes, until the rice is tender and the chicken is cooked through."
+    ],
+    ingredients: [
+      { item: "171077", grams: 340, amount: "2 boneless skinless chicken breasts (about 6 oz each)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "168878", grams: 390, amount: "2 cups cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "169291", grams: 150, amount: "1 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "170054", grams: 245, amount: "1 cup canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" }
+    ]
+  },
+  {
+    id: "recipe-chicken-chickpea-tomato-stew",
+    name: "Chicken & Chickpea Tomato Stew",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 35,
+    blurb: "A rustic one-pot stew of chicken thighs, chickpeas and zucchini in tomato sauce, finished with yogurt.",
+    steps: [
+      "Season the chicken thighs with salt and pepper. Heat the olive oil in a heavy pot over medium-high heat and brown them for 3 minutes per side. Set aside.",
+      "Cook the chopped onion and zucchini in the same pot for 4 minutes. Stir in the tomato sauce, chickpeas and ½ cup water.",
+      "Return the chicken, cover and simmer for 20 minutes, until cooked through. Swirl in the Greek yogurt and season to taste."
+    ],
+    ingredients: [
+      { item: "173627", grams: 330, amount: "3 raw boneless chicken thighs", buy: [1, "lb"], shop: "boneless skinless chicken thighs" },
+      { item: "173757", grams: 246, amount: "1½ cups canned chickpeas, drained", buy: [15, "oz can"], shop: "chickpeas" },
+      { item: "170054", grams: 368, amount: "1½ cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "169291", grams: 150, amount: "1 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" }
+    ]
+  },
+  {
+    id: "recipe-stuffed-zucchini-boats",
+    name: "Turkey Stuffed Zucchini Boats",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 40,
+    blurb: "Zucchini halves filled with ground turkey, couscous, tomato and melted mozzarella.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Halve the zucchini lengthwise, scoop out the flesh and chop it. Arrange the shells in a baking dish.",
+      "Brown the ground turkey in a skillet for 5 minutes, breaking it up. Add the chopped zucchini flesh, onion, couscous and tomato sauce and cook for 3 minutes; season with salt and pepper.",
+      "Spoon the filling into the shells, top with mozzarella and bake for 20–22 minutes, until the zucchini is tender and the cheese is golden."
+    ],
+    ingredients: [
+      { item: "169291", grams: 450, amount: "3 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "172850", grams: 227, amount: "8 oz ground turkey (93% lean)", buy: [1, "lb"], shop: "ground turkey" },
+      { item: "169700", grams: 157, amount: "1 cup cooked couscous", buy: [1, "lb"], shop: "couscous" },
+      { item: "170054", grams: 245, amount: "1 cup canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170847", grams: 56, amount: "½ cups shredded mozzarella", buy: [8, "oz"], shop: "shredded mozzarella cheese" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" }
+    ]
+  },
+  {
+    id: "recipe-pork-mushroom-barley-risotto-style",
+    name: "Pork & Mushroom Barley Skillet",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 35,
+    blurb: "Creamy pearl barley cooked with pork tenderloin, mushrooms, onion and parmesan.",
+    steps: [
+      "Cut the pork tenderloin into thin strips and season with salt and pepper. Heat the olive oil in a deep skillet over medium-high heat and brown the pork for 4 minutes. Set aside.",
+      "Cook the sliced mushrooms and chopped onion in the same pan for 5 minutes, until golden. Stir in the barley and 1½ cups water.",
+      "Simmer for 12 minutes, then return the pork with the butter and parmesan. Cook for 2 minutes more, until saucy, and season to taste."
+    ],
+    ingredients: [
+      { item: "168249", grams: 227, amount: "8 oz pork tenderloin", buy: [1, "lb"], shop: "pork tenderloin" },
+      { item: "170285", grams: 392, amount: "2½ cups cooked pearl barley", buy: [1, "lb"], shop: "pearl barley" },
+      { item: "169251", grams: 140, amount: "2 cups sliced mushrooms", buy: [8, "oz container"], shop: "white mushrooms" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171247", grams: 15, amount: "3 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "173410", grams: 14, amount: "1 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" }
+    ]
+  },
+  {
+    id: "recipe-tuna-noodle-style-casserole",
+    name: "Tuna & Pea Pasta Bake",
+    mealType: "Dinner",
+    servings: 4,
+    timeMinutes: 40,
+    blurb: "A comforting pasta bake with canned tuna, peas, cheddar and a crisp parmesan top.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Cook the pasta 2 minutes short of the package time, adding the peas for the last minute. Drain.",
+      "Mix the pasta and peas with the tuna, milk, half the cheddar, salt and pepper and spread in a baking dish.",
+      "Scatter with the remaining cheddar and parmesan and bake for 20–22 minutes, until bubbling and golden."
+    ],
+    ingredients: [
+      { item: "334194", grams: 230, amount: "2 cans (3 oz each) tuna in water, drained", buy: [5, "oz can"], shop: "canned tuna in water" },
+      { item: "169737", grams: 560, amount: "4 cups cooked pasta", buy: [1, "lb"], shop: "pasta" },
+      { item: "170016", grams: 108, amount: "1½ cups frozen peas", buy: [16, "oz bag"], shop: "frozen peas" },
+      { item: "328637", grams: 85, amount: "¾ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "171247", grams: 15, amount: "3 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "171269", grams: 368, amount: "1½ cups skim milk", buy: [64, "fl oz ounce"], shop: "skim milk" }
+    ]
+  },
+  {
+    id: "recipe-bacon-spinach-frittata",
+    name: "Bacon & Spinach Frittata",
+    mealType: "Dinner",
+    servings: 4,
+    timeMinutes: 30,
+    blurb: "A hearty oven frittata with crisp bacon, potato, spinach and cheddar.",
+    steps: [
+      "Heat the oven to 375°F (190°C). Cook the chopped bacon in an oven-safe skillet for 5 minutes, until crisp, then scoop out. Cook the diced potato in the bacon fat for 8 minutes, until nearly tender, adding the spinach for the last minute.",
+      "Whisk the eggs with half the cheddar, salt and pepper and pour over the vegetables. Scatter with the bacon and remaining cheddar.",
+      "Cook for 3 minutes on the stovetop, then bake for 12–15 minutes, until set and golden. Cut into wedges."
+    ],
+    ingredients: [
+      { item: "168277", grams: 120, amount: "6 slices bacon", buy: [12, "oz"], shop: "bacon" },
+      { item: "171287", grams: 400, amount: "8 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "170027", grams: 340, amount: "2 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "328637", grams: 56, amount: "½ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "171269", grams: 61, amount: "¼ cups skim milk", buy: [64, "fl oz ounce"], shop: "skim milk" }
+    ]
+  },
+  {
+    id: "recipe-baked-haddock-potato-peas",
+    name: "Baked Haddock with Crushed Potatoes & Peas",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 35,
+    blurb: "Lemon-baked haddock with creamy crushed potatoes, buttery peas and a yogurt drizzle.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Put the haddock on a lined sheet pan, season with salt and pepper, squeeze over half the lemon and bake for 12–14 minutes, until it flakes.",
+      "Meanwhile, boil the potatoes in salted water for 15–18 minutes, until tender. Drain, crush lightly with the butter and Greek yogurt and season with salt and pepper.",
+      "Cook the peas in a pan with the olive oil for 4 minutes. Serve the haddock with the crushed potatoes and peas, with the remaining lemon on the side."
+    ],
+    ingredients: [
+      { item: "171964", grams: 300, amount: "2 raw haddock fillets (about 5 oz each)", buy: [1, "lb"], shop: "haddock fillet" },
+      { item: "170027", grams: 340, amount: "2 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "170016", grams: 108, amount: "1½ cups frozen peas", buy: [16, "oz bag"], shop: "frozen peas" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "173410", grams: 14, amount: "1 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" }
+    ]
+  },
+  {
+    id: "recipe-crispy-tilapia-potato-cabbage",
+    name: "Crispy Tilapia with Potato & Cabbage",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 40,
+    blurb: "Golden pan-fried tilapia with buttery mashed potatoes and sautéed cabbage with corn.",
+    steps: [
+      "Boil the potatoes in salted water for 15–18 minutes, until tender. Drain and mash with the butter, milk and a pinch of salt.",
+      "Heat half the olive oil in a skillet and cook the shredded cabbage and corn for 7–8 minutes, until tender and lightly golden; season with salt and pepper. Set aside.",
+      "Season the tilapia with salt and pepper, squeeze over the lemon and cook in the remaining oil over medium-high heat for 3–4 minutes per side, until crisp and flaky. Serve on two plates with the mash and cabbage."
+    ],
+    ingredients: [
+      { item: "175176", grams: 260, amount: "2 raw tilapia fillets (about 4½ oz each)", buy: [1, "lb"], shop: "tilapia fillet" },
+      { item: "170027", grams: 510, amount: "3 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "170859", grams: 30, amount: "2 tbsp heavy whipping cream", buy: [8, "fl oz container"], shop: "heavy whipping cream" },
+      { item: "171269", grams: 61, amount: "¼ cups skim milk", buy: [64, "fl oz ounce"], shop: "skim milk" },
+      { item: "169975", grams: 267, amount: "3 cups shredded cabbage", buy: [1, "head"], shop: "cabbage" },
+      { item: "168398", grams: 82, amount: "1 cup frozen corn", buy: [16, "oz bag"], shop: "frozen corn" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-mushroom-swiss-style-chicken",
+    name: "Mushroom & Mozzarella Chicken Skillet",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 25,
+    blurb: "Seared chicken breasts topped with mushrooms, mozzarella and spinach.",
+    steps: [
+      "Season the chicken breasts with salt and pepper. Heat half the olive oil in a skillet over medium-high heat and cook for 5–6 minutes per side, until cooked through. Set aside.",
+      "Add the remaining oil, the sliced mushrooms and chopped onion and cook for 6 minutes, until golden. Stir in the spinach until wilted.",
+      "Return the chicken to the pan, pile the mushroom mixture on top, cover with mozzarella and cover the pan for 2 minutes, until melted."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "169251", grams: 140, amount: "2 cups sliced mushrooms", buy: [8, "oz container"], shop: "white mushrooms" },
+      { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "170847", grams: 56, amount: "½ cups shredded mozzarella", buy: [8, "oz"], shop: "shredded mozzarella cheese" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-salmon-cakes-potato",
+    name: "Salmon & Potato Cakes with Yogurt Dip",
+    mealType: "Dinner",
+    servings: 4,
+    timeMinutes: 30,
+    blurb: "Crisp pan-fried salmon and potato cakes with a lemony yogurt dip.",
+    steps: [
+      "Boil the potatoes in salted water for 15 minutes, until tender. Drain and mash roughly, then cool slightly.",
+      "Mix the potatoes with the flaked salmon, finely chopped onion, half the lemon juice, salt and pepper. Shape into 8 patties.",
+      "Warm the canola oil in a non-stick pan and fry the cakes for 3–4 minutes per side, until crisp. Stir the remaining lemon juice into the yogurt and serve with the cakes and a handful of spinach."
+    ],
+    ingredients: [
+      { item: "175175", grams: 290, amount: "2 cans (5 oz each) canned salmon, drained", buy: [6, "oz can"], shop: "canned salmon" },
+      { item: "170027", grams: 510, amount: "3 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "172336", grams: 14, amount: "1 tbsp canola oil", buy: [24, "fl oz container"], shop: "canola oil" }
+    ]
+  },
+  {
+    id: "recipe-turmeric-tofu-sweet-potato-bowl",
+    name: "Turmeric-Style Tofu & Sweet Potato Bowl",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 30,
+    blurb: "Golden tofu and sweet potato simmered in tomato sauce with kale, served over quinoa.",
+    steps: [
+      "Heat the olive oil in a skillet and cook the diced sweet potato for 8 minutes, until nearly tender. Add the crumbled tofu and a pinch of turmeric or curry powder if you have it, and cook for 4 minutes.",
+      "Stir in the tomato sauce and ½ cup water, season with salt and pepper, and simmer for 5 minutes.",
+      "Fold in the chopped kale and cook for 2 minutes, until wilted. Serve over the warm quinoa."
+    ],
+    ingredients: [
+      { item: "172475", grams: 227, amount: "8 oz firm tofu", buy: [16, "oz"], shop: "firm tofu" },
+      { item: "168482", grams: 300, amount: "2 medium sweet potatoes", buy: [2, "each"], shop: "sweet potatoes" },
+      { item: "168421", grams: 134, amount: "2 cups chopped kale", buy: [1, "bunch"], shop: "kale" },
+      { item: "168917", grams: 370, amount: "2 cups cooked quinoa", buy: [1, "lb"], shop: "quinoa" },
+      { item: "170054", grams: 245, amount: "1 cup canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-tempeh-black-bean-taco",
+    name: "Tempeh & Black Bean Tacos",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Crumbled tempeh and black beans cooked with onion and tomato, tucked into warm tortillas with avocado.",
+    steps: [
+      "Crumble the tempeh and finely chop the onion. Warm the canola oil in a skillet over medium-high heat and cook the onion for 2 minutes.",
+      "Add the tempeh, black beans, chopped tomato and 3 tbsp water and cook for 6 minutes, until the mixture is thick. Season with salt, pepper and a pinch of cumin or chili powder.",
+      "Warm the tortillas in a dry pan, fill with the tempeh mixture and top with sliced avocado and a squeeze of lemon."
+    ],
+    ingredients: [
+      { item: "174272", grams: 227, amount: "8 oz tempeh", buy: [8, "oz"], shop: "tempeh" },
+      { item: "173735", grams: 172, amount: "1 cup canned black beans, drained", buy: [15, "oz can"], shop: "black beans" },
+      { item: "167535", grams: 168, amount: "4 medium flour tortillas (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" },
+      { item: "171705", grams: 75, amount: "½ medium avocados", buy: [1, "each"], shop: "avocado" },
+      { item: "172336", grams: 14, amount: "1 tbsp canola oil", buy: [24, "fl oz container"], shop: "canola oil" }
+    ]
+  },
+  {
+    id: "recipe-pork-fried-rice",
+    name: "Pork & Veggie Fried Rice",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "A quick fried rice with pork tenderloin, mixed vegetables and eggs.",
+    steps: [
+      "Cut the pork into small dice and season with salt and pepper. Heat half the canola oil in a large skillet over high heat and cook the pork for 3–4 minutes, until browned. Set aside.",
+      "Add the remaining oil and the frozen mixed vegetables and cook for 3 minutes. Push them to one side, pour in the beaten eggs and scramble.",
+      "Stir in the rice, pork, spring-style onion if you have it and a dash of soy sauce, and cook for 3 minutes more, until piping hot."
+    ],
+    ingredients: [
+      { item: "168249", grams: 227, amount: "8 oz pork tenderloin", buy: [1, "lb"], shop: "pork tenderloin" },
+      { item: "168878", grams: 585, amount: "3 cups cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "170472", grams: 112, amount: "1½ cups frozen mixed vegetables", buy: [16, "oz bag"], shop: "frozen mixed vegetables" },
+      { item: "171287", grams: 100, amount: "2 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "172336", grams: 14, amount: "1 tbsp canola oil", buy: [24, "fl oz container"], shop: "canola oil" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" }
+    ]
+  },
+  {
+    id: "recipe-chicken-yogurt-marinade-skewers",
+    name: "Yogurt-Marinated Chicken with Tomato Salad",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 25,
+    blurb: "Spiced-style yogurt-marinated chicken cooked in a hot pan, served with a cool tomato and avocado salad.",
+    steps: [
+      "Mix the Greek yogurt with the lemon juice, salt, pepper and a pinch of cumin or paprika. Add the chicken cut into chunks and toss to coat.",
+      "Thread the chicken onto skewers if you have them, or cook the pieces directly in a hot non-stick pan for 8–10 minutes, turning, until lightly charred and cooked through.",
+      "Toss the chopped tomato and avocado with the olive oil and a pinch of salt, and serve alongside the chicken."
+    ],
+    ingredients: [
+      { item: "171077", grams: 340, amount: "2 boneless skinless chicken breasts (about 6 oz each)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170457", grams: 200, amount: "2 medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "171705", grams: 75, amount: "½ medium avocados", buy: [1, "each"], shop: "avocado" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-beef-stuffed-bell-pepper",
+    name: "Beef & Rice Stuffed Peppers",
+    mealType: "Dinner",
+    servings: 4,
+    timeMinutes: 60,
+    blurb: "Bell peppers stuffed with rice, ground beef and tomato, topped with cheddar and baked.",
+    steps: [
+      "Heat the oven to 375°F (190°C). Cut the tops off the bell peppers, scoop out the seeds and stand them in a baking dish.",
+      "Brown the beef in a skillet for 6 minutes, breaking it up. Stir in the tomato sauce, onion and 1 cup water and simmer for 5 minutes. Stir in the rice and half the cheddar; season with salt and pepper.",
+      "Fill the peppers, top with the remaining cheddar, cover with foil and bake for 30 minutes. Uncover and bake 10 minutes more, until tender."
+    ],
+    ingredients: [
+      { item: "170427", grams: 476, amount: "4 medium green bell peppers", buy: [1, "each"], shop: "green bell pepper" },
+      { item: "171796", grams: 340, amount: "12 oz ground beef (85% lean)", buy: [1, "lb"], shop: "ground beef 85% lean" },
+      { item: "168878", grams: 390, amount: "2 cups cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "170054", grams: 368, amount: "1½ cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "328637", grams: 56, amount: "½ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" }
+    ]
+  },
+  {
+    id: "recipe-chicken-drumstick-potato-tray",
+    name: "Drumstick & Sweet Potato Tray Bake",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 50,
+    blurb: "Chicken drumsticks roasted on one tray with sweet potato, broccoli and onion.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Toss the sweet potato chunks, broccoli florets and onion wedges with the olive oil, salt and pepper on a large sheet pan.",
+      "Season the drumsticks and arrange them on top. Roast for 25 minutes.",
+      "Turn the vegetables and roast for 20–25 minutes more, until the chicken is cooked through and the vegetables are browned at the edges."
+    ],
+    ingredients: [
+      { item: "173614", grams: 570, amount: "6 raw chicken drumsticks", buy: [2, "lb"], shop: "chicken drumsticks" },
+      { item: "168482", grams: 450, amount: "3 medium sweet potatoes", buy: [2, "each"], shop: "sweet potatoes" },
+      { item: "170379", grams: 273, amount: "3 cups broccoli florets", buy: [1, "head"], shop: "broccoli" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-shrimp-cod-stew",
+    name: "Shrimp & Cod Tomato Stew",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 30,
+    blurb: "A light fish stew with cod, shrimp, tomato, onion and spinach.",
+    steps: [
+      "Heat the olive oil in a wide pot over medium heat and cook the chopped onion for 4 minutes. Stir in the tomato sauce, 1 cup water, salt and pepper and simmer for 8 minutes.",
+      "Cut the cod into large chunks and add them to the pot with the shrimp. Simmer gently for 5–6 minutes, until the cod flakes and the shrimp are pink.",
+      "Fold in the spinach and lemon juice and serve in bowls."
+    ],
+    ingredients: [
+      { item: "174210", grams: 227, amount: "8 oz raw shrimp, peeled", buy: [1, "lb"], shop: "raw shrimp" },
+      { item: "174191", grams: 300, amount: "2 raw cod fillets (about 5 oz each)", buy: [1, "lb"], shop: "cod fillet" },
+      { item: "170054", grams: 490, amount: "2 cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-cashew-chicken-veggie-skillet",
+    name: "Cashew Chicken & Veggie Skillet",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Chicken, broccoli, bell pepper and cashews tossed in a hot pan, served over rice.",
+    steps: [
+      "Cut the chicken into bite-size pieces and season with salt and pepper. Heat the canola oil in a large skillet over high heat and cook the chicken for 5 minutes, until golden.",
+      "Add the broccoli florets and sliced bell pepper and cook for 5 minutes more, adding 2 tbsp water to steam them. Season with a dash of soy sauce or vinegar if you have it.",
+      "Stir in the cashews and serve over the warm rice."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "170162", grams: 28, amount: "1 oz cashews", buy: [8, "oz"], shop: "cashews" },
+      { item: "170379", grams: 182, amount: "2 cups broccoli florets", buy: [1, "head"], shop: "broccoli" },
+      { item: "170427", grams: 119, amount: "1 medium green bell pepper", buy: [1, "each"], shop: "green bell pepper" },
+      { item: "168878", grams: 390, amount: "2 cups cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "172336", grams: 14, amount: "1 tbsp canola oil", buy: [24, "fl oz container"], shop: "canola oil" }
+    ]
+  },
+  {
+    id: "recipe-baked-salmon-cabbage",
+    name: "Baked Salmon with Braised Cabbage",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 30,
+    blurb: "Butter-baked salmon fillets with tender braised cabbage and peas.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Put the salmon on a lined sheet pan, season with salt and pepper, dot with half the butter and bake for 12–14 minutes.",
+      "Meanwhile, melt the remaining butter in a large skillet over medium heat and cook the shredded cabbage with ¼ cup water for 10 minutes, until tender.",
+      "Stir in the peas and lemon juice and cook for 3 minutes more. Serve the salmon on top of the cabbage."
+    ],
+    ingredients: [
+      { item: "175167", grams: 280, amount: "2 raw salmon fillets (about 5 oz each)", buy: [1, "lb"], shop: "atlantic salmon fillet" },
+      { item: "169975", grams: 356, amount: "4 cups shredded cabbage", buy: [1, "head"], shop: "cabbage" },
+      { item: "170016", grams: 72, amount: "1 cup frozen peas", buy: [16, "oz bag"], shop: "frozen peas" },
+      { item: "173410", grams: 28, amount: "2 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-kale-potato-chickpea-tray",
+    name: "Crispy Chickpea & Potato Tray Bake",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 45,
+    blurb: "Potatoes, chickpeas and kale roasted until crisp with lemon and a yogurt drizzle.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Cut the potatoes into small wedges and toss with the chickpeas, olive oil, salt and pepper on a large sheet pan.",
+      "Roast for 25 minutes, then add the chopped kale, toss gently and roast for 10 minutes more, until the potatoes are golden and the kale is crisp.",
+      "Squeeze over the lemon and drizzle with the Greek yogurt before serving."
+    ],
+    ingredients: [
+      { item: "170027", grams: 510, amount: "3 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "173757", grams: 328, amount: "2 cups canned chickpeas, drained", buy: [15, "oz can"], shop: "chickpeas" },
+      { item: "168421", grams: 201, amount: "3 cups chopped kale", buy: [1, "bunch"], shop: "kale" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-cauliflower-chicken-pan",
+    name: "Golden Cauliflower & Chicken Pan",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 30,
+    blurb: "Seared chicken with cauliflower, onion and tomato sauce, finished with parmesan.",
+    steps: [
+      "Cut the chicken into strips and season with salt and pepper. Heat the olive oil in a large skillet over medium-high heat and cook for 4 minutes, until golden. Set aside.",
+      "Cook the cauliflower florets and sliced onion in the same pan for 8 minutes, adding 3 tbsp water and covering for 4 of those minutes, until nearly tender.",
+      "Return the chicken, add the tomato sauce and simmer for 4 minutes. Sprinkle with parmesan and serve."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "169986", grams: 321, amount: "3 cups cauliflower florets", buy: [1, "head"], shop: "cauliflower" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "170054", grams: 245, amount: "1 cup canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "171247", grams: 10, amount: "2 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-turkey-zucchini-patties",
+    name: "Turkey & Zucchini Patties",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "Pan-fried turkey patties with grated zucchini, oats and parmesan.",
+    steps: [
+      "Grate the zucchini, squeeze out the excess liquid and mix with the ground turkey, oats, parmesan, salt and pepper. Shape into 6 patties.",
+      "Heat the olive oil in a large non-stick skillet over medium heat and cook the patties for 4–5 minutes per side, until golden and cooked through.",
+      "Serve with a squeeze of lemon and a crisp spinach salad, if you like."
+    ],
+    ingredients: [
+      { item: "172850", grams: 340, amount: "12 oz ground turkey (93% lean)", buy: [1, "lb"], shop: "ground turkey" },
+      { item: "169291", grams: 150, amount: "1 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "2346396", grams: 40, amount: "½ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "171247", grams: 15, amount: "3 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
 
   /* ============================ Snacks & sweets ============================ */
   {
