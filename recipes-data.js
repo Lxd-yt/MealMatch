@@ -1035,6 +1035,46 @@ window.NUTRIQUEST_RECIPES = [
       { item: "169661", grams: 20, amount: "1 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" }
     ]
   },
+  {
+    id: "recipe-egg-yolk-scrambled-cheddar-toast",
+    name: "Rich Egg Scramble with Egg Whites & Cheddar",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 10,
+    blurb: "Creamy scrambled eggs folded with extra egg whites and cheddar, piled onto whole-wheat toast.",
+    steps: [
+      "Whisk the whole egg, egg whites, milk and a pinch of salt and pepper until well combined.",
+      "Melt the butter in a non-stick skillet over medium heat. Add the egg mixture and stir gently for 2–3 minutes, until softly set. Fold in the cheddar.",
+      "Pile the scramble onto the toast and serve straight away."
+    ],
+    ingredients: [
+      { item: "171287", grams: 50, amount: "1 large egg", buy: [12, "large"], shop: "eggs" },
+      { item: "172183", grams: 80, amount: "⅓ cups egg whites", buy: [16, "oz container"], shop: "egg whites" },
+      { item: "170872", grams: 30, amount: "2 tbsp 1% milk", buy: [64, "fl oz ounce"], shop: "1% milk" },
+      { item: "328637", grams: 28, amount: "¼ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "172688", grams: 28, amount: "1 slice whole-wheat bread", buy: [1, "package"], shop: "whole wheat bread" },
+      { item: "173410", grams: 5, amount: "1 tsp salted butter", buy: [16, "oz"], shop: "salted butter" }
+    ]
+  },
+  {
+    id: "recipe-cheddar-tomato-melt-english-muffin",
+    name: "Cheddar & Tomato Melt on English Muffin",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 10,
+    blurb: "A toasted English muffin with cream cheese, tomato and melted cheddar.",
+    steps: [
+      "Toast the English muffin halves.",
+      "Spread the cream cheese over the halves and lay on the tomato slices. Top each half with the cheddar.",
+      "Return the muffin to a hot oven or low grill for 2–3 minutes, until the cheddar melts and bubbles."
+    ],
+    ingredients: [
+      { item: "175063", grams: 57, amount: "1 english muffin", buy: [6, "package"], shop: "english muffins" },
+      { item: "328637", grams: 37, amount: "⅓ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "173418", grams: 29, amount: "2 tbsp cream cheese", buy: [8, "oz"], shop: "cream cheese" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" }
+    ]
+  },
 
   /* ================================ Lunch ================================ */
   {
@@ -3093,6 +3133,176 @@ window.NUTRIQUEST_RECIPES = [
       { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
     ]
   },
+  {
+    id: "recipe-ground-chicken-pasta-zucchini-mozzarella",
+    name: "Ground Chicken Pasta with Zucchini & Mozzarella",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 30,
+    blurb: "Short pasta tossed with browned ground chicken, zucchini, green pepper and tomato sauce under melted mozzarella.",
+    steps: [
+      "Heat the olive oil in a large skillet over medium-high heat. Cook the ground chicken for 5–6 minutes, breaking it up, until browned. Season with salt and pepper.",
+      "Add the diced zucchini and bell pepper and cook for 4 minutes. Stir in the tomato sauce and cooked pasta and simmer for 3 minutes.",
+      "Scatter the mozzarella over the top, cover and cook for 2 minutes, until melted. Serve straight from the pan."
+    ],
+    ingredients: [
+      { item: "171116", grams: 284, amount: "10 oz ground chicken", buy: [1, "lb"], shop: "ground chicken" },
+      { item: "169737", grams: 420, amount: "3 cups cooked pasta", buy: [1, "lb"], shop: "pasta" },
+      { item: "170054", grams: 368, amount: "1½ cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "169291", grams: 150, amount: "1 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "170427", grams: 60, amount: "½ medium green bell peppers", buy: [1, "each"], shop: "green bell pepper" },
+      { item: "170847", grams: 56, amount: "½ cups shredded mozzarella", buy: [8, "oz"], shop: "shredded mozzarella cheese" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-haddock-barley-tomato-spinach",
+    name: "Haddock with Pearl Barley & Spinach",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 30,
+    blurb: "Flaky haddock steamed over pearl barley in a light tomato sauce with wilted spinach.",
+    steps: [
+      "Heat the olive oil in a deep skillet over medium heat and cook the chopped onion for 4 minutes, until soft.",
+      "Stir in the tomato sauce, barley and 1 cup water and simmer for 5 minutes. Season the haddock with salt and pepper, lay it on top, cover and cook for 6–8 minutes, until the fish flakes easily.",
+      "Fold in the spinach until wilted, season with black pepper and serve."
+    ],
+    ingredients: [
+      { item: "171964", grams: 300, amount: "2 raw haddock fillets (about 5 oz each)", buy: [1, "lb"], shop: "haddock fillet" },
+      { item: "170285", grams: 236, amount: "1½ cups cooked pearl barley", buy: [1, "lb"], shop: "pearl barley" },
+      { item: "170054", grams: 245, amount: "1 cup canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-tempeh-cabbage-rye-melt",
+    name: "Tempeh & Cabbage Rye Melt",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Crispy tempeh and lemony cabbage piled onto rye toast under melted mozzarella.",
+    steps: [
+      "Heat half the olive oil in a skillet over medium heat. Crumble in the tempeh and cook for 6–8 minutes, stirring, until golden and crisp at the edges.",
+      "Toss the shredded cabbage with the lemon juice and remaining olive oil. Toast the rye bread.",
+      "Pile the tempeh and cabbage onto two toast slices, top with the mozzarella and close with the remaining toast. Return to the pan for 2 minutes, until the cheese melts."
+    ],
+    ingredients: [
+      { item: "174272", grams: 170, amount: "6 oz tempeh", buy: [8, "oz"], shop: "tempeh" },
+      { item: "172684", grams: 128, amount: "4 slices rye bread", buy: [1, "package"], shop: "rye bread" },
+      { item: "169975", grams: 178, amount: "2 cups shredded cabbage", buy: [1, "head"], shop: "cabbage" },
+      { item: "170847", grams: 56, amount: "½ cups shredded mozzarella", buy: [8, "oz"], shop: "shredded mozzarella cheese" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-roasted-cauliflower-potato-yogurt-tray",
+    name: "Roasted Cauliflower & Potato Tray with Yogurt",
+    mealType: "Dinner",
+    servings: 4,
+    timeMinutes: 40,
+    blurb: "Golden roasted cauliflower and potato chunks with a lemony? no — with a cool yogurt drizzle and toasted almonds.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Cut the cauliflower into florets and the potatoes into bite-size chunks. Toss with half the olive oil, salt and pepper on a large sheet pan.",
+      "Roast for 30–35 minutes, turning once, until tender and golden at the edges.",
+      "Stir the yogurt with a pinch of salt and a splash of water until pourable. Toast the almonds, chop them, and serve the vegetables with the yogurt drizzled over and the almonds scattered on top."
+    ],
+    ingredients: [
+      { item: "169986", grams: 590, amount: "1 small head cauliflower", buy: [1, "head"], shop: "cauliflower" },
+      { item: "170027", grams: 510, amount: "3 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "330137", grams: 184, amount: "¾ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "171413", grams: 27, amount: "2 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "170567", grams: 27, amount: "3 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-cod-vegetable-tray-yogurt",
+    name: "Cod & Roasted Vegetable Tray with Yogurt",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 40,
+    blurb: "Cod fillets roasted over potatoes and mixed vegetables, served with a cool lemon? no — with a cool yogurt sauce and black pepper.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Toss the potato chunks and mixed vegetables with half the olive oil, salt and pepper on a large sheet pan. Roast for 20 minutes.",
+      "Pat the cod dry, rub with the remaining oil and season. Nestle the fillets among the vegetables and roast for 10–12 minutes more, until the fish flakes easily.",
+      "Stir the yogurt with a pinch of salt and a squeeze of lemon, if you like, and spoon it over the tray. Finish with plenty of black pepper."
+    ],
+    ingredients: [
+      { item: "174191", grams: 300, amount: "2 raw cod fillets (about 5 oz each)", buy: [1, "lb"], shop: "cod fillet" },
+      { item: "170472", grams: 225, amount: "3 cups frozen mixed vegetables", buy: [16, "oz bag"], shop: "frozen mixed vegetables" },
+      { item: "170027", grams: 510, amount: "3 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-shrimp-enchilada-style-bake",
+    name: "Shrimp Enchilada-Style Bake",
+    mealType: "Dinner",
+    servings: 4,
+    timeMinutes: 40,
+    blurb: "A bubbling bake of tortillas layered with shrimp, zucchini, onion and tomato sauce under melted mozzarella.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Heat the olive oil in a skillet over medium heat and cook the chopped onion and diced zucchini for 4 minutes. Add the shrimp and cook for 2 minutes, until just pink.",
+      "Stir in the tomato sauce and simmer for 2 minutes. Tear the tortillas into pieces and layer half in a baking dish, add the shrimp mixture, then the rest of the tortillas and the mozzarella.",
+      "Bake for 18–20 minutes, until bubbling and golden. Rest for 5 minutes, cut into portions and serve with a spoonful of Greek yogurt."
+    ],
+    ingredients: [
+      { item: "174210", grams: 284, amount: "10 oz raw shrimp, peeled", buy: [1, "lb"], shop: "raw shrimp" },
+      { item: "167535", grams: 168, amount: "4 medium flour tortillas (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "170054", grams: 368, amount: "1½ cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170847", grams: 85, amount: "¾ cups shredded mozzarella", buy: [8, "oz"], shop: "shredded mozzarella cheese" },
+      { item: "169291", grams: 150, amount: "1 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" }
+    ]
+  },
+  {
+    id: "recipe-chicken-drumstick-pepper-rice-tray",
+    name: "Baked Chicken Drumsticks with Peppers & Rice",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 50,
+    blurb: "Crisp-skinned drumsticks baked with green pepper, onion and tomato over rice.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Rub the drumsticks with half the olive oil, salt, pepper and a pinch of paprika and arrange in a baking dish.",
+      "Toss the sliced pepper and onion with the remaining oil and scatter around the chicken. Roast for 35–40 minutes, until the chicken is cooked through and golden.",
+      "Warm the rice and tomato sauce in a saucepan, spoon onto plates and top with the chicken and roasted vegetables."
+    ],
+    ingredients: [
+      { item: "173614", grams: 570, amount: "6 raw chicken drumsticks", buy: [2, "lb"], shop: "chicken drumsticks" },
+      { item: "168878", grams: 585, amount: "3 cups cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "170054", grams: 245, amount: "1 cup canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170427", grams: 119, amount: "1 medium green bell pepper", buy: [1, "each"], shop: "green bell pepper" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-black-bean-sweet-potato-tacos",
+    name: "Roasted Sweet Potato & Black Bean Tacos",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 30,
+    blurb: "Soft tortillas filled with roasted sweet potato, black beans, avocado and a spoonful of Greek yogurt.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Toss the diced sweet potato with the olive oil, salt and a pinch of chili powder or paprika and roast for 20–22 minutes, until tender.",
+      "Warm the black beans in a small pan and warm the tortillas in a dry skillet for 20 seconds per side.",
+      "Fill the tortillas with the sweet potato, beans, sliced avocado and Greek yogurt. Squeeze over a little lemon and serve."
+    ],
+    ingredients: [
+      { item: "168482", grams: 300, amount: "2 medium sweet potatoes", buy: [2, "each"], shop: "sweet potatoes" },
+      { item: "173735", grams: 172, amount: "1 cup canned black beans, drained", buy: [15, "oz can"], shop: "black beans" },
+      { item: "167535", grams: 252, amount: "6 medium flour tortillas (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "171705", grams: 150, amount: "1 medium avocado", buy: [1, "each"], shop: "avocado" },
+      { item: "330137", grams: 81, amount: "⅓ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 15, amount: "¼ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
 
   /* ================================ Sides ================================ */
   {
@@ -3616,6 +3826,100 @@ window.NUTRIQUEST_RECIPES = [
       { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
     ]
   },
+  {
+    id: "recipe-honey-orange-glazed-carrots-walnuts",
+    name: "Honey-Orange Glazed Carrots with Walnuts",
+    mealType: "Side",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Tender carrot coins glazed with honey, butter and orange, finished with toasted walnuts.",
+    steps: [
+      "Slice the carrots into coins. Melt the butter in a large skillet over medium-high heat and cook the carrots for 6–8 minutes, until lightly golden.",
+      "Add the honey and orange juice and cook for 3–4 minutes more, until the liquid thickens into a glaze.",
+      "Toast the walnuts in a dry pan, chop them and scatter over the carrots. Season with a pinch of salt and serve."
+    ],
+    ingredients: [
+      { item: "170393", grams: 305, amount: "5 medium carrots", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" },
+      { item: "173410", grams: 21, amount: "1½ tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "169098", grams: 31, amount: "⅛ cups orange juice", buy: [64, "fl oz container"], shop: "orange juice" },
+      { item: "170187", grams: 38, amount: "5 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" }
+    ]
+  },
+  {
+    id: "recipe-green-peas-butter-onion",
+    name: "Sweet Peas with Butter & Onion",
+    mealType: "Side",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Tender green peas sautéed with sweet onion and butter, finished with a little lemon.",
+    steps: [
+      "Melt the butter in a saucepan over medium heat and cook the chopped onion with a pinch of salt for 5 minutes, until soft and sweet.",
+      "Stir in the peas and 2 tbsp water, cover and cook for 4–5 minutes, until tender.",
+      "Squeeze over the lemon, season with black pepper and serve."
+    ],
+    ingredients: [
+      { item: "170016", grams: 216, amount: "3 cups frozen peas", buy: [16, "oz bag"], shop: "frozen peas" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "173410", grams: 21, amount: "1½ tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "167746", grams: 15, amount: "¼ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-zucchini-ribbons-lemon-almonds",
+    name: "Zucchini Ribbons with Lemon & Almonds",
+    mealType: "Side",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Raw zucchini ribbons tossed in a lemony olive oil dressing with toasted almonds.",
+    steps: [
+      "Use a vegetable peeler to slice the zucchini into thin ribbons lengthways.",
+      "Whisk the olive oil and lemon juice with salt and pepper in a large bowl.",
+      "Add the zucchini ribbons and toss gently. Toast the almonds, chop them and scatter over the top just before serving."
+    ],
+    ingredients: [
+      { item: "169291", grams: 300, amount: "2 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170567", grams: 27, amount: "3 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-lemon-butter-broccoli",
+    name: "Lemon Butter Broccoli",
+    mealType: "Side",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Bright green broccoli florets tossed in a lemon butter sauce with a pinch of black pepper.",
+    steps: [
+      "Steam or boil the broccoli florets in salted water for 4–5 minutes, until crisp-tender. Drain well.",
+      "Melt the butter in a large skillet over medium heat, add the broccoli and toss for 1 minute.",
+      "Squeeze over the lemon and season with salt and black pepper."
+    ],
+    ingredients: [
+      { item: "170379", grams: 455, amount: "5 cups broccoli florets", buy: [1, "head"], shop: "broccoli" },
+      { item: "173410", grams: 21, amount: "1½ tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-brown-rice-pilaf-onion",
+    name: "Onion Brown Rice Pilaf",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "Brown rice pilaf with sweet caramelized onion.",
+    steps: [
+      "Heat the olive oil in a large saucepan and cook the sliced onion for 8–10 minutes, until golden. Season with salt, pepper and a pinch of paprika.",
+      "Add the brown rice and stir for 2 minutes.",
+      "Add ½ cup water and cook for 4–5 minutes more, until the liquid is absorbed. Serve warm."
+    ],
+    ingredients: [
+      { item: "169704", grams: 585, amount: "3 cups cooked brown rice", buy: [1, "lb"], shop: "brown rice" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
 
   /* ============================ Snacks & sweets ============================ */
   {
@@ -4122,6 +4426,25 @@ window.NUTRIQUEST_RECIPES = [
     ]
   },
   {
+    id: "recipe-tuna-cream-cheese-cracker-plate",
+    name: "Tuna & Cream Cheese Cracker Plate",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 8,
+    blurb: "A no-cook snack plate of flaky tuna mixed with cream cheese, cucumber slices and crunchy whole-wheat crackers.",
+    steps: [
+      "Mash the cream cheese with the drained tuna and a pinch of black pepper until spreadable.",
+      "Slice the cucumber into thin rounds.",
+      "Arrange the crackers, tuna salad and cucumber on two plates and serve straight away."
+    ],
+    ingredients: [
+      { item: "334194", grams: 115, amount: "1 can (3 oz) tuna in water, drained", buy: [5, "oz can"], shop: "canned tuna in water" },
+      { item: "173418", grams: 29, amount: "2 tbsp cream cheese", buy: [8, "oz"], shop: "cream cheese" },
+      { item: "172749", grams: 96, amount: "6 whole-wheat crackers", buy: [8, "oz"], shop: "whole wheat crackers" },
+      { item: "168409", grams: 52, amount: "½ cups diced cucumber", buy: [1, "each"], shop: "cucumber" }
+    ]
+  },
+  {
     id: "recipe-grilled-banana-chocolate-quesadilla",
     name: "Banana & Dark Chocolate Quesadilla",
     mealType: "Dessert",
@@ -4532,6 +4855,166 @@ window.NUTRIQUEST_RECIPES = [
       { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" },
       { item: "170554", grams: 12, amount: "1 tbsp chia seeds", buy: [12, "oz"], shop: "chia seeds" },
       { item: "170567", grams: 9, amount: "1 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-cherry-oat-crumble",
+    name: "Warm Cherry Oat Crumble",
+    mealType: "Dessert",
+    servings: 4,
+    timeMinutes: 40,
+    blurb: "Sweet cherries baked under a buttery oat and almond crumble.",
+    steps: [
+      "Heat the oven to 375°F (190°C). Pit the cherries, toss with the maple syrup and spread in a baking dish.",
+      "Rub the butter into the oats, almonds and a pinch of salt until crumbly, then scatter over the fruit.",
+      "Bake for 22–25 minutes, until golden and bubbling. Cool for 5 minutes and serve warm."
+    ],
+    ingredients: [
+      { item: "171719", grams: 462, amount: "3 cups pitted cherries", buy: [1, "lb"], shop: "cherries" },
+      { item: "2346396", grams: 60, amount: "¾ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "173410", grams: 28, amount: "2 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "169661", grams: 30, amount: "1½ tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" }
+    ]
+  },
+  {
+    id: "recipe-pineapple-strawberry-frozen-yogurt-cups",
+    name: "Pineapple & Strawberry Frozen Yogurt Cups",
+    mealType: "Dessert",
+    servings: 4,
+    timeMinutes: 10,
+    blurb: "Tangy-sweet frozen yogurt cups with pineapple, strawberries, maple syrup and toasted cashews.",
+    steps: [
+      "Drain the pineapple if it is very juicy, then stir it with the chopped strawberries, Greek yogurt and maple syrup.",
+      "Spoon into four small paper cups and scatter the chopped cashews on top.",
+      "Freeze for at least 3 hours, until firm. Let the cups sit at room temperature for 5 minutes before eating."
+    ],
+    ingredients: [
+      { item: "169124", grams: 330, amount: "2 cups pineapple chunks", buy: [1, "each"], shop: "pineapple" },
+      { item: "330137", grams: 368, amount: "1½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167762", grams: 228, amount: "1½ cups sliced strawberries", buy: [1, "lb container"], shop: "strawberries" },
+      { item: "169661", grams: 20, amount: "1 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" },
+      { item: "170162", grams: 18, amount: "2 tbsp chopped cashews", buy: [8, "oz"], shop: "cashews" }
+    ]
+  },
+  {
+    id: "recipe-strawberry-cheesecake-style-cups",
+    name: "Strawberry Cream Cheese Cups",
+    mealType: "Dessert",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "No-bake cups of whipped cream cheese, Greek yogurt and strawberries over a crushed cracker base.",
+    steps: [
+      "Beat the cream cheese with the Greek yogurt and honey until smooth and fluffy.",
+      "Crush the crackers coarsely and divide between two glasses. Spoon over the cream cheese mixture.",
+      "Top with the sliced strawberries and a few toasted? no — and a few chopped almonds. Chill until serving."
+    ],
+    ingredients: [
+      { item: "173418", grams: 58, amount: "4 tbsp cream cheese", buy: [8, "oz"], shop: "cream cheese" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167762", grams: 152, amount: "1 cup sliced strawberries", buy: [1, "lb container"], shop: "strawberries" },
+      { item: "172749", grams: 48, amount: "3 whole-wheat crackers", buy: [8, "oz"], shop: "whole wheat crackers" },
+      { item: "170567", grams: 9, amount: "1 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-chocolate-dipped-orange-slices",
+    name: "Chocolate-Dipped Orange Slices with Almonds",
+    mealType: "Dessert",
+    servings: 3,
+    timeMinutes: 15,
+    blurb: "Juicy orange rounds half-dipped in dark chocolate and finished with chopped toasted almonds.",
+    steps: [
+      "Peel the oranges and slice them into rounds about ½ inch thick. Pat dry with paper towel.",
+      "Melt the dark chocolate in short bursts in the microwave, stirring until smooth.",
+      "Dip half of each orange slice in the chocolate, lay on a parchment-lined tray and sprinkle with the chopped almonds. Chill for 15 minutes, until set."
+    ],
+    ingredients: [
+      { item: "169097", grams: 420, amount: "3 medium oranges", buy: [3, "lb bag"], shop: "oranges" },
+      { item: "170273", grams: 57, amount: "2 oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" },
+      { item: "170567", grams: 36, amount: "4 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-blueberry-yogurt-popsicles",
+    name: "Blueberry Yogurt Popsicles",
+    mealType: "Dessert",
+    servings: 3,
+    timeMinutes: 10,
+    blurb: "Creamy Greek yogurt and blueberry ice pops with banana and a little honey.",
+    steps: [
+      "Blend the Greek yogurt, blueberries, banana and honey until smooth.",
+      "Pour into three ice-pop molds or small paper cups with wooden sticks inserted.",
+      "Freeze for at least 4 hours, until solid. Run the mold under warm water briefly to release."
+    ],
+    ingredients: [
+      { item: "330137", grams: 368, amount: "1½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "171711", grams: 148, amount: "1 cup fresh blueberries", buy: [1, "pint"], shop: "blueberries" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-kiwi-orange-berry-honey-yogurt-salad",
+    name: "Kiwi, Orange & Berry Salad with Honey Yogurt",
+    mealType: "Dessert",
+    servings: 4,
+    timeMinutes: 10,
+    blurb: "A bright fruit salad of kiwi, orange and berries in a honey yogurt dressing with hemp seeds.",
+    steps: [
+      "Peel and slice the kiwi and oranges. Hull and halve the strawberries.",
+      "Whisk the Greek yogurt with the honey and lemon juice in a large bowl.",
+      "Fold in the kiwi, oranges, strawberries and blueberries. Chill for 10 minutes, then scatter with the hemp seeds and serve."
+    ],
+    ingredients: [
+      { item: "168153", grams: 300, amount: "4 medium kiwis", buy: [4, "each"], shop: "kiwi" },
+      { item: "169097", grams: 280, amount: "2 medium oranges", buy: [3, "lb bag"], shop: "oranges" },
+      { item: "167762", grams: 304, amount: "2 cups sliced strawberries", buy: [1, "lb container"], shop: "strawberries" },
+      { item: "171711", grams: 148, amount: "1 cup fresh blueberries", buy: [1, "pint"], shop: "blueberries" },
+      { item: "330137", grams: 245, amount: "1 cup plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170148", grams: 20, amount: "2 tbsp hemp seeds", buy: [8, "oz"], shop: "hemp seeds" }
+    ]
+  },
+  {
+    id: "recipe-mango-cottage-cheese-whip",
+    name: "Mango Cottage Cheese Whip",
+    mealType: "Dessert",
+    servings: 2,
+    timeMinutes: 8,
+    blurb: "Whipped cottage cheese and ripe mango with a hint of lemon and crunchy hemp seeds.",
+    steps: [
+      "Blend or mash the cottage cheese with the mango, honey and a pinch of salt until smooth and thick.",
+      "Spoon into two glasses and chill for 10 minutes, until firm.",
+      "Top with the hemp seeds and a few extra mango cubes before serving."
+    ],
+    ingredients: [
+      { item: "172182", grams: 225, amount: "1 cup 2% cottage cheese", buy: [16, "oz container"], shop: "cottage cheese 2%" },
+      { item: "169910", grams: 200, amount: "1 medium mango", buy: [1, "each"], shop: "mango" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" },
+      { item: "170148", grams: 10, amount: "1 tbsp hemp seeds", buy: [8, "oz"], shop: "hemp seeds" }
+    ]
+  },
+  {
+    id: "recipe-creamy-berry-orange-ice-pops",
+    name: "Creamy Berry-Orange Ice Pops",
+    mealType: "Dessert",
+    servings: 3,
+    timeMinutes: 10,
+    blurb: "Creamy ice pops of orange juice, frozen berries, Greek yogurt and a little honey.",
+    steps: [
+      "Blend the orange juice, strawberries, blueberries, Greek yogurt and honey until smooth.",
+      "Pour into three ice-pop molds or small paper cups with wooden sticks inserted.",
+      "Freeze for at least 4 hours, until solid. Release from the molds and serve cold."
+    ],
+    ingredients: [
+      { item: "169098", grams: 496, amount: "2 cups orange juice", buy: [64, "fl oz container"], shop: "orange juice" },
+      { item: "168173", grams: 75, amount: "1 cup frozen strawberries", buy: [12, "oz bag"], shop: "frozen strawberries" },
+      { item: "173950", grams: 78, amount: "1 cup frozen blueberries", buy: [12, "oz bag"], shop: "frozen blueberries" },
+      { item: "330137", grams: 245, amount: "1 cup plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
     ]
   }
 ];
