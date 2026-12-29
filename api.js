@@ -1332,6 +1332,237 @@
     return { ok: false, error: String((body && body.message) || "The grocery-list service didn't return a link.") };
   }
 
+  /* ============ Kroger hand-off: signed-in product review + add to Kroger cart ============ */
+
+  // The Kroger family of stores shares one API. Keys here match GROCERY_HANDOFF_PROVIDERS and
+  // the values are the store names shown to the shopper (and sent as the store-search hint).
+  const KROGER_PROVIDER_CHAINS = {
+    kroger: "Kroger",
+    ralphs: "Ralphs",
+    kingsoopers: "King Soopers",
+    fredmeyer: "Fred Meyer",
+    smiths: "Smith's",
+    frys: "Fry's Food Stores",
+    qfc: "QFC",
+    dillons: "Dillons",
+    harristeeter: "Harris Teeter"
+  };
+  const KROGER_LINK_STORAGE_KEY = "nutriquest_kroger_link_v1";
+  const KROGER_CART_URL = "https://www.kroger.com/cart";
+  const KROGER_CHECKOUT_URL = "https://www.kroger.com/checkout";
+  const KROGER_NOT_CONFIGURED = "Kroger sign-in isn't switched on yet.";
+
+  function isKrogerProvider(provider) {
+    return Object.prototype.hasOwnProperty.call(KROGER_PROVIDER_CHAINS, String(provider || "").toLowerCase());
+  }
+
+  function krogerChainForProvider(provider) {
+    const key = String(provider || "").toLowerCase();
+    return isKrogerProvider(key) ? KROGER_PROVIDER_CHAINS[key] : "";
+  }
+
+  // Kroger family label for a grocery store snapshot ("" when the store isn't a Kroger banner).
+  function krogerChainForStore(store) {
+    const chain = groceryChainForStore(store);
+    if (!chain) return "";
+    for (const k of chain.providers || []) {
+      if (isKrogerProvider(k)) return KROGER_PROVIDER_CHAINS[String(k).toLowerCase()];
+    }
+    return "";
+  }
+
+  // Random key that links this browser to its Kroger tokens on the server. The server only
+  // stores its SHA-256 hash, so the raw key never leaves this browser except over HTTPS to the
+  // "kroger" Edge Function. 32 random bytes as hex (64 chars) needs no btoa/atob.
+  function newKrogerLinkKey() {
+    const c = typeof window !== "undefined" ? window.crypto : null;
+    if (!c || typeof c.getRandomValues !== "function") return "";
+    const bytes = new Uint8Array(32);
+    c.getRandomValues(bytes);
+    let out = "";
+    for (let i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, "0");
+    return out;
+  }
+
+  // Returns this browser's Kroger link key, creating it on first use. "" when storage/crypto
+  // is unavailable (private mode with storage blocked) — callers then use the search links.
+  function krogerLinkKey() {
+    try {
+      const stored = localStorage.getItem(KROGER_LINK_STORAGE_KEY);
+      if (/^[A-Za-z0-9_-]{32,128}$/.test(stored || "")) return stored;
+      const key = newKrogerLinkKey();
+      if (!key) return "";
+      localStorage.setItem(KROGER_LINK_STORAGE_KEY, key);
+      return key;
+    } catch (_) {
+      return "";
+    }
+  }
+
+  // Calls the "kroger" Supabase Edge Function (keeps the Kroger client secret and OAuth tokens
+  // server-side). -> { ok: true, ...body } | { ok: false, error, notConfigured?, fallback?, reauth?, code? }
+  async function krogerRequest(payload) {
+    const cfg = window.NUTRIQUEST_SUPABASE || {};
+    const base = String(cfg.url || "").replace(/\/+$/, "");
+    if (!base) return { ok: false, notConfigured: true, fallback: true, error: KROGER_NOT_CONFIGURED };
+    const headers = { "Content-Type": "application/json" };
+    if (cfg.publishableKey) {
+      headers.apikey = cfg.publishableKey;
+      headers.Authorization = `Bearer ${cfg.publishableKey}`;
+    }
+    let res;
+    try {
+      res = await fetch(`${base}/functions/v1/kroger`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(payload)
+      });
+    } catch (_) {
+      return { ok: false, network: true, error: "Couldn't reach the Kroger service. Check your connection and try again." };
+    }
+    let body = null;
+    try {
+      body = await res.json();
+    } catch (_) {}
+    if (res.ok && body && body.ok !== false) return { ...body, ok: true };
+    const code = String((body && body.error) || "");
+    const message = String((body && body.message) || "");
+    if (res.status === 404 || res.status === 501 || code === "not_configured" || code === "storage_missing") {
+      return { ok: false, notConfigured: true, fallback: true, code, error: message || KROGER_NOT_CONFIGURED };
+    }
+    if (res.status === 503 || code === "storage_error") {
+      return { ok: false, fallback: true, code, error: message || "Kroger sign-in isn't available right now." };
+    }
+    if (res.status === 401 && (code === "reauth" || code === "not_connected")) {
+      return { ok: false, reauth: true, code, error: message || "Sign in with Kroger again to continue." };
+    }
+    return { ok: false, code, status: res.status, error: message || "Kroger didn't respond as expected. Try again." };
+  }
+
+  function cleanKrogerText(value, max) {
+    return String(value == null ? "" : value).replace(/\s+/g, " ").trim().slice(0, max);
+  }
+
+  function krogerCandidates(raw) {
+    const out = [];
+    for (const p of Array.isArray(raw) ? raw : []) {
+      const upc = String((p && p.upc) || "").replace(/\D/g, "");
+      const description = cleanKrogerText(p && p.description, 140);
+      if (!/^\d{12,14}$/.test(upc) || !description) continue;
+      const priceNum = Number(p && p.price);
+      const image = typeof (p && p.image) === "string" && /^https:\/\//i.test(p.image) ? p.image : null;
+      out.push({
+        upc,
+        productId: cleanKrogerText(p && p.productId, 40),
+        description,
+        brand: cleanKrogerText(p && p.brand, 80),
+        size: cleanKrogerText(p && p.size, 60),
+        price: p && p.price !== null && p.price !== undefined && p.price !== "" && Number.isFinite(priceNum) && priceNum > 0 ? priceNum : null,
+        image
+      });
+      if (out.length >= 5) break;
+    }
+    return out;
+  }
+
+  // Product quantity for the Kroger cart. Only loose "each" items can need more than one unit
+  // (e.g. 2 tomatoes); everything else is already a package amount (1 lb, 12 large eggs, 17 fl oz).
+  function krogerDefaultQuantity(item) {
+    const unit = String((item && item.unit) || "").trim().toLowerCase();
+    const qty = Number(item && item.quantity);
+    if (unit === "each" && Number.isFinite(qty) && qty > 1) return Math.min(20, Math.max(1, Math.ceil(qty)));
+    return 1;
+  }
+
+  // Public client: every call uses this browser's private link key; no Kroger secret or token
+  // ever reaches this code. Each method returns the normalized { ok, ... } result above.
+  const kroger = {
+    linkKey: krogerLinkKey,
+    chainForProvider: krogerChainForProvider,
+    chainForStore: krogerChainForStore,
+    cartUrl: KROGER_CART_URL,
+    checkoutUrl: KROGER_CHECKOUT_URL,
+    defaultQuantity: krogerDefaultQuantity,
+
+    async status() {
+      const linkKey = krogerLinkKey();
+      if (!linkKey) return { ok: false, fallback: true, error: "This browser can't keep a private Kroger link (storage is blocked). Use the search links instead." };
+      const res = await krogerRequest({ action: "status", linkKey });
+      if (!res.ok) return res;
+      return {
+        ok: true,
+        connected: Boolean(res.connected),
+        needsReauth: Boolean(res.needsReauth),
+        scope: String(res.scope || ""),
+        storeId: typeof res.storeId === "string" ? res.storeId : null
+      };
+    },
+
+    async connect() {
+      const linkKey = krogerLinkKey();
+      if (!linkKey) return { ok: false, fallback: true, error: "This browser can't keep a private Kroger link (storage is blocked). Use the search links instead." };
+      const res = await krogerRequest({ action: "connect", linkKey });
+      if (!res.ok) return res;
+      const url = String(res.url || "");
+      if (!/^https:\/\/api\.kroger\.com\/v1\/connect\/oauth2\/authorize\?/i.test(url)) {
+        return { ok: false, error: "The Kroger service didn't return a sign-in link. Try again or use the search links." };
+      }
+      return { ok: true, url };
+    },
+
+    async stores(zip, chain) {
+      const cleanZip = String(zip || "").trim();
+      if (!/^\d{5}$/.test(cleanZip)) return { ok: false, error: "Add a 5-digit ZIP code to your delivery address first." };
+      const res = await krogerRequest({ action: "stores", zip: cleanZip, chain: krogerChainForProvider(chain) || cleanKrogerText(chain, 40) });
+      if (!res.ok) return res;
+      const stores = [];
+      for (const s of Array.isArray(res.stores) ? res.stores : []) {
+        const id = cleanKrogerText(s && s.id, 20);
+        if (!/^[A-Za-z0-9]{1,20}$/.test(id)) continue;
+        stores.push({
+          id,
+          name: cleanKrogerText(s && s.name, 80) || "Kroger store",
+          chain: cleanKrogerText(s && s.chain, 40),
+          address: cleanKrogerText(s && s.address, 100),
+          city: cleanKrogerText(s && s.city, 60),
+          state: cleanKrogerText(s && s.state, 20),
+          zip: cleanKrogerText(s && s.zip, 12),
+          phone: cleanKrogerText(s && s.phone, 30)
+        });
+        if (stores.length >= 25) break;
+      }
+      return { ok: true, stores };
+    },
+
+    async products(term, storeId) {
+      const q = cleanKrogerText(term, 80);
+      if (q.length < 3) return { ok: false, error: "Enter at least 3 characters to search Kroger products." };
+      const payload = { action: "products", term: q };
+      if (/^[A-Za-z0-9]{4,16}$/.test(String(storeId || ""))) payload.storeId = String(storeId);
+      const res = await krogerRequest(payload);
+      if (!res.ok) return res;
+      return { ok: true, candidates: krogerCandidates(res.candidates) };
+    },
+
+    async addToCart(items, storeId) {
+      const linkKey = krogerLinkKey();
+      if (!linkKey) return { ok: false, fallback: true, error: "This browser can't keep a private Kroger link (storage is blocked). Use the search links instead." };
+      const payload = { action: "add", linkKey, items: Array.isArray(items) ? items : [] };
+      if (/^[A-Za-z0-9]{4,16}$/.test(String(storeId || ""))) payload.storeId = String(storeId);
+      const res = await krogerRequest(payload);
+      if (!res.ok) return res;
+      return { ok: true, added: Math.max(0, Number(res.added) || 0) };
+    },
+
+    async disconnect() {
+      const linkKey = krogerLinkKey();
+      if (!linkKey) return { ok: true };
+      const res = await krogerRequest({ action: "disconnect", linkKey });
+      if (!res.ok && res.fallback) return { ok: true };
+      return res.ok ? { ok: true } : res;
+    }
+  };
+
   // Only absolute http(s) links from OpenStreetMap tags are ever turned into href values.
   function httpUrl(value) {
     const s = String(value || "").trim();
@@ -1679,6 +1910,17 @@
     recipeBuyLine,
     recipeShoppingList,
     createInstacartList,
+    // Kroger hand-off (OAuth sign-in + reviewed cart add, via the kroger Edge Function)
+    KROGER_PROVIDER_CHAINS,
+    KROGER_LINK_STORAGE_KEY,
+    KROGER_CART_URL,
+    KROGER_CHECKOUT_URL,
+    isKrogerProvider,
+    krogerChainForProvider,
+    krogerChainForStore,
+    krogerLinkKey,
+    krogerDefaultQuantity,
+    kroger,
     MENU_CACHE_VERSION,
     CHAIN_DEFS,
     CHAIN_CATEGORIES,

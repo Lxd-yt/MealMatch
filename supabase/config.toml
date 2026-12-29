@@ -1,9 +1,11 @@
-# Supabase CLI config for the `billing` and `grocery` Edge Functions.
+# Supabase CLI config for the `billing`, `grocery` and `kroger` Edge Functions.
 #
 # billing: the function checks the Supabase session itself for "checkout"/"portal" calls and
 # checks Stripe's signature for webhooks, so the platform-level JWT check is off.
 # grocery: called without signing in — it accepts only a strict, size-limited shopping list and
 # keeps the Instacart API key in Supabase secrets, so the platform-level JWT check is off too.
+# kroger: called without a NutriQuest sign-in (it has its own browser link key + Kroger OAuth);
+# it keeps the Kroger client secret and tokens server-side, so the JWT check is off as well.
 # (Deploying from the Dashboard editor: turn "Verify JWT" off in each function's settings.)
 project_id = "vpaaorzqogxgwbqivosr"
 
@@ -11,4 +13,7 @@ project_id = "vpaaorzqogxgwbqivosr"
 verify_jwt = false
 
 [functions.grocery]
+verify_jwt = false
+
+[functions.kroger]
 verify_jwt = false

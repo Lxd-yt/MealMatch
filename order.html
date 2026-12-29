@@ -200,6 +200,26 @@
     let selectedProvider = null;
     let pendingHandoff = null;
 
+    // Kroger hand-off state (only used for recipe orders on a Kroger-family app). The user
+    // signs in with Kroger, reviews matched products and quantities, and only then can press
+    // "Add … to Kroger cart". Saved on lastOrder.krogerFlow so it survives the OAuth redirect.
+    let krogerFlow = null;
+    let krogerConnected = false;
+    let krogerNeedsReauth = false;
+    let krogerBusy = false;
+    let krogerBusyWhat = ""; // "status" | "connect" | "add" | "disconnect"
+    let krogerNotice = "";
+    let krogerPanelMode = ""; // "loading" | "review" | "added"
+    const KROGER_MAX_QTY = 20;
+    const KROGER_RETURN = (() => {
+      try {
+        const params = new URLSearchParams(window.location.search || "");
+        return { result: params.get("kroger") || "", reason: params.get("kroger_reason") || "" };
+      } catch (_) {
+        return { result: "", reason: "" };
+      }
+    })();
+
     /* ---------- helpers ---------- */
 
     function readAddress() {
@@ -330,12 +350,15 @@
       grid.innerHTML = PROVIDER_ORDER.map((k) => {
         const p = PROVIDERS[k];
         const baseNote = isGroceryOrder ? p.note || `Search ${p.name} for this item` : `Pay with the card on file in your ${p.name} account`;
-        // Recipe orders: Instacart receives the list pre-filled; other apps get the tick-off list
+        // Recipe orders: Instacart receives the list pre-filled; Kroger-family apps use the
+        // sign-in + review + cart-add hand-off on this page; other apps get the tick-off list
         // here plus a search link for each ingredient.
         const note =
           isRecipeOrder && k === "instacart"
             ? "Pre-filled with your ingredient list — pick the store, confirm the products and check out."
-            : baseNote;
+            : isRecipeOrder && NutriQuestAPI.isKrogerProvider(k)
+              ? "Sign in with Kroger, review matched products and add them to your Kroger cart."
+              : baseNote;
         return `
           <button class="provider-card" id="provider-${esc(k)}" type="button" aria-pressed="false">
             <span class="provider-top"><span class="dot-badge dot-${esc(k)}"></span><strong>${esc(p.name)}</strong></span>
@@ -358,13 +381,15 @@
       };
       setText("order-title", "Confirm your grocery order.");
       document.getElementById("order-lead").textContent = isRecipeOrder
-        ? `Check the recipe and its ${orderIngredients.length} ingredients, tick off anything you already have, pick the grocery app you want to shop with (Instacart, that store's own app, Walmart, Target or Amazon), confirm your delivery address and review everything once more. When you confirm, NutriQuest hands your ingredient list to that app: Instacart gets the list pre-filled, so you only pick the store, confirm the products, add them to your cart and check out; the other apps get a ready-made list here with a pre-filled search link for each ingredient. You finish and pay with the account and card already on file there — NutriQuest never sees or stores card numbers.`
+        ? `Check the recipe and its ${orderIngredients.length} ingredients, tick off anything you already have, pick the grocery app you want to shop with (Instacart, that store's own app, Walmart, Target or Amazon), confirm your delivery address and review everything once more. When you confirm, NutriQuest hands your ingredient list to that app: Instacart gets the list pre-filled, so you only pick the store, confirm the products, add them to your cart and check out; Kroger-family apps (Kroger, Ralphs, King Soopers and more) ask you to sign in with Kroger, check the matched products and quantities, and add them to your own Kroger cart; the other apps get a ready-made list here with a pre-filled search link for each ingredient. You finish and pay with the account and card already on file there — NutriQuest never sees or stores card numbers.`
         : `Check the item${orderStore && orderStore.name ? ` and the store (${orderStore.name})` : ""}, pick the grocery app you want to order from (Instacart, that store's own app, Walmart, Target or Amazon), confirm your delivery address, and review everything once more. When you confirm, we open that grocery app in a new tab so you pick the exact product and size and finish with the account and card already on file there — NutriQuest never sees or stores card numbers.`;
       setText("step2-title", "Grocery app & payment");
       setText(
         "step2-sub",
         `Pick which grocery app to finish in. ${PROVIDER_ORDER.length ? "That app charges the card already on file in your account there." : ""}${
-          isRecipeOrder ? " Instacart can be pre-filled with your ingredient list; the other apps get the list here plus a search link for each ingredient." : ""
+          isRecipeOrder
+            ? " Instacart can be pre-filled with your ingredient list; Kroger apps let you review matched products and add them to your Kroger cart; the other apps get the list here plus a search link for each ingredient."
+            : ""
         } Grocery orders are never handed off to DoorDash, Grubhub or Uber Eats.`
       );
       setText("addr-notes-label", "Delivery or pickup notes");
@@ -575,8 +600,9 @@
       }
 
       // Restore the hand-off panel if this meal was already handed off (e.g. after a reload).
+      // Kroger recipe flows carry `krogerFlow` instead of a hand-off URL; krogerBoot() restores those.
       const last = s.lastOrder;
-      if (last && last.mealId === order.mealId && last.handoffUrl) {
+      if (last && last.mealId === order.mealId && !last.krogerFlow && last.handoffUrl) {
         if (last.isRecipe && Array.isArray(last.items)) showRecipeHandoff(last, false, "");
         else showHandoff(last, false);
       }
@@ -629,6 +655,7 @@
       });
 
       const provider = PROVIDERS[selectedProvider];
+      const krogerRecipe = Boolean(isRecipeOrder && NutriQuestAPI.isKrogerProvider(provider.key));
       // For a recipe the default hand-off URL searches the chosen app for the first ingredient;
       // the pre-filled Instacart list URL is created in placeRecipeOrder().
       const firstIngredient = chosenIngredients ? chosenIngredients[0] : null;
@@ -663,7 +690,7 @@
         <div class="confirm-row"><span>Ingredients</span><strong>${chosenIngredients.length} of ${orderIngredients.length} on the list${chosenIngredients.length < orderIngredients.length ? " (the rest left off — you have them)" : ""}</strong></div>
         <div class="confirm-row"><span>Deliver to</span><strong>${esc(formatAddress(addr))}</strong></div>
         ${addr.notes ? `<div class="confirm-row"><span>Delivery notes</span><strong>${esc(addr.notes)}</strong></div>` : ""}
-        <div class="confirm-row"><span>Payment</span><strong>Card on file in ${esc(provider.name)}</strong></div>
+        <div class="confirm-row"><span>Payment</span><strong>${krogerRecipe ? "Pay in Kroger after you review the cart" : `Card on file in ${esc(provider.name)}`}</strong></div>
         <div class="confirm-items" id="confirm-items">
           <span class="section-sub">On the list:</span>
           <ul>${chosenIngredients.map((i) => `<li>${esc(i.displayText || i.searchTerm)}</li>`).join("")}</ul>
@@ -686,7 +713,13 @@
         ${addr.notes ? `<div class="confirm-row"><span>Driver notes</span><strong>${esc(addr.notes)}</strong></div>` : ""}
         <div class="confirm-row"><span>Payment</span><strong>Card on file in ${esc(provider.name)}</strong></div>
       `;
-      document.getElementById("confirm-place-btn").textContent = `Confirm & Open ${provider.name} ↗`;
+      document.getElementById("confirm-place-btn").textContent = krogerRecipe ? "Review Kroger Matches →" : `Confirm & Open ${provider.name} ↗`;
+      const confirmSub = document.getElementById("confirm-sub");
+      if (confirmSub) {
+        confirmSub.textContent = krogerRecipe
+          ? "Double-check the details. Next you'll review matched Kroger products and add them to your cart."
+          : "Double-check the details. The next step opens the grocery app in a new tab.";
+      }
       document.getElementById("confirm-modal").classList.add("open");
       refreshSummary();
     }
@@ -708,9 +741,27 @@
       document.getElementById("confirm-check").checked = false;
       closeConfirm();
 
-      // Recipe orders have their own async hand-off (the ingredient list is sent to Instacart).
+      // Recipe orders have their own async hand-off (the ingredient list is sent to Instacart),
+      // or — on a Kroger-family app — a sign-in + product review step on this page.
       if (handoff.storeType === "grocery" && handoff.isRecipe && Array.isArray(handoff.ingredients) && handoff.ingredients.length) {
-        placeRecipeOrder(handoff);
+        if (NutriQuestAPI.isKrogerProvider(handoff.provider)) {
+          // Open the fallback tab inside the click so it isn't popup-blocked if Kroger sign-in
+          // isn't switched on; it is closed again once the Kroger review panel is ready.
+          let win = null;
+          try {
+            win = window.open("about:blank", "_blank");
+            if (win) {
+              try {
+                win.opener = null;
+              } catch (_) {}
+            }
+          } catch (_) {
+            win = null;
+          }
+          placeKrogerOrder(handoff, win);
+        } else {
+          placeRecipeOrder(handoff);
+        }
         return;
       }
 
@@ -735,7 +786,12 @@
     //                 (the Instacart API key lives only in Supabase secrets, never here).
     //   other apps, or Instacart not switched on / failing → the tab searches the app for the first
     //                 ingredient and the panel lists the whole list with a search link per item.
-    async function placeRecipeOrder(handoff) {
+    // Options (all optional):
+    //   win        — a blank tab opened inside the click to navigate instead of opening a new one.
+    //   tabOpened  — true when a tab was already opened/navigated, so no second tab is opened.
+    //   note       — why the ready-made list is shown (e.g. Kroger sign-in isn't switched on).
+    async function placeRecipeOrder(handoff, opts) {
+      const options = opts || {};
       const selected = handoff.ingredients;
       const searchTermOf = (i) => String(i.searchTerm || i.name || "").trim();
       const firstUrl = NutriQuestAPI.groceryHandoffUrl(
@@ -746,16 +802,18 @@
 
       // Open the tab now, inside the click, so popups aren't blocked; it starts blank and is
       // pointed at the Instacart list (or the first ingredient search) once the URL is known.
-      let win = null;
-      try {
-        win = window.open("about:blank", "_blank");
-        if (win) {
-          try {
-            win.opener = null;
-          } catch (_) {}
+      let win = options.win || null;
+      if (!win && !options.tabOpened) {
+        try {
+          win = window.open("about:blank", "_blank");
+          if (win) {
+            try {
+              win.opener = null;
+            } catch (_) {}
+          }
+        } catch (_) {
+          win = null;
         }
-      } catch (_) {
-        win = null;
       }
 
       let listUrl = "";
@@ -784,7 +842,7 @@
           navOk = false;
         }
       }
-      if (!navOk) {
+      if (!navOk && !options.tabOpened) {
         const fallbackWin = window.open(targetUrl, "_blank", "noopener,noreferrer");
         navOk = Boolean(fallbackWin);
       }
@@ -803,7 +861,7 @@
         }))
       };
       savePlaced(placed, handoff);
-      showRecipeHandoff(placed, true, listUrl ? "" : listError);
+      showRecipeHandoff(placed, true, listUrl ? "" : listError || options.note || "");
       NutriQuest.toast(
         listUrl
           ? `Instacart shopping list created — pick your store, review the ${selected.length} items and check out there.`
@@ -811,6 +869,942 @@
             ? `Opening ${placed.providerName} — your ${selected.length}-ingredient list and search links are on this page.`
             : `${placed.providerName} may have been blocked — use the list and links on this page.`
       );
+    }
+
+    /* ---------- Kroger hand-off: sign in with Kroger → review matches → add to Kroger cart ---------- */
+
+    // Everything here is data from Kroger's API (product search) or from the shopper's own clicks in
+    // this panel. NutriQuest never guesses a product, never adds an item the shopper didn't leave
+    // selected, never places an order and never sees a Kroger password, card number or OAuth token:
+    // the tokens stay in the "kroger" Edge Function's database rows, linked to this browser only by
+    // a random key in localStorage. When Kroger sign-in isn't switched on (or fails), the panel
+    // falls back to the ready-made shopping list with a search link per ingredient.
+
+    function clampKrogerQty(value) {
+      const n = Math.round(Number(value));
+      if (!Number.isFinite(n) || n < 1) return 1;
+      return Math.min(KROGER_MAX_QTY, n);
+    }
+
+    function moneyText(value) {
+      const n = Number(value);
+      return Number.isFinite(n) && n > 0 ? "$" + n.toFixed(2) : "";
+    }
+
+    // Words used to judge whether a Kroger search hit is plausibly the ingredient asked for
+    // ("lemons" → "lemon" so "Lemons" matches and "Lemonade" doesn't). Whole-word only.
+    function krogerWords(text) {
+      const stop = { and: 1, the: 1, of: 1, in: 1, with: 1, a: 1, an: 1, to: 1, for: 1, on: 1, or: 1 };
+      return String(text || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim()
+        .split(" ")
+        .filter((w) => w && !stop[w])
+        .map((w) => {
+          if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + "y";
+          if (w.length > 5 && /es$/.test(w)) return w.slice(0, -2);
+          if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) return w.slice(0, -1);
+          return w;
+        });
+    }
+
+    // True when at least half of the ingredient's words appear (as whole words) on the product.
+    function krogerPlausibleMatch(term, candidate) {
+      const want = Array.from(new Set(krogerWords(term)));
+      if (!want.length) return false;
+      const have = new Set(krogerWords([candidate && candidate.description, candidate && candidate.brand, candidate && candidate.size].join(" ")));
+      const hits = want.filter((w) => have.has(w)).length;
+      return hits >= Math.ceil(want.length / 2);
+    }
+
+    // First search hit that plausibly is the ingredient (normally the top hit). Returns null when
+    // none is close enough — the shopper then picks by hand instead of NutriQuest guessing.
+    function krogerAutoPick(term, candidates) {
+      for (const c of candidates || []) {
+        if (krogerPlausibleMatch(term, c)) return c;
+      }
+      return null;
+    }
+
+    function krogerChosen(row) {
+      if (!row || !row.selectedUpc) return null;
+      return (row.candidates || []).find((c) => c.upc === row.selectedUpc) || null;
+    }
+
+    function krogerProductLabel(c) {
+      const desc = String(c.description || "");
+      const brand = c.brand && !desc.toLowerCase().includes(String(c.brand).toLowerCase()) ? c.brand : "";
+      const price = moneyText(c.price);
+      return [desc, brand, c.size, price].filter(Boolean).join(" · ");
+    }
+
+    function krogerPickedRows(flow) {
+      return flow ? flow.rows.filter((r) => Boolean(krogerChosen(r))) : [];
+    }
+
+    // State saved on lastOrder so the panel survives the OAuth round trip and page reloads.
+    function savedKrogerState(last) {
+      if (!last || !last.krogerFlow) return null;
+      return {
+        // The ticked ingredients, so a reload restores only those rows (not everything in the recipe).
+        items: Array.isArray(last.krogerItems) ? last.krogerItems : [],
+        address: last.krogerAddress && typeof last.krogerAddress === "object" ? last.krogerAddress : {},
+        zip: last.krogerZip || "",
+        choices: last.krogerChoices && typeof last.krogerChoices === "object" ? last.krogerChoices : {},
+        stores: Array.isArray(last.krogerStores) ? last.krogerStores : [],
+        storeId: last.krogerStoreId || "",
+        storeName: last.krogerStoreName || "",
+        modality: last.krogerModality === "DELIVERY" ? "DELIVERY" : "PICKUP",
+        addedCount: Number(last.krogerAddedCount) || 0,
+        addedAt: last.krogerAddedAt || "",
+        addedLines: Array.isArray(last.krogerAddedLines) ? last.krogerAddedLines : []
+      };
+    }
+
+    // Builds the review-flow state for the ticked ingredients. `saved` (from lastOrder) restores
+    // the shopper's earlier choices and the cart-add result.
+    function buildKrogerFlow(handoff, saved) {
+      const addr = { ...((saved && saved.address) || {}), ...(handoff.address || {}) };
+      const choices = (saved && saved.choices) || {};
+      const rows = (handoff.ingredients || []).map((i, idx) => {
+        const key = "r" + idx;
+        const searchTerm = String(i.searchTerm || i.name || "").trim();
+        const choice = choices[key] || null;
+        const row = {
+          key,
+          itemId: i.itemId || "",
+          name: String(i.name || searchTerm),
+          displayText: i.displayText || searchTerm,
+          amount: i.amount || "",
+          searchTerm,
+          term: (choice && choice.term) || searchTerm,
+          baseQuantity: Number(i.quantity) || 1,
+          unit: i.unit || "",
+          qty: NutriQuestAPI.kroger.defaultQuantity(i),
+          status: "idle", // idle | loading | ready | empty | error
+          candidates: [],
+          selectedUpc: "",
+          manual: false, // true once the shopper picks a product (or opts out) by hand
+          notice: "",
+          loadSeq: 0
+        };
+        if (choice) {
+          if (choice.qty) row.qty = clampKrogerQty(choice.qty);
+          // "Don't add this ingredient" picked by hand stays left out after a reload.
+          if (choice.leftOut) row.manual = true;
+          const p = choice.product;
+          if (choice.upc && p && p.upc === choice.upc && /^\d{12,14}$/.test(String(p.upc))) {
+            row.candidates = [{
+              upc: p.upc,
+              productId: p.productId || "",
+              description: String(p.description || row.name),
+              brand: String(p.brand || ""),
+              size: String(p.size || ""),
+              price: Number(p.price) > 0 ? Number(p.price) : null,
+              image: typeof p.image === "string" && /^https:\/\//i.test(p.image) ? p.image : null
+            }];
+            row.selectedUpc = choice.upc;
+            row.status = "ready";
+          }
+        }
+        return row;
+      });
+      return {
+        provider: handoff.provider,
+        providerName: handoff.providerName || "",
+        chain: NutriQuestAPI.kroger.chainForProvider(handoff.provider) || "Kroger",
+        name: handoff.name,
+        mealId: handoff.mealId,
+        address: { ...addr },
+        zip: String(addr.zip || (saved && saved.zip) || ""),
+        rows,
+        win: null,
+        stores: saved && Array.isArray(saved.stores) ? saved.stores : [],
+        storesLoading: false,
+        storesError: "",
+        storesToken: 0,
+        storeId: (saved && saved.storeId) || "",
+        storeName: (saved && saved.storeName) || "",
+        modality: (saved && saved.modality) || "PICKUP",
+        addedCount: (saved && saved.addedCount) || 0,
+        addedAt: (saved && saved.addedAt) || "",
+        addedLines: (saved && saved.addedLines) || [],
+        bootToken: 0,
+        loadRound: 0
+      };
+    }
+
+    // Writes the shopper's choices + cart-add result onto lastOrder (never touches other orders).
+    function persistKrogerFlow() {
+      const flow = krogerFlow;
+      if (!flow) return;
+      NutriQuest.updateState((st) => {
+        const last = st.lastOrder;
+        if (!last || last.mealId !== order.mealId || !last.krogerFlow) return;
+        const choices = {};
+        flow.rows.forEach((r) => {
+          const c = krogerChosen(r);
+          choices[r.key] = {
+            term: r.term,
+            upc: c ? c.upc : "",
+            leftOut: Boolean(r.manual && !c),
+            qty: clampKrogerQty(r.qty),
+            product: c ? { upc: c.upc, productId: c.productId || "", description: c.description, brand: c.brand || "", size: c.size || "", price: c.price || null, image: c.image || null } : null
+          };
+        });
+        last.krogerChoices = choices;
+        last.krogerItems = flow.rows.map((r) => ({
+          itemId: r.itemId,
+          name: r.name,
+          displayText: r.displayText,
+          amount: r.amount,
+          searchTerm: r.searchTerm,
+          quantity: r.baseQuantity,
+          unit: r.unit
+        }));
+        last.krogerAddress = { ...(flow.address || {}) };
+        last.krogerZip = flow.zip || "";
+        last.krogerStores = flow.stores || [];
+        last.krogerStoreId = flow.storeId || "";
+        last.krogerStoreName = flow.storeName || "";
+        last.krogerModality = flow.modality;
+        last.krogerAddedCount = flow.addedCount || 0;
+        last.krogerAddedAt = flow.addedAt || "";
+        last.krogerAddedLines = flow.addedLines || [];
+      });
+    }
+
+    function closeKrogerTab(win) {
+      if (!win) return;
+      try {
+        if (typeof win.close === "function") win.close();
+      } catch (_) {}
+    }
+
+    // Removes ?kroger=… from the address bar so a reload doesn't replay the sign-in message.
+    function krogerCleanUrl() {
+      try {
+        if (!KROGER_RETURN.result || typeof history === "undefined" || !history.replaceState) return;
+        history.replaceState(null, "", window.location.pathname + window.location.hash);
+      } catch (_) {}
+    }
+
+    /* ----- panel markup ----- */
+
+    function krogerPickDetail(row) {
+      const c = krogerChosen(row);
+      if (!c) return "";
+      const bits = [c.brand, c.size].filter(Boolean).map(esc).join(" · ");
+      const price = moneyText(c.price);
+      const thumb = c.image
+        ? `<img class="kr-thumb" src="${esc(c.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" />`
+        : `<span class="kr-thumb kr-thumb-empty" aria-hidden="true">🛒</span>`;
+      return `
+        <div class="kr-picked">
+          ${thumb}
+          <div class="kr-picked-text">
+            <strong>${esc(c.description)}</strong>
+            <span>${bits ? `${bits} · ` : ""}${price ? `Kroger price ${esc(price)}` : "Price shown in your Kroger cart"}</span>
+          </div>
+        </div>`;
+    }
+
+    function krogerRowHtml(row) {
+      const key = row.key;
+      const want = row.name || row.searchTerm;
+      const meta = [row.amount ? `Recipe uses ${row.amount}` : "", row.displayText ? `Buy: ${row.displayText}` : ""].filter(Boolean).join(" · ");
+      let pick = "";
+      if (row.status === "idle" || row.status === "loading") {
+        pick = `<div class="kr-status kr-loading">Searching Kroger for “${esc(row.term || row.searchTerm)}”…</div>`;
+      } else if (row.status === "error") {
+        pick = `
+          <div class="kr-status kr-error">${esc(row.notice || "Couldn't search Kroger for this item.")}</div>
+          <button class="btn btn-ghost btn-xs" type="button" id="kr-retry-${key}">Try again</button>`;
+      } else {
+        const options = (row.candidates || [])
+          .map((c) => `<option value="${esc(c.upc)}"${c.upc === row.selectedUpc ? " selected" : ""}>${esc(krogerProductLabel(c))}</option>`)
+          .join("");
+        const simple = String(row.searchTerm || "").split(/\s+/).slice(0, 2).join(" ");
+        pick = `
+          ${
+            row.status === "empty"
+              ? `<div class="kr-status kr-error">No Kroger products found for “${esc(row.term)}”. Try fewer words${simple && simple !== row.term ? ` such as “${esc(simple)}”` : ""}.</div>`
+              : `<select class="input kr-select" id="kr-sel-${key}" aria-label="Kroger product for ${esc(want)}">
+                  <option value="">Don't add this ingredient</option>
+                  ${options}
+                </select>`
+          }
+          ${row.notice ? `<div class="kr-status kr-warn">${esc(row.notice)}</div>` : ""}
+          ${krogerPickDetail(row)}
+          <div class="kr-research">
+            <input class="input kr-term" id="kr-term-${key}" type="text" maxlength="80" value="${esc(row.term || "")}" placeholder="Search Kroger for a different product…" aria-label="Search Kroger for a different product for ${esc(want)}" />
+            <button class="btn btn-ghost btn-xs" type="button" id="kr-search-${key}">Search</button>
+            ${row.term !== row.searchTerm ? `<button class="kr-link-btn" type="button" id="kr-reset-${key}">Use “${esc(row.searchTerm)}”</button>` : ""}
+          </div>`;
+      }
+      const chosen = Boolean(krogerChosen(row));
+      const qtyCell =
+        row.status === "idle" || row.status === "loading" || row.status === "error"
+          ? `<span class="kr-qty-off" aria-hidden="true">—</span>`
+          : `<label class="kr-qty-label" for="kr-qty-${key}">Qty</label>
+             <input class="input kr-qty" id="kr-qty-${key}" type="number" inputmode="numeric" min="1" max="${KROGER_MAX_QTY}" step="1" value="${esc(clampKrogerQty(row.qty))}" aria-label="Quantity for ${esc(want)}" />`;
+      return `
+        <div class="kroger-row${chosen ? " picked" : ""}" id="kr-row-${key}">
+          <div class="kr-want">
+            <strong>${esc(want)}</strong>
+            <span class="kr-want-meta">${esc(meta)}</span>
+          </div>
+          <div class="kr-pick">${pick}</div>
+          <div class="kr-qty-cell">${qtyCell}</div>
+        </div>`;
+    }
+
+    function krogerAccountHtml() {
+      if (krogerConnected) {
+        return `
+          <div class="kr-account kr-account-on">
+            <span class="kr-account-state">
+              <span class="kr-dot" aria-hidden="true"></span>
+              <span><strong>Signed in with Kroger</strong><span class="kr-account-sub">Only the items you leave selected below get added to your Kroger cart.</span></span>
+            </span>
+            <button class="btn btn-ghost btn-sm" type="button" id="kr-disconnect" ${krogerBusy ? "disabled" : ""}>Disconnect</button>
+          </div>`;
+      }
+      const label = krogerBusy && krogerBusyWhat === "connect"
+        ? "Opening Kroger sign-in…"
+        : krogerNeedsReauth
+          ? "Sign in with Kroger again"
+          : "Sign in with Kroger";
+      return `
+        <div class="kr-account">
+          <span class="kr-account-state">
+            <span class="kr-dot kr-dot-off" aria-hidden="true"></span>
+            <span><strong>${krogerNeedsReauth ? "Your Kroger sign-in has expired" : "Not signed in to Kroger yet"}</strong><span class="kr-account-sub">You'll sign in on Kroger's own page — NutriQuest never sees your Kroger password.</span></span>
+          </span>
+          <button class="btn btn-primary btn-sm" type="button" id="kr-signin" ${krogerBusy ? "disabled" : ""}>${label}</button>
+        </div>`;
+    }
+
+    function krogerStoreHtml(flow) {
+      let body = "";
+      if (flow.storesLoading) {
+        body = `<span class="section-sub kr-store-loading">Finding ${esc(flow.chain)} stores near ${esc(flow.zip)}…</span>`;
+      } else {
+        if (flow.stores.length) {
+          const opts = flow.stores
+            .map((s) => {
+              const cityState = [s.city, s.state].filter(Boolean).join(", ");
+              const where = [s.address, cityState, s.zip].filter(Boolean).join(", ");
+              return `<option value="${esc(s.id)}"${s.id === flow.storeId ? " selected" : ""}>${esc(s.name)}${where ? ` — ${esc(where)}` : ""}</option>`;
+            })
+            .join("");
+          const extra =
+            flow.storeId && !flow.stores.some((s) => s.id === flow.storeId)
+              ? `<option value="${esc(flow.storeId)}" selected>${esc(flow.storeName || "Saved store")}</option>`
+              : "";
+          body = `
+            <label class="kr-field-label" for="kr-store">Store for prices and availability</label>
+            <select class="input kr-store-select" id="kr-store">
+              <option value="">Not sure yet — general matches</option>
+              ${extra}${opts}
+            </select>`;
+        } else {
+          body = `<span class="section-sub">Matching products without a nearby store${flow.zip ? ` near ${esc(flow.zip)}` : ""}.</span>`;
+        }
+        if (flow.storesError) {
+          body += `<div class="kr-status kr-warn kr-store-error">${esc(flow.storesError)} <button class="kr-link-btn" type="button" id="kr-stores-retry">Try again</button></div>`;
+        }
+      }
+      return `<div class="kr-stores">${body}</div>`;
+    }
+
+    function krogerAddState(flow) {
+      const picked = krogerPickedRows(flow).length;
+      const pending = flow.rows.some((r) => r.status === "idle" || r.status === "loading");
+      let label = picked ? `Add ${picked} item${picked === 1 ? "" : "s"} to Kroger cart` : "Choose products to add";
+      if (krogerBusy && krogerBusyWhat === "add") label = "Adding to your Kroger cart…";
+      else if (krogerBusy) label = "Please wait…";
+      else if (pending) label = "Matching products…";
+      const disabled = Boolean(krogerBusy) || pending || !picked || !krogerConnected;
+      return { picked, pending, label, disabled };
+    }
+
+    function krogerReviewHtml(flow) {
+      const add = krogerAddState(flow);
+      return `
+        <div class="kroger-panel" id="kroger-panel">
+          <div class="kr-head">
+            <div class="handoff-icon" aria-hidden="true">🛒</div>
+            <div class="kr-head-text">
+              <h3>Add “${esc(flow.name)}” ingredients to your Kroger cart</h3>
+              <p class="section-sub">Sign in with Kroger, check each matched product and quantity, then add the list to your own Kroger cart. You pick your ${flow.modality === "DELIVERY" ? "delivery" : "pickup"} store and time, review the cart and pay at Kroger — NutriQuest never places the order or charges your card.</p>
+            </div>
+          </div>
+          ${krogerAccountHtml()}
+          ${krogerNotice ? `<div class="kr-notice" role="status">${esc(krogerNotice)}</div>` : ""}
+          ${krogerStoreHtml(flow)}
+          <div class="kr-rows" id="kr-rows">${flow.rows.map((r) => krogerRowHtml(r)).join("")}</div>
+          <div class="kr-actions">
+            <div class="kr-modality" role="group" aria-label="How you'll get this order">
+              <span class="kr-modality-label">Get it by</span>
+              <button class="kr-mod-btn${flow.modality === "PICKUP" ? " active" : ""}" type="button" id="kr-mod-pickup" aria-pressed="${flow.modality === "PICKUP" ? "true" : "false"}">Pickup</button>
+              <button class="kr-mod-btn${flow.modality === "DELIVERY" ? " active" : ""}" type="button" id="kr-mod-delivery" aria-pressed="${flow.modality === "DELIVERY" ? "true" : "false"}">Delivery</button>
+            </div>
+            <button class="btn btn-accent btn-lg kr-add-btn" type="button" id="kr-add" ${add.disabled ? "disabled" : ""}>${esc(add.label)}</button>
+          </div>
+          <p class="helper-note kr-fine">NutriQuest never sees your Kroger password or card number. Product names, sizes and prices come from Kroger; the nutrition figures on this page are USDA FoodData Central values for the ingredient and stay the same whichever brand you pick.</p>
+          <div class="kr-links">
+            <button class="btn btn-ghost btn-sm" type="button" id="kr-use-fallback" ${krogerBusy ? "disabled" : ""}>Use the shopping-list links instead</button>
+            <a class="btn btn-ghost btn-sm" href="meals.html">Order something else</a>
+          </div>
+        </div>`;
+    }
+
+    function krogerAddedHtml(flow) {
+      const count = flow.addedCount || 0;
+      const lines = Array.isArray(flow.addedLines) ? flow.addedLines : [];
+      return `
+        <div class="kroger-panel" id="kroger-panel">
+          <div class="kr-head">
+            <div class="handoff-icon" aria-hidden="true">🎉</div>
+            <div class="kr-head-text">
+              <h3>${count} item${count === 1 ? "" : "s"} added to your Kroger cart</h3>
+              <p class="section-sub">Kroger accepted these lines for your account${flow.storeName ? ` (matched for ${esc(flow.storeName)})` : ""}. NutriQuest can't see or change your cart, so open Kroger next, set your ${flow.modality === "DELIVERY" ? "delivery" : "pickup"} store and time, review the cart and check out. Nothing is ordered or charged until you check out at Kroger.</p>
+            </div>
+          </div>
+          <ul class="kr-added-list">
+            ${lines.map((l) => `<li><strong>${esc(l.description)}</strong><span>Qty ${esc(l.quantity)} · ${l.modality === "DELIVERY" ? "Delivery" : "Pickup"}</span></li>`).join("")}
+          </ul>
+          <div class="kr-links kr-links-main">
+            <a class="btn btn-accent btn-sm" href="${esc(NutriQuestAPI.kroger.cartUrl)}" target="_blank" rel="noopener">Open your Kroger cart ↗</a>
+            <a class="btn btn-soft btn-sm" href="${esc(NutriQuestAPI.kroger.checkoutUrl)}" target="_blank" rel="noopener">Go to Kroger checkout ↗</a>
+            <button class="btn btn-ghost btn-sm" type="button" id="kr-back-review">Back to the reviewed list</button>
+            <a class="btn btn-ghost btn-sm" href="meals.html">Order something else</a>
+          </div>
+          <p class="helper-note kr-fine">Prices, availability and any pickup or delivery fees are shown in your Kroger cart and at checkout. Adding items again from the reviewed list sends them to the cart again.</p>
+        </div>`;
+    }
+
+    function renderKrogerPanel() {
+      const panel = document.getElementById("order-handoff");
+      const flow = krogerFlow;
+      if (!panel || !flow) return;
+      panel.style.display = "flex";
+      if (krogerPanelMode === "loading") {
+        panel.innerHTML = `
+          <div class="kroger-panel" id="kroger-panel">
+            <div class="kr-head">
+              <div class="handoff-icon" aria-hidden="true">🛒</div>
+              <div class="kr-head-text">
+                <h3>Kroger hand-off for “${esc(flow.name)}”</h3>
+                <p class="section-sub">Checking your Kroger sign-in and finding matching products${flow.zip ? ` near ${esc(flow.zip)}` : ""}…</p>
+              </div>
+            </div>
+          </div>`;
+        return;
+      }
+      panel.innerHTML = krogerPanelMode === "added" ? krogerAddedHtml(flow) : krogerReviewHtml(flow);
+      wireKrogerPanel(flow);
+    }
+
+    function wireKrogerPanel(flow) {
+      const on = (id, type, fn) => {
+        const el = document.getElementById(id);
+        if (el && el.addEventListener) el.addEventListener(type, (e) => {
+          if (krogerFlow === flow) fn(e || {});
+        });
+      };
+      on("kr-back-review", "click", () => {
+        krogerPanelMode = "review";
+        krogerNotice = "";
+        renderKrogerPanel();
+      });
+      if (krogerPanelMode === "added") return;
+      on("kr-signin", "click", krogerConnect);
+      on("kr-disconnect", "click", krogerDisconnect);
+      on("kr-add", "click", krogerAddToCart);
+      on("kr-use-fallback", "click", () => {
+        if (!krogerBusy) useKrogerFallbackInPlace("");
+      });
+      on("kr-stores-retry", "click", () => {
+        if (!krogerBusy) krogerLoadStores(true);
+      });
+      on("kr-store", "change", (e) => krogerSelectStore(String((e.target && e.target.value) || "")));
+      on("kr-mod-pickup", "click", () => krogerSetModality("PICKUP"));
+      on("kr-mod-delivery", "click", () => krogerSetModality("DELIVERY"));
+      flow.rows.forEach((row) => {
+        const key = row.key;
+        on("kr-sel-" + key, "change", (e) => {
+          const upc = String((e.target && e.target.value) || "");
+          row.selectedUpc = row.candidates.some((c) => c.upc === upc) ? upc : "";
+          row.manual = true;
+          row.notice = "";
+          persistKrogerFlow();
+          renderKrogerPanel();
+        });
+        on("kr-qty-" + key, "change", (e) => {
+          row.qty = clampKrogerQty(e.target ? e.target.value : row.qty);
+          persistKrogerFlow();
+          renderKrogerPanel();
+        });
+        on("kr-search-" + key, "click", () => krogerSearchRow(row));
+        on("kr-term-" + key, "keydown", (e) => {
+          if (e.key === "Enter") {
+            if (e.preventDefault) e.preventDefault();
+            krogerSearchRow(row);
+          }
+        });
+        on("kr-reset-" + key, "click", () => {
+          row.term = row.searchTerm;
+          row.manual = false;
+          krogerLoadRow(row);
+        });
+        on("kr-retry-" + key, "click", () => {
+          row.manual = false;
+          krogerLoadRow(row, { keepPick: true });
+        });
+      });
+    }
+
+    /* ----- flow actions ----- */
+
+    // Leaves the Kroger review flow and shows the existing ready-made shopping list for the
+    // chosen app, with a search link per ingredient (the ticked ingredients only — the same list
+    // the shopper confirmed). The blank tab opened at confirm is reused when it is still waiting;
+    // otherwise a new tab is tried and the panel still carries the list if the browser blocks it.
+    function useKrogerFallbackInPlace(note) {
+      const flow = krogerFlow;
+      if (!flow) return;
+      const win = flow.win && !flow.win.closed ? flow.win : null;
+      const base = {
+        ...(order || {}),
+        storeType: "grocery",
+        isRecipe: true,
+        provider: flow.provider || order.provider,
+        providerName: flow.providerName || order.providerName,
+        address: flow.address || readAddress(),
+        // The placed order saved at confirm is a Kroger-flow order; the fallback replaces it with a
+        // plain shopping-list hand-off, so every Kroger-flow field has to be cleared here too.
+        krogerFlow: false,
+        krogerChoices: null,
+        krogerStores: null,
+        krogerItems: null,
+        krogerStoreId: "",
+        krogerStoreName: "",
+        krogerModality: "",
+        krogerAddedCount: 0,
+        krogerAddedAt: "",
+        krogerAddedLines: [],
+        ingredients: flow.rows.map((r) => ({
+          itemId: r.itemId,
+          name: r.name,
+          displayText: r.displayText,
+          searchTerm: r.searchTerm,
+          quantity: r.baseQuantity,
+          unit: r.unit
+        }))
+      };
+      // Drop the saved Kroger flow so a reload shows the shopping list, not the Kroger panel.
+      const last = NutriQuest.loadState().lastOrder;
+      if (last && last.mealId === order.mealId && last.krogerFlow) {
+        NutriQuest.updateState((st) => {
+          if (st.lastOrder && st.lastOrder.mealId === order.mealId && st.lastOrder.krogerFlow) {
+            st.lastOrder.krogerFlow = false;
+            st.lastOrder.krogerChoices = null;
+            st.lastOrder.krogerStores = null;
+            st.lastOrder.krogerItems = null;
+          }
+        });
+      }
+      krogerFlow = null;
+      krogerPanelMode = "";
+      krogerBusy = false;
+      krogerBusyWhat = "";
+      krogerNotice = "";
+      krogerConnected = false;
+      krogerNeedsReauth = false;
+      if (!base.ingredients.length) return;
+      placeRecipeOrder(base, { win, tabOpened: Boolean(win), note: note || "" });
+    }
+
+    // Starts the Kroger flow after "Review Kroger Matches →": checks the connection and shows the
+    // review panel (or falls back to the shopping-list links when Kroger sign-in isn't available).
+    async function placeKrogerOrder(handoff, win) {
+      const flow = buildKrogerFlow(handoff, null);
+      flow.win = win || null; // blank tab opened inside the click, reused by the fallback
+      krogerFlow = flow;
+      krogerConnected = false;
+      krogerNeedsReauth = false;
+      krogerBusy = false;
+      krogerBusyWhat = "";
+      krogerNotice = "";
+      krogerPanelMode = "loading";
+
+      const placed = {
+        ...handoff,
+        confirmedAt: new Date().toISOString(),
+        krogerFlow: true,
+        items: handoff.ingredients.map((i) => ({
+          itemId: i.itemId || "",
+          name: String(i.searchTerm || i.name || ""),
+          displayText: i.displayText || i.searchTerm || i.name || "",
+          searchTerm: String(i.searchTerm || i.name || "")
+        }))
+      };
+      // Confirm the hand-off once so a reload (or the OAuth round trip) restores this panel.
+      savePlaced(placed, handoff);
+      persistKrogerFlow();
+
+      const panel = document.getElementById("order-handoff");
+      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      const status = await NutriQuestAPI.kroger.status();
+      if (krogerFlow !== flow) {
+        closeKrogerTab(win);
+        flow.win = null;
+        return;
+      }
+      if (status && status.fallback) {
+        useKrogerFallbackInPlace(status.error);
+        return;
+      }
+      closeKrogerTab(win);
+      flow.win = null;
+      if (status && status.ok) {
+        krogerConnected = Boolean(status.connected) && !status.needsReauth;
+        krogerNeedsReauth = Boolean(status.needsReauth);
+        if (krogerNeedsReauth) krogerNotice = "Your Kroger sign-in expired. Sign in with Kroger again to add items to your cart.";
+      } else {
+        krogerNotice = (status && status.error) || "Couldn't check your Kroger sign-in right now. Try again in a moment.";
+      }
+      krogerPanelMode = "review";
+      renderKrogerPanel();
+      await krogerLoadStores(false);
+      if (krogerFlow !== flow) return;
+      await krogerLoadRows();
+    }
+
+    // After a reload or the OAuth redirect: re-check the connection, then load stores and matches.
+    async function krogerResume() {
+      const flow = krogerFlow;
+      if (!flow) return;
+      const token = (flow.bootToken = (flow.bootToken || 0) + 1);
+      const res = await NutriQuestAPI.kroger.status();
+      if (krogerFlow !== flow || token !== flow.bootToken) return;
+      if (res && res.fallback) {
+        useKrogerFallbackInPlace(res.error);
+        return;
+      }
+      if (res && res.ok) {
+        krogerConnected = Boolean(res.connected) && !res.needsReauth;
+        krogerNeedsReauth = Boolean(res.needsReauth);
+        if (krogerNeedsReauth && !krogerNotice) krogerNotice = "Your Kroger sign-in expired. Sign in with Kroger again to add items to your cart.";
+      } else if (!krogerNotice) {
+        krogerConnected = false;
+        krogerNotice = (res && res.error) || "Couldn't check your Kroger sign-in right now. Try again in a moment.";
+      }
+      if (krogerPanelMode === "review") renderKrogerPanel();
+      await krogerLoadStores(false);
+      if (krogerFlow !== flow) return;
+      await krogerLoadRows();
+    }
+
+    async function krogerLoadStores(force) {
+      const flow = krogerFlow;
+      if (!flow || flow.storesLoading) return;
+      if (flow.stores.length && !force) return;
+      if (!/^\d{5}$/.test(flow.zip || "")) {
+        flow.storesError = "Add a 5-digit ZIP code to your delivery address (step 3) and confirm again to see Kroger stores near you.";
+        if (krogerPanelMode === "review") renderKrogerPanel();
+        return;
+      }
+      flow.storesLoading = true;
+      flow.storesError = "";
+      if (krogerPanelMode === "review") renderKrogerPanel();
+      const token = (flow.storesToken = (flow.storesToken || 0) + 1);
+      const res = await NutriQuestAPI.kroger.stores(flow.zip, flow.chain);
+      if (krogerFlow !== flow || token !== flow.storesToken) return;
+      flow.storesLoading = false;
+      if (res && res.ok) {
+        flow.stores = Array.isArray(res.stores) ? res.stores : [];
+        if (!flow.stores.length) {
+          flow.storesError = `No ${flow.chain} stores found within 30 miles of ${flow.zip}. You can still match products without picking a store.`;
+        } else if (!flow.storeId || !flow.stores.some((s) => s.id === flow.storeId)) {
+          // Default to the nearest store; the shopper can pick another one.
+          flow.storeId = flow.stores[0].id;
+          flow.storeName = flow.stores[0].name;
+        }
+      } else {
+        flow.storesError = (res && res.error) || "Couldn't load nearby Kroger stores.";
+      }
+      persistKrogerFlow();
+      if (krogerPanelMode === "review") renderKrogerPanel();
+    }
+
+    // Loads product matches for `rows` one at a time so the panel fills in as results arrive.
+    async function krogerLoadRows(rows) {
+      const flow = krogerFlow;
+      if (!flow) return;
+      const list = Array.isArray(rows) ? rows : flow.rows.slice();
+      const round = (flow.loadRound = (flow.loadRound || 0) + 1);
+      for (const row of list) {
+        if (krogerFlow !== flow || flow.loadRound !== round) return;
+        // Rows the shopper settled by hand are only looked up again while they have no results
+        // (they keep their choice, including "Don't add this ingredient").
+        if (row.manual && row.status !== "idle") continue;
+        await krogerLoadRow(row, { keepPick: row.status === "ready" || row.manual });
+      }
+    }
+
+    async function krogerLoadRow(row, opts) {
+      const flow = krogerFlow;
+      if (!flow || !row) return;
+      const keepPick = Boolean(opts && opts.keepPick);
+      const term = String(row.term || row.searchTerm || "").trim();
+      row.term = term;
+      row.status = "loading";
+      row.notice = "";
+      const seq = (row.loadSeq = (row.loadSeq || 0) + 1);
+      if (krogerPanelMode === "review") renderKrogerPanel();
+      const res = await NutriQuestAPI.kroger.products(term, flow.storeId || "");
+      if (krogerFlow !== flow || row.loadSeq !== seq) return;
+      if (res && res.ok) {
+        row.candidates = Array.isArray(res.candidates) ? res.candidates : [];
+        row.status = row.candidates.length ? "ready" : "empty";
+        const kept = keepPick && row.selectedUpc ? row.candidates.find((c) => c.upc === row.selectedUpc) : null;
+        if (kept) {
+          row.selectedUpc = kept.upc;
+          row.notice = "";
+        } else if (keepPick && row.manual) {
+          // Chosen by hand (or left out on purpose) — never overwritten by an automatic pick.
+          row.selectedUpc = "";
+          row.notice = "";
+        } else {
+          const pick = krogerAutoPick(term, row.candidates);
+          row.selectedUpc = pick ? pick.upc : "";
+          if (!keepPick) row.manual = false;
+          row.notice = !pick && row.candidates.length ? `No close match for “${term}” — pick a product below or search again.` : "";
+        }
+      } else {
+        row.status = "error";
+        row.candidates = [];
+        row.notice = (res && res.error) || "Couldn't search Kroger for this item. Try again.";
+      }
+      persistKrogerFlow();
+      if (krogerPanelMode === "review") renderKrogerPanel();
+    }
+
+    function krogerSearchRow(row) {
+      if (!row || krogerBusy) return;
+      const input = document.getElementById("kr-term-" + row.key);
+      const term = String((input && input.value) || "").replace(/\s+/g, " ").trim();
+      if (term.length < 3) {
+        row.notice = "Enter at least 3 characters to search Kroger products.";
+        renderKrogerPanel();
+        return;
+      }
+      row.term = term.slice(0, 80);
+      row.manual = false;
+      krogerLoadRow(row, { keepPick: false });
+    }
+
+    function krogerSelectStore(id) {
+      const flow = krogerFlow;
+      if (!flow || krogerBusy) return;
+      const store = flow.stores.find((s) => s.id === id) || null;
+      const nextId = store ? store.id : "";
+      if (nextId === flow.storeId) return;
+      flow.storeId = nextId;
+      flow.storeName = store ? store.name : "";
+      persistKrogerFlow();
+      renderKrogerPanel();
+      // Products the shopper chose by hand stay as they are; auto-matched rows are looked up
+      // again for the newly chosen store (prices and availability can differ by store).
+      // Bumping loadRound abandons any lookups still running for the old store.
+      const auto = flow.rows.filter((r) => !r.manual && r.status !== "error");
+      flow.loadRound = (flow.loadRound || 0) + 1;
+      if (auto.length) krogerLoadRows(auto);
+    }
+
+    function krogerSetModality(value) {
+      const flow = krogerFlow;
+      if (!flow || krogerBusy) return;
+      const next = value === "DELIVERY" ? "DELIVERY" : "PICKUP";
+      if (flow.modality === next) return;
+      flow.modality = next;
+      persistKrogerFlow();
+      renderKrogerPanel();
+    }
+
+    async function krogerConnect() {
+      const flow = krogerFlow;
+      if (!flow || krogerBusy) return;
+      krogerBusy = true;
+      krogerBusyWhat = "connect";
+      krogerNotice = "";
+      renderKrogerPanel();
+      const res = await NutriQuestAPI.kroger.connect();
+      if (krogerFlow !== flow) return;
+      if (res && res.ok && res.url) {
+        persistKrogerFlow();
+        // Same-tab redirect to Kroger's own sign-in page. Kroger sends the shopper back to
+        // order.html?kroger=connected (via the "kroger" Edge Function), where this panel is restored.
+        krogerBusy = false;
+        krogerBusyWhat = "";
+        krogerPanelMode = "loading";
+        renderKrogerPanel();
+        try {
+          window.location.href = res.url;
+        } catch (_) {
+          krogerPanelMode = "review";
+          krogerNotice = "Couldn't open Kroger's sign-in page. Try again, or use the shopping-list links instead.";
+          renderKrogerPanel();
+        }
+        return;
+      }
+      krogerBusy = false;
+      krogerBusyWhat = "";
+      if (res && res.fallback) {
+        useKrogerFallbackInPlace(res.error);
+        return;
+      }
+      krogerNotice = (res && res.error) || "Couldn't start Kroger sign-in. Try again in a moment.";
+      renderKrogerPanel();
+    }
+
+    async function krogerDisconnect() {
+      const flow = krogerFlow;
+      if (!flow || krogerBusy) return;
+      krogerBusy = true;
+      krogerBusyWhat = "disconnect";
+      renderKrogerPanel();
+      const res = await NutriQuestAPI.kroger.disconnect();
+      if (krogerFlow !== flow) return;
+      krogerBusy = false;
+      krogerBusyWhat = "";
+      if (res && res.ok) {
+        krogerConnected = false;
+        krogerNeedsReauth = false;
+        krogerNotice = "Disconnected from Kroger. Your saved store and matches are still here if you sign in again.";
+      } else {
+        krogerNotice = (res && res.error) || "Couldn't disconnect from Kroger right now. Try again in a moment.";
+      }
+      renderKrogerPanel();
+    }
+
+    async function krogerAddToCart() {
+      const flow = krogerFlow;
+      if (!flow || krogerBusy) return;
+      const picked = krogerPickedRows(flow);
+      if (!krogerConnected) {
+        krogerNotice = "Sign in with Kroger first so the reviewed items can be added to your cart.";
+        renderKrogerPanel();
+        return;
+      }
+      if (!picked.length) {
+        krogerNotice = "Choose at least one product to add to your Kroger cart.";
+        renderKrogerPanel();
+        return;
+      }
+      if (picked.length > 30) {
+        krogerNotice = "A Kroger cart add can have at most 30 items. Untick or leave out a few ingredients and try again.";
+        renderKrogerPanel();
+        return;
+      }
+      krogerBusy = true;
+      krogerBusyWhat = "add";
+      krogerNotice = "";
+      renderKrogerPanel();
+      const lines = picked.map((r) => ({
+        upc: r.selectedUpc,
+        quantity: clampKrogerQty(r.qty),
+        modality: flow.modality,
+        description: (krogerChosen(r) || {}).description || r.name
+      }));
+      const res = await NutriQuestAPI.kroger.addToCart(
+        lines.map((l) => ({ upc: l.upc, quantity: l.quantity, modality: l.modality })),
+        flow.storeId || ""
+      );
+      if (krogerFlow !== flow) return;
+      krogerBusy = false;
+      krogerBusyWhat = "";
+      if (res && res.ok) {
+        flow.addedCount = res.added || lines.length;
+        flow.addedAt = new Date().toISOString();
+        flow.addedLines = lines;
+        krogerPanelMode = "added";
+        krogerNotice = "";
+        persistKrogerFlow();
+        renderKrogerPanel();
+        const panel = document.getElementById("order-handoff");
+        if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        NutriQuest.toast(`${flow.addedCount} item${flow.addedCount === 1 ? "" : "s"} added to your Kroger cart — review and check out at Kroger.`);
+        return;
+      }
+      if (res && res.reauth) {
+        krogerConnected = false;
+        krogerNeedsReauth = true;
+        krogerNotice = (res && res.error) || "Your Kroger sign-in expired. Sign in with Kroger again to add these items.";
+        renderKrogerPanel();
+        return;
+      }
+      if (res && res.fallback) {
+        useKrogerFallbackInPlace(res.error);
+        return;
+      }
+      krogerNotice = (res && res.error) || "Kroger didn't add the items right now. Nothing was added — try again in a moment.";
+      renderKrogerPanel();
+    }
+
+    function krogerReturnMessage(result, reason) {
+      if (result === "connected") return { ok: true, text: "Signed in with Kroger — review the matched products, then add them to your Kroger cart." };
+      const why = {
+        denied: "Kroger sign-in was cancelled, so nothing was changed. Sign in with Kroger when you're ready, or use the shopping-list links instead.",
+        state: "That Kroger sign-in link expired or didn't match this browser. Press “Sign in with Kroger” to try again.",
+        token: "Kroger didn't complete the sign-in. Press “Sign in with Kroger” to try again.",
+        storage: "Kroger sign-in worked, but the connection couldn't be saved right now. Try again in a moment.",
+        config: "Kroger sign-in isn't switched on yet.",
+        oauth: "Kroger couldn't complete the sign-in. Try again, or use the shopping-list links instead."
+      };
+      return { ok: false, text: why[reason] || "Kroger sign-in didn't finish. Try again, or use the shopping-list links instead." };
+    }
+
+    // Runs once on load: restores a saved Kroger review panel (after a reload or the OAuth
+    // redirect back to order.html) and shows what happened with the sign-in.
+    function krogerBoot() {
+      if (!order) return;
+      const ret = KROGER_RETURN;
+      const last = NutriQuest.loadState().lastOrder;
+      const saved = last && last.mealId === order.mealId ? savedKrogerState(last) : null;
+      if (saved) {
+        // Restore only the ingredients that were ticked when the flow started (not the whole recipe).
+        const savedOrder = {
+          ...order,
+          address: { ...(order.address || {}), ...(saved.address || {}) },
+          ingredients: saved.items.length ? saved.items : order.ingredients
+        };
+        krogerFlow = buildKrogerFlow(savedOrder, saved);
+        krogerPanelMode = saved.addedAt && saved.addedCount ? "added" : "review";
+        if (krogerPanelMode === "added") krogerConnected = true;
+        renderKrogerPanel();
+      }
+      const msg = ret.result ? krogerReturnMessage(ret.result, ret.reason) : null;
+      if (msg) {
+        if (krogerFlow) {
+          if (msg.ok) {
+            krogerConnected = true;
+            krogerNeedsReauth = false;
+            krogerNotice = "";
+          } else {
+            krogerConnected = false;
+            if (krogerPanelMode !== "added") krogerNotice = msg.text;
+          }
+          if (krogerPanelMode !== "loading") renderKrogerPanel();
+        }
+        NutriQuest.toast(msg.text);
+      }
+      krogerCleanUrl();
+      if (krogerFlow && krogerPanelMode === "review") krogerResume();
     }
 
     /* ---------- wiring ---------- */
@@ -839,6 +1833,7 @@
       document.getElementById("order-wrap").style.display = "none";
     } else {
       renderOrder();
+      krogerBoot();
     }
   </script>
 </body>

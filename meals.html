@@ -826,16 +826,30 @@
           // Homemade recipe: the primary action builds the ingredient shopping list. There are
           // no per-app search links here — a recipe name means nothing to a grocery store; the
           // order page hands over the real ingredient lines instead.
+          const joinNames = (list) =>
+            list.length > 1 ? `${list.slice(0, -1).join(", ")} or ${list[list.length - 1]}` : list[0] || "";
           const hasInstacart = modalApps.some((a) => a.key === "instacart");
-          const others = providerNames.filter((n) => n !== "Instacart");
-          const othersText =
-            others.length > 1 ? `${others.slice(0, -1).join(", ")} or ${others[others.length - 1]}` : others[0] || "";
-          const prefillNote = hasInstacart
-            ? `<strong>Instacart</strong> gets the whole list pre-filled — you still pick the store, confirm the products and check out.${
-                othersText
-                  ? ` With ${NutriQuest.escapeHtml(othersText)} you get a ready-made shopping list with a pre-filled search link for each ingredient, because those apps only fill carts through a partner account.`
-                  : ""
-              }`
+          const krogerText = joinNames(modalApps.filter((a) => NutriQuestAPI.isKrogerProvider(a.key)).map((a) => a.name));
+          const othersText = joinNames(
+            modalApps.filter((a) => a.key !== "instacart" && !NutriQuestAPI.isKrogerProvider(a.key)).map((a) => a.name)
+          );
+          // What each app does with the list, said honestly (same wording as the order page).
+          const notes = [];
+          if (hasInstacart) {
+            notes.push(`<strong>Instacart</strong> gets the whole list pre-filled — you still pick the store, confirm the products and check out.`);
+          }
+          if (krogerText) {
+            notes.push(
+              `With <strong>${NutriQuest.escapeHtml(krogerText)}</strong> you sign in with Kroger on Kroger's own page, check the matched products and quantities, and add them to your Kroger cart.`
+            );
+          }
+          if (othersText) {
+            notes.push(
+              `With ${NutriQuest.escapeHtml(othersText)} you get a ready-made shopping list with a pre-filled search link for each ingredient, because those apps only fill carts through a partner account.`
+            );
+          }
+          const prefillNote = notes.length
+            ? notes.join(" ")
             : `With ${NutriQuest.escapeHtml(appListText)} you get a ready-made shopping list with a pre-filled search link for each ingredient, because those apps only fill carts through a partner account.`;
           actionsHtml = `
           <button class="btn btn-accent btn-lg btn-block" id="order-meal-btn" type="button">
