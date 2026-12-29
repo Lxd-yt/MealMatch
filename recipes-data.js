@@ -1117,6 +1117,70 @@ window.NUTRIQUEST_RECIPES = [
       { item: "167746", grams: 15, amount: "¼ lemons", buy: [2, "lb bag"], shop: "lemons" }
     ]
   },
+  {
+    id: "recipe-golden-french-toast-strawberries",
+    name: "Golden French Toast with Strawberries",
+    mealType: "Breakfast",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Pan-toasted bread soaked in egg, extra yolk and half-and-half, topped with warm strawberries and maple.",
+    steps: [
+      "Whisk the eggs, egg yolks, half-and-half and a pinch of salt in a shallow dish.",
+      "Slice the strawberries. Melt half the butter in a skillet over medium heat and cook the strawberries with 1 tbsp of the maple syrup for 3 minutes, until glossy. Set aside.",
+      "Soak each bread slice in the egg mixture for 20 seconds per side. Melt the remaining butter in the skillet and cook the toast for 2–3 minutes per side, until golden.",
+      "Serve the French toast topped with the strawberries and a drizzle of the remaining maple syrup."
+    ],
+    ingredients: [
+      { item: "171287", grams: 100, amount: "2 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "172184", grams: 34, amount: "2 large egg yolks", buy: [12, "oz container"], shop: "egg yolks" },
+      { item: "171255", grams: 60, amount: "¼ cups half-and-half", buy: [16, "fl oz container"], shop: "half and half" },
+      { item: "174924", grams: 112, amount: "4 slices white bread", buy: [1, "package"], shop: "white bread" },
+      { item: "167762", grams: 228, amount: "1½ cups sliced strawberries", buy: [1, "lb container"], shop: "strawberries" },
+      { item: "173410", grams: 21, amount: "1½ tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "169661", grams: 40, amount: "2 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" }
+    ]
+  },
+  {
+    id: "recipe-iced-maple-oat-milk-latte",
+    name: "Iced Maple Oat Milk Latte",
+    mealType: "Breakfast",
+    servings: 2,
+    timeMinutes: 5,
+    blurb: "A creamy iced coffee with oat milk, a splash of half-and-half and a touch of maple syrup.",
+    steps: [
+      "Dissolve the instant coffee in 2 tbsp hot water in a small bowl or jug.",
+      "Whisk in the maple syrup, half-and-half, oat milk and whole milk until smooth.",
+      "Fill two glasses with ice, pour over the coffee mixture and stir well."
+    ],
+    ingredients: [
+      { item: "2257046", grams: 240, amount: "1 cup unsweetened oat milk", buy: [64, "fl oz container"], shop: "unsweetened oat milk" },
+      { item: "171265", grams: 244, amount: "1 cup whole milk", buy: [64, "fl oz ounce"], shop: "whole milk" },
+      { item: "171893", grams: 2, amount: "1 tsp instant coffee", buy: [12, "oz"], shop: "instant coffee" },
+      { item: "169661", grams: 20, amount: "1 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" },
+      { item: "171255", grams: 30, amount: "2 tbsp half-and-half", buy: [16, "fl oz container"], shop: "half and half" }
+    ]
+  },
+  {
+    id: "recipe-carrot-cake-overnight-oats",
+    name: "Carrot Cake Overnight Oats",
+    mealType: "Breakfast",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Creamy oats soaked with whole milk yogurt, grated carrot, maple, walnuts and chia seeds.",
+    steps: [
+      "Grate the carrots finely. Stir the oats, yogurt, maple syrup and 2 tbsp water together in a bowl or jar.",
+      "Fold in the carrots, chia seeds and half the walnuts. Cover and refrigerate overnight or for at least 4 hours.",
+      "Top with the remaining walnuts before serving."
+    ],
+    ingredients: [
+      { item: "2346396", grams: 60, amount: "¾ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "171284", grams: 245, amount: "1 cup plain whole milk yogurt", buy: [32, "oz container"], shop: "plain whole milk yogurt" },
+      { item: "170393", grams: 61, amount: "1 medium carrot", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "169661", grams: 30, amount: "1½ tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" },
+      { item: "170187", grams: 15, amount: "2 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" },
+      { item: "170554", grams: 12, amount: "1 tbsp chia seeds", buy: [12, "oz"], shop: "chia seeds" }
+    ]
+  },
 
   /* ================================ Lunch ================================ */
   {
@@ -2395,6 +2459,93 @@ window.NUTRIQUEST_RECIPES = [
       { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
     ]
   },
+  {
+    id: "recipe-crispy-haddock-sandwich-slaw",
+    name: "Crispy Haddock Sandwich with Slaw",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Golden pan-fried haddock fillets layered on toasted white bread with a creamy cabbage slaw and tomato.",
+    steps: [
+      "Pat the haddock dry and season with salt and pepper. Heat the olive oil in a skillet over medium-high heat and cook the fillets for 3–4 minutes per side, until golden and flaky.",
+      "Toss the shredded cabbage with the Greek yogurt and lemon juice. Season with salt and pepper.",
+      "Toast the bread, then build two sandwiches with the slaw, haddock and sliced tomato. Cut in half and serve."
+    ],
+    ingredients: [
+      { item: "171964", grams: 300, amount: "2 raw haddock fillets (about 5 oz each)", buy: [1, "lb"], shop: "haddock fillet" },
+      { item: "174924", grams: 112, amount: "4 slices white bread", buy: [1, "package"], shop: "white bread" },
+      { item: "169975", grams: 178, amount: "2 cups shredded cabbage", buy: [1, "head"], shop: "cabbage" },
+      { item: "330137", grams: 81, amount: "⅓ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-tempeh-apple-kale-walnut-salad",
+    name: "Tempeh, Apple & Kale Salad with Walnuts",
+    mealType: "Lunch",
+    servings: 3,
+    timeMinutes: 20,
+    blurb: "Golden tempeh, massaged kale, crisp apple and toasted walnuts in a maple lemon dressing.",
+    steps: [
+      "Whisk the olive oil, lemon juice and maple syrup in a large bowl. Add the chopped kale and toss for 1 minute, until glossy and slightly softened.",
+      "Cut the tempeh into cubes and season with salt and pepper. Cook in a skillet over medium-high heat for 5–6 minutes, turning, until golden on all sides.",
+      "Slice the apples. Add the tempeh, apples and walnuts to the kale, toss gently and serve."
+    ],
+    ingredients: [
+      { item: "174272", grams: 227, amount: "8 oz tempeh", buy: [8, "oz"], shop: "tempeh" },
+      { item: "168421", grams: 335, amount: "5 cups chopped kale", buy: [1, "bunch"], shop: "kale" },
+      { item: "171688", grams: 364, amount: "2 medium apples", buy: [3, "lb bag"], shop: "apples" },
+      { item: "170187", grams: 22, amount: "3 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "169661", grams: 20, amount: "1 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" }
+    ]
+  },
+  {
+    id: "recipe-ground-chicken-taco-salad",
+    name: "Ground Chicken Taco Salad",
+    mealType: "Lunch",
+    servings: 3,
+    timeMinutes: 20,
+    blurb: "A loaded taco salad with warm ground chicken, cheddar, avocado, tomato and a cool Greek yogurt dressing.",
+    steps: [
+      "Heat a large skillet over medium-high heat. Add the ground chicken and cook for 6–7 minutes, breaking it up, until browned and cooked through. Season with salt and pepper.",
+      "Whisk the Greek yogurt with 1 tbsp water and a pinch of salt and pepper to make a dressing.",
+      "Toss the chopped romaine, diced tomatoes and sliced onion in a large bowl. Top with the warm chicken, avocado and cheddar, drizzle with the dressing and serve."
+    ],
+    ingredients: [
+      { item: "171116", grams: 340, amount: "12 oz ground chicken", buy: [1, "lb"], shop: "ground chicken" },
+      { item: "2346389", grams: 235, amount: "5 cups chopped romaine lettuce", buy: [1, "head"], shop: "romaine lettuce" },
+      { item: "170457", grams: 200, amount: "2 medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171705", grams: 150, amount: "1 medium avocado", buy: [1, "each"], shop: "avocado" },
+      { item: "328637", grams: 56, amount: "½ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "330137", grams: 81, amount: "⅓ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" }
+    ]
+  },
+  {
+    id: "recipe-egg-salad-soft-white-bread",
+    name: "Egg Salad on Soft White Bread",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Classic egg salad with Greek yogurt, cucumber and lemon piled onto soft white bread with baby spinach.",
+    steps: [
+      "Boil the eggs for 9 minutes, then cool in cold water, peel and chop.",
+      "Mix the eggs with the Greek yogurt, lemon juice and diced cucumber. Season with salt and black pepper.",
+      "Spread over half the bread slices, top with the spinach and the remaining bread and cut in half."
+    ],
+    ingredients: [
+      { item: "171287", grams: 200, amount: "4 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "174924", grams: 112, amount: "4 slices white bread", buy: [1, "package"], shop: "white bread" },
+      { item: "330137", grams: 81, amount: "⅓ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "168409", grams: 52, amount: "½ cups diced cucumber", buy: [1, "each"], shop: "cucumber" },
+      { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
 
   /* ================================ Dinner ================================ */
   {
@@ -3579,6 +3730,93 @@ window.NUTRIQUEST_RECIPES = [
       { item: "167746", grams: 15, amount: "¼ lemons", buy: [2, "lb bag"], shop: "lemons" }
     ]
   },
+  {
+    id: "recipe-lemon-haddock-corn-cob-zucchini",
+    name: "Lemon Haddock with Corn on the Cob & Zucchini",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "Flaky haddock fillets pan-seared in butter with lemony zucchini and sweet corn on the cob.",
+    steps: [
+      "Boil the corn in a large pot of salted water for 6–8 minutes, until tender. Drain well.",
+      "Meanwhile, slice the zucchini into half-moons. Melt the butter in a large skillet over medium-high heat and cook the zucchini for 4–5 minutes, until golden.",
+      "Push the zucchini to one side of the pan, add the haddock and cook for 3–4 minutes per side, until opaque and flaky. Squeeze over the lemon and serve with the corn."
+    ],
+    ingredients: [
+      { item: "171964", grams: 450, amount: "3 raw haddock fillets (about 5 oz each)", buy: [1, "lb"], shop: "haddock fillet" },
+      { item: "169998", grams: 270, amount: "3 ears corn on the cob", buy: [4, "ears"], shop: "corn on the cob" },
+      { item: "169291", grams: 300, amount: "2 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "173410", grams: 28, amount: "2 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-pork-tenderloin-cherry-maple-glaze",
+    name: "Pork Tenderloin with Cherry Maple Glaze",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 30,
+    blurb: "Seared pork tenderloin glazed with cherries, maple and lemon, served over brown rice.",
+    steps: [
+      "Season the pork with salt and pepper. Heat the olive oil in a skillet over medium-high heat and sear the pork for 5–6 minutes, turning, until browned on all sides. Transfer to a plate.",
+      "Add the butter, pitted cherries, maple syrup and lemon juice to the pan. Simmer for 3–4 minutes, crushing some of the cherries, until syrupy.",
+      "Return the pork to the pan and cook for 3–4 minutes more, spooning the sauce over, until just cooked through.",
+      "Rest the pork for 5 minutes, then slice and serve over the brown rice with the cherry glaze spooned on top."
+    ],
+    ingredients: [
+      { item: "168249", grams: 340, amount: "12 oz pork tenderloin", buy: [1, "lb"], shop: "pork tenderloin" },
+      { item: "171719", grams: 231, amount: "1½ cups pitted cherries", buy: [1, "lb"], shop: "cherries" },
+      { item: "169661", grams: 40, amount: "2 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "173410", grams: 14, amount: "1 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "169704", grams: 390, amount: "2 cups cooked brown rice", buy: [1, "lb"], shop: "brown rice" }
+    ]
+  },
+  {
+    id: "recipe-tilapia-mango-black-bean-salad",
+    name: "Tilapia with Mango & Black Bean Salad",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 20,
+    blurb: "Pan-seared tilapia over a fresh mango, black bean and cucumber salad with orange and olive oil.",
+    steps: [
+      "Dice the mango and cucumber. Toss with the black beans, orange juice, chopped onion and half the olive oil. Season with salt.",
+      "Pat the tilapia dry and season with salt and pepper. Heat the remaining olive oil in a skillet over medium-high heat and cook for 3–4 minutes per side, until golden and flaky.",
+      "Spoon the mango black bean salad onto plates, top with the tilapia and serve."
+    ],
+    ingredients: [
+      { item: "175176", grams: 390, amount: "3 raw tilapia fillets (about 4½ oz each)", buy: [1, "lb"], shop: "tilapia fillet" },
+      { item: "169910", grams: 200, amount: "1 medium mango", buy: [1, "each"], shop: "mango" },
+      { item: "173735", grams: 172, amount: "1 cup canned black beans, drained", buy: [15, "oz can"], shop: "black beans" },
+      { item: "168409", grams: 52, amount: "½ cups diced cucumber", buy: [1, "each"], shop: "cucumber" },
+      { item: "169098", grams: 62, amount: "¼ cups orange juice", buy: [64, "fl oz container"], shop: "orange juice" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-creamy-bacon-spinach-pasta",
+    name: "Creamy Bacon & Spinach Pasta",
+    mealType: "Dinner",
+    servings: 4,
+    timeMinutes: 25,
+    blurb: "A silky parmesan cream sauce with crisp bacon, spinach and pasta.",
+    steps: [
+      "Cook the pasta according to the package directions, adding the spinach for the last minute. Reserve ½ cup pasta water, then drain.",
+      "Meanwhile, chop the bacon and cook in a large skillet over medium heat for 5–6 minutes, until crisp. Add the chopped onion and cook for 3 minutes.",
+      "Pour in the cream and simmer for 2 minutes. Stir in the parmesan, the pasta and spinach with a splash of the pasta water, tossing until glossy.",
+      "Season with black pepper and serve."
+    ],
+    ingredients: [
+      { item: "169737", grams: 560, amount: "4 cups cooked pasta", buy: [1, "lb"], shop: "pasta" },
+      { item: "168277", grams: 80, amount: "4 slices bacon", buy: [12, "oz"], shop: "bacon" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "170859", grams: 119, amount: "½ cups heavy whipping cream", buy: [8, "fl oz container"], shop: "heavy whipping cream" },
+      { item: "171247", grams: 33, amount: "⅓ cups grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" }
+    ]
+  },
 
   /* ================================ Sides ================================ */
   {
@@ -4196,6 +4434,64 @@ window.NUTRIQUEST_RECIPES = [
       { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
     ]
   },
+  {
+    id: "recipe-parmesan-butter-corn-on-cob",
+    name: "Parmesan Butter Corn on the Cob",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 15,
+    blurb: "Sweet corn on the cob brushed with melted butter, parmesan and a squeeze of lemon.",
+    steps: [
+      "Boil the corn in a large pot of salted water for 6–8 minutes, until tender. Drain well.",
+      "Mash the butter with the parmesan and a pinch of black pepper. Rub the mixture all over the hot corn.",
+      "Squeeze over the lemon and serve."
+    ],
+    ingredients: [
+      { item: "169998", grams: 360, amount: "4 ears corn on the cob", buy: [4, "ears"], shop: "corn on the cob" },
+      { item: "173410", grams: 21, amount: "1½ tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "171247", grams: 20, amount: "4 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-creamy-cauliflower-mash-parmesan",
+    name: "Creamy Cauliflower Mash with Parmesan",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "Silky steamed cauliflower whipped with Greek yogurt, parmesan and a little butter.",
+    steps: [
+      "Cut the cauliflower into florets and steam in a covered pot with 2 tbsp water for 8–10 minutes, until very tender.",
+      "Drain well, then mash or pulse in a food processor with the Greek yogurt, parmesan and butter until smooth.",
+      "Season with salt and black pepper, reheat gently if needed and serve."
+    ],
+    ingredients: [
+      { item: "169986", grams: 590, amount: "1 small head cauliflower", buy: [1, "head"], shop: "cauliflower" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "171247", grams: 33, amount: "⅓ cups grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "173410", grams: 14, amount: "1 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" }
+    ]
+  },
+  {
+    id: "recipe-creamed-spinach-parmesan",
+    name: "Creamed Spinach with Parmesan",
+    mealType: "Side",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Tender spinach in a light parmesan cream sauce with sweet cooked onion.",
+    steps: [
+      "Heat the olive oil in a skillet over medium heat and cook the chopped onion for 4 minutes, until soft.",
+      "Add the spinach and cook for 3–4 minutes, until hot. Stir in the cream and simmer for 2 minutes.",
+      "Stir in the parmesan, season with salt and black pepper and serve hot."
+    ],
+    ingredients: [
+      { item: "169287", grams: 190, amount: "2 cups frozen spinach, thawed and squeezed dry", buy: [10, "oz bag"], shop: "frozen spinach" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "170859", grams: 60, amount: "¼ cups heavy whipping cream", buy: [8, "fl oz container"], shop: "heavy whipping cream" },
+      { item: "171247", grams: 15, amount: "3 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" }
+    ]
+  },
 
   /* ============================ Snacks & sweets ============================ */
   {
@@ -4779,6 +5075,62 @@ window.NUTRIQUEST_RECIPES = [
     ]
   },
   {
+    id: "recipe-watermelon-kiwi-cottage-cheese-cups",
+    name: "Watermelon, Kiwi & Cottage Cheese Cups",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Chilled watermelon cubes and kiwi with creamy cottage cheese, lemon and a little honey.",
+    steps: [
+      "Cut the watermelon into cubes and peel and dice the kiwi.",
+      "Divide the cottage cheese between two cups or bowls and top with the watermelon and kiwi.",
+      "Squeeze over the lemon, drizzle with the honey and chill until serving."
+    ],
+    ingredients: [
+      { item: "167765", grams: 456, amount: "3 cups watermelon cubes", buy: [1, "each"], shop: "personal watermelon" },
+      { item: "168153", grams: 150, amount: "2 medium kiwis", buy: [4, "each"], shop: "kiwi" },
+      { item: "172182", grams: 225, amount: "1 cup 2% cottage cheese", buy: [16, "oz container"], shop: "cottage cheese 2%" },
+      { item: "167746", grams: 15, amount: "¼ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-apple-peanut-butter-pretzel-plate",
+    name: "Apple & Peanut Butter Pretzel Plate",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 5,
+    blurb: "Crunchy apple slices and pretzels with a pot of peanut butter for dipping.",
+    steps: [
+      "Core and slice the apples into wedges.",
+      "Divide the apple slices and pretzels between two plates and spoon the peanut butter into small dishes for dipping."
+    ],
+    ingredients: [
+      { item: "171688", grams: 364, amount: "2 medium apples", buy: [3, "lb bag"], shop: "apples" },
+      { item: "167555", grams: 43, amount: "1½ oz pretzels", buy: [16, "oz bag"], shop: "pretzels" },
+      { item: "324860", grams: 48, amount: "3 tbsp smooth peanut butter", buy: [16, "oz"], shop: "peanut butter" }
+    ]
+  },
+  {
+    id: "recipe-tuna-salad-saltine-crackers",
+    name: "Tuna Salad on Saltine Crackers",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Crunchy saltine crackers topped with creamy tuna salad, cucumber and tomato.",
+    steps: [
+      "Drain the tuna and mix with the Greek yogurt, diced cucumber and chopped tomato. Season with salt and black pepper.",
+      "Spoon the tuna salad onto the saltine crackers, sprinkle with black pepper and serve straight away."
+    ],
+    ingredients: [
+      { item: "334194", grams: 115, amount: "1 can (3 oz) tuna in water, drained", buy: [5, "oz can"], shop: "canned tuna in water" },
+      { item: "172746", grams: 36, amount: "12 saltine crackers", buy: [16, "oz container"], shop: "saltine crackers" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "168409", grams: 52, amount: "½ cups diced cucumber", buy: [1, "each"], shop: "cucumber" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" }
+    ]
+  },
+  {
     id: "recipe-grilled-banana-chocolate-quesadilla",
     name: "Banana & Dark Chocolate Quesadilla",
     mealType: "Dessert",
@@ -5349,6 +5701,86 @@ window.NUTRIQUEST_RECIPES = [
       { item: "173950", grams: 78, amount: "1 cup frozen blueberries", buy: [12, "oz bag"], shop: "frozen blueberries" },
       { item: "330137", grams: 245, amount: "1 cup plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
       { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-cherry-maple-sundaes-almonds",
+    name: "Cherry Maple Sundaes with Almonds",
+    mealType: "Dessert",
+    servings: 3,
+    timeMinutes: 10,
+    blurb: "Vanilla ice cream with warm maple cherries, toasted almonds and a little dark chocolate.",
+    steps: [
+      "Slice the almonds and toast in a dry pan for 2 minutes. Set aside.",
+      "Warm the cherries with the maple syrup in a small saucepan for 3–4 minutes, until juicy and syrupy.",
+      "Divide the ice cream between three bowls, spoon over the warm cherries and scatter with the almonds and shaved dark chocolate."
+    ],
+    ingredients: [
+      { item: "167575", grams: 264, amount: "4 scoops vanilla ice cream (about ½ cup each)", buy: [1, "pint"], shop: "vanilla ice cream" },
+      { item: "171719", grams: 231, amount: "1½ cups pitted cherries", buy: [1, "lb"], shop: "cherries" },
+      { item: "169661", grams: 40, amount: "2 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" },
+      { item: "170567", grams: 27, amount: "3 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "170273", grams: 14, amount: "½ oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" }
+    ]
+  },
+  {
+    id: "recipe-poached-pears-honey-yogurt-walnuts",
+    name: "Poached Pears with Honey Yogurt & Walnuts",
+    mealType: "Dessert",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "Tender pears poached in apple juice and honey, served with Greek yogurt and toasted walnuts.",
+    steps: [
+      "Peel, halve and core the pears. Put them in a saucepan with the apple juice and honey and bring to a gentle simmer.",
+      "Cover and poach over low heat for 12–15 minutes, turning once, until tender. Lift out and cool for 5 minutes.",
+      "Serve the pears with a spoonful of Greek yogurt, the poaching syrup and the toasted walnuts scattered on top."
+    ],
+    ingredients: [
+      { item: "169118", grams: 534, amount: "3 medium pears", buy: [3, "each"], shop: "pears" },
+      { item: "173933", grams: 372, amount: "1½ cups apple juice", buy: [64, "fl oz container"], shop: "apple juice" },
+      { item: "169640", grams: 42, amount: "2 tbsp honey", buy: [12, "oz"], shop: "honey" },
+      { item: "330137", grams: 184, amount: "¾ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "170187", grams: 22, amount: "3 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" }
+    ]
+  },
+  {
+    id: "recipe-chocolate-pots-half-and-half",
+    name: "Chocolate Pots with Half-and-Half",
+    mealType: "Dessert",
+    servings: 3,
+    timeMinutes: 20,
+    blurb: "Silky dark chocolate custard pots made with half-and-half, egg yolks and a touch of honey.",
+    steps: [
+      "Warm the half-and-half in a small saucepan over medium-low heat until steaming, then whisk in the chopped dark chocolate until smooth. Remove from the heat.",
+      "Whisk the egg yolks with the honey in a bowl. Slowly whisk in a little of the warm chocolate mixture, then pour it all back into the saucepan.",
+      "Cook over low heat for 3–4 minutes, stirring constantly, until slightly thickened. Do not let it boil.",
+      "Pour into three small glasses and chill for at least 2 hours before serving."
+    ],
+    ingredients: [
+      { item: "171255", grams: 363, amount: "1½ cups half-and-half", buy: [16, "fl oz container"], shop: "half and half" },
+      { item: "170273", grams: 85, amount: "3 oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" },
+      { item: "172184", grams: 51, amount: "3 large egg yolks", buy: [12, "oz container"], shop: "egg yolks" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-peach-granola-yogurt-parfait",
+    name: "Peach & Granola Yogurt Parfait",
+    mealType: "Dessert",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Layers of creamy Greek yogurt, juicy peaches, crunchy granola and toasted almonds with a honey drizzle.",
+    steps: [
+      "Slice the peaches. Crumble the granola bars into rough pieces.",
+      "Spoon half the Greek yogurt into two glasses, add a layer of peaches and granola, then repeat.",
+      "Drizzle with the honey, scatter with the almonds and serve."
+    ],
+    ingredients: [
+      { item: "169928", grams: 300, amount: "2 medium peaches", buy: [4, "each"], shop: "peaches" },
+      { item: "167542", grams: 50, amount: "2 granola bars", buy: [6, "package"], shop: "granola bars" },
+      { item: "330137", grams: 245, amount: "1 cup plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
     ]
   }
 ];
