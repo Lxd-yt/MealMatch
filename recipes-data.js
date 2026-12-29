@@ -179,6 +179,664 @@ window.NUTRIQUEST_RECIPES = [
       { item: "168462", grams: 20, amount: "1 small handful baby spinach", buy: [5, "oz"], shop: "baby spinach" }
     ]
   },
+  {
+    id: "recipe-apple-walnut-overnight-oats",
+    name: "Apple & Walnut Overnight Oats",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Creamy make-ahead oats with crisp apple, walnuts and a touch of honey.",
+    steps: [
+      "Stir the oats, milk, Greek yogurt and chia seeds together in a jar with a lid.",
+      "Grate half of the apple and stir it in with the honey.",
+      "Cover and chill overnight, then top with the rest of the apple and the chopped walnuts before eating."
+    ],
+    ingredients: [
+      { item: "2346396", grams: 40, amount: "½ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "171267", grams: 183, amount: "¾ cups 2% milk", buy: [64, "fl oz ounce"], shop: "2% milk" },
+      { item: "330137", grams: 82, amount: "⅓ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "171688", grams: 91, amount: "½ medium apples", buy: [3, "lb bag"], shop: "apples" },
+      { item: "170187", grams: 8, amount: "1 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" },
+      { item: "170554", grams: 12, amount: "1 tbsp chia seeds", buy: [12, "oz"], shop: "chia seeds" },
+      { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-mango-yogurt-smoothie",
+    name: "Mango Yogurt Smoothie",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Thick and sunny: ripe mango, whole milk yogurt and a splash of orange juice.",
+    steps: [
+      "Put the mango, yogurt, milk, banana, hemp seeds and orange juice in a blender.",
+      "Blend until completely smooth, about 45 seconds.",
+      "Pour into a tall glass and drink straight away."
+    ],
+    ingredients: [
+      { item: "169910", grams: 165, amount: "1 cup diced mango", buy: [1, "each"], shop: "mango" },
+      { item: "171284", grams: 122, amount: "½ cups plain whole milk yogurt", buy: [32, "oz container"], shop: "plain whole milk yogurt" },
+      { item: "170872", grams: 122, amount: "½ cups 1% milk", buy: [64, "fl oz ounce"], shop: "1% milk" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "170148", grams: 10, amount: "1 tbsp hemp seeds", buy: [8, "oz"], shop: "hemp seeds" },
+      { item: "169098", grams: 62, amount: "¼ cups orange juice", buy: [64, "fl oz container"], shop: "orange juice" }
+    ]
+  },
+  {
+    id: "recipe-strawberry-banana-smoothie",
+    name: "Strawberry Banana Smoothie",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "The classic pink smoothie, made filling with Greek yogurt and chia seeds.",
+    steps: [
+      "Hull the strawberries and break the banana into pieces.",
+      "Blend everything together with the milk, Greek yogurt and chia seeds until smooth.",
+      "Taste and add a little honey if your berries are tart."
+    ],
+    ingredients: [
+      { item: "167762", grams: 152, amount: "1 cup sliced strawberries", buy: [1, "lb container"], shop: "strawberries" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "171267", grams: 244, amount: "1 cup 2% milk", buy: [64, "fl oz ounce"], shop: "2% milk" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "170554", grams: 4, amount: "1 tsp chia seeds", buy: [12, "oz"], shop: "chia seeds" }
+    ]
+  },
+  {
+    id: "recipe-blueberry-almond-butter-smoothie",
+    name: "Blueberry Almond Butter Smoothie",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Frozen blueberries, almond butter and oats blended into a filling shake.",
+    steps: [
+      "Put the blueberries, milk, Greek yogurt, almond butter and oats in a blender.",
+      "Blend until thick and creamy, about 1 minute.",
+      "Add a splash more milk if it is too thick to pour, then drink straight away."
+    ],
+    ingredients: [
+      { item: "173950", grams: 78, amount: "1 cup frozen blueberries", buy: [12, "oz bag"], shop: "frozen blueberries" },
+      { item: "2262074", grams: 16, amount: "1 tbsp almond butter", buy: [16, "oz"], shop: "almond butter" },
+      { item: "170872", grams: 245, amount: "1 cup 1% milk", buy: [64, "fl oz ounce"], shop: "1% milk" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "2346396", grams: 20, amount: "¼ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-green-kiwi-smoothie",
+    name: "Green Kiwi Smoothie",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Kale, kiwi and banana with almond milk — light, fresh and ready in five minutes.",
+    steps: [
+      "Wash the kale and tear it into pieces, removing any thick stems.",
+      "Peel the kiwi and banana and add them to the blender with the kale, almond milk and chia seeds.",
+      "Blend until smooth, then pour and drink."
+    ],
+    ingredients: [
+      { item: "168421", grams: 67, amount: "1 cup chopped kale", buy: [1, "bunch"], shop: "kale" },
+      { item: "168153", grams: 150, amount: "2 medium kiwis", buy: [4, "each"], shop: "kiwi" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "174832", grams: 240, amount: "1 cup unsweetened almond milk", buy: [64, "fl oz container"], shop: "unsweetened almond milk" },
+      { item: "170554", grams: 12, amount: "1 tbsp chia seeds", buy: [12, "oz"], shop: "chia seeds" }
+    ]
+  },
+  {
+    id: "recipe-fluffy-banana-oat-pancakes",
+    name: "Fluffy Banana Oat Pancakes",
+    mealType: "Breakfast",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Blender pancakes made from oats and banana, stacked with warm maple syrup.",
+    steps: [
+      "Blend the oats to a rough flour, then add the banana, eggs and milk and blend to a smooth batter.",
+      "Warm a little of the canola oil in a non-stick pan over medium heat and cook the pancakes in batches, about 2 minutes per side.",
+      "Stack them on two plates and drizzle with the maple syrup."
+    ],
+    ingredients: [
+      { item: "2346396", grams: 80, amount: "1 cup old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "173944", grams: 236, amount: "2 medium bananas", buy: [1, "bunch"], shop: "bananas" },
+      { item: "171287", grams: 100, amount: "2 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "171267", grams: 61, amount: "¼ cups 2% milk", buy: [64, "fl oz ounce"], shop: "2% milk" },
+      { item: "172336", grams: 4, amount: "1 tsp canola oil", buy: [24, "fl oz container"], shop: "canola oil" },
+      { item: "169661", grams: 40, amount: "2 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" }
+    ]
+  },
+  {
+    id: "recipe-blueberry-oat-pancakes",
+    name: "Blueberry Oat Pancakes",
+    mealType: "Breakfast",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Hearty oat pancakes with blueberries cooked right into them and a drizzle of honey.",
+    steps: [
+      "Blend the oats, eggs and milk into a smooth batter and let it rest for 5 minutes.",
+      "Heat a little canola oil in a non-stick pan, pour small rounds of batter and scatter the blueberries over each one.",
+      "Flip when bubbles appear, cook 1–2 minutes more, then serve drizzled with honey."
+    ],
+    ingredients: [
+      { item: "2346396", grams: 80, amount: "1 cup old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "171287", grams: 100, amount: "2 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "170872", grams: 122, amount: "½ cups 1% milk", buy: [64, "fl oz ounce"], shop: "1% milk" },
+      { item: "173950", grams: 39, amount: "½ cups frozen blueberries", buy: [12, "oz bag"], shop: "frozen blueberries" },
+      { item: "172336", grams: 14, amount: "1 tbsp canola oil", buy: [24, "fl oz container"], shop: "canola oil" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-peanut-butter-banana-toast",
+    name: "Loaded Peanut Butter Banana Toast",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Two slices of whole-wheat toast piled with peanut butter, banana and chia seeds.",
+    steps: [
+      "Toast the bread until golden.",
+      "Spread both slices with the peanut butter.",
+      "Layer on the sliced banana, sprinkle with chia seeds and eat while the toast is warm."
+    ],
+    ingredients: [
+      { item: "172688", grams: 56, amount: "2 slices whole-wheat bread", buy: [1, "package"], shop: "whole wheat bread" },
+      { item: "324860", grams: 32, amount: "2 tbsp smooth peanut butter", buy: [16, "oz"], shop: "peanut butter" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "170554", grams: 4, amount: "1 tsp chia seeds", buy: [12, "oz"], shop: "chia seeds" }
+    ]
+  },
+  {
+    id: "recipe-peach-cottage-cheese-toast",
+    name: "Peach & Cottage Cheese Toast",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Whipped cottage cheese on toast with sweet peach slices and toasted almonds.",
+    steps: [
+      "Toast the bread. Blend or mash the cottage cheese until it is smooth and creamy.",
+      "Slice the peach into thin wedges.",
+      "Spread the cottage cheese over the toast, top with the peach, almonds and a drizzle of honey."
+    ],
+    ingredients: [
+      { item: "172688", grams: 56, amount: "2 slices whole-wheat bread", buy: [1, "package"], shop: "whole wheat bread" },
+      { item: "172182", grams: 112, amount: "½ cups 2% cottage cheese", buy: [16, "oz container"], shop: "cottage cheese 2%" },
+      { item: "169928", grams: 150, amount: "1 medium peach", buy: [4, "each"], shop: "peaches" },
+      { item: "170567", grams: 9, amount: "1 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-hummus-avocado-rye-toast",
+    name: "Hummus & Avocado Rye Toast",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 8,
+    blurb: "Rye toast with hummus, smashed avocado, tomato and a squeeze of lemon.",
+    steps: [
+      "Toast the rye bread until crisp.",
+      "Mash the avocado with the lemon juice and a pinch of salt.",
+      "Spread the toast with hummus, pile on the avocado and sliced tomato, and finish with black pepper."
+    ],
+    ingredients: [
+      { item: "172684", grams: 64, amount: "2 slices rye bread", buy: [1, "package"], shop: "rye bread" },
+      { item: "321358", grams: 30, amount: "2 tbsp hummus", buy: [10, "oz container"], shop: "hummus" },
+      { item: "171705", grams: 75, amount: "½ medium avocados", buy: [1, "each"], shop: "avocado" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" },
+      { item: "167746", grams: 15, amount: "¼ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-salmon-cream-cheese-bagel",
+    name: "Salmon & Cream Cheese Bagel",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 10,
+    blurb: "A deli-style bagel with cream cheese, canned salmon, cucumber and lemon.",
+    steps: [
+      "Slice the bagel in half and toast the halves.",
+      "Spread both halves with the cream cheese and flake the salmon over the bottom half.",
+      "Top with thin cucumber slices, a squeeze of lemon and the bagel lid."
+    ],
+    ingredients: [
+      { item: "174899", grams: 98, amount: "1 plain bagel", buy: [6, "package"], shop: "plain bagels" },
+      { item: "173418", grams: 29, amount: "2 tbsp cream cheese", buy: [8, "oz"], shop: "cream cheese" },
+      { item: "175175", grams: 72, amount: "½ cans (5 oz each) canned salmon, drained", buy: [6, "oz can"], shop: "canned salmon" },
+      { item: "168409", grams: 50, amount: "¼ medium cucumbers", buy: [1, "each"], shop: "cucumber" },
+      { item: "167746", grams: 3, amount: "½ tbsp lemon juice", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-egg-avocado-breakfast-wrap",
+    name: "Egg & Avocado Breakfast Wrap",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 10,
+    blurb: "Soft scrambled eggs, avocado and spinach rolled into a warm flour tortilla.",
+    steps: [
+      "Whisk the eggs with a pinch of salt and pepper and scramble them gently in a non-stick pan until just set.",
+      "Warm the tortilla in the pan for a few seconds on each side.",
+      "Fill it with the spinach, scrambled eggs, sliced avocado and tomato, then roll up tightly."
+    ],
+    ingredients: [
+      { item: "167535", grams: 42, amount: "1 medium flour tortilla (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "171287", grams: 100, amount: "2 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "171705", grams: 75, amount: "½ medium avocados", buy: [1, "each"], shop: "avocado" },
+      { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "170457", grams: 50, amount: "½ medium tomatoes", buy: [2, "each"], shop: "tomatoes" }
+    ]
+  },
+  {
+    id: "recipe-egg-black-bean-breakfast-wrap",
+    name: "Egg & Black Bean Breakfast Wrap",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 12,
+    blurb: "A hearty burrito stuffed with scrambled eggs, black beans, cheddar and tomato.",
+    steps: [
+      "Warm the black beans in a small pan with a splash of water and a pinch of salt.",
+      "Scramble the eggs until softly set, then fold in the cheddar.",
+      "Pile the beans, eggs, tomato and spinach onto the tortilla, fold in the sides and roll up."
+    ],
+    ingredients: [
+      { item: "167535", grams: 42, amount: "1 medium flour tortilla (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "171287", grams: 100, amount: "2 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "173735", grams: 86, amount: "½ cups canned black beans, drained", buy: [15, "oz can"], shop: "black beans" },
+      { item: "328637", grams: 28, amount: "¼ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "170457", grams: 50, amount: "½ medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "168462", grams: 15, amount: "½ cups baby spinach", buy: [5, "oz"], shop: "baby spinach" }
+    ]
+  },
+  {
+    id: "recipe-egg-black-bean-breakfast-bowl",
+    name: "Fried Egg Rice & Bean Bowl",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 15,
+    blurb: "A filling breakfast bowl: fried eggs over brown rice, black beans and avocado.",
+    steps: [
+      "Warm the brown rice and black beans together in a small pan with 1 tbsp of water.",
+      "Heat the olive oil in a non-stick pan and fry the eggs until the whites are set.",
+      "Spoon the rice and beans into a bowl, top with the tomato, avocado and eggs, and season with salt and pepper."
+    ],
+    ingredients: [
+      { item: "169704", grams: 98, amount: "½ cups cooked brown rice", buy: [1, "lb"], shop: "brown rice" },
+      { item: "173735", grams: 86, amount: "½ cups canned black beans, drained", buy: [15, "oz can"], shop: "black beans" },
+      { item: "171287", grams: 100, amount: "2 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "170457", grams: 90, amount: "½ cups chopped tomato", buy: [2, "each"], shop: "tomatoes" },
+      { item: "171705", grams: 75, amount: "½ medium avocados", buy: [1, "each"], shop: "avocado" },
+      { item: "171413", grams: 4, amount: "1 tsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-spinach-parmesan-egg-muffins",
+    name: "Spinach & Parmesan Egg Muffins",
+    mealType: "Breakfast",
+    servings: 3,
+    timeMinutes: 30,
+    blurb: "Bake a batch of these little egg muffins for grab-and-go breakfasts all week.",
+    steps: [
+      "Heat the oven to 350°F (175°C) and grease 6 cups of a muffin tin with the olive oil.",
+      "Whisk the eggs, egg whites, parmesan, salt and pepper. Stir in the spinach, cheddar and finely chopped onion.",
+      "Divide between the cups and bake for 20–22 minutes, until puffed and set. Cool for 5 minutes before lifting out."
+    ],
+    ingredients: [
+      { item: "171287", grams: 300, amount: "6 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "172183", grams: 122, amount: "½ cups egg whites", buy: [16, "oz container"], shop: "egg whites" },
+      { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "328637", grams: 56, amount: "½ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171247", grams: 10, amount: "2 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "171413", grams: 4, amount: "1 tsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-broccoli-cheddar-frittata",
+    name: "Broccoli & Cheddar Frittata",
+    mealType: "Breakfast",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "A quick stovetop-to-oven frittata with broccoli, onion and cheddar.",
+    steps: [
+      "Heat the oven to 375°F (190°C). Warm the olive oil in an oven-safe skillet and soften the onion and broccoli for 4–5 minutes.",
+      "Whisk the eggs with the milk, salt and pepper, then stir in the cheddar and pour over the vegetables.",
+      "Cook undisturbed for 4 minutes, then transfer to the oven for 10–12 minutes until set. Cut into wedges."
+    ],
+    ingredients: [
+      { item: "171287", grams: 300, amount: "6 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "171267", grams: 61, amount: "¼ cups 2% milk", buy: [64, "fl oz ounce"], shop: "2% milk" },
+      { item: "170379", grams: 91, amount: "1 cup broccoli florets", buy: [1, "head"], shop: "broccoli" },
+      { item: "328637", grams: 56, amount: "½ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" }
+    ]
+  },
+  {
+    id: "recipe-quinoa-breakfast-porridge",
+    name: "Quinoa Breakfast Porridge with Berries",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 10,
+    blurb: "Warm quinoa simmered in milk with strawberries, almonds and maple syrup.",
+    steps: [
+      "Put the cooked quinoa and milk in a small saucepan and simmer for 4–5 minutes until creamy.",
+      "Stir in the maple syrup and half of the strawberries and cook 1 minute more.",
+      "Pour into a bowl and top with the remaining strawberries, the chia seeds and chopped almonds."
+    ],
+    ingredients: [
+      { item: "168917", grams: 185, amount: "1 cup cooked quinoa", buy: [1, "lb"], shop: "quinoa" },
+      { item: "170872", grams: 245, amount: "1 cup 1% milk", buy: [64, "fl oz ounce"], shop: "1% milk" },
+      { item: "167762", grams: 76, amount: "½ cups sliced strawberries", buy: [1, "lb container"], shop: "strawberries" },
+      { item: "170567", grams: 9, amount: "1 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "169661", grams: 20, amount: "1 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" },
+      { item: "170554", grams: 4, amount: "1 tsp chia seeds", buy: [12, "oz"], shop: "chia seeds" }
+    ]
+  },
+  {
+    id: "recipe-cottage-cheese-tomato-rye-toast",
+    name: "Cottage Cheese & Tomato Rye Toast",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Rye toast with creamy cottage cheese, sliced tomato and a thread of olive oil.",
+    steps: [
+      "Toast the rye bread until crisp.",
+      "Spread each slice with the cottage cheese and top with the tomato slices.",
+      "Drizzle with the olive oil, season with salt and pepper and finish with torn basil if you have it."
+    ],
+    ingredients: [
+      { item: "172684", grams: 64, amount: "2 slices rye bread", buy: [1, "package"], shop: "rye bread" },
+      { item: "172182", grams: 112, amount: "½ cups 2% cottage cheese", buy: [16, "oz container"], shop: "cottage cheese 2%" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" },
+      { item: "171413", grams: 4, amount: "1 tsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-peanut-butter-apple-breakfast-wrap",
+    name: "Peanut Butter Apple Breakfast Wrap",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "A five-minute wrap with peanut butter, crisp apple, banana and chia seeds.",
+    steps: [
+      "Warm the tortilla in a dry pan for 20 seconds so it rolls without cracking.",
+      "Spread the peanut butter over it, leaving a small border.",
+      "Lay the sliced apple and banana along one side, sprinkle with chia seeds, roll up and cut in half."
+    ],
+    ingredients: [
+      { item: "167535", grams: 42, amount: "1 medium flour tortilla (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "324860", grams: 32, amount: "2 tbsp smooth peanut butter", buy: [16, "oz"], shop: "peanut butter" },
+      { item: "171688", grams: 91, amount: "½ medium apples", buy: [3, "lb bag"], shop: "apples" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "170554", grams: 4, amount: "1 tsp chia seeds", buy: [12, "oz"], shop: "chia seeds" }
+    ]
+  },
+  {
+    id: "recipe-layered-berry-yogurt-bowl",
+    name: "Layered Berry Yogurt Bowl",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Layers of Greek yogurt, raspberries, strawberries and crunchy almonds.",
+    steps: [
+      "Spoon a third of the yogurt into a glass or bowl and top with half of the raspberries and strawberries.",
+      "Repeat the layers, finishing with the last of the yogurt.",
+      "Scatter over the almonds and a drizzle of honey just before serving."
+    ],
+    ingredients: [
+      { item: "330137", grams: 245, amount: "1 cup plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167755", grams: 62, amount: "½ cups raspberries", buy: [1, "pint"], shop: "raspberries" },
+      { item: "167762", grams: 76, amount: "½ cups sliced strawberries", buy: [1, "lb container"], shop: "strawberries" },
+      { item: "170567", grams: 9, amount: "1 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-banana-oat-breakfast-cookies",
+    name: "Banana Oat Breakfast Cookies",
+    mealType: "Breakfast",
+    servings: 2,
+    timeMinutes: 25,
+    blurb: "Three-ingredient-style oat cookies sweetened only with banana and a little honey.",
+    steps: [
+      "Heat the oven to 350°F (175°C) and line a baking sheet with parchment.",
+      "Mash the bananas well, then stir in the oats, chopped almonds, chia seeds and honey until everything is coated.",
+      "Spoon into 6 mounds on the sheet, flatten slightly and bake for 15–18 minutes until golden at the edges."
+    ],
+    ingredients: [
+      { item: "173944", grams: 236, amount: "2 medium bananas", buy: [1, "bunch"], shop: "bananas" },
+      { item: "2346396", grams: 80, amount: "1 cup old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "170554", grams: 12, amount: "1 tbsp chia seeds", buy: [12, "oz"], shop: "chia seeds" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-salmon-cheddar-omelet",
+    name: "Salmon & Cheddar Omelet",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 10,
+    blurb: "A three-egg omelet folded around canned salmon, cheddar and scallion-style onion.",
+    steps: [
+      "Whisk the eggs with salt and pepper. Flake the salmon and finely chop the onion.",
+      "Melt the butter in a non-stick pan over medium heat, pour in the eggs and stir gently until they begin to set.",
+      "Scatter the salmon, cheddar and onion over one half, fold the omelet over and slide onto a plate."
+    ],
+    ingredients: [
+      { item: "171287", grams: 150, amount: "3 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "175175", grams: 72, amount: "½ cans (5 oz each) canned salmon, drained", buy: [6, "oz can"], shop: "canned salmon" },
+      { item: "328637", grams: 28, amount: "¼ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "170000", grams: 28, amount: "¼ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "173410", grams: 5, amount: "1 tsp salted butter", buy: [16, "oz"], shop: "salted butter" }
+    ]
+  },
+  {
+    id: "recipe-carrot-oat-breakfast-bars",
+    name: "Carrot & Oat Breakfast Bars",
+    mealType: "Breakfast",
+    servings: 4,
+    timeMinutes: 35,
+    blurb: "Soft baked oat bars with grated carrot, apple and sunflower seeds — breakfast for the week.",
+    steps: [
+      "Heat the oven to 350°F (175°C) and line an 8-inch square pan with parchment.",
+      "Mix the oats, grated carrot, grated apple, sunflower seeds and cinnamon in a bowl.",
+      "Whisk the eggs, milk and maple syrup, stir into the dry mix, press into the pan and bake for 25–28 minutes. Cool before cutting into 4 bars."
+    ],
+    ingredients: [
+      { item: "2346396", grams: 120, amount: "1½ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "170393", grams: 122, amount: "2 medium carrots", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "171688", grams: 182, amount: "1 medium apple", buy: [3, "lb bag"], shop: "apples" },
+      { item: "170562", grams: 18, amount: "2 tbsp sunflower seeds", buy: [8, "oz"], shop: "sunflower seeds" },
+      { item: "171287", grams: 100, amount: "2 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "171267", grams: 122, amount: "½ cups 2% milk", buy: [64, "fl oz ounce"], shop: "2% milk" },
+      { item: "169661", grams: 40, amount: "2 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" }
+    ]
+  },
+  {
+    id: "recipe-warm-apple-quinoa-bowl",
+    name: "Warm Apple Quinoa Breakfast Bowl",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 10,
+    blurb: "Cinnamon-scented quinoa with sautéed apple, walnuts and maple syrup.",
+    steps: [
+      "Dice the apple. Melt half the butter in a small pan and cook the apple for 4–5 minutes until tender and golden.",
+      "Add the cooked quinoa, milk, remaining butter and a pinch of cinnamon and simmer for 3 minutes.",
+      "Spoon into a bowl, drizzle with maple syrup and top with the walnuts."
+    ],
+    ingredients: [
+      { item: "168917", grams: 185, amount: "1 cup cooked quinoa", buy: [1, "lb"], shop: "quinoa" },
+      { item: "171688", grams: 182, amount: "1 medium apple", buy: [3, "lb bag"], shop: "apples" },
+      { item: "170872", grams: 122, amount: "½ cups 1% milk", buy: [64, "fl oz ounce"], shop: "1% milk" },
+      { item: "170187", grams: 8, amount: "1 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" },
+      { item: "169661", grams: 20, amount: "1 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" },
+      { item: "173410", grams: 5, amount: "1 tsp salted butter", buy: [16, "oz"], shop: "salted butter" }
+    ]
+  },
+  {
+    id: "recipe-egg-white-veggie-scramble-wrap",
+    name: "Egg White Veggie Scramble Wrap",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 10,
+    blurb: "A lighter wrap: egg whites scrambled with mushrooms, pepper and spinach.",
+    steps: [
+      "Heat the olive oil in a non-stick pan and cook the sliced mushrooms and diced pepper for 3 minutes.",
+      "Add the spinach and cook until wilted, then pour in the egg whites, season and stir until just set.",
+      "Spoon into the warm tortilla, roll up and serve."
+    ],
+    ingredients: [
+      { item: "172183", grams: 182, amount: "¾ cups egg whites", buy: [16, "oz container"], shop: "egg whites" },
+      { item: "167535", grams: 42, amount: "1 medium flour tortilla (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "169251", grams: 35, amount: "½ cups sliced mushrooms", buy: [8, "oz container"], shop: "white mushrooms" },
+      { item: "170427", grams: 60, amount: "½ medium green bell peppers", buy: [1, "each"], shop: "green bell pepper" },
+      { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "171413", grams: 4, amount: "1 tsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-banana-walnut-baked-oatmeal",
+    name: "Banana Walnut Baked Oatmeal",
+    mealType: "Breakfast",
+    servings: 4,
+    timeMinutes: 40,
+    blurb: "One dish, four breakfasts: custardy baked oats with banana and walnuts.",
+    steps: [
+      "Heat the oven to 350°F (175°C) and lightly grease an 8-inch baking dish with a little of the butter.",
+      "Slice the bananas and layer them over the bottom of the dish.",
+      "Whisk the eggs, milk, maple syrup, melted butter and cinnamon, stir in the oats, then pour over the bananas. Scatter with walnuts and bake for 30–35 minutes until set and golden."
+    ],
+    ingredients: [
+      { item: "2346396", grams: 160, amount: "2 cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "173944", grams: 236, amount: "2 medium bananas", buy: [1, "bunch"], shop: "bananas" },
+      { item: "171265", grams: 366, amount: "1½ cups whole milk", buy: [64, "fl oz ounce"], shop: "whole milk" },
+      { item: "171287", grams: 100, amount: "2 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "169661", grams: 60, amount: "3 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" },
+      { item: "173410", grams: 28, amount: "2 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "170187", grams: 15, amount: "2 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" }
+    ]
+  },
+  {
+    id: "recipe-spinach-mushroom-breakfast-quesadilla",
+    name: "Spinach & Mushroom Breakfast Quesadilla",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 12,
+    blurb: "A crisp tortilla folded around eggs, mushrooms, spinach and melted mozzarella.",
+    steps: [
+      "Sauté the mushrooms in half the olive oil until golden, add the spinach and cook until wilted; set aside.",
+      "Scramble the eggs in the same pan until softly set.",
+      "Fill the tortilla with eggs, vegetables and mozzarella, fold in half and toast in the pan with the remaining oil until golden on both sides."
+    ],
+    ingredients: [
+      { item: "167535", grams: 42, amount: "1 medium flour tortilla (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "171287", grams: 100, amount: "2 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "169251", grams: 35, amount: "½ cups sliced mushrooms", buy: [8, "oz container"], shop: "white mushrooms" },
+      { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "170847", grams: 28, amount: "¼ cups shredded mozzarella", buy: [8, "oz"], shop: "shredded mozzarella cheese" },
+      { item: "171413", grams: 9, amount: "2 tsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-blueberry-cottage-cheese-pancakes",
+    name: "Blueberry Cottage Cheese Pancakes",
+    mealType: "Breakfast",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Hearty blender pancakes with cottage cheese, oats and blueberries.",
+    steps: [
+      "Blend the cottage cheese, eggs, oats and a pinch of salt until smooth, then rest the batter for 5 minutes.",
+      "Cook small pancakes in a non-stick pan greased with a little canola oil, scattering blueberries over each before flipping.",
+      "Cook until golden on both sides and serve with the remaining blueberries."
+    ],
+    ingredients: [
+      { item: "172182", grams: 225, amount: "1 cup 2% cottage cheese", buy: [16, "oz container"], shop: "cottage cheese 2%" },
+      { item: "171287", grams: 100, amount: "2 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "2346396", grams: 60, amount: "¾ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "171711", grams: 74, amount: "½ cups fresh blueberries", buy: [1, "pint"], shop: "blueberries" },
+      { item: "172336", grams: 4, amount: "1 tsp canola oil", buy: [24, "fl oz container"], shop: "canola oil" }
+    ]
+  },
+  {
+    id: "recipe-sweet-potato-hash-with-egg",
+    name: "Sweet Potato Hash with Fried Egg",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 20,
+    blurb: "Crispy diced sweet potato, onion and kale topped with a fried egg.",
+    steps: [
+      "Dice the sweet potato into small cubes and finely chop the onion.",
+      "Heat the olive oil in a skillet over medium-high heat and cook the sweet potato for 8–10 minutes, turning now and then, until nearly tender. Add the onion and kale and cook 3–4 minutes more.",
+      "Push the hash to one side, fry the egg in the same pan, then slide it on top and season with salt and pepper."
+    ],
+    ingredients: [
+      { item: "168482", grams: 150, amount: "1 medium sweet potato", buy: [2, "each"], shop: "sweet potatoes" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "168421", grams: 67, amount: "1 cup chopped kale", buy: [1, "bunch"], shop: "kale" },
+      { item: "171287", grams: 50, amount: "1 large egg", buy: [12, "large"], shop: "eggs" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-orange-creamsicle-smoothie",
+    name: "Orange Creamsicle Smoothie",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Orange juice, banana and Greek yogurt blended into a creamy, zesty shake.",
+    steps: [
+      "Peel the orange and remove as much of the white pith as you can.",
+      "Blend the orange with the banana, orange juice, Greek yogurt and milk until smooth.",
+      "Pour over ice if you like and drink straight away."
+    ],
+    ingredients: [
+      { item: "169097", grams: 140, amount: "1 medium orange", buy: [3, "lb bag"], shop: "oranges" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "169098", grams: 124, amount: "½ cups orange juice", buy: [64, "fl oz container"], shop: "orange juice" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "171269", grams: 61, amount: "¼ cups skim milk", buy: [64, "fl oz ounce"], shop: "skim milk" }
+    ]
+  },
+  {
+    id: "recipe-tofu-scramble-rye-toast",
+    name: "Tofu Scramble on Rye Toast",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 12,
+    blurb: "Golden crumbled tofu with onion and spinach piled onto toasted rye.",
+    steps: [
+      "Heat the olive oil in a non-stick pan and soften the finely chopped onion for 3 minutes.",
+      "Crumble in the tofu, add a pinch of salt, pepper and a little ground turmeric if you have it, and cook for 4–5 minutes until lightly golden.",
+      "Fold in the spinach until wilted, then spoon over the toast and top with sliced tomato."
+    ],
+    ingredients: [
+      { item: "172475", grams: 170, amount: "½ blocks firm tofu", buy: [16, "oz"], shop: "firm tofu" },
+      { item: "172684", grams: 64, amount: "2 slices rye bread", buy: [1, "package"], shop: "rye bread" },
+      { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "170000", grams: 28, amount: "¼ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "170457", grams: 50, amount: "½ medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "171413", grams: 4, amount: "1 tsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-pear-almond-butter-oatmeal",
+    name: "Pear & Almond Butter Oatmeal",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 8,
+    blurb: "Creamy stovetop oats with diced pear and a swirl of almond butter.",
+    steps: [
+      "Put the oats, milk and a pinch of salt in a small saucepan and cook over medium heat for 4–5 minutes, stirring, until thick and creamy.",
+      "Stir in the diced pear and cook for 1 minute more.",
+      "Spoon into a bowl, swirl in the almond butter and top with the honey."
+    ],
+    ingredients: [
+      { item: "2346396", grams: 40, amount: "½ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "171269", grams: 245, amount: "1 cup skim milk", buy: [64, "fl oz ounce"], shop: "skim milk" },
+      { item: "169118", grams: 178, amount: "1 medium pear", buy: [3, "each"], shop: "pears" },
+      { item: "2262074", grams: 16, amount: "1 tbsp almond butter", buy: [16, "oz"], shop: "almond butter" },
+      { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
 
   /* ================================ Lunch ================================ */
   {
