@@ -939,6 +939,102 @@ window.NUTRIQUEST_RECIPES = [
       { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
     ]
   },
+  {
+    id: "recipe-spiced-hot-cocoa-maple",
+    name: "Stovetop Hot Cocoa with Maple",
+    mealType: "Breakfast",
+    servings: 2,
+    timeMinutes: 8,
+    blurb: "Rich whole milk hot cocoa sweetened with maple syrup and finished with a pinch of cinnamon.",
+    steps: [
+      "Warm the milk in a small saucepan over medium heat until steaming but not boiling.",
+      "Add the chopped dark chocolate and whisk for 1–2 minutes, until melted and smooth.",
+      "Stir in the maple syrup and a pinch of cinnamon, pour into two mugs and drink warm."
+    ],
+    ingredients: [
+      { item: "171265", grams: 488, amount: "2 cups whole milk", buy: [64, "fl oz ounce"], shop: "whole milk" },
+      { item: "170273", grams: 28, amount: "1 oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" },
+      { item: "169661", grams: 20, amount: "1 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" }
+    ]
+  },
+  {
+    id: "recipe-soy-chai-style-latte",
+    name: "Chai-Style Soy Milk Latte",
+    mealType: "Breakfast",
+    servings: 2,
+    timeMinutes: 8,
+    blurb: "A cozy spiced soy milk latte with real coffee, maple syrup and a pinch of cinnamon.",
+    steps: [
+      "Warm the soy milk in a small saucepan with a pinch each of cinnamon and ground ginger until steaming.",
+      "Whisk in the instant coffee and maple syrup until dissolved.",
+      "Pour into two mugs and froth a little of the milk with a whisk if you like a foamy top."
+    ],
+    ingredients: [
+      { item: "172456", grams: 486, amount: "2 cups soy milk", buy: [64, "fl oz container"], shop: "soy milk" },
+      { item: "171893", grams: 2, amount: "1 tsp instant coffee", buy: [12, "oz"], shop: "instant coffee" },
+      { item: "169661", grams: 20, amount: "1 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" }
+    ]
+  },
+  {
+    id: "recipe-cranberry-apple-yogurt-smoothie",
+    name: "Cranberry-Apple Yogurt Smoothie",
+    mealType: "Breakfast",
+    servings: 2,
+    timeMinutes: 5,
+    blurb: "A tangy pink smoothie with unsweetened cranberry and apple juices, Greek yogurt, banana and hemp seeds.",
+    steps: [
+      "Put the cranberry juice, apple juice, Greek yogurt, bananas and hemp seeds in a blender.",
+      "Blend for 45–60 seconds, until smooth and creamy.",
+      "Pour into two glasses and serve straight away, over ice if you like."
+    ],
+    ingredients: [
+      { item: "168117", grams: 253, amount: "1 cup cranberry juice", buy: [64, "fl oz container"], shop: "cranberry juice" },
+      { item: "173933", grams: 248, amount: "1 cup apple juice", buy: [64, "fl oz container"], shop: "apple juice" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "170148", grams: 10, amount: "1 tbsp hemp seeds", buy: [8, "oz"], shop: "hemp seeds" }
+    ]
+  },
+  {
+    id: "recipe-blueberry-hemp-smoothie",
+    name: "Blueberry, Hemp & Oat Milk Smoothie",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "A creamy berry smoothie with frozen blueberries, oat milk, banana and hemp seeds.",
+    steps: [
+      "Put the oat milk, frozen blueberries, banana, hemp seeds and honey in a blender.",
+      "Blend for 45–60 seconds, until completely smooth and creamy.",
+      "Pour into a tall glass and drink straight away."
+    ],
+    ingredients: [
+      { item: "2257046", grams: 240, amount: "1 cup unsweetened oat milk", buy: [64, "fl oz container"], shop: "unsweetened oat milk" },
+      { item: "173950", grams: 78, amount: "1 cup frozen blueberries", buy: [12, "oz bag"], shop: "frozen blueberries" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "170148", grams: 10, amount: "1 tbsp hemp seeds", buy: [8, "oz"], shop: "hemp seeds" },
+      { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-soy-mango-chia-smoothie",
+    name: "Mango, Soy Milk & Chia Smoothie",
+    mealType: "Breakfast",
+    servings: 2,
+    timeMinutes: 5,
+    blurb: "A tropical smoothie with mango, soy milk, banana and chia seeds.",
+    steps: [
+      "Put the soy milk, mango, bananas, chia seeds and maple syrup in a blender.",
+      "Blend for 45–60 seconds, until smooth and creamy.",
+      "Pour into two glasses and let the chia seeds swell for 2–3 minutes before drinking."
+    ],
+    ingredients: [
+      { item: "172456", grams: 486, amount: "2 cups soy milk", buy: [64, "fl oz container"], shop: "soy milk" },
+      { item: "169910", grams: 200, amount: "1 medium mango", buy: [1, "each"], shop: "mango" },
+      { item: "173944", grams: 236, amount: "2 medium bananas", buy: [1, "bunch"], shop: "bananas" },
+      { item: "170554", grams: 12, amount: "1 tbsp chia seeds", buy: [12, "oz"], shop: "chia seeds" },
+      { item: "169661", grams: 20, amount: "1 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" }
+    ]
+  },
 
   /* ================================ Lunch ================================ */
   {
@@ -1744,6 +1840,243 @@ window.NUTRIQUEST_RECIPES = [
       { item: "328637", grams: 28, amount: "¼ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
       { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
       { item: "170457", grams: 50, amount: "½ medium tomatoes", buy: [2, "each"], shop: "tomatoes" }
+    ]
+  },
+  {
+    id: "recipe-chicken-apple-cashew-couscous-bowl",
+    name: "Chicken, Apple & Cashew Couscous Bowl",
+    mealType: "Lunch",
+    servings: 3,
+    timeMinutes: 20,
+    blurb: "Fluffy couscous with seared chicken, crisp apple, baby spinach and toasted cashews in a light olive oil dressing.",
+    steps: [
+      "Season the chicken with salt and pepper and cook in a non-stick skillet over medium-high heat for 5–6 minutes per side, until cooked through. Rest for 5 minutes, then slice.",
+      "Toast the cashews in a dry pan for 2 minutes, until golden, then chop them roughly. Core and dice the apple.",
+      "Toss the couscous with the spinach, olive oil, a squeeze of lemon if you like and plenty of black pepper. Fold in the apple, chicken and cashews and serve."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "169700", grams: 314, amount: "2 cups cooked couscous", buy: [1, "lb"], shop: "couscous" },
+      { item: "171688", grams: 182, amount: "1 medium apple", buy: [3, "lb bag"], shop: "apples" },
+      { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "170162", grams: 18, amount: "2 tbsp chopped cashews", buy: [8, "oz"], shop: "cashews" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-kidney-bean-quinoa-chili-bowl",
+    name: "Kidney Bean & Quinoa Chili-Style Bowl",
+    mealType: "Lunch",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "A hearty tomato, kidney bean and quinoa bowl topped with cheddar and creamy avocado.",
+    steps: [
+      "Heat the olive oil in a saucepan over medium heat and cook the chopped onion for 4 minutes, until soft.",
+      "Stir in the tomato sauce, kidney beans, quinoa, corn and ½ cup water. Simmer for 10–12 minutes, stirring now and then, until thick and hot. Season with salt, pepper and a pinch of chili powder or paprika.",
+      "Divide between bowls and top with the cheddar and sliced avocado."
+    ],
+    ingredients: [
+      { item: "175194", grams: 266, amount: "1½ cups canned kidney beans, drained", buy: [15, "oz can"], shop: "kidney beans" },
+      { item: "168917", grams: 278, amount: "1½ cups cooked quinoa", buy: [1, "lb"], shop: "quinoa" },
+      { item: "170054", grams: 368, amount: "1½ cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "168398", grams: 82, amount: "1 cup frozen corn", buy: [16, "oz bag"], shop: "frozen corn" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "328637", grams: 28, amount: "¼ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "171705", grams: 150, amount: "1 medium avocado", buy: [1, "each"], shop: "avocado" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-creamy-tuna-pea-pasta-salad",
+    name: "Creamy Tuna Pasta Salad with Crisp Cucumber",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Short pasta tossed with flaky tuna, sweet peas, cucumber and a lemony Greek yogurt dressing.",
+    steps: [
+      "Cook the pasta in salted water according to the package directions, adding the peas for the last 2 minutes. Drain and rinse under cold water until cool.",
+      "Whisk the Greek yogurt and lemon juice with a pinch of salt and plenty of black pepper in a large bowl.",
+      "Fold in the pasta, peas, flaked tuna and diced cucumber. Chill for 10 minutes before serving if you like."
+    ],
+    ingredients: [
+      { item: "169737", grams: 280, amount: "2 cups cooked pasta", buy: [1, "lb"], shop: "pasta" },
+      { item: "334194", grams: 115, amount: "1 can (3 oz) tuna in water, drained", buy: [5, "oz can"], shop: "canned tuna in water" },
+      { item: "170016", grams: 36, amount: "½ cups frozen peas", buy: [16, "oz bag"], shop: "frozen peas" },
+      { item: "168409", grams: 52, amount: "½ cups diced cucumber", buy: [1, "each"], shop: "cucumber" },
+      { item: "330137", grams: 81, amount: "⅓ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-shrimp-salad-rye-sandwich",
+    name: "Shrimp Salad on Rye",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Chilled shrimp folded with Greek yogurt, cucumber, lemon and spinach, piled onto toasted rye.",
+    steps: [
+      "Bring a small pan of water to a simmer, add the shrimp and cook for 2–3 minutes, until pink and opaque. Drain, rinse under cold water and chop roughly.",
+      "Mix the shrimp with the Greek yogurt, lemon juice, diced cucumber and sliced spinach. Season with salt and black pepper.",
+      "Toast the rye bread and divide the shrimp salad between the slices."
+    ],
+    ingredients: [
+      { item: "174210", grams: 170, amount: "6 oz raw shrimp, peeled", buy: [1, "lb"], shop: "raw shrimp" },
+      { item: "330137", grams: 81, amount: "⅓ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "168409", grams: 52, amount: "½ cups diced cucumber", buy: [1, "each"], shop: "cucumber" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "172684", grams: 128, amount: "4 slices rye bread", buy: [1, "package"], shop: "rye bread" }
+    ]
+  },
+  {
+    id: "recipe-zucchini-pepper-mozzarella-melt",
+    name: "Skillet Zucchini, Pepper & Mozzarella Melt",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "A toasted sandwich layered with skillet-softened zucchini, green pepper, onion and stretchy mozzarella.",
+    steps: [
+      "Heat the olive oil in a skillet over medium-high heat and cook the sliced zucchini, bell pepper and onion for 6–8 minutes, until tender and lightly golden. Season with salt and pepper.",
+      "Toast the bread, then pile half the slices with the vegetables and the mozzarella.",
+      "Return the sandwiches to the pan or a hot oven for 2–3 minutes, until the cheese melts, then close with the remaining toast."
+    ],
+    ingredients: [
+      { item: "172688", grams: 112, amount: "4 slices whole-wheat bread", buy: [1, "package"], shop: "whole wheat bread" },
+      { item: "169291", grams: 150, amount: "1 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "170427", grams: 60, amount: "½ medium green bell peppers", buy: [1, "each"], shop: "green bell pepper" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "170847", grams: 56, amount: "½ cups shredded mozzarella", buy: [8, "oz"], shop: "shredded mozzarella cheese" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-chicken-pasta-vegetable-soup",
+    name: "Chicken, Pasta & Vegetable Soup",
+    mealType: "Lunch",
+    servings: 4,
+    timeMinutes: 30,
+    blurb: "A light tomato-based soup with shredded chicken, small pasta, carrots, peas and spinach.",
+    steps: [
+      "Heat the olive oil in a large pot over medium heat and cook the chopped onion and carrots for 5 minutes, until softened.",
+      "Add the tomato sauce, pasta and 5 cups water, season with salt and pepper and simmer for 8 minutes.",
+      "Stir in the chicken cut into small pieces and the peas and cook for 6–8 minutes more, until the chicken is cooked through and the pasta is tender.",
+      "Stir in the spinach until wilted and serve."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "169736", grams: 113, amount: "4 oz dry pasta", buy: [1, "lb"], shop: "pasta" },
+      { item: "170393", grams: 122, amount: "2 medium carrots", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "170016", grams: 54, amount: "¾ cups frozen peas", buy: [16, "oz bag"], shop: "frozen peas" },
+      { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "170054", grams: 184, amount: "¾ cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-peanut-tofu-lettuce-wraps",
+    name: "Peanut Tofu Lettuce Wraps",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Crumbled tofu and crisp vegetables tossed in a creamy peanut-lemon sauce, spooned into romaine leaves.",
+    steps: [
+      "Pat the tofu dry and crumble it into a bowl. Stir in the peanut butter, lemon juice and 3–4 tbsp warm water until the tofu is coated in a creamy sauce. Season with salt and a pinch of red pepper flakes if you like.",
+      "Toss the shredded carrots, diced cucumber and sliced bell pepper with the tofu mixture.",
+      "Separate the romaine leaves, rinse and dry them, then spoon in the filling and wrap up to eat."
+    ],
+    ingredients: [
+      { item: "172475", grams: 227, amount: "8 oz firm tofu", buy: [16, "oz"], shop: "firm tofu" },
+      { item: "324860", grams: 48, amount: "3 tbsp smooth peanut butter", buy: [16, "oz"], shop: "peanut butter" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170393", grams: 55, amount: "½ cups shredded carrot", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "168409", grams: 52, amount: "½ cups diced cucumber", buy: [1, "each"], shop: "cucumber" },
+      { item: "170427", grams: 60, amount: "½ medium green bell peppers", buy: [1, "each"], shop: "green bell pepper" },
+      { item: "2346389", grams: 150, amount: "½ heads romaine lettuce", buy: [1, "head"], shop: "romaine lettuce" }
+    ]
+  },
+  {
+    id: "recipe-corn-zucchini-cheddar-chowder",
+    name: "Corn & Zucchini Cheddar Chowder",
+    mealType: "Lunch",
+    servings: 4,
+    timeMinutes: 30,
+    blurb: "A creamy corn chowder with zucchini, potato, sweet onion and a handful of cheddar.",
+    steps: [
+      "Heat the olive oil in a large pot over medium heat and cook the chopped onion for 4 minutes, until soft.",
+      "Add the diced potato, corn and 2 cups water, cover and simmer for 12 minutes. Add the diced zucchini and cook for 5 minutes more, until the vegetables are tender.",
+      "Stir in the milk and cheddar and heat gently for 3 minutes without boiling. Season with salt and plenty of black pepper."
+    ],
+    ingredients: [
+      { item: "168398", grams: 164, amount: "2 cups frozen corn", buy: [16, "oz bag"], shop: "frozen corn" },
+      { item: "169291", grams: 300, amount: "2 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "170027", grams: 340, amount: "2 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "171265", grams: 366, amount: "1½ cups whole milk", buy: [64, "fl oz ounce"], shop: "whole milk" },
+      { item: "328637", grams: 56, amount: "½ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" }
+    ]
+  },
+  {
+    id: "recipe-lentil-sweet-potato-kale-bowl",
+    name: "Lentil & Sweet Potato Bowl with Kale",
+    mealType: "Lunch",
+    servings: 3,
+    timeMinutes: 30,
+    blurb: "Roasted sweet potato and earthy lentils over tender kale with sweet onion and toasted almonds.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Toss the diced sweet potato and sliced onion with half the olive oil, salt and pepper and roast for 20–25 minutes, until tender and browned.",
+      "Meanwhile, warm the remaining olive oil in a large skillet over medium heat and cook the shredded kale with a pinch of salt for 3–4 minutes, until wilted and tender.",
+      "Divide the kale between bowls and top with the lentils, sweet potato and onion. Toast the almonds, chop them and scatter over the top."
+    ],
+    ingredients: [
+      { item: "168482", grams: 300, amount: "2 medium sweet potatoes", buy: [2, "each"], shop: "sweet potatoes" },
+      { item: "172421", grams: 297, amount: "1½ cups cooked lentils", buy: [1, "lb"], shop: "lentils" },
+      { item: "168421", grams: 201, amount: "3 cups chopped kale", buy: [1, "bunch"], shop: "kale" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-loaded-baked-potato-broccoli-cheddar",
+    name: "Loaded Baked Potato with Broccoli & Cheddar",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 50,
+    blurb: "Fluffy baked potatoes piled with steamed broccoli, cheddar and cool Greek yogurt.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Prick the potatoes, rub with the olive oil and salt and bake for 40–45 minutes, until soft inside and crisp outside.",
+      "Meanwhile, steam or boil the broccoli florets for 4–5 minutes, until tender, then drain and chop roughly.",
+      "Split the potatoes, fluff the insides with a fork and top with the broccoli, cheddar and Greek yogurt. Return to the oven for 2–3 minutes to melt the cheese and season with black pepper."
+    ],
+    ingredients: [
+      { item: "170027", grams: 340, amount: "2 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "170379", grams: 182, amount: "2 cups broccoli florets", buy: [1, "head"], shop: "broccoli" },
+      { item: "328637", grams: 37, amount: "⅓ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "171413", grams: 7, amount: "½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-turkey-apple-cheddar-wrap",
+    name: "Turkey, Apple & Cheddar Wrap",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "A soft tortilla wrap with browned ground turkey, crisp apple, cheddar, spinach and a Greek yogurt spread.",
+    steps: [
+      "Season the ground turkey with salt and pepper and cook in a skillet over medium-high heat for 6–8 minutes, breaking it up, until browned and cooked through.",
+      "Mix the Greek yogurt with a pinch of salt and pepper and spread it over the tortillas.",
+      "Fill the tortillas with the spinach, turkey, thin apple slices and cheddar, roll up tightly and cut in half."
+    ],
+    ingredients: [
+      { item: "167535", grams: 84, amount: "2 medium flour tortillas (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "172850", grams: 170, amount: "6 oz ground turkey (93% lean)", buy: [1, "lb"], shop: "ground turkey" },
+      { item: "171688", grams: 182, amount: "1 medium apple", buy: [3, "lb bag"], shop: "apples" },
+      { item: "328637", grams: 28, amount: "¼ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" }
     ]
   },
 
@@ -3244,6 +3577,45 @@ window.NUTRIQUEST_RECIPES = [
       { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
     ]
   },
+  {
+    id: "recipe-cabbage-bacon-onion-skillet",
+    name: "Cabbage & Bacon Skillet",
+    mealType: "Side",
+    servings: 4,
+    timeMinutes: 25,
+    blurb: "Golden cabbage and sweet onion sautéed with crispy bacon and a splash of apple juice.",
+    steps: [
+      "Cook the chopped bacon in a large skillet over medium heat for 5–6 minutes, until crisp. Lift out with a slotted spoon and set aside, leaving a little fat in the pan.",
+      "Add the sliced onion and cook for 3 minutes, then stir in the shredded cabbage and cook for 10–12 minutes, until tender and golden at the edges. Season with salt and plenty of black pepper.",
+      "Pour in the apple juice, cook for 2 minutes more, then stir the bacon back in and serve."
+    ],
+    ingredients: [
+      { item: "169975", grams: 534, amount: "6 cups shredded cabbage", buy: [1, "head"], shop: "cabbage" },
+      { item: "168277", grams: 80, amount: "4 slices bacon", buy: [12, "oz"], shop: "bacon" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "173933", grams: 82, amount: "⅓ cups apple juice", buy: [64, "fl oz container"], shop: "apple juice" }
+    ]
+  },
+  {
+    id: "recipe-roasted-carrots-chickpeas-lemon",
+    name: "Roasted Carrots & Chickpeas with Lemon & Almonds",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 35,
+    blurb: "Roasted carrot coins and crisp chickpeas finished with lemon and toasted almonds.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Toss the sliced carrots and drained chickpeas with the olive oil, salt and pepper on a sheet pan.",
+      "Roast for 22–25 minutes, stirring once, until the carrots are tender and the chickpeas are golden and crisp at the edges.",
+      "Toast the almonds, chop them roughly, then squeeze the lemon over the hot carrots and chickpeas and scatter with the almonds."
+    ],
+    ingredients: [
+      { item: "170393", grams: 244, amount: "4 medium carrots", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "173757", grams: 246, amount: "1½ cups canned chickpeas, drained", buy: [15, "oz can"], shop: "chickpeas" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
 
   /* ============================ Snacks & sweets ============================ */
   {
@@ -3592,6 +3964,161 @@ window.NUTRIQUEST_RECIPES = [
       { item: "330137", grams: 184, amount: "¾ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
       { item: "167969", grams: 28, amount: "1 oz trail mix", buy: [12, "oz bag"], shop: "trail mix" },
       { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-grape-sunflower-cottage-cheese-bowl",
+    name: "Grape & Sunflower Cottage Cheese Bowl",
+    mealType: "Snack",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Creamy cottage cheese with sweet grapes, crunchy sunflower seeds and a drizzle of honey.",
+    steps: [
+      "Spoon the cottage cheese into a bowl.",
+      "Halve the grapes and scatter them over the top.",
+      "Sprinkle with the sunflower seeds and drizzle with honey."
+    ],
+    ingredients: [
+      { item: "172182", grams: 169, amount: "¾ cups 2% cottage cheese", buy: [16, "oz container"], shop: "cottage cheese 2%" },
+      { item: "174683", grams: 113, amount: "¾ cups grapes", buy: [1, "lb"], shop: "grapes" },
+      { item: "170562", grams: 9, amount: "1 tbsp sunflower seeds", buy: [8, "oz"], shop: "sunflower seeds" },
+      { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-apple-nachos-peanut-butter-granola",
+    name: "Apple Nachos with Peanut Butter & Granola",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 8,
+    blurb: "Thin apple slices drizzled with warm peanut butter, crushed granola bar and shaved dark chocolate.",
+    steps: [
+      "Core and thinly slice the apples and arrange them on a plate.",
+      "Warm the peanut butter in the microwave for 15–20 seconds, until runny, and drizzle it over the apples.",
+      "Crumble the granola bar over the top, shave over the dark chocolate and serve straight away."
+    ],
+    ingredients: [
+      { item: "171688", grams: 364, amount: "2 medium apples", buy: [3, "lb bag"], shop: "apples" },
+      { item: "324860", grams: 24, amount: "1½ tbsp smooth peanut butter", buy: [16, "oz"], shop: "peanut butter" },
+      { item: "167542", grams: 25, amount: "1 granola bar", buy: [6, "package"], shop: "granola bars" },
+      { item: "170273", grams: 14, amount: "½ oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" }
+    ]
+  },
+  {
+    id: "recipe-parmesan-kale-chips",
+    name: "Parmesan Kale Chips",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 25,
+    blurb: "Oven-crisped kale leaves with olive oil, a snow of parmesan and a sprinkle of hemp seeds.",
+    steps: [
+      "Heat the oven to 350°F (175°C). Rinse and thoroughly dry the kale, tear it into bite-size pieces and discard the thick stems.",
+      "Toss the kale with the olive oil and a pinch of salt, spread in a single layer on a baking sheet and bake for 12–15 minutes, until crisp.",
+      "Toss the warm chips with the parmesan and hemp seeds and serve straight away."
+    ],
+    ingredients: [
+      { item: "168421", grams: 268, amount: "4 cups chopped kale", buy: [1, "bunch"], shop: "kale" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "171247", grams: 15, amount: "3 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "170148", grams: 10, amount: "1 tbsp hemp seeds", buy: [8, "oz"], shop: "hemp seeds" }
+    ]
+  },
+  {
+    id: "recipe-cherries-cottage-cheese-dark-chocolate",
+    name: "Cherries & Cottage Cheese with Dark Chocolate",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 5,
+    blurb: "Creamy cottage cheese with sweet cherries, toasted almonds and a little shaved dark chocolate.",
+    steps: [
+      "Halve and pit the cherries. Toast the almonds in a dry pan for 2 minutes, then chop them roughly.",
+      "Divide the cottage cheese between two bowls and top with the cherries.",
+      "Scatter over the almonds and shaved dark chocolate and serve straight away."
+    ],
+    ingredients: [
+      { item: "171719", grams: 231, amount: "1½ cups pitted cherries", buy: [1, "lb"], shop: "cherries" },
+      { item: "172182", grams: 169, amount: "¾ cups 2% cottage cheese", buy: [16, "oz container"], shop: "cottage cheese 2%" },
+      { item: "170567", grams: 9, amount: "1 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "170273", grams: 7, amount: "¼ oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" }
+    ]
+  },
+  {
+    id: "recipe-watermelon-cucumber-mozzarella-skewers",
+    name: "Watermelon, Cucumber & Mozzarella Skewers",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Cool watermelon, cucumber and mozzarella pearls threaded on skewers with lemon and hemp seeds.",
+    steps: [
+      "Cut the watermelon, cucumber and mozzarella into bite-size cubes.",
+      "Thread them onto small skewers, alternating the colors, and lay them on a plate.",
+      "Squeeze over the lemon, scatter with the hemp seeds and a pinch of black pepper, and chill until serving."
+    ],
+    ingredients: [
+      { item: "167765", grams: 304, amount: "2 cups watermelon cubes", buy: [1, "each"], shop: "personal watermelon" },
+      { item: "168409", grams: 104, amount: "1 cup diced cucumber", buy: [1, "each"], shop: "cucumber" },
+      { item: "170847", grams: 56, amount: "½ cups shredded mozzarella", buy: [8, "oz"], shop: "shredded mozzarella cheese" },
+      { item: "167746", grams: 15, amount: "¼ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170148", grams: 10, amount: "1 tbsp hemp seeds", buy: [8, "oz"], shop: "hemp seeds" }
+    ]
+  },
+  {
+    id: "recipe-rice-cakes-cottage-cheese-tomato",
+    name: "Rice Cakes with Cottage Cheese & Tomato",
+    mealType: "Snack",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Crunchy rice cakes spread with seasoned cottage cheese and topped with juicy tomato slices and hemp seeds.",
+    steps: [
+      "Mash the cottage cheese with a pinch of salt and black pepper.",
+      "Spread it over the rice cakes and top with thin tomato slices.",
+      "Scatter over the hemp seeds and eat straight away, while the rice cakes are still crisp."
+    ],
+    ingredients: [
+      { item: "170250", grams: 18, amount: "2 plain rice cakes", buy: [4, "oz bag"], shop: "rice cakes" },
+      { item: "172182", grams: 112, amount: "½ cups 2% cottage cheese", buy: [16, "oz container"], shop: "cottage cheese 2%" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" },
+      { item: "170148", grams: 10, amount: "1 tbsp hemp seeds", buy: [8, "oz"], shop: "hemp seeds" }
+    ]
+  },
+  {
+    id: "recipe-tofu-veggie-dip-cups",
+    name: "Creamy Tofu Dip with Veggie Sticks",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "A smooth tofu and lemon dip with crisp zucchini, carrot and pepper sticks for dunking.",
+    steps: [
+      "Pat the tofu dry and blend or mash it with the lemon juice, olive oil and a pinch of salt until smooth and creamy.",
+      "Cut the zucchini, carrot and bell pepper into sticks.",
+      "Spoon the dip into two small cups and pack the vegetable sticks alongside for dipping."
+    ],
+    ingredients: [
+      { item: "172475", grams: 170, amount: "6 oz firm tofu", buy: [16, "oz"], shop: "firm tofu" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "171413", grams: 7, amount: "½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "169291", grams: 150, amount: "1 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "170393", grams: 61, amount: "1 medium carrot", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "170427", grams: 60, amount: "½ medium green bell peppers", buy: [1, "each"], shop: "green bell pepper" }
+    ]
+  },
+  {
+    id: "recipe-cinnamon-rice-cake-almond-butter",
+    name: "Cinnamon Rice Cakes with Almond Butter & Pear",
+    mealType: "Snack",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Crunchy rice cakes spread with almond butter and topped with thin pear slices and chia seeds.",
+    steps: [
+      "Spread the almond butter over the rice cakes and dust with a pinch of cinnamon.",
+      "Core the pear and cut it into thin slices.",
+      "Arrange the pear over the rice cakes and sprinkle with the chia seeds."
+    ],
+    ingredients: [
+      { item: "170250", grams: 18, amount: "2 plain rice cakes", buy: [4, "oz bag"], shop: "rice cakes" },
+      { item: "2262074", grams: 24, amount: "1½ tbsp almond butter", buy: [16, "oz"], shop: "almond butter" },
+      { item: "169118", grams: 89, amount: "½ medium pears", buy: [3, "each"], shop: "pears" },
+      { item: "170554", grams: 4, amount: "1 tsp chia seeds", buy: [12, "oz"], shop: "chia seeds" }
     ]
   },
   {
