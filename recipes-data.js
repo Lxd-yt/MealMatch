@@ -1181,6 +1181,64 @@ window.NUTRIQUEST_RECIPES = [
       { item: "170554", grams: 12, amount: "1 tbsp chia seeds", buy: [12, "oz"], shop: "chia seeds" }
     ]
   },
+  {
+    id: "recipe-creamy-apple-granola-parfait",
+    name: "Creamy Apple Granola Parfait",
+    mealType: "Breakfast",
+    servings: 2,
+    timeMinutes: 5,
+    blurb: "Creamy low-fat Greek yogurt layered with crisp apple, peanut butter granola and a drizzle of honey.",
+    steps: [
+      "Core and dice the apple. Crumble the granola bars into rough pieces.",
+      "Spoon half the yogurt into two bowls, add the apple and granola, then repeat the layers.",
+      "Drizzle with the honey and serve."
+    ],
+    ingredients: [
+      { item: "170903", grams: 245, amount: "1 cup plain lowfat Greek yogurt", buy: [32, "oz container"], shop: "plain lowfat greek yogurt" },
+      { item: "169681", grams: 80, amount: "2 peanut butter granola bars", buy: [6, "package"], shop: "peanut butter granola bars" },
+      { item: "171688", grams: 182, amount: "1 medium apple", buy: [3, "lb bag"], shop: "apples" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-chocolate-cherry-almond-smoothie",
+    name: "Chocolate Cherry Almond Smoothie",
+    mealType: "Breakfast",
+    servings: 2,
+    timeMinutes: 5,
+    blurb: "A rich almond milk smoothie with sweet cherries, banana, almond butter and dark chocolate.",
+    steps: [
+      "Put the almond milk, pitted cherries, banana, almond butter and chopped dark chocolate in a blender.",
+      "Blend for 45–60 seconds, until completely smooth and creamy.",
+      "Pour into two glasses and drink straight away."
+    ],
+    ingredients: [
+      { item: "174832", grams: 360, amount: "1½ cups unsweetened almond milk", buy: [64, "fl oz container"], shop: "unsweetened almond milk" },
+      { item: "171719", grams: 231, amount: "1½ cups pitted cherries", buy: [1, "lb"], shop: "cherries" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "2262074", grams: 32, amount: "2 tbsp almond butter", buy: [16, "oz"], shop: "almond butter" },
+      { item: "170273", grams: 28, amount: "1 oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" }
+    ]
+  },
+  {
+    id: "recipe-peanut-butter-strawberry-english-muffin",
+    name: "Peanut Butter & Strawberry English Muffin",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "A toasted English muffin spread with peanut butter and piled with sliced strawberries and chia seeds.",
+    steps: [
+      "Split and toast the English muffin until golden.",
+      "Spread both halves with the peanut butter.",
+      "Top with the sliced strawberries, sprinkle with the chia seeds and serve."
+    ],
+    ingredients: [
+      { item: "175063", grams: 57, amount: "1 english muffin", buy: [6, "package"], shop: "english muffins" },
+      { item: "324860", grams: 24, amount: "1½ tbsp smooth peanut butter", buy: [16, "oz"], shop: "peanut butter" },
+      { item: "167762", grams: 76, amount: "½ cups sliced strawberries", buy: [1, "lb container"], shop: "strawberries" },
+      { item: "170554", grams: 4, amount: "1 tsp chia seeds", buy: [12, "oz"], shop: "chia seeds" }
+    ]
+  },
 
   /* ================================ Lunch ================================ */
   {
@@ -2546,6 +2604,91 @@ window.NUTRIQUEST_RECIPES = [
       { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
     ]
   },
+  {
+    id: "recipe-beef-broccoli-brown-rice-bowl",
+    name: "Beef & Broccoli Brown Rice Bowl",
+    mealType: "Lunch",
+    servings: 3,
+    timeMinutes: 20,
+    blurb: "A hearty bowl of ground beef, frozen broccoli and brown rice with sweet onion.",
+    steps: [
+      "Melt the butter in a large skillet over medium-high heat. Add the ground beef and chopped onion and cook for 6–7 minutes, breaking up the meat, until browned. Season with salt and pepper.",
+      "Add the frozen broccoli and 3 tbsp water, cover and cook for 5–6 minutes, until tender.",
+      "Stir in the brown rice, cook for 2–3 minutes more, until hot, then taste, adjust the seasoning and serve."
+    ],
+    ingredients: [
+      { item: "2514743", grams: 284, amount: "10 oz ground beef (90% lean)", buy: [1, "lb"], shop: "ground beef 90% lean" },
+      { item: "169968", grams: 276, amount: "3 cups frozen broccoli florets", buy: [12, "oz bag"], shop: "frozen broccoli" },
+      { item: "169704", grams: 585, amount: "3 cups cooked brown rice", buy: [1, "lb"], shop: "brown rice" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "173410", grams: 14, amount: "1 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" }
+    ]
+  },
+  {
+    id: "recipe-creamy-lemon-chicken-wraps",
+    name: "Creamy Lemon Chicken Wraps",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Soft tortillas filled with lemony chicken, crisp romaine, cucumber and tomato with a creamy yogurt sauce.",
+    steps: [
+      "Season the chicken with salt and pepper. Cook in a skillet over medium-high heat for 5–6 minutes per side, until cooked through. Rest, then slice into strips.",
+      "Mix the Greek yogurt with the lemon juice and a pinch of salt to make a quick sauce.",
+      "Warm the tortillas, spread with the sauce and fill with the romaine, cucumber, tomato and chicken. Roll up tightly and serve."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "167535", grams: 84, amount: "2 medium flour tortillas (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "170903", grams: 81, amount: "⅓ cups plain lowfat Greek yogurt", buy: [32, "oz container"], shop: "plain lowfat greek yogurt" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "2346389", grams: 94, amount: "2 cups chopped romaine lettuce", buy: [1, "head"], shop: "romaine lettuce" },
+      { item: "168409", grams: 52, amount: "½ cups diced cucumber", buy: [1, "each"], shop: "cucumber" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" }
+    ]
+  },
+  {
+    id: "recipe-baked-sweet-potatoes-lentils-spinach",
+    name: "Baked Sweet Potatoes with Lentils & Spinach",
+    mealType: "Lunch",
+    servings: 3,
+    timeMinutes: 45,
+    blurb: "Fluffy baked sweet potatoes split and topped with lemony lentils, spinach and grated parmesan.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Prick the sweet potatoes, rub with half the olive oil and bake for 40–45 minutes, until soft.",
+      "Meanwhile, warm the lentils with the spinach and lemon juice in a small pan for 4–5 minutes, until hot. Season with salt and pepper.",
+      "Split the sweet potatoes, pile in the lentils and spinach, drizzle with the remaining olive oil and scatter with the parmesan."
+    ],
+    ingredients: [
+      { item: "168482", grams: 450, amount: "3 medium sweet potatoes", buy: [2, "each"], shop: "sweet potatoes" },
+      { item: "172421", grams: 297, amount: "1½ cups cooked lentils", buy: [1, "lb"], shop: "lentils" },
+      { item: "169287", grams: 142, amount: "1½ cups frozen spinach, thawed and squeezed dry", buy: [10, "oz bag"], shop: "frozen spinach" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "171247", grams: 20, amount: "4 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" }
+    ]
+  },
+  {
+    id: "recipe-chicken-waldorf-salad",
+    name: "Crisp Chicken Waldorf Salad",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "A crisp salad of chicken, grapes, apple and walnuts in a creamy lemon Greek yogurt dressing.",
+    steps: [
+      "Season the chicken with salt and pepper and cook in a skillet over medium-high heat for 5–6 minutes per side, until cooked through. Rest, then cut into bite-size pieces.",
+      "Whisk the Greek yogurt with the lemon juice and a pinch of salt in a large bowl. Add the chopped romaine, diced apple, halved grapes and walnuts and toss.",
+      "Fold in the chicken and serve."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "2346389", grams: 141, amount: "3 cups chopped romaine lettuce", buy: [1, "head"], shop: "romaine lettuce" },
+      { item: "171688", grams: 182, amount: "1 medium apple", buy: [3, "lb bag"], shop: "apples" },
+      { item: "174683", grams: 151, amount: "1 cup grapes", buy: [1, "lb"], shop: "grapes" },
+      { item: "170187", grams: 15, amount: "2 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" },
+      { item: "330137", grams: 81, amount: "⅓ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
 
   /* ================================ Dinner ================================ */
   {
@@ -3817,6 +3960,91 @@ window.NUTRIQUEST_RECIPES = [
       { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" }
     ]
   },
+  {
+    id: "recipe-crispy-chicken-thighs-potatoes-green-beans",
+    name: "Crispy Chicken Thighs with Potatoes & Green Beans",
+    mealType: "Dinner",
+    servings: 4,
+    timeMinutes: 45,
+    blurb: "One-sheet chicken thighs roasted until golden with potato wedges, green beans and parmesan.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Toss the potato wedges with half the melted butter, salt and pepper on a large baking sheet. Roast for 15 minutes.",
+      "Rub the chicken thighs with the remaining butter and season with salt and pepper. Add them to the sheet with the green beans and roast for 20–25 minutes, until the chicken is cooked through and the potatoes are golden.",
+      "Scatter with the parmesan and roast for 3 minutes more. Rest for 5 minutes and serve."
+    ],
+    ingredients: [
+      { item: "173627", grams: 440, amount: "4 raw boneless chicken thighs", buy: [1, "lb"], shop: "boneless skinless chicken thighs" },
+      { item: "170027", grams: 680, amount: "4 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "169961", grams: 400, amount: "4 cups green beans", buy: [1, "lb"], shop: "green beans" },
+      { item: "173410", grams: 21, amount: "1½ tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "171247", grams: 33, amount: "⅓ cups grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" }
+    ]
+  },
+  {
+    id: "recipe-creamy-beef-mushroom-pasta",
+    name: "Creamy Beef & Mushroom Pasta",
+    mealType: "Dinner",
+    servings: 4,
+    timeMinutes: 25,
+    blurb: "A comforting skillet of ground beef, sliced mushrooms, onion and pasta in a light Greek yogurt sauce.",
+    steps: [
+      "Cook the pasta according to the package directions, then drain.",
+      "Heat the olive oil in a large skillet over medium-high heat. Add the ground beef and chopped onion and cook for 6–7 minutes, breaking up the meat, until browned. Season with salt and pepper.",
+      "Add the sliced mushrooms and cook for 4–5 minutes, until they release their juices and soften.",
+      "Stir in the Greek yogurt and the drained pasta, toss over low heat for 1 minute until creamy, then serve."
+    ],
+    ingredients: [
+      { item: "171796", grams: 340, amount: "12 oz ground beef (85% lean)", buy: [1, "lb"], shop: "ground beef 85% lean" },
+      { item: "169251", grams: 210, amount: "3 cups sliced mushrooms", buy: [8, "oz container"], shop: "white mushrooms" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "169737", grams: 420, amount: "3 cups cooked pasta", buy: [1, "lb"], shop: "pasta" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-salmon-pear-walnut-salad",
+    name: "Warm Salmon, Pear & Walnut Salad",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 20,
+    blurb: "Flaky pan-seared salmon over baby spinach, sweet pear and toasted walnuts in a lemon dressing.",
+    steps: [
+      "Pat the salmon dry and season with salt and pepper. Heat half the olive oil in a skillet over medium-high heat and cook the salmon for 3–4 minutes per side, until just cooked through. Flake into large pieces.",
+      "Whisk the remaining olive oil with the lemon juice and a pinch of salt in a large bowl. Add the spinach, sliced pears and walnuts and toss gently.",
+      "Divide the salad between plates, top with the warm salmon and serve."
+    ],
+    ingredients: [
+      { item: "175167", grams: 280, amount: "2 raw salmon fillets (about 5 oz each)", buy: [1, "lb"], shop: "atlantic salmon fillet" },
+      { item: "169118", grams: 356, amount: "2 medium pears", buy: [3, "each"], shop: "pears" },
+      { item: "170187", grams: 22, amount: "3 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" },
+      { item: "168462", grams: 150, amount: "5 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-lentil-vegetable-cottage-pie",
+    name: "Lentil & Vegetable Cottage Pie",
+    mealType: "Dinner",
+    servings: 4,
+    timeMinutes: 50,
+    blurb: "A cozy lentil and vegetable filling under a golden mashed potato crust.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Boil the potatoes in salted water for 15–18 minutes, until tender. Drain, mash with the butter and skim milk and season with salt and pepper.",
+      "Meanwhile, heat a large ovenproof skillet over medium heat. Cook the chopped onion for 4 minutes, then add the lentils, mixed vegetables and tomato sauce and simmer for 5 minutes. Season.",
+      "Spoon the mashed potato over the lentils, rough up the top with a fork and bake for 20–25 minutes, until golden. Rest for 5 minutes before serving."
+    ],
+    ingredients: [
+      { item: "170027", grams: 680, amount: "4 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "172421", grams: 297, amount: "1½ cups cooked lentils", buy: [1, "lb"], shop: "lentils" },
+      { item: "170472", grams: 150, amount: "2 cups frozen mixed vegetables", buy: [16, "oz bag"], shop: "frozen mixed vegetables" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "170054", grams: 245, amount: "1 cup canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "173410", grams: 21, amount: "1½ tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "171269", grams: 61, amount: "¼ cups skim milk", buy: [64, "fl oz ounce"], shop: "skim milk" }
+    ]
+  },
 
   /* ================================ Sides ================================ */
   {
@@ -4492,6 +4720,64 @@ window.NUTRIQUEST_RECIPES = [
       { item: "171247", grams: 15, amount: "3 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" }
     ]
   },
+  {
+    id: "recipe-skillet-green-beans-bacon",
+    name: "Skillet Green Beans with Bacon",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 15,
+    blurb: "Tender green beans skillet-cooked with crisp bacon, sweet onion and a touch of maple.",
+    steps: [
+      "Chop the bacon and cook in a large skillet over medium heat for 5–6 minutes, until crisp. Transfer to a plate, leaving the fat in the pan.",
+      "Add the chopped onion to the pan and cook for 3 minutes, then stir in the green beans and maple syrup. Cover and cook for 5–6 minutes, until tender.",
+      "Stir the bacon back in, season with black pepper and serve."
+    ],
+    ingredients: [
+      { item: "169962", grams: 272, amount: "4 cups frozen green beans", buy: [16, "oz bag"], shop: "frozen green beans" },
+      { item: "168277", grams: 60, amount: "3 slices bacon", buy: [12, "oz"], shop: "bacon" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "169661", grams: 20, amount: "1 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" }
+    ]
+  },
+  {
+    id: "recipe-skillet-chickpeas-tomatoes-spinach",
+    name: "Skillet Chickpeas with Tomatoes & Spinach",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 15,
+    blurb: "Warm chickpeas simmered with sweet tomatoes, onion and tender baby spinach in olive oil.",
+    steps: [
+      "Heat the olive oil in a large skillet over medium heat and cook the chopped onion for 4 minutes, until soft.",
+      "Add the chickpeas and chopped tomatoes and cook for 5–6 minutes, until the tomatoes soften and release their juices. Season with salt and pepper.",
+      "Fold in the spinach and cook for 2 minutes more, until wilted. Taste, adjust the seasoning and serve."
+    ],
+    ingredients: [
+      { item: "173757", grams: 328, amount: "2 cups canned chickpeas, drained", buy: [15, "oz can"], shop: "chickpeas" },
+      { item: "170457", grams: 300, amount: "3 medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "168462", grams: 120, amount: "4 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-creamy-greek-yogurt-mashed-potatoes",
+    name: "Creamy Greek Yogurt Mashed Potatoes",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "Fluffy mashed potatoes whipped with Greek yogurt, a little butter and warm skim milk.",
+    steps: [
+      "Peel and cut the potatoes into chunks. Boil in salted water for 15–18 minutes, until tender. Drain well.",
+      "Mash the potatoes with the butter, then stir in the Greek yogurt and skim milk until smooth and fluffy.",
+      "Season with salt and black pepper and serve hot."
+    ],
+    ingredients: [
+      { item: "170027", grams: 680, amount: "4 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "173410", grams: 21, amount: "1½ tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "171269", grams: 61, amount: "¼ cups skim milk", buy: [64, "fl oz ounce"], shop: "skim milk" }
+    ]
+  },
 
   /* ============================ Snacks & sweets ============================ */
   {
@@ -5128,6 +5414,60 @@ window.NUTRIQUEST_RECIPES = [
       { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
       { item: "168409", grams: 52, amount: "½ cups diced cucumber", buy: [1, "each"], shop: "cucumber" },
       { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" }
+    ]
+  },
+  {
+    id: "recipe-frozen-greek-yogurt-grapes",
+    name: "Frozen Greek Yogurt Grapes",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Sweet grapes coated in honey Greek yogurt and frozen into cool, creamy bites.",
+    steps: [
+      "Stir the Greek yogurt with the honey in a bowl.",
+      "Add the grapes and toss gently until evenly coated.",
+      "Spread on a parchment-lined tray and freeze for at least 2 hours, until firm. Serve straight from the freezer."
+    ],
+    ingredients: [
+      { item: "174683", grams: 302, amount: "2 cups grapes", buy: [1, "lb"], shop: "grapes" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-granola-crunch-apple-sandwiches",
+    name: "Granola Crunch Apple Sandwiches",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 5,
+    blurb: "Crisp apple rounds sandwiched with peanut butter and crunchy granola bar pieces.",
+    steps: [
+      "Core the apples and cut them into thin rounds.",
+      "Spread half the rounds with peanut butter, sprinkle with crumbled granola bar and top with the remaining apple rounds to make little sandwiches."
+    ],
+    ingredients: [
+      { item: "171688", grams: 364, amount: "2 medium apples", buy: [3, "lb bag"], shop: "apples" },
+      { item: "324860", grams: 48, amount: "3 tbsp smooth peanut butter", buy: [16, "oz"], shop: "peanut butter" },
+      { item: "169681", grams: 40, amount: "1 peanut butter granola bar", buy: [6, "package"], shop: "peanut butter granola bars" }
+    ]
+  },
+  {
+    id: "recipe-pineapple-cottage-cheese-bowl",
+    name: "Pineapple Cottage Cheese Bowl",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 5,
+    blurb: "Creamy cottage cheese with sweet pineapple, toasted cashews and a drizzle of honey.",
+    steps: [
+      "Toast the cashews in a dry pan for 2 minutes, until golden, then chop roughly.",
+      "Divide the cottage cheese between two bowls and top with the pineapple chunks.",
+      "Scatter with the cashews, drizzle with the honey and serve chilled."
+    ],
+    ingredients: [
+      { item: "172182", grams: 225, amount: "1 cup 2% cottage cheese", buy: [16, "oz container"], shop: "cottage cheese 2%" },
+      { item: "169124", grams: 248, amount: "1½ cups pineapple chunks", buy: [1, "each"], shop: "pineapple" },
+      { item: "170162", grams: 18, amount: "2 tbsp chopped cashews", buy: [8, "oz"], shop: "cashews" },
+      { item: "169640", grams: 14, amount: "2 tsp honey", buy: [12, "oz"], shop: "honey" }
     ]
   },
   {
@@ -5781,6 +6121,65 @@ window.NUTRIQUEST_RECIPES = [
       { item: "330137", grams: 245, amount: "1 cup plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
       { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" },
       { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-cranberry-apple-yogurt-ice-pops",
+    name: "Cranberry Apple Yogurt Ice Pops",
+    mealType: "Dessert",
+    servings: 3,
+    timeMinutes: 10,
+    blurb: "Tangy ice pops of cranberry juice, apple juice and creamy Greek yogurt with a little honey.",
+    steps: [
+      "Whisk the cranberry juice, apple juice, Greek yogurt and honey until smooth.",
+      "Pour into three ice-pop molds or small paper cups with wooden sticks inserted.",
+      "Freeze for at least 4 hours, until solid. Release from the molds and serve cold."
+    ],
+    ingredients: [
+      { item: "168117", grams: 253, amount: "1 cup cranberry juice", buy: [64, "fl oz container"], shop: "cranberry juice" },
+      { item: "173933", grams: 124, amount: "½ cups apple juice", buy: [64, "fl oz container"], shop: "apple juice" },
+      { item: "330137", grams: 245, amount: "1 cup plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-carrot-cake-oat-cookies",
+    name: "Carrot Cake Oat Cookies",
+    mealType: "Dessert",
+    servings: 3,
+    timeMinutes: 15,
+    blurb: "Soft banana-sweetened oat cookies packed with grated carrot, walnuts and a touch of honey.",
+    steps: [
+      "Heat the oven to 350°F (175°C). Mash the bananas, then stir in the honey, grated carrots, oats and walnuts until well combined.",
+      "Drop heaped tablespoons of the mixture onto a parchment-lined baking sheet, flattening each slightly.",
+      "Bake for 15–18 minutes, until set and lightly golden. Cool on the sheet for 5 minutes before serving."
+    ],
+    ingredients: [
+      { item: "2346396", grams: 100, amount: "1¼ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "170393", grams: 122, amount: "2 medium carrots", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "173944", grams: 236, amount: "2 medium bananas", buy: [1, "bunch"], shop: "bananas" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" },
+      { item: "170187", grams: 22, amount: "3 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" }
+    ]
+  },
+  {
+    id: "recipe-caramelized-bananas-vanilla-ice-cream",
+    name: "Caramelized Bananas with Vanilla Ice Cream",
+    mealType: "Dessert",
+    servings: 3,
+    timeMinutes: 15,
+    blurb: "Golden caramelized bananas with honey and toasted walnuts spooned over cold vanilla ice cream.",
+    steps: [
+      "Slice the bananas in half lengthwise. Melt the butter in a large skillet over medium-high heat.",
+      "Add the bananas cut side down and cook for 2–3 minutes, until golden. Turn carefully, drizzle with the honey and scatter over the walnuts. Cook for 1 minute more.",
+      "Divide the ice cream between three bowls, top with the warm bananas, sauce and walnuts and serve straight away."
+    ],
+    ingredients: [
+      { item: "173944", grams: 354, amount: "3 medium bananas", buy: [1, "bunch"], shop: "bananas" },
+      { item: "173410", grams: 21, amount: "1½ tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "169640", grams: 32, amount: "1½ tbsp honey", buy: [12, "oz"], shop: "honey" },
+      { item: "170187", grams: 22, amount: "3 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" },
+      { item: "167575", grams: 198, amount: "3 scoops vanilla ice cream (about ½ cup each)", buy: [1, "pint"], shop: "vanilla ice cream" }
     ]
   }
 ];
