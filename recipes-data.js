@@ -1075,6 +1075,48 @@ window.NUTRIQUEST_RECIPES = [
       { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" }
     ]
   },
+  {
+    id: "recipe-chocolate-oat-breakfast-smoothie",
+    name: "Chocolate Oat Breakfast Smoothie",
+    mealType: "Breakfast",
+    servings: 2,
+    timeMinutes: 5,
+    blurb: "A creamy chocolate smoothie with whole milk, oats, banana, almond butter and dark chocolate.",
+    steps: [
+      "Put the milk, bananas, oats, almond butter and chopped dark chocolate in a blender.",
+      "Blend for 45–60 seconds, until completely smooth.",
+      "Pour into two glasses and drink straight away."
+    ],
+    ingredients: [
+      { item: "171265", grams: 366, amount: "1½ cups whole milk", buy: [64, "fl oz ounce"], shop: "whole milk" },
+      { item: "173944", grams: 236, amount: "2 medium bananas", buy: [1, "bunch"], shop: "bananas" },
+      { item: "2346396", grams: 40, amount: "½ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "2262074", grams: 32, amount: "2 tbsp almond butter", buy: [16, "oz"], shop: "almond butter" },
+      { item: "170273", grams: 14, amount: "½ oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" }
+    ]
+  },
+  {
+    id: "recipe-savory-tofu-avocado-toast",
+    name: "Savory Tofu & Avocado Toast",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 10,
+    blurb: "Golden tofu scrambled with onion and tomato, piled onto avocado toast.",
+    steps: [
+      "Mash the avocado with a squeeze of lemon and a pinch of salt.",
+      "Cook the chopped onion in the olive oil for 3 minutes, then crumble in the tofu, add the chopped tomato and a pinch of turmeric or paprika and cook for 4 minutes, until hot.",
+      "Toast the bread, spread with the avocado and pile the tofu scramble on top."
+    ],
+    ingredients: [
+      { item: "172475", grams: 142, amount: "5 oz firm tofu", buy: [16, "oz"], shop: "firm tofu" },
+      { item: "172688", grams: 28, amount: "1 slice whole-wheat bread", buy: [1, "package"], shop: "whole wheat bread" },
+      { item: "171705", grams: 75, amount: "½ medium avocados", buy: [1, "each"], shop: "avocado" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 4, amount: "1 tsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 15, amount: "¼ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
 
   /* ================================ Lunch ================================ */
   {
@@ -2117,6 +2159,240 @@ window.NUTRIQUEST_RECIPES = [
       { item: "328637", grams: 28, amount: "¼ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
       { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
       { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" }
+    ]
+  },
+  {
+    id: "recipe-tuna-potato-egg-green-bean-salad",
+    name: "Tuna, Potato & Egg Salad with Green Beans",
+    mealType: "Lunch",
+    servings: 3,
+    timeMinutes: 30,
+    blurb: "A hearty salad of flaky tuna, potato chunks, green beans, tomatoes and jammy boiled eggs in olive oil.",
+    steps: [
+      "Boil the potatoes in salted water for 15–18 minutes, adding the green beans for the last 4 minutes. Drain and cool under cold water, then cut the potatoes into chunks.",
+      "Boil the eggs for 9 minutes, cool them in cold water and peel. Cut into quarters.",
+      "Arrange the potatoes, green beans, tomatoes and flaked tuna on a platter, top with the egg and drizzle with the olive oil. Season with salt and pepper."
+    ],
+    ingredients: [
+      { item: "334194", grams: 230, amount: "2 cans (3 oz each) tuna in water, drained", buy: [5, "oz can"], shop: "canned tuna in water" },
+      { item: "170027", grams: 510, amount: "3 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "169961", grams: 300, amount: "3 cups green beans", buy: [1, "lb"], shop: "green beans" },
+      { item: "170457", grams: 200, amount: "2 medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "171287", grams: 150, amount: "3 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-turkey-barley-soup",
+    name: "Turkey & Barley Soup",
+    mealType: "Lunch",
+    servings: 4,
+    timeMinutes: 35,
+    blurb: "A hearty tomato-based soup with ground turkey, pearl barley, carrots and spinach.",
+    steps: [
+      "Heat a large pot over medium-high heat and cook the ground turkey for 5–6 minutes, breaking it up, until browned. Add the chopped onion and carrots and cook for 4 minutes.",
+      "Stir in the tomato sauce, barley and 4 cups water, season with salt and pepper and simmer for 15–18 minutes, until the barley and carrots are tender.",
+      "Stir in the spinach until wilted, taste and adjust the seasoning, and serve."
+    ],
+    ingredients: [
+      { item: "172850", grams: 227, amount: "8 oz ground turkey (93% lean)", buy: [1, "lb"], shop: "ground turkey" },
+      { item: "170285", grams: 236, amount: "1½ cups cooked pearl barley", buy: [1, "lb"], shop: "pearl barley" },
+      { item: "170054", grams: 245, amount: "1 cup canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170393", grams: 122, amount: "2 medium carrots", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" }
+    ]
+  },
+  {
+    id: "recipe-chicken-broccoli-cashew-rice-bowl",
+    name: "Chicken, Broccoli & Cashew Rice Bowl",
+    mealType: "Lunch",
+    servings: 3,
+    timeMinutes: 20,
+    blurb: "Seared chicken, broccoli and carrots with toasted cashews over brown rice.",
+    steps: [
+      "Cut the chicken into bite-size pieces and season with salt and pepper. Heat the olive oil in a large skillet over medium-high heat and cook the chicken for 5–6 minutes, until golden and cooked through.",
+      "Add the broccoli florets and sliced carrots with 2 tbsp water, cover and cook for 4–5 minutes, until crisp-tender.",
+      "Stir in the brown rice and cashews, season with salt and black pepper and serve."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "169704", grams: 390, amount: "2 cups cooked brown rice", buy: [1, "lb"], shop: "brown rice" },
+      { item: "170379", grams: 273, amount: "3 cups broccoli florets", buy: [1, "head"], shop: "broccoli" },
+      { item: "170393", grams: 122, amount: "2 medium carrots", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "170162", grams: 27, amount: "3 tbsp chopped cashews", buy: [8, "oz"], shop: "cashews" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-minestrone-style-pasta-bean-soup",
+    name: "Minestrone-Style Pasta & Bean Soup",
+    mealType: "Lunch",
+    servings: 4,
+    timeMinutes: 35,
+    blurb: "A tomatoey soup packed with small pasta, kidney beans, zucchini and green beans, finished with parmesan.",
+    steps: [
+      "Heat the olive oil in a large pot over medium heat and cook the chopped onion for 4 minutes. Add the diced zucchini and green beans and cook for 3 minutes.",
+      "Stir in the tomato sauce, pasta and 5 cups water, season with salt and pepper and simmer for 10–12 minutes, until the pasta and vegetables are tender.",
+      "Add the kidney beans and cook for 3 minutes more. Taste, adjust the seasoning and serve topped with the parmesan."
+    ],
+    ingredients: [
+      { item: "169736", grams: 85, amount: "3 oz dry pasta", buy: [1, "lb"], shop: "pasta" },
+      { item: "175194", grams: 266, amount: "1½ cups canned kidney beans, drained", buy: [15, "oz can"], shop: "kidney beans" },
+      { item: "169291", grams: 300, amount: "2 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "170054", grams: 490, amount: "2 cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "169961", grams: 200, amount: "2 cups green beans", buy: [1, "lb"], shop: "green beans" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "171247", grams: 10, amount: "2 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" }
+    ]
+  },
+  {
+    id: "recipe-chicken-pepper-quesadillas",
+    name: "Chicken & Pepper Quesadillas",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Crisp tortillas filled with chicken, green pepper, onion and stretchy mozzarella, cut into shareable wedges.",
+    steps: [
+      "Cook the chicken breast in a skillet for 5–6 minutes per side, until cooked through. Rest, then cut into thin strips.",
+      "Cook the sliced pepper and onion in the olive oil for 4 minutes. Wipe the pan, then layer half of each tortilla with mozzarella, chicken, pepper and onion and fold over.",
+      "Toast the quesadillas for 2–3 minutes per side, until golden and melty. Cut into wedges and serve."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "167535", grams: 84, amount: "2 medium flour tortillas (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "170847", grams: 56, amount: "½ cups shredded mozzarella", buy: [8, "oz"], shop: "shredded mozzarella cheese" },
+      { item: "170427", grams: 119, amount: "1 medium green bell pepper", buy: [1, "each"], shop: "green bell pepper" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-salmon-barley-spinach-bowl",
+    name: "Salmon & Barley Bowl with Spinach",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Warm pearl barley tossed with flaky salmon, spinach, olive oil, lemon and parmesan.",
+    steps: [
+      "Heat the barley in a saucepan with 2 tbsp water for 3 minutes, until steaming. Fold in the spinach until wilted.",
+      "Stir in the lemon juice, the olive oil, the parmesan and a good grinding of black pepper.",
+      "Flake the salmon, fold it in gently and serve with a little extra parmesan on top."
+    ],
+    ingredients: [
+      { item: "175175", grams: 145, amount: "1 can (5 oz) canned salmon, drained", buy: [6, "oz can"], shop: "canned salmon" },
+      { item: "170285", grams: 392, amount: "2½ cups cooked pearl barley", buy: [1, "lb"], shop: "pearl barley" },
+      { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "171247", grams: 10, amount: "2 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" }
+    ]
+  },
+  {
+    id: "recipe-roasted-pepper-couscous-chickpeas",
+    name: "Roasted Pepper Couscous Salad with Chickpeas",
+    mealType: "Lunch",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "Fluffy couscous with roasted green pepper and onion, chickpeas, cucumber and a lemon olive oil dressing.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Toss the sliced pepper and onion with half the olive oil and roast for 15–18 minutes, until soft and lightly charred.",
+      "Whisk the remaining olive oil with the lemon juice, salt and pepper in a large bowl.",
+      "Fold in the couscous, chickpeas, diced cucumber and the roasted vegetables. Taste, adjust the seasoning and serve warm or cold."
+    ],
+    ingredients: [
+      { item: "173757", grams: 246, amount: "1½ cups canned chickpeas, drained", buy: [15, "oz can"], shop: "chickpeas" },
+      { item: "169700", grams: 314, amount: "2 cups cooked couscous", buy: [1, "lb"], shop: "couscous" },
+      { item: "170427", grams: 238, amount: "2 medium green bell peppers", buy: [1, "each"], shop: "green bell pepper" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "168409", grams: 100, amount: "½ medium cucumbers", buy: [1, "each"], shop: "cucumber" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-pork-apple-spinach-salad-almonds",
+    name: "Pork, Apple & Spinach Salad with Almonds",
+    mealType: "Lunch",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "Seared pork tenderloin with crisp apple, baby spinach and toasted almonds in a lemony dressing.",
+    steps: [
+      "Cut the pork into thin medallions and season with salt and pepper. Heat half the olive oil in a skillet over medium-high heat and cook for 2–3 minutes per side, until just cooked through.",
+      "Toast the almonds in a dry pan for 2 minutes, then chop roughly. Core and thinly slice the apples.",
+      "Whisk the remaining olive oil with the lemon juice and a pinch of salt. Toss the spinach, apple and pork with the dressing and scatter with the almonds."
+    ],
+    ingredients: [
+      { item: "168249", grams: 360, amount: "6 raw pork tenderloin medallions", buy: [1, "lb"], shop: "pork tenderloin" },
+      { item: "171688", grams: 364, amount: "2 medium apples", buy: [3, "lb bag"], shop: "apples" },
+      { item: "168462", grams: 180, amount: "6 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "170567", grams: 27, amount: "3 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-chicken-salad-stuffed-avocados",
+    name: "Chicken Salad Stuffed Avocados",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Creamy chicken salad with cottage cheese, cucumber, tomato and crunchy almonds spooned into avocado halves.",
+    steps: [
+      "Season the chicken with salt and pepper and cook in a skillet over medium-high heat for 5–6 minutes per side, until cooked through. Rest, then chop into small cubes.",
+      "Mix the chicken with the cottage cheese, diced cucumber, chopped tomato and toasted almonds. Season with salt and black pepper.",
+      "Halve and pit the avocados, spoon the chicken salad into the hollows and serve straight away."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "171705", grams: 300, amount: "2 medium avocados", buy: [1, "each"], shop: "avocado" },
+      { item: "172182", grams: 74, amount: "⅓ cups 2% cottage cheese", buy: [16, "oz container"], shop: "cottage cheese 2%" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "168409", grams: 52, amount: "½ cups diced cucumber", buy: [1, "each"], shop: "cucumber" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" }
+    ]
+  },
+  {
+    id: "recipe-grilled-cheddar-tomato-onion-sandwich",
+    name: "Grilled Cheddar, Tomato & Onion Sandwich",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Golden toasted sandwiches filled with cheddar, sweet onion, tomato and spinach.",
+    steps: [
+      "Thinly slice the onion and tomato. Melt half the butter in a skillet over medium heat and cook the onion for 4–5 minutes, until soft.",
+      "Spread a little butter on one side of each bread slice. Build two sandwiches with the cheddar, spinach, tomato and onion, buttered sides facing out.",
+      "Toast in the skillet for 2–3 minutes per side, pressing lightly, until golden and the cheese has melted. Cut in half and serve."
+    ],
+    ingredients: [
+      { item: "172688", grams: 112, amount: "4 slices whole-wheat bread", buy: [1, "package"], shop: "whole wheat bread" },
+      { item: "328637", grams: 56, amount: "½ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "170457", grams: 200, amount: "2 medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "173410", grams: 21, amount: "1½ tbsp salted butter", buy: [16, "oz"], shop: "salted butter" }
+    ]
+  },
+  {
+    id: "recipe-roasted-veg-chickpea-plate-hummus",
+    name: "Roasted Veg & Chickpea Plate with Hummus",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 25,
+    blurb: "Roasted zucchini and green pepper with warm chickpeas, toast and a scoop of hummus.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Toss the sliced zucchini and bell pepper with the olive oil, salt and pepper and roast for 15–18 minutes, until tender and browned at the edges.",
+      "Warm the chickpeas in a small pan with a pinch of salt and a splash of water.",
+      "Toast the bread, then arrange it on plates with the roasted vegetables, chickpeas and a generous spoonful of hummus."
+    ],
+    ingredients: [
+      { item: "169291", grams: 300, amount: "2 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "170427", grams: 119, amount: "1 medium green bell pepper", buy: [1, "each"], shop: "green bell pepper" },
+      { item: "173757", grams: 246, amount: "1½ cups canned chickpeas, drained", buy: [15, "oz can"], shop: "chickpeas" },
+      { item: "321358", grams: 123, amount: "½ cups hummus", buy: [10, "oz container"], shop: "hummus" },
+      { item: "172688", grams: 56, amount: "2 slices whole-wheat bread", buy: [1, "package"], shop: "whole wheat bread" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
     ]
   },
 
@@ -4442,6 +4718,64 @@ window.NUTRIQUEST_RECIPES = [
       { item: "173418", grams: 29, amount: "2 tbsp cream cheese", buy: [8, "oz"], shop: "cream cheese" },
       { item: "172749", grams: 96, amount: "6 whole-wheat crackers", buy: [8, "oz"], shop: "whole wheat crackers" },
       { item: "168409", grams: 52, amount: "½ cups diced cucumber", buy: [1, "each"], shop: "cucumber" }
+    ]
+  },
+  {
+    id: "recipe-peanut-butter-banana-rice-cakes",
+    name: "Peanut Butter & Banana Rice Cakes",
+    mealType: "Snack",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Crisp rice cakes spread with peanut butter and topped with banana coins and a drizzle of honey.",
+    steps: [
+      "Spread the peanut butter over the rice cakes.",
+      "Slice the banana into coins and arrange them on top.",
+      "Drizzle with the honey and eat straight away."
+    ],
+    ingredients: [
+      { item: "170250", grams: 18, amount: "2 plain rice cakes", buy: [4, "oz bag"], shop: "rice cakes" },
+      { item: "324860", grams: 24, amount: "1½ tbsp smooth peanut butter", buy: [16, "oz"], shop: "peanut butter" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-chewy-oat-fruit-bars",
+    name: "Chewy Oat & Apple Bars",
+    mealType: "Snack",
+    servings: 3,
+    timeMinutes: 15,
+    blurb: "No-bake oat bars with grated apple, peanut butter, maple syrup and chopped walnuts.",
+    steps: [
+      "Grate the apple and squeeze out the excess juice. Stir it with the peanut butter, maple syrup and chopped walnuts.",
+      "Fold in the oats until the mixture holds together.",
+      "Press into a small lined loaf pan and chill for 30 minutes. Cut into bars and keep leftovers in the fridge."
+    ],
+    ingredients: [
+      { item: "2346396", grams: 100, amount: "1¼ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "324860", grams: 48, amount: "3 tbsp smooth peanut butter", buy: [16, "oz"], shop: "peanut butter" },
+      { item: "169661", grams: 40, amount: "2 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" },
+      { item: "170187", grams: 15, amount: "2 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" },
+      { item: "171688", grams: 182, amount: "1 medium apple", buy: [3, "lb bag"], shop: "apples" }
+    ]
+  },
+  {
+    id: "recipe-cinnamon-orange-cottage-cheese-cup",
+    name: "Cinnamon Orange & Cottage Cheese Cup",
+    mealType: "Snack",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Creamy cottage cheese with juicy orange segments, cinnamon and crunchy walnuts.",
+    steps: [
+      "Peel the orange and cut it into segments over the bowl so you catch the juice.",
+      "Spoon the cottage cheese into a bowl and top with the orange segments.",
+      "Dust with a pinch of cinnamon, scatter with the chopped walnuts and drizzle with honey."
+    ],
+    ingredients: [
+      { item: "172182", grams: 169, amount: "¾ cups 2% cottage cheese", buy: [16, "oz container"], shop: "cottage cheese 2%" },
+      { item: "169097", grams: 140, amount: "1 medium orange", buy: [3, "lb bag"], shop: "oranges" },
+      { item: "170187", grams: 8, amount: "1 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" },
+      { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
     ]
   },
   {
