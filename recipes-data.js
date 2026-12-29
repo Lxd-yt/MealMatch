@@ -2490,6 +2490,366 @@ window.NUTRIQUEST_RECIPES = [
     ]
   },
 
+  /* ================================ Sides ================================ */
+  {
+    id: "recipe-roasted-broccoli-parmesan-almonds",
+    name: "Roasted Broccoli with Parmesan & Almonds",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "Crisp-edged roasted broccoli with toasted almonds and plenty of parmesan.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Cut the broccoli into bite-size florets and toss with the olive oil, salt and pepper on a sheet pan.",
+      "Roast for 15–18 minutes, turning once, until the edges are crisp and browned.",
+      "Scatter over the parmesan and chopped almonds and return to the oven for 2 minutes, until the cheese is just melted."
+    ],
+    ingredients: [
+      { item: "170379", grams: 364, amount: "4 cups broccoli florets", buy: [1, "head"], shop: "broccoli" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "171247", grams: 20, amount: "4 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-green-beans-almonds",
+    name: "Green Beans with Almonds",
+    mealType: "Side",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Tender green beans tossed in butter with lemon and toasted almonds.",
+    steps: [
+      "Steam or boil the green beans in salted water for 4–5 minutes, until crisp-tender. Drain well.",
+      "Melt the butter in a skillet over medium heat and cook the almonds for 2 minutes, until golden and fragrant.",
+      "Add the green beans and lemon juice, toss for 1 minute and season with salt and pepper."
+    ],
+    ingredients: [
+      { item: "169961", grams: 400, amount: "4 cups green beans", buy: [1, "lb"], shop: "green beans" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "173410", grams: 14, amount: "1 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-wilted-spinach-lemon-parmesan",
+    name: "Wilted Spinach with Lemon & Parmesan",
+    mealType: "Side",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "A quick skillet of garlicky-style spinach finished with lemon, parmesan and almonds.",
+    steps: [
+      "Heat the olive oil in a large skillet over medium heat. Add the spinach in handfuls with a pinch of salt and a splash of water.",
+      "Cover and cook for 2 minutes, until wilted, then uncover and cook off any extra liquid.",
+      "Squeeze over the lemon, toss with the parmesan and chopped almonds and serve straight away."
+    ],
+    ingredients: [
+      { item: "168462", grams: 240, amount: "8 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "171247", grams: 20, amount: "4 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170567", grams: 9, amount: "1 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-maple-glazed-carrots",
+    name: "Maple-Glazed Carrots",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "Roasted carrots brushed with maple syrup, butter and toasted almonds.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Cut the carrots into sticks and toss with the butter, half the maple syrup, salt and pepper on a sheet pan.",
+      "Roast for 15–18 minutes, turning once, until tender and caramelized at the edges.",
+      "Brush with the remaining maple syrup, scatter with the almonds and roast for 2 minutes more."
+    ],
+    ingredients: [
+      { item: "170393", grams: 305, amount: "5 medium carrots", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "169661", grams: 30, amount: "1½ tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" },
+      { item: "173410", grams: 28, amount: "2 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "170567", grams: 45, amount: "5 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-buttered-couscous-peas",
+    name: "Buttered Couscous with Peas & Parmesan",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 15,
+    blurb: "Fluffy couscous with sweet peas, butter and parmesan — an easy five-minute-style side.",
+    steps: [
+      "Put the couscous in a heatproof bowl, pour over 1½ cups boiling water, cover and leave for 5 minutes, then fluff with a fork.",
+      "Meanwhile, cook the peas in a pan of boiling water for 3 minutes and drain.",
+      "Stir the butter, parmesan, peas and a squeeze of lemon into the couscous and season with salt and pepper."
+    ],
+    ingredients: [
+      { item: "169700", grams: 314, amount: "2 cups cooked couscous", buy: [1, "lb"], shop: "couscous" },
+      { item: "170016", grams: 108, amount: "1½ cups frozen peas", buy: [16, "oz bag"], shop: "frozen peas" },
+      { item: "173410", grams: 21, amount: "1½ tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "171247", grams: 15, amount: "3 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-crispy-sweet-potato-fries-yogurt-dip",
+    name: "Crispy Sweet Potato Fries with Yogurt Dip",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 35,
+    blurb: "Oven fries with crisp edges, served with a cool lemony yogurt dip.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Cut the sweet potatoes into thin wedges, toss with the olive oil, salt and pepper and spread on a large sheet pan in a single layer.",
+      "Roast for 25–30 minutes, turning halfway, until crisp at the edges and tender inside.",
+      "Stir the lemon juice and a pinch of salt into the Greek yogurt and serve alongside the fries for dipping."
+    ],
+    ingredients: [
+      { item: "168482", grams: 450, amount: "3 medium sweet potatoes", buy: [2, "each"], shop: "sweet potatoes" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-lemon-parmesan-cauliflower",
+    name: "Lemon & Parmesan Cauliflower",
+    mealType: "Side",
+    servings: 2,
+    timeMinutes: 25,
+    blurb: "Golden pan-roasted cauliflower with lemon, parmesan and a pinch of red pepper flakes.",
+    steps: [
+      "Cut the cauliflower into small florets. Heat the olive oil in a large skillet over medium-high heat and cook the cauliflower for 10–12 minutes, turning occasionally, until golden and tender.",
+      "Add 2 tbsp water, cover and cook for 2 minutes, until the cauliflower is tender-crisp.",
+      "Squeeze over the lemon, toss with the parmesan and season with salt, pepper and red pepper flakes if you like."
+    ],
+    ingredients: [
+      { item: "169986", grams: 428, amount: "4 cups cauliflower florets", buy: [1, "head"], shop: "cauliflower" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "171247", grams: 15, amount: "3 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-charred-corn-tomato-salad",
+    name: "Charred Corn & Tomato Salad",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 15,
+    blurb: "Sweet corn charred in a hot skillet, tossed with black beans, tomato, onion and lemon.",
+    steps: [
+      "Heat a dry skillet over high heat and cook the corn for 4–5 minutes, stirring now and then, until charred in spots. Tip into a bowl and cool for 5 minutes.",
+      "Add the black beans, diced tomato, finely chopped onion, olive oil and lemon juice.",
+      "Toss well, season with salt and pepper and let sit for 5 minutes before serving."
+    ],
+    ingredients: [
+      { item: "168398", grams: 164, amount: "2 cups frozen corn", buy: [16, "oz bag"], shop: "frozen corn" },
+      { item: "173735", grams: 172, amount: "1 cup canned black beans, drained", buy: [15, "oz can"], shop: "black beans" },
+      { item: "170457", grams: 200, amount: "2 medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 12, amount: "2 tbsp lemon juice", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-zucchini-marinara-mozzarella",
+    name: "Zucchini Marinara with Mozzarella",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 30,
+    blurb: "Sautéed zucchini baked under tomato sauce and bubbling mozzarella.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Slice the zucchini into ½-inch rounds and cook in the olive oil in a large oven-safe skillet for 4–5 minutes, until lightly golden.",
+      "Pour over the tomato sauce, season with salt and pepper and bring to a simmer for 2 minutes.",
+      "Scatter over the mozzarella and parmesan and bake for 12–15 minutes, until bubbling and golden."
+    ],
+    ingredients: [
+      { item: "169291", grams: 450, amount: "3 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "170054", grams: 368, amount: "1½ cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170847", grams: 113, amount: "1 cup shredded mozzarella", buy: [8, "oz"], shop: "shredded mozzarella cheese" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "171247", grams: 10, amount: "2 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" }
+    ]
+  },
+  {
+    id: "recipe-lemony-rice-peas-almonds",
+    name: "Lemony Rice with Peas & Almonds",
+    mealType: "Side",
+    servings: 4,
+    timeMinutes: 15,
+    blurb: "Warm rice tossed with buttery peas, toasted almonds and fresh lemon.",
+    steps: [
+      "Melt the butter in a large saucepan over medium heat and cook the peas for 3 minutes.",
+      "Add the rice, 2 tbsp water and the lemon juice and cook for 3–4 minutes, stirring, until piping hot.",
+      "Stir in the almonds, season with salt and pepper and serve."
+    ],
+    ingredients: [
+      { item: "168878", grams: 585, amount: "3 cups cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "170016", grams: 108, amount: "1½ cups frozen peas", buy: [16, "oz bag"], shop: "frozen peas" },
+      { item: "173410", grams: 21, amount: "1½ tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-crispy-roasted-chickpeas-parmesan",
+    name: "Crispy Roasted Chickpeas with Parmesan",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 30,
+    blurb: "Crunchy oven-roasted chickpeas with parmesan and a hint of spice.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Drain, rinse and dry the chickpeas well, then toss with the olive oil, parmesan, salt and a pinch of paprika or garlic powder if you have it.",
+      "Spread on a sheet pan in a single layer and roast for 22–25 minutes, shaking the pan twice, until crisp.",
+      "Cool for 5 minutes before serving — they crisp up even more as they cool."
+    ],
+    ingredients: [
+      { item: "173757", grams: 410, amount: "2½ cups canned chickpeas, drained", buy: [15, "oz can"], shop: "chickpeas" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "171247", grams: 10, amount: "2 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" }
+    ]
+  },
+  {
+    id: "recipe-creamy-cucumber-salad-almonds",
+    name: "Creamy Cucumber Salad with Toasted Almonds",
+    mealType: "Side",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Cool cucumber ribbons tossed in lemony Greek yogurt with crunchy almonds and red onion.",
+    steps: [
+      "Slice the cucumber into thin rounds and finely chop the onion. Toast the almonds in a dry pan for 2 minutes, until golden.",
+      "Whisk the Greek yogurt with the lemon juice, olive oil, salt and pepper.",
+      "Toss the cucumber and onion with the dressing, scatter with the almonds and serve chilled."
+    ],
+    ingredients: [
+      { item: "168409", grams: 400, amount: "2 medium cucumbers", buy: [1, "each"], shop: "cucumber" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170000", grams: 28, amount: "¼ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-crispy-potato-wedges-parmesan-dip",
+    name: "Crispy Potato Wedges with Parmesan Dip",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 40,
+    blurb: "Oven-baked potato wedges with a lemony, parmesan-flecked yogurt dip and a pinch of paprika.",
+    steps: [
+      "Heat the oven to 425°F (220°C). Cut the potatoes into wedges, toss with the olive oil, salt, pepper and a pinch of paprika and arrange on a sheet pan.",
+      "Roast for 30–35 minutes, turning once, until golden and crisp.",
+      "Stir the lemon juice, Greek yogurt and parmesan together, season with black pepper and serve with the hot wedges."
+    ],
+    ingredients: [
+      { item: "170027", grams: 510, amount: "3 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "171247", grams: 10, amount: "2 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" }
+    ]
+  },
+  {
+    id: "recipe-creamy-barley-mushrooms-peas",
+    name: "Creamy Barley with Mushrooms & Peas",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "Pearl barley simmered with golden mushrooms and peas, finished with yogurt and lemon.",
+    steps: [
+      "Melt the butter in a saucepan over medium heat and cook the sliced mushrooms for 5 minutes, until golden.",
+      "Stir in the barley, 1¼ cups water, salt and pepper and simmer for 8 minutes. Add the peas and cook for 5 minutes more, until hot and creamy.",
+      "Take off the heat, stir in the Greek yogurt and lemon juice and serve."
+    ],
+    ingredients: [
+      { item: "170285", grams: 392, amount: "2½ cups cooked pearl barley", buy: [1, "lb"], shop: "pearl barley" },
+      { item: "169251", grams: 140, amount: "2 cups sliced mushrooms", buy: [8, "oz container"], shop: "white mushrooms" },
+      { item: "170016", grams: 72, amount: "1 cup frozen peas", buy: [16, "oz bag"], shop: "frozen peas" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "173410", grams: 14, amount: "1 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-kale-butter-beans-style-greens",
+    name: "Sautéed Kale with White-Style Beans & Lemon",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 15,
+    blurb: "Kale and cannellini-style beans sautéed with onion, lemon and olive oil.",
+    steps: [
+      "Heat the olive oil in a large skillet over medium heat and cook the chopped onion for 3 minutes.",
+      "Add the chopped kale and 3 tbsp water, cover and cook for 4 minutes, until wilted.",
+      "Stir in the kidney beans and lemon juice and cook for 2 minutes more, until hot. Season with salt and pepper."
+    ],
+    ingredients: [
+      { item: "168421", grams: 268, amount: "4 cups chopped kale", buy: [1, "bunch"], shop: "kale" },
+      { item: "175194", grams: 266, amount: "1½ cups canned kidney beans, drained", buy: [15, "oz can"], shop: "kidney beans" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-stuffed-mushroom-caps",
+    name: "Baked Stuffed Mushroom Caps",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 30,
+    blurb: "Mushroom caps filled with breadcrumbs, parmesan and mozzarella, baked until golden.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Remove the mushroom stems and chop them finely. Toss the caps with half the olive oil and arrange on a baking sheet.",
+      "Warm the remaining oil in a small pan and cook the chopped stems and onion for 3 minutes. Stir in the breadcrumbs and parmesan and season with salt and pepper.",
+      "Spoon the filling into the caps, top with the mozzarella and bake for 15–18 minutes, until golden and bubbling."
+    ],
+    ingredients: [
+      { item: "169251", grams: 210, amount: "3 cups sliced mushrooms", buy: [8, "oz container"], shop: "white mushrooms" },
+      { item: "170847", grams: 56, amount: "½ cups shredded mozzarella", buy: [8, "oz"], shop: "shredded mozzarella cheese" },
+      { item: "171247", grams: 15, amount: "3 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "172688", grams: 28, amount: "1 slice whole-wheat bread", buy: [1, "package"], shop: "whole wheat bread" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-broccoli-cheese-casserole-breadcrumbs",
+    name: "Broccoli & Cheese Casserole with Breadcrumbs",
+    mealType: "Side",
+    servings: 4,
+    timeMinutes: 35,
+    blurb: "Tender broccoli in a light cheese sauce under a crisp breadcrumb and parmesan top.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Boil the broccoli florets in salted water for 3 minutes, then drain well and arrange in a baking dish.",
+      "Warm the milk with the butter in a saucepan, add half the cheddar and whisk until melted. Season with salt and pepper and pour over the broccoli.",
+      "Blitz or crumble the bread into crumbs, toss with the parmesan and remaining cheddar, scatter over the top and bake for 15–18 minutes, until golden."
+    ],
+    ingredients: [
+      { item: "170379", grams: 455, amount: "5 cups broccoli florets", buy: [1, "head"], shop: "broccoli" },
+      { item: "328637", grams: 85, amount: "¾ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "171269", grams: 245, amount: "1 cup skim milk", buy: [64, "fl oz ounce"], shop: "skim milk" },
+      { item: "172688", grams: 56, amount: "2 slices whole-wheat bread", buy: [1, "package"], shop: "whole wheat bread" },
+      { item: "171247", grams: 10, amount: "2 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "173410", grams: 14, amount: "1 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" }
+    ]
+  },
+  {
+    id: "recipe-honey-butter-skillet-corn",
+    name: "Honey Butter Skillet Corn",
+    mealType: "Side",
+    servings: 2,
+    timeMinutes: 12,
+    blurb: "Sweet corn kernels sautéed in honey butter with lemon and toasted almonds.",
+    steps: [
+      "Melt the butter in a large skillet over medium-high heat. Add the corn and cook for 5–6 minutes, stirring now and then, until lightly golden.",
+      "Stir in the honey and lemon juice and cook for 1 minute more.",
+      "Toast the almonds in a dry pan for 2 minutes, scatter over the corn, season with salt and pepper and serve warm."
+    ],
+    ingredients: [
+      { item: "168398", grams: 246, amount: "3 cups frozen corn", buy: [16, "oz bag"], shop: "frozen corn" },
+      { item: "173410", grams: 21, amount: "1½ tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+
   /* ============================ Snacks & sweets ============================ */
   {
     id: "recipe-berry-chia-parfait",
@@ -2566,6 +2926,550 @@ window.NUTRIQUEST_RECIPES = [
       { item: "170427", grams: 100, amount: "1 green bell pepper, sliced", buy: [1, "each"], shop: "green bell pepper" },
       { item: "170393", grams: 100, amount: "1 carrot, cut into sticks", buy: [1, "lb bag"], shop: "carrots" },
       { item: "172749", grams: 30, amount: "about 10 whole-wheat crackers", buy: [8, "oz"], shop: "whole wheat crackers" }
+    ]
+  },
+  {
+    id: "recipe-apple-almond-butter-rye-rounds",
+    name: "Apple & Almond Butter Snack Rounds",
+    mealType: "Snack",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Rye crispbread rounds with almond butter, crisp apple and a dusting of chia seeds.",
+    steps: [
+      "Toast the rye bread until crisp and cut each slice in half.",
+      "Spread each piece with the almond butter and top with thin apple slices.",
+      "Sprinkle with the chia seeds and a pinch of cinnamon if you have it."
+    ],
+    ingredients: [
+      { item: "172684", grams: 32, amount: "1 slice rye bread", buy: [1, "package"], shop: "rye bread" },
+      { item: "2262074", grams: 16, amount: "1 tbsp almond butter", buy: [16, "oz"], shop: "almond butter" },
+      { item: "171688", grams: 91, amount: "½ medium apples", buy: [3, "lb bag"], shop: "apples" },
+      { item: "170554", grams: 4, amount: "1 tsp chia seeds", buy: [12, "oz"], shop: "chia seeds" }
+    ]
+  },
+  {
+    id: "recipe-peaches-raspberries-cottage-cheese",
+    name: "Peaches & Raspberries over Whipped Cottage Cheese",
+    mealType: "Snack",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Whipped cottage cheese topped with juicy peach slices, raspberries and toasted almonds.",
+    steps: [
+      "Mash or blend the cottage cheese until smooth and spoon it into a bowl.",
+      "Slice the peach and arrange it on top with the raspberries.",
+      "Scatter over the chopped almonds and a pinch of cinnamon if you like."
+    ],
+    ingredients: [
+      { item: "172182", grams: 169, amount: "¾ cups 2% cottage cheese", buy: [16, "oz container"], shop: "cottage cheese 2%" },
+      { item: "169928", grams: 150, amount: "1 medium peach", buy: [4, "each"], shop: "peaches" },
+      { item: "167755", grams: 62, amount: "½ cups raspberries", buy: [1, "pint"], shop: "raspberries" },
+      { item: "170567", grams: 9, amount: "1 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-cucumber-hummus-bites",
+    name: "Cucumber Hummus Bites",
+    mealType: "Snack",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Cool cucumber rounds topped with hummus, tomato and a sprinkle of parmesan.",
+    steps: [
+      "Slice the cucumber into thick rounds and pat dry.",
+      "Spoon about 1 tsp hummus onto each round.",
+      "Top with a little diced tomato, a few baby spinach leaves, the parmesan and a grind of black pepper."
+    ],
+    ingredients: [
+      { item: "168409", grams: 100, amount: "½ medium cucumbers", buy: [1, "each"], shop: "cucumber" },
+      { item: "321358", grams: 62, amount: "¼ cups hummus", buy: [10, "oz container"], shop: "hummus" },
+      { item: "170457", grams: 50, amount: "½ medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "168462", grams: 15, amount: "½ cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "171247", grams: 5, amount: "1 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" }
+    ]
+  },
+  {
+    id: "recipe-creamy-yogurt-veggie-dip-cups",
+    name: "Creamy Yogurt Veggie Dip Cups",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Crunchy carrot, cucumber and pepper sticks with a creamy lemon-yogurt dip and toasted almonds.",
+    steps: [
+      "Whisk the Greek yogurt with the lemon juice, salt, pepper and a pinch of dried dill or oregano if you have it. Toast the almonds in a dry pan and chop them.",
+      "Cut the carrots, cucumber and bell pepper into sticks.",
+      "Spoon the dip into two small cups, scatter with the almonds, pack the vegetables alongside and chill until ready to eat."
+    ],
+    ingredients: [
+      { item: "330137", grams: 245, amount: "1 cup plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170393", grams: 122, amount: "2 medium carrots", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "168409", grams: 50, amount: "¼ medium cucumbers", buy: [1, "each"], shop: "cucumber" },
+      { item: "170427", grams: 60, amount: "½ medium green bell peppers", buy: [1, "each"], shop: "green bell pepper" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-blueberry-almond-yogurt-cup",
+    name: "Blueberry & Almond Butter Yogurt Cup",
+    mealType: "Snack",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Whole milk yogurt with blueberries, almond butter, hemp seeds and a little honey.",
+    steps: [
+      "Spoon the yogurt into a glass or bowl.",
+      "Swirl in the almond butter and top with the blueberries.",
+      "Scatter over the hemp seeds and a drizzle of honey."
+    ],
+    ingredients: [
+      { item: "171284", grams: 184, amount: "¾ cups plain whole milk yogurt", buy: [32, "oz container"], shop: "plain whole milk yogurt" },
+      { item: "171711", grams: 148, amount: "1 cup fresh blueberries", buy: [1, "pint"], shop: "blueberries" },
+      { item: "2262074", grams: 16, amount: "1 tbsp almond butter", buy: [16, "oz"], shop: "almond butter" },
+      { item: "170148", grams: 10, amount: "1 tbsp hemp seeds", buy: [8, "oz"], shop: "hemp seeds" },
+      { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-crispy-chickpeas-paprika-cup",
+    name: "Crispy Spiced Chickpeas",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 30,
+    blurb: "Roasted chickpeas with a smoky-sweet honey and paprika coating.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Drain, rinse and dry the chickpeas, then toss with half the olive oil, salt and a pinch of smoked paprika or cumin.",
+      "Roast on a sheet pan for 20–22 minutes, shaking twice, until crisp.",
+      "Warm the honey with the remaining olive oil and toss the hot chickpeas in it. Cool for 5 minutes before eating."
+    ],
+    ingredients: [
+      { item: "173757", grams: 246, amount: "1½ cups canned chickpeas, drained", buy: [15, "oz can"], shop: "chickpeas" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-rye-avocado-cucumber-toast-snack",
+    name: "Avocado & Cucumber Rye Toasts",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Crisp rye toasts with smashed avocado, cucumber ribbons, lemon and hemp seeds.",
+    steps: [
+      "Toast the rye bread until crisp.",
+      "Mash the avocado with the lemon juice and a pinch of salt, then spread it over the toast.",
+      "Top with thin cucumber slices, a pinch of black pepper and the hemp seeds. Cut each slice in half."
+    ],
+    ingredients: [
+      { item: "172684", grams: 64, amount: "2 slices rye bread", buy: [1, "package"], shop: "rye bread" },
+      { item: "171705", grams: 150, amount: "1 medium avocado", buy: [1, "each"], shop: "avocado" },
+      { item: "168409", grams: 100, amount: "½ medium cucumbers", buy: [1, "each"], shop: "cucumber" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170148", grams: 10, amount: "1 tbsp hemp seeds", buy: [8, "oz"], shop: "hemp seeds" }
+    ]
+  },
+  {
+    id: "recipe-banana-hemp-oat-bites",
+    name: "No-Bake Banana Hemp Oat Bites",
+    mealType: "Snack",
+    servings: 3,
+    timeMinutes: 15,
+    blurb: "Soft no-bake oat bites with mashed banana, peanut butter, hemp seeds and honey.",
+    steps: [
+      "Mash the bananas in a bowl, then stir in the peanut butter, honey, hemp seeds and oats until the mixture holds together.",
+      "Chill the mixture for 10 minutes so it is easier to roll.",
+      "Roll into 9 bite-size balls, place on a tray and chill for 15 minutes, until firm. Keep leftovers in the fridge."
+    ],
+    ingredients: [
+      { item: "2346396", grams: 120, amount: "1½ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "324860", grams: 48, amount: "3 tbsp smooth peanut butter", buy: [16, "oz"], shop: "peanut butter" },
+      { item: "169640", grams: 42, amount: "2 tbsp honey", buy: [12, "oz"], shop: "honey" },
+      { item: "170148", grams: 20, amount: "2 tbsp hemp seeds", buy: [8, "oz"], shop: "hemp seeds" },
+      { item: "173944", grams: 236, amount: "2 medium bananas", buy: [1, "bunch"], shop: "bananas" }
+    ]
+  },
+  {
+    id: "recipe-cheese-apple-crackers",
+    name: "Apple & Cheddar Cracker Stackers",
+    mealType: "Snack",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Whole-wheat crackers layered with sharp cheddar and crisp apple slices.",
+    steps: [
+      "Break the crackers in half and slice the cheddar into thin squares.",
+      "Cut the apple into thin wedges and pat dry.",
+      "Stack each cracker with a slice of cheese and a piece of apple, and finish with a grind of black pepper."
+    ],
+    ingredients: [
+      { item: "172749", grams: 96, amount: "6 whole-wheat crackers", buy: [8, "oz"], shop: "whole wheat crackers" },
+      { item: "328637", grams: 28, amount: "1 oz cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "171688", grams: 91, amount: "½ medium apples", buy: [3, "lb bag"], shop: "apples" }
+    ]
+  },
+  {
+    id: "recipe-walnut-grape-yogurt-bowl",
+    name: "Grape & Walnut Yogurt Bowl",
+    mealType: "Snack",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Whole milk yogurt with sweet grapes, crunchy cashews and a drizzle of maple syrup.",
+    steps: [
+      "Spoon the yogurt into a bowl.",
+      "Halve the grapes and scatter them over the top with the chopped cashews.",
+      "Drizzle with the maple syrup and serve straight away."
+    ],
+    ingredients: [
+      { item: "171284", grams: 245, amount: "1 cup plain whole milk yogurt", buy: [32, "oz container"], shop: "plain whole milk yogurt" },
+      { item: "174683", grams: 151, amount: "1 cup grapes", buy: [1, "lb"], shop: "grapes" },
+      { item: "170162", grams: 9, amount: "1 tbsp chopped cashews", buy: [8, "oz"], shop: "cashews" },
+      { item: "169661", grams: 13, amount: "2 tsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" }
+    ]
+  },
+  {
+    id: "recipe-pear-cheddar-rye-snack-plate",
+    name: "Pear & Cheddar Snack Plate",
+    mealType: "Snack",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "A simple plate of crisp pear, cheddar, whole-wheat crackers and toasted almonds.",
+    steps: [
+      "Slice the pear and the cheddar into thin wedges.",
+      "Arrange the pear, cheddar, crackers and almonds on a plate.",
+      "Season the pear with a little black pepper and eat straight away."
+    ],
+    ingredients: [
+      { item: "169118", grams: 178, amount: "1 medium pear", buy: [3, "each"], shop: "pears" },
+      { item: "328637", grams: 28, amount: "1 oz cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "172749", grams: 64, amount: "4 whole-wheat crackers", buy: [8, "oz"], shop: "whole wheat crackers" },
+      { item: "170567", grams: 9, amount: "1 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-baked-apple-yogurt-cup",
+    name: "Cinnamon Baked Apple Yogurt Cup",
+    mealType: "Snack",
+    servings: 2,
+    timeMinutes: 30,
+    blurb: "Warm baked apple with cinnamon and maple spooned over cold Greek yogurt with crunchy granola.",
+    steps: [
+      "Heat the oven to 375°F (190°C). Dice the apples and toss with the butter, cinnamon and 1 tbsp water in a small baking dish.",
+      "Cover with foil and bake for 15–18 minutes, until tender and syrupy.",
+      "Divide the Greek yogurt between two bowls, spoon the warm apple over the top and finish with the crushed granola bar and maple syrup."
+    ],
+    ingredients: [
+      { item: "171688", grams: 364, amount: "2 medium apples", buy: [3, "lb bag"], shop: "apples" },
+      { item: "330137", grams: 245, amount: "1 cup plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167542", grams: 25, amount: "1 granola bar", buy: [6, "package"], shop: "granola bars" },
+      { item: "173410", grams: 5, amount: "1 tsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "169661", grams: 13, amount: "2 tsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" }
+    ]
+  },
+  {
+    id: "recipe-cucumber-tomato-cottage-cheese-cup",
+    name: "Cucumber & Tomato Cottage Cheese Cup",
+    mealType: "Snack",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Salted cucumber and tomato with cottage cheese, olive oil and hemp seeds.",
+    steps: [
+      "Dice the cucumber and tomato and stir them into the cottage cheese.",
+      "Season with salt and plenty of black pepper.",
+      "Drizzle with the olive oil and sprinkle with the hemp seeds."
+    ],
+    ingredients: [
+      { item: "172182", grams: 169, amount: "¾ cups 2% cottage cheese", buy: [16, "oz container"], shop: "cottage cheese 2%" },
+      { item: "168409", grams: 52, amount: "½ cups diced cucumber", buy: [1, "each"], shop: "cucumber" },
+      { item: "170457", grams: 50, amount: "½ medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "171413", grams: 4, amount: "1 tsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "170148", grams: 10, amount: "1 tbsp hemp seeds", buy: [8, "oz"], shop: "hemp seeds" }
+    ]
+  },
+  {
+    id: "recipe-trail-mix-yogurt-cup",
+    name: "Trail Mix Yogurt Cup",
+    mealType: "Snack",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "A five-minute snack cup of Greek yogurt layered with trail mix and honey.",
+    steps: [
+      "Spoon half the yogurt into a small jar or cup.",
+      "Add half of the trail mix, then the remaining yogurt.",
+      "Top with the rest of the trail mix and a drizzle of honey."
+    ],
+    ingredients: [
+      { item: "330137", grams: 184, amount: "¾ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167969", grams: 28, amount: "1 oz trail mix", buy: [12, "oz bag"], shop: "trail mix" },
+      { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-grilled-banana-chocolate-quesadilla",
+    name: "Banana & Dark Chocolate Quesadilla",
+    mealType: "Dessert",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Crisp tortillas folded around melted dark chocolate and banana slices.",
+    steps: [
+      "Mash the bananas with a pinch of cinnamon, if you like.",
+      "Spread the banana over one half of each tortilla, scatter with the chopped chocolate and fold over.",
+      "Cook in a non-stick pan over medium heat for 2 minutes per side, until crisp and melty. Cut in half and serve warm."
+    ],
+    ingredients: [
+      { item: "167535", grams: 84, amount: "2 medium flour tortillas (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "173944", grams: 236, amount: "2 medium bananas", buy: [1, "bunch"], shop: "bananas" },
+      { item: "170273", grams: 43, amount: "1½ oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" },
+      { item: "173410", grams: 5, amount: "1 tsp salted butter", buy: [16, "oz"], shop: "salted butter" }
+    ]
+  },
+  {
+    id: "recipe-baked-apple-crisp-oat-walnut",
+    name: "Apple Crisp with Oat & Walnut Crumble",
+    mealType: "Dessert",
+    servings: 4,
+    timeMinutes: 40,
+    blurb: "Tender cinnamon apples under a buttery oat and walnut crumble.",
+    steps: [
+      "Heat the oven to 375°F (190°C). Toss the sliced apples with the honey, half the butter and a pinch of cinnamon in a baking dish.",
+      "Rub the remaining butter into the oats, chopped walnuts and a pinch of salt, then scatter over the apples.",
+      "Bake for 25–30 minutes, until the fruit is bubbling and the crumble is golden. Cool for 5 minutes before serving."
+    ],
+    ingredients: [
+      { item: "171688", grams: 728, amount: "4 medium apples", buy: [3, "lb bag"], shop: "apples" },
+      { item: "2346396", grams: 80, amount: "1 cup old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "170187", grams: 22, amount: "3 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" },
+      { item: "173410", grams: 28, amount: "2 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "169640", grams: 42, amount: "2 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-peach-berry-crumble-almond",
+    name: "Peach & Berry Almond Crumble",
+    mealType: "Dessert",
+    servings: 4,
+    timeMinutes: 35,
+    blurb: "Juicy peaches and berries topped with a crisp oat and almond crumble.",
+    steps: [
+      "Heat the oven to 375°F (190°C). Toss the sliced peaches and berries with the honey and half the butter in a baking dish.",
+      "Mix the oats, chopped almonds, remaining butter and a pinch of salt, then scatter over the fruit.",
+      "Bake for 22–25 minutes, until bubbling at the edges and golden on top. Serve warm."
+    ],
+    ingredients: [
+      { item: "169928", grams: 450, amount: "3 medium peaches", buy: [4, "each"], shop: "peaches" },
+      { item: "167755", grams: 123, amount: "1 cup raspberries", buy: [1, "pint"], shop: "raspberries" },
+      { item: "2346396", grams: 60, amount: "¾ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "173410", grams: 28, amount: "2 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-strawberry-banana-ice-cream",
+    name: "Strawberry Banana Nice Cream",
+    mealType: "Dessert",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Frozen strawberries, banana and Greek yogurt blended into a creamy, spoonable ice cream.",
+    steps: [
+      "Put the frozen strawberries, frozen banana chunks, Greek yogurt and honey in a food processor.",
+      "Blend for 2–3 minutes, scraping down the sides, until smooth and creamy.",
+      "Spoon into two bowls and top with the chopped almonds. Serve straight away."
+    ],
+    ingredients: [
+      { item: "168173", grams: 150, amount: "2 cups frozen strawberries", buy: [12, "oz bag"], shop: "frozen strawberries" },
+      { item: "173944", grams: 236, amount: "2 medium bananas", buy: [1, "bunch"], shop: "bananas" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" },
+      { item: "170567", grams: 9, amount: "1 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-mango-yogurt-frozen-bark",
+    name: "Mango Yogurt Bark",
+    mealType: "Dessert",
+    servings: 4,
+    timeMinutes: 15,
+    blurb: "A frozen sheet of mango and Greek yogurt topped with blueberries and almonds.",
+    steps: [
+      "Line a small baking sheet with parchment. Mash half the mango and swirl it through the Greek yogurt and honey.",
+      "Spread the mixture about ½ inch thick on the sheet. Chop the remaining mango and scatter it over with the blueberries and chopped almonds.",
+      "Freeze for at least 3 hours, then break into rough pieces. Store in the freezer."
+    ],
+    ingredients: [
+      { item: "169910", grams: 200, amount: "1 medium mango", buy: [1, "each"], shop: "mango" },
+      { item: "330137", grams: 368, amount: "1½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "171711", grams: 74, amount: "½ cups fresh blueberries", buy: [1, "pint"], shop: "blueberries" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-pb-chocolate-banana-bites",
+    name: "Peanut Butter Chocolate Banana Bites",
+    mealType: "Dessert",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Banana coins sandwiched with peanut butter and dipped in dark chocolate.",
+    steps: [
+      "Slice the bananas into ½-inch coins and sandwich them in pairs with the peanut butter. Freeze on a tray for 20 minutes.",
+      "Melt the chocolate with the canola oil in short bursts in the microwave, stirring until smooth.",
+      "Dip each frozen sandwich in the chocolate, return to the tray and freeze for 10 minutes, until set."
+    ],
+    ingredients: [
+      { item: "173944", grams: 236, amount: "2 medium bananas", buy: [1, "bunch"], shop: "bananas" },
+      { item: "324860", grams: 80, amount: "5 tbsp smooth peanut butter", buy: [16, "oz"], shop: "peanut butter" },
+      { item: "170273", grams: 43, amount: "1½ oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" },
+      { item: "172336", grams: 4, amount: "1 tsp canola oil", buy: [24, "fl oz container"], shop: "canola oil" }
+    ]
+  },
+  {
+    id: "recipe-vanilla-roasted-berries-ice-cream",
+    name: "Roasted Berry & Vanilla Ice Cream Bowls",
+    mealType: "Dessert",
+    servings: 3,
+    timeMinutes: 20,
+    blurb: "Warm roasted strawberries spooned over cold vanilla ice cream.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Toss the strawberries with the honey and bake for 10–12 minutes, until soft and syrupy.",
+      "Let the berries cool for 5 minutes.",
+      "Scoop the ice cream into bowls, spoon the warm berries over the top and finish with chopped almonds."
+    ],
+    ingredients: [
+      { item: "167575", grams: 198, amount: "3 scoops vanilla ice cream (about ½ cup each)", buy: [1, "pint"], shop: "vanilla ice cream" },
+      { item: "167762", grams: 304, amount: "2 cups sliced strawberries", buy: [1, "lb container"], shop: "strawberries" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-chocolate-avocado-style-mousse",
+    name: "Dark Chocolate Greek Yogurt Mousse",
+    mealType: "Dessert",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Whipped Greek yogurt folded with melted dark chocolate and topped with raspberries.",
+    steps: [
+      "Melt the dark chocolate and let it cool for 5 minutes.",
+      "Whisk the Greek yogurt with the honey, then fold in the chocolate until smooth and glossy.",
+      "Spoon into two glasses, top with the raspberries and chill for 10 minutes before serving."
+    ],
+    ingredients: [
+      { item: "330137", grams: 245, amount: "1 cup plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "170273", grams: 28, amount: "1 oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" },
+      { item: "167755", grams: 62, amount: "½ cups raspberries", buy: [1, "pint"], shop: "raspberries" },
+      { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-banana-oat-cookies-dark-chocolate",
+    name: "Banana Oat Cookies with Dark Chocolate & Almonds",
+    mealType: "Dessert",
+    servings: 2,
+    timeMinutes: 25,
+    blurb: "Chewy banana-sweetened oat cookies studded with dark chocolate chunks and toasted almonds.",
+    steps: [
+      "Heat the oven to 350°F (175°C) and line a baking sheet with parchment.",
+      "Mash the bananas, then stir in the oats, half the chocolate, the chopped almonds and a pinch of salt.",
+      "Spoon into 6 mounds, flatten slightly, top with the remaining chocolate and bake for 15–18 minutes, until golden."
+    ],
+    ingredients: [
+      { item: "173944", grams: 236, amount: "2 medium bananas", buy: [1, "bunch"], shop: "bananas" },
+      { item: "2346396", grams: 60, amount: "¾ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "170273", grams: 28, amount: "1 oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-peanut-butter-oat-cookie-skillet",
+    name: "Peanut Butter Oat Skillet Cookie",
+    mealType: "Dessert",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "A warm, gooey peanut butter oat cookie baked in a skillet and scooped while soft.",
+    steps: [
+      "Heat the oven to 350°F (175°C). Mash the bananas and stir in the peanut butter and maple syrup, then fold in the oats and half the dark chocolate.",
+      "Press the mixture into a small oven-safe skillet and scatter the remaining chocolate over the top.",
+      "Bake for 15–18 minutes, until set at the edges but still soft in the middle. Cool for 5 minutes and spoon out."
+    ],
+    ingredients: [
+      { item: "173944", grams: 236, amount: "2 medium bananas", buy: [1, "bunch"], shop: "bananas" },
+      { item: "324860", grams: 80, amount: "5 tbsp smooth peanut butter", buy: [16, "oz"], shop: "peanut butter" },
+      { item: "2346396", grams: 120, amount: "1½ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "170273", grams: 28, amount: "1 oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" },
+      { item: "169661", grams: 20, amount: "1 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" }
+    ]
+  },
+  {
+    id: "recipe-walnut-maple-yogurt-parfait",
+    name: "Walnut & Maple Yogurt Parfait",
+    mealType: "Dessert",
+    servings: 2,
+    timeMinutes: 8,
+    blurb: "Layers of Greek yogurt, maple syrup, toasted walnuts and grated apple.",
+    steps: [
+      "Toast the walnuts in a dry pan for 2 minutes, until fragrant, then chop.",
+      "Spoon a third of the yogurt into two glasses, drizzle with maple syrup and add some grated apple. Repeat the layers.",
+      "Finish with the remaining yogurt, walnuts and a final drizzle of maple syrup."
+    ],
+    ingredients: [
+      { item: "330137", grams: 368, amount: "1½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "170187", grams: 15, amount: "2 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" },
+      { item: "171688", grams: 182, amount: "1 medium apple", buy: [3, "lb bag"], shop: "apples" },
+      { item: "169661", grams: 20, amount: "1 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" }
+    ]
+  },
+  {
+    id: "recipe-chocolate-strawberry-yogurt-cups",
+    name: "Chocolate Strawberry Yogurt Cups",
+    mealType: "Dessert",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Cold Greek yogurt cups with strawberries, banana, dark chocolate and toasted almonds.",
+    steps: [
+      "Melt the chocolate, then let it cool for 5 minutes while you hull and slice the strawberries and banana.",
+      "Spoon the Greek yogurt into two small glasses.",
+      "Top with the strawberries and banana, drizzle over the chocolate and finish with chopped almonds."
+    ],
+    ingredients: [
+      { item: "330137", grams: 245, amount: "1 cup plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167762", grams: 152, amount: "1 cup sliced strawberries", buy: [1, "lb container"], shop: "strawberries" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "170273", grams: 21, amount: "¾ oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" },
+      { item: "170567", grams: 9, amount: "1 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-orange-yogurt-pops",
+    name: "Orange & Yogurt Ice Pops",
+    mealType: "Dessert",
+    servings: 3,
+    timeMinutes: 10,
+    blurb: "Creamy orange-yogurt ice pops with a little honey — make them in small paper cups.",
+    steps: [
+      "Whisk the Greek yogurt with the orange juice, honey and half the orange segments, crushed with a fork.",
+      "Divide between 3 small paper cups and push a wooden stick into each.",
+      "Freeze for at least 4 hours. Peel off the cups to serve; top with the remaining orange segments if you like."
+    ],
+    ingredients: [
+      { item: "330137", grams: 368, amount: "1½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "169098", grams: 248, amount: "1 cup orange juice", buy: [64, "fl oz container"], shop: "orange juice" },
+      { item: "169097", grams: 140, amount: "1 medium orange", buy: [3, "lb bag"], shop: "oranges" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-rice-cake-almond-butter-chocolate",
+    name: "Rice Cakes with Almond Butter & Chocolate",
+    mealType: "Dessert",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Crisp rice cakes with almond butter, banana and a drizzle of melted dark chocolate.",
+    steps: [
+      "Spread the almond butter over the rice cakes.",
+      "Top with the sliced banana.",
+      "Melt the chocolate and drizzle it over the top. Chill for 5 minutes if you like a firmer chocolate."
+    ],
+    ingredients: [
+      { item: "170250", grams: 18, amount: "2 plain rice cakes", buy: [4, "oz bag"], shop: "rice cakes" },
+      { item: "2262074", grams: 16, amount: "1 tbsp almond butter", buy: [16, "oz"], shop: "almond butter" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "170273", grams: 14, amount: "½ oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" }
     ]
   }
 ];
