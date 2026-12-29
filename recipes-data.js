@@ -837,6 +837,108 @@ window.NUTRIQUEST_RECIPES = [
       { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
     ]
   },
+  {
+    id: "recipe-spinach-mozzarella-egg-white-omelet",
+    name: "Spinach & Mozzarella Egg White Omelet",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 10,
+    blurb: "A light three-egg-white omelet folded around spinach, tomato and melted mozzarella.",
+    steps: [
+      "Whisk the egg whites with salt and pepper. Heat the olive oil in a non-stick pan over medium heat.",
+      "Pour in the egg whites and cook for 2–3 minutes, pulling the set edges toward the middle, until almost firm.",
+      "Scatter the spinach, tomato and mozzarella over one half, fold over and cook for 1 minute, until the cheese melts."
+    ],
+    ingredients: [
+      { item: "172183", grams: 182, amount: "¾ cups egg whites", buy: [16, "oz container"], shop: "egg whites" },
+      { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "170457", grams: 50, amount: "½ medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "170847", grams: 28, amount: "¼ cups shredded mozzarella", buy: [8, "oz"], shop: "shredded mozzarella cheese" },
+      { item: "171413", grams: 4, amount: "1 tsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-pineapple-yogurt-oat-bowl",
+    name: "Pineapple & Yogurt Oat Bowl",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "Creamy Greek yogurt with pineapple, banana, oats and toasted cashews.",
+    steps: [
+      "Spoon the Greek yogurt into a bowl and stir in the oats and half the pineapple.",
+      "Slice the banana and arrange it on top with the remaining pineapple.",
+      "Scatter over the chopped cashews and a drizzle of honey."
+    ],
+    ingredients: [
+      { item: "330137", grams: 245, amount: "1 cup plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "2346396", grams: 20, amount: "¼ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "169124", grams: 124, amount: "¾ cups pineapple chunks", buy: [1, "each"], shop: "pineapple" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "170162", grams: 9, amount: "1 tbsp chopped cashews", buy: [8, "oz"], shop: "cashews" },
+      { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-egg-cheddar-avocado-bagel",
+    name: "Egg, Cheddar & Avocado Bagel Sandwich",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 12,
+    blurb: "A toasted bagel stacked with a fried egg, cheddar, creamy avocado and sautéed green pepper.",
+    steps: [
+      "Slice the bagel in half and toast the halves. Thinly slice the bell pepper.",
+      "Fry the egg in a non-stick pan to your liking, seasoning with salt and pepper. In the same pan, cook the pepper strips for 1–2 minutes, until just softened.",
+      "Mash the avocado over the bottom bagel half, layer with the cheddar, pepper and egg, then top with the bagel lid."
+    ],
+    ingredients: [
+      { item: "174899", grams: 98, amount: "1 plain bagel", buy: [6, "package"], shop: "plain bagels" },
+      { item: "171287", grams: 50, amount: "1 large egg", buy: [12, "large"], shop: "eggs" },
+      { item: "328637", grams: 28, amount: "¼ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "171705", grams: 75, amount: "½ medium avocados", buy: [1, "each"], shop: "avocado" },
+      { item: "170427", grams: 38, amount: "¼ cups diced green bell pepper", buy: [1, "each"], shop: "green bell pepper" }
+    ]
+  },
+  {
+    id: "recipe-warm-spiced-pear-oatmeal",
+    name: "Warm Spiced Pear Oatmeal",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 8,
+    blurb: "Creamy stovetop oats with diced pear, chia seeds and toasted almonds.",
+    steps: [
+      "Put the oats, milk and a pinch of salt and cinnamon in a small saucepan and cook over medium heat for 4–5 minutes, stirring, until thick.",
+      "Stir in half the diced pear and the chia seeds and cook for 1 minute more.",
+      "Spoon into a bowl, top with the remaining pear, the almonds and a drizzle of honey."
+    ],
+    ingredients: [
+      { item: "2346396", grams: 40, amount: "½ cups old-fashioned rolled oats (dry)", buy: [1, "lb"], shop: "old fashioned rolled oats" },
+      { item: "171269", grams: 245, amount: "1 cup skim milk", buy: [64, "fl oz ounce"], shop: "skim milk" },
+      { item: "169118", grams: 178, amount: "1 medium pear", buy: [3, "each"], shop: "pears" },
+      { item: "170554", grams: 4, amount: "1 tsp chia seeds", buy: [12, "oz"], shop: "chia seeds" },
+      { item: "170567", grams: 9, amount: "1 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-cottage-cheese-berry-smoothie",
+    name: "Cottage Cheese Berry Smoothie",
+    mealType: "Breakfast",
+    servings: 1,
+    timeMinutes: 5,
+    blurb: "A thick pink smoothie with cottage cheese, frozen strawberries, banana and milk.",
+    steps: [
+      "Put the cottage cheese, milk, frozen strawberries, banana and honey in a blender.",
+      "Blend for 45–60 seconds, until completely smooth and creamy.",
+      "Pour into a tall glass and drink straight away."
+    ],
+    ingredients: [
+      { item: "172182", grams: 112, amount: "½ cups 2% cottage cheese", buy: [16, "oz container"], shop: "cottage cheese 2%" },
+      { item: "171267", grams: 244, amount: "1 cup 2% milk", buy: [64, "fl oz ounce"], shop: "2% milk" },
+      { item: "168173", grams: 75, amount: "1 cup frozen strawberries", buy: [12, "oz bag"], shop: "frozen strawberries" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "169640", grams: 7, amount: "1 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
 
   /* ================================ Lunch ================================ */
   {
@@ -2489,6 +2591,175 @@ window.NUTRIQUEST_RECIPES = [
       { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" }
     ]
   },
+  {
+    id: "recipe-chicken-potato-curry-skillet",
+    name: "Chicken & Potato Curry-Style Skillet",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 35,
+    blurb: "Tender chicken and potatoes simmered in a spiced tomato-yogurt sauce with spinach.",
+    steps: [
+      "Cut the chicken into chunks and season with salt and pepper. Heat the olive oil in a deep skillet over medium-high heat and brown the chicken for 4 minutes. Set aside.",
+      "Cook the diced onion and potato cubes in the same pan for 5 minutes. Stir in the tomato sauce, 1 cup water and a pinch of curry powder or turmeric, then cover and simmer for 12 minutes, until the potato is tender.",
+      "Return the chicken and cook for 4 minutes, until cooked through. Fold in the spinach and Greek yogurt and season to taste."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "170027", grams: 340, amount: "2 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "170054", grams: 368, amount: "1½ cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" }
+    ]
+  },
+  {
+    id: "recipe-creamy-salmon-potato-chowder",
+    name: "Creamy Salmon & Potato Chowder",
+    mealType: "Dinner",
+    servings: 4,
+    timeMinutes: 35,
+    blurb: "A cozy milk-based chowder with canned salmon, potatoes, corn and sweet onion.",
+    steps: [
+      "Melt the butter in a large pot over medium heat and cook the chopped onion for 4 minutes, until soft.",
+      "Add the diced potatoes, corn and 2 cups water, bring to a simmer and cook for 12–15 minutes, until the potatoes are tender.",
+      "Stir in the milk and flaked salmon and heat gently for 4 minutes without boiling. Season with salt and plenty of black pepper."
+    ],
+    ingredients: [
+      { item: "175175", grams: 290, amount: "2 cans (5 oz each) canned salmon, drained", buy: [6, "oz can"], shop: "canned salmon" },
+      { item: "170027", grams: 510, amount: "3 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "168398", grams: 82, amount: "1 cup frozen corn", buy: [16, "oz bag"], shop: "frozen corn" },
+      { item: "171265", grams: 488, amount: "2 cups whole milk", buy: [64, "fl oz ounce"], shop: "whole milk" },
+      { item: "173410", grams: 14, amount: "1 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" }
+    ]
+  },
+  {
+    id: "recipe-beef-cabbage-potato-skillet",
+    name: "Beef & Cabbage Skillet with Potatoes",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 35,
+    blurb: "Browned ground beef with potatoes, cabbage, onion and tomato — a hearty one-pan supper.",
+    steps: [
+      "Crumble the beef into a large skillet over medium-high heat and cook for 5 minutes, until browned. Drain off excess fat.",
+      "Add the diced onion and potato and cook for 6 minutes, stirring. Stir in the shredded cabbage, tomato sauce and ½ cup water.",
+      "Cover and cook for 12–15 minutes, stirring now and then, until the potatoes are tender. Season with salt and pepper."
+    ],
+    ingredients: [
+      { item: "171796", grams: 227, amount: "8 oz ground beef (85% lean)", buy: [1, "lb"], shop: "ground beef 85% lean" },
+      { item: "170027", grams: 510, amount: "3 medium russet potatoes", buy: [2, "lb bag"], shop: "russet potatoes" },
+      { item: "169975", grams: 267, amount: "3 cups shredded cabbage", buy: [1, "head"], shop: "cabbage" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "170054", grams: 122, amount: "½ cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" }
+    ]
+  },
+  {
+    id: "recipe-garlicky-shrimp-couscous-skillet",
+    name: "Garlicky Shrimp Couscous Skillet",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 20,
+    blurb: "Shrimp seared in butter with zucchini and tomato, served over fluffy couscous.",
+    steps: [
+      "Season the shrimp with salt, pepper and a pinch of garlic powder or paprika. Melt half the butter in a skillet over medium-high heat and cook the shrimp for 2 minutes per side, until pink. Set aside.",
+      "Add the remaining butter, the diced zucchini and chopped tomato and cook for 4 minutes. Stir in the couscous and lemon juice and warm through.",
+      "Return the shrimp, toss gently and serve."
+    ],
+    ingredients: [
+      { item: "174210", grams: 227, amount: "8 oz raw shrimp, peeled", buy: [1, "lb"], shop: "raw shrimp" },
+      { item: "169700", grams: 314, amount: "2 cups cooked couscous", buy: [1, "lb"], shop: "couscous" },
+      { item: "169291", grams: 150, amount: "1 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" },
+      { item: "173410", grams: 28, amount: "2 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "167746", grams: 60, amount: "1 lemon", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-chicken-spinach-stuffed-sweet-potatoes",
+    name: "Chicken & Spinach Stuffed Sweet Potatoes",
+    mealType: "Dinner",
+    servings: 3,
+    timeMinutes: 45,
+    blurb: "Baked sweet potatoes split and filled with chicken, spinach and melted cheddar, with cool yogurt.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Prick the sweet potatoes and bake for 35–40 minutes, until soft. Heat the olive oil in a skillet and cook the chicken breast for 5–6 minutes per side; rest, then shred.",
+      "Wilt the spinach in the same pan. Stir in the shredded chicken and half the cheddar and season with salt and pepper.",
+      "Split the sweet potatoes, fill with the chicken mixture, top with the remaining cheddar and return to the oven for 4 minutes. Serve with the Greek yogurt."
+    ],
+    ingredients: [
+      { item: "168482", grams: 450, amount: "3 medium sweet potatoes", buy: [2, "each"], shop: "sweet potatoes" },
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "168462", grams: 60, amount: "2 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "328637", grams: 56, amount: "½ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-turkey-broccoli-rice-bake",
+    name: "Turkey & Broccoli Rice Bake",
+    mealType: "Dinner",
+    servings: 4,
+    timeMinutes: 40,
+    blurb: "Ground turkey, broccoli and rice baked in a light cheese sauce with a parmesan top.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Brown the ground turkey in a skillet for 5 minutes, breaking it up, then stir in the chopped onion and broccoli florets and cook for 3 minutes.",
+      "Stir in the rice, milk and half the cheddar and season with salt and pepper. Spread in a baking dish.",
+      "Top with the remaining cheddar, dot with the butter and bake for 20–25 minutes, until bubbling and golden."
+    ],
+    ingredients: [
+      { item: "172850", grams: 227, amount: "8 oz ground turkey (93% lean)", buy: [1, "lb"], shop: "ground turkey" },
+      { item: "170379", grams: 364, amount: "4 cups broccoli florets", buy: [1, "head"], shop: "broccoli" },
+      { item: "168878", grams: 585, amount: "3 cups cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "171265", grams: 244, amount: "1 cup whole milk", buy: [64, "fl oz ounce"], shop: "whole milk" },
+      { item: "328637", grams: 56, amount: "½ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "173410", grams: 14, amount: "1 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" }
+    ]
+  },
+  {
+    id: "recipe-pork-pineapple-rice-bowl",
+    name: "Pork & Pineapple Stir-Fry with Rice",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Golden pork strips with sweet pineapple and bell pepper over rice.",
+    steps: [
+      "Cut the pork tenderloin into thin strips and season with salt and pepper. Heat the olive oil in a large skillet over high heat and cook the pork for 4 minutes, until browned.",
+      "Add the diced bell pepper and pineapple chunks and cook for 4–5 minutes, until the pepper is tender and the pineapple is lightly caramelized.",
+      "Squeeze over the lemon juice, season with salt and pepper and serve over the warm rice."
+    ],
+    ingredients: [
+      { item: "168249", grams: 227, amount: "8 oz pork tenderloin", buy: [1, "lb"], shop: "pork tenderloin" },
+      { item: "169124", grams: 165, amount: "1 cup pineapple chunks", buy: [1, "each"], shop: "pineapple" },
+      { item: "170427", grams: 60, amount: "½ medium green bell peppers", buy: [1, "each"], shop: "green bell pepper" },
+      { item: "168878", grams: 390, amount: "2 cups cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-peanut-noodles-tofu-cucumber",
+    name: "Peanut Noodles with Tofu & Cucumber",
+    mealType: "Dinner",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Chewy noodles coated in a creamy peanut-lemon sauce with crisp cucumber and warm tofu.",
+    steps: [
+      "Cook the pasta in salted water until just tender, then drain and rinse briefly under warm water.",
+      "Whisk the peanut butter with the lemon juice and 4–5 tbsp warm water until smooth and pourable. Season with salt and a pinch of red pepper flakes if you like.",
+      "Pat the tofu dry, cut it into cubes and warm it in a non-stick pan for 3 minutes. Toss the noodles with the sauce, split between two bowls and top with the tofu and sliced cucumber."
+    ],
+    ingredients: [
+      { item: "172475", grams: 227, amount: "8 oz firm tofu", buy: [16, "oz"], shop: "firm tofu" },
+      { item: "169737", grams: 420, amount: "3 cups cooked pasta", buy: [1, "lb"], shop: "pasta" },
+      { item: "324860", grams: 48, amount: "3 tbsp smooth peanut butter", buy: [16, "oz"], shop: "peanut butter" },
+      { item: "168409", grams: 100, amount: "½ medium cucumbers", buy: [1, "each"], shop: "cucumber" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
 
   /* ================================ Sides ================================ */
   {
@@ -2845,6 +3116,130 @@ window.NUTRIQUEST_RECIPES = [
       { item: "168398", grams: 246, amount: "3 cups frozen corn", buy: [16, "oz bag"], shop: "frozen corn" },
       { item: "173410", grams: 21, amount: "1½ tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
       { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-green-beans-tomatoes-mushrooms-parmesan",
+    name: "Skillet Green Beans with Tomatoes, Mushrooms & Parmesan",
+    mealType: "Side",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Crisp-tender green beans tossed in a skillet with golden mushrooms, sweet tomatoes, lemon and parmesan.",
+    steps: [
+      "Boil or steam the green beans in salted water for 4–5 minutes, until crisp-tender. Drain well.",
+      "Warm the olive oil in a large skillet over medium-high heat and cook the sliced mushrooms for 3–4 minutes, until golden. Add the chopped tomatoes and cook for 2 minutes more.",
+      "Add the green beans and toss for 2 minutes. Squeeze over the lemon, toss with the parmesan and season with salt and black pepper."
+    ],
+    ingredients: [
+      { item: "169961", grams: 400, amount: "4 cups green beans", buy: [1, "lb"], shop: "green beans" },
+      { item: "169251", grams: 105, amount: "1½ cups sliced mushrooms", buy: [8, "oz container"], shop: "white mushrooms" },
+      { item: "170457", grams: 200, amount: "2 medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "171247", grams: 15, amount: "3 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-roasted-tomatoes-zucchini-parmesan-crumb",
+    name: "Roasted Tomatoes & Zucchini with Parmesan Crumb",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 30,
+    blurb: "Jammy tomatoes and zucchini coins roasted under a crisp parmesan, whole-wheat and almond crumb.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Halve the tomatoes and slice the zucchini into coins. Toss with half the olive oil, salt and pepper and arrange in a single layer in a baking dish.",
+      "Blitz or finely crumble the bread and mix with the parmesan, chopped almonds and remaining olive oil.",
+      "Scatter the crumb over the vegetables and bake for 18–20 minutes, until the tomatoes are soft and the topping is golden."
+    ],
+    ingredients: [
+      { item: "170457", grams: 400, amount: "4 medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "169291", grams: 150, amount: "1 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "171247", grams: 20, amount: "4 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "171413", grams: 20, amount: "1½ tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "172688", grams: 28, amount: "1 slice whole-wheat bread", buy: [1, "package"], shop: "whole wheat bread" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-zucchini-corn-saute",
+    name: "Zucchini & Corn Sauté",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 15,
+    blurb: "Diced zucchini and sweet corn sautéed with onion, lemon and a little parmesan.",
+    steps: [
+      "Heat the olive oil in a large skillet over medium-high heat and cook the diced onion for 2 minutes.",
+      "Add the diced zucchini and corn and cook for 6–7 minutes, stirring now and then, until tender and lightly golden.",
+      "Squeeze over the lemon, season with salt and pepper and finish with the parmesan."
+    ],
+    ingredients: [
+      { item: "169291", grams: 300, amount: "2 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "168398", grams: 164, amount: "2 cups frozen corn", buy: [16, "oz bag"], shop: "frozen corn" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "171247", grams: 10, amount: "2 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-spinach-strawberry-almond-salad",
+    name: "Spinach, Strawberry & Almond Salad with Orange Dressing",
+    mealType: "Side",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Baby spinach with sweet strawberries, crunchy almonds and a bright orange vinaigrette.",
+    steps: [
+      "Whisk the olive oil and orange juice with a pinch of salt and pepper in a large bowl.",
+      "Toast the almonds in a dry pan for 2 minutes, then chop them roughly.",
+      "Add the spinach and sliced strawberries to the bowl, toss gently and scatter with the almonds."
+    ],
+    ingredients: [
+      { item: "168462", grams: 180, amount: "6 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "167762", grams: 152, amount: "1 cup sliced strawberries", buy: [1, "lb container"], shop: "strawberries" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "169098", grams: 31, amount: "⅛ cups orange juice", buy: [64, "fl oz container"], shop: "orange juice" }
+    ]
+  },
+  {
+    id: "recipe-baked-sweet-potato-mash-orange",
+    name: "Mashed Sweet Potato with Orange & Butter",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 25,
+    blurb: "Silky mashed sweet potato brightened with orange juice, butter, Greek yogurt and a pinch of cinnamon.",
+    steps: [
+      "Peel and chunk the sweet potatoes, then boil in salted water for 15 minutes, until tender. Drain well.",
+      "Mash with the butter, Greek yogurt, orange juice and a pinch of cinnamon until smooth.",
+      "Season with salt and pepper and serve warm."
+    ],
+    ingredients: [
+      { item: "168482", grams: 450, amount: "3 medium sweet potatoes", buy: [2, "each"], shop: "sweet potatoes" },
+      { item: "173410", grams: 28, amount: "2 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "169098", grams: 31, amount: "⅛ cups orange juice", buy: [64, "fl oz container"], shop: "orange juice" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" }
+    ]
+  },
+  {
+    id: "recipe-quinoa-cucumber-herb-salad",
+    name: "Quinoa, Cucumber & Herb Salad",
+    mealType: "Side",
+    servings: 3,
+    timeMinutes: 15,
+    blurb: "Fluffy quinoa tossed with cucumber, tomato, spinach, lemon, dill and toasted almonds.",
+    steps: [
+      "Whisk the olive oil and lemon juice with salt and pepper in a large bowl.",
+      "Add the quinoa, diced cucumber, chopped tomato and chopped spinach and toss well.",
+      "Fold in the toasted almonds, taste and adjust the seasoning before serving."
+    ],
+    ingredients: [
+      { item: "168917", grams: 370, amount: "2 cups cooked quinoa", buy: [1, "lb"], shop: "quinoa" },
+      { item: "168409", grams: 100, amount: "½ medium cucumbers", buy: [1, "each"], shop: "cucumber" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" },
+      { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
       { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
       { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
     ]
@@ -3470,6 +3865,146 @@ window.NUTRIQUEST_RECIPES = [
       { item: "2262074", grams: 16, amount: "1 tbsp almond butter", buy: [16, "oz"], shop: "almond butter" },
       { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
       { item: "170273", grams: 14, amount: "½ oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" }
+    ]
+  },
+  {
+    id: "recipe-creamy-cinnamon-rice-pudding",
+    name: "Creamy Cinnamon Rice Pudding",
+    mealType: "Dessert",
+    servings: 4,
+    timeMinutes: 30,
+    blurb: "A stove-top rice pudding with milk, honey, cinnamon and toasted almonds.",
+    steps: [
+      "Combine the rice, milk and a pinch of salt in a saucepan. Cook over low-medium heat for 15–18 minutes, stirring often, until thick and creamy.",
+      "Stir in the honey and a pinch of cinnamon and cook for 2 minutes more.",
+      "Spoon into bowls and top with the toasted almonds and a little more cinnamon."
+    ],
+    ingredients: [
+      { item: "168878", grams: 390, amount: "2 cups cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "171265", grams: 732, amount: "3 cups whole milk", buy: [64, "fl oz ounce"], shop: "whole milk" },
+      { item: "169661", grams: 40, amount: "2 tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-frozen-chocolate-banana-bark",
+    name: "Frozen Chocolate Banana Yogurt Bark",
+    mealType: "Dessert",
+    servings: 4,
+    timeMinutes: 15,
+    blurb: "Frozen yogurt bark swirled with mashed banana, dark chocolate and crunchy walnuts.",
+    steps: [
+      "Mash the banana and stir it into the Greek yogurt with the honey.",
+      "Spread the mixture about ½ inch thick on a parchment-lined tray. Scatter with the chopped chocolate and walnuts.",
+      "Freeze for at least 3 hours, then break into pieces. Store in the freezer."
+    ],
+    ingredients: [
+      { item: "330137", grams: 368, amount: "1½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "173944", grams: 118, amount: "1 medium banana", buy: [1, "bunch"], shop: "bananas" },
+      { item: "170273", grams: 28, amount: "1 oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" },
+      { item: "170187", grams: 15, amount: "2 tbsp chopped walnuts", buy: [8, "oz"], shop: "walnuts" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-strawberry-shortcake-parfait",
+    name: "Strawberry Shortcake-Style Yogurt Parfait",
+    mealType: "Dessert",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Layers of crushed whole-wheat crackers, strawberries, Greek yogurt and whipped cream.",
+    steps: [
+      "Toss the sliced strawberries with half the honey and let them sit for 5 minutes.",
+      "Whip the cream with the remaining honey until soft peaks form, then fold in the Greek yogurt.",
+      "Crumble half the crackers into two glasses, add half the strawberries, then the cream and the rest of the berries and crackers."
+    ],
+    ingredients: [
+      { item: "167762", grams: 304, amount: "2 cups sliced strawberries", buy: [1, "lb container"], shop: "strawberries" },
+      { item: "330137", grams: 122, amount: "½ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "170859", grams: 60, amount: "¼ cups heavy whipping cream", buy: [8, "fl oz container"], shop: "heavy whipping cream" },
+      { item: "172749", grams: 64, amount: "4 whole-wheat crackers", buy: [8, "oz"], shop: "whole wheat crackers" },
+      { item: "169640", grams: 14, amount: "2 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-warm-apple-almond-butter-toast",
+    name: "Warm Apple Almond Butter Toast",
+    mealType: "Dessert",
+    servings: 2,
+    timeMinutes: 12,
+    blurb: "Whole-wheat toast with almond butter, warm cinnamon apples and melted dark chocolate.",
+    steps: [
+      "Toast the bread. Melt the butter in a small pan and cook the diced apple with a pinch of cinnamon for 5–6 minutes, until tender.",
+      "Spread the toast with the almond butter and spoon the warm apple over the top.",
+      "Shave or grate the chocolate over the toast and serve warm."
+    ],
+    ingredients: [
+      { item: "172688", grams: 56, amount: "2 slices whole-wheat bread", buy: [1, "package"], shop: "whole wheat bread" },
+      { item: "171688", grams: 364, amount: "2 medium apples", buy: [3, "lb bag"], shop: "apples" },
+      { item: "2262074", grams: 32, amount: "2 tbsp almond butter", buy: [16, "oz"], shop: "almond butter" },
+      { item: "170273", grams: 21, amount: "¾ oz dark chocolate (70-85%)", buy: [3, "oz"], shop: "dark chocolate 70%" },
+      { item: "173410", grams: 5, amount: "1 tsp salted butter", buy: [16, "oz"], shop: "salted butter" }
+    ]
+  },
+  {
+    id: "recipe-lemon-yogurt-mousse-berry",
+    name: "Lemon Yogurt Mousse with Blueberries",
+    mealType: "Dessert",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "Airy whipped Greek yogurt with lemon and honey, topped with blueberries and crushed crackers.",
+    steps: [
+      "Whisk the Greek yogurt with 1 tbsp of the honey and the lemon juice until smooth.",
+      "Whip the cream with the remaining honey to soft peaks, then fold it into the yogurt mixture.",
+      "Spoon into two glasses, top with the blueberries and crushed crackers and chill for 10 minutes."
+    ],
+    ingredients: [
+      { item: "330137", grams: 245, amount: "1 cup plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "170859", grams: 60, amount: "¼ cups heavy whipping cream", buy: [8, "fl oz container"], shop: "heavy whipping cream" },
+      { item: "171711", grams: 148, amount: "1 cup fresh blueberries", buy: [1, "pint"], shop: "blueberries" },
+      { item: "172749", grams: 32, amount: "2 whole-wheat crackers", buy: [8, "oz"], shop: "whole wheat crackers" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "169640", grams: 14, amount: "2 tsp honey", buy: [12, "oz"], shop: "honey" }
+    ]
+  },
+  {
+    id: "recipe-warm-maple-milk-peaches",
+    name: "Warm Maple Peaches with Vanilla Ice Cream",
+    mealType: "Dessert",
+    servings: 3,
+    timeMinutes: 15,
+    blurb: "Skillet-caramelized peaches with maple syrup and butter, spooned over vanilla ice cream.",
+    steps: [
+      "Melt the butter in a skillet over medium heat. Add the sliced peaches and cook for 4–5 minutes, turning, until golden.",
+      "Stir in the maple syrup and a pinch of salt and cook for 1 minute more.",
+      "Scoop the ice cream into bowls, spoon the warm peaches and syrup over the top and finish with the toasted almonds."
+    ],
+    ingredients: [
+      { item: "169928", grams: 450, amount: "3 medium peaches", buy: [4, "each"], shop: "peaches" },
+      { item: "167575", grams: 198, amount: "3 scoops vanilla ice cream (about ½ cup each)", buy: [1, "pint"], shop: "vanilla ice cream" },
+      { item: "169661", grams: 30, amount: "1½ tbsp maple syrup", buy: [12, "fl oz container"], shop: "maple syrup" },
+      { item: "173410", grams: 14, amount: "1 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-cottage-cheese-raspberry-chia-cup",
+    name: "Raspberry & Chia Cottage Cheese Cup",
+    mealType: "Dessert",
+    servings: 2,
+    timeMinutes: 8,
+    blurb: "Whipped cottage cheese sweetened with honey, layered with raspberries and chia seeds.",
+    steps: [
+      "Mash or blend the cottage cheese with the honey until smooth.",
+      "Crush half the raspberries with a fork and swirl them through the cottage cheese.",
+      "Spoon into two small glasses, top with the remaining raspberries, the chia seeds and chopped almonds."
+    ],
+    ingredients: [
+      { item: "172182", grams: 225, amount: "1 cup 2% cottage cheese", buy: [16, "oz container"], shop: "cottage cheese 2%" },
+      { item: "167755", grams: 123, amount: "1 cup raspberries", buy: [1, "pint"], shop: "raspberries" },
+      { item: "169640", grams: 21, amount: "1 tbsp honey", buy: [12, "oz"], shop: "honey" },
+      { item: "170554", grams: 12, amount: "1 tbsp chia seeds", buy: [12, "oz"], shop: "chia seeds" },
+      { item: "170567", grams: 9, amount: "1 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
     ]
   }
 ];
