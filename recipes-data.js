@@ -1025,6 +1025,625 @@ window.NUTRIQUEST_RECIPES = [
       { item: "167746", grams: 10, amount: "1 lemon wedge", buy: [2, "lb bag"], shop: "lemons" }
     ]
   },
+  {
+    id: "recipe-chicken-parmesan-chopped-salad",
+    name: "Chicken Parmesan Chopped Salad",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Chopped romaine, seared chicken, parmesan and toasted almonds with a lemony yogurt dressing.",
+    steps: [
+      "Whisk the Greek yogurt, lemon juice, half the parmesan, 1 tbsp water, salt and pepper into a dressing.",
+      "Season the chicken with salt and pepper and cook in a non-stick pan over medium-high heat for 5–6 minutes per side, until cooked through. Rest, then slice.",
+      "Toss the romaine with the dressing, divide between two bowls and top with the chicken, remaining parmesan and the almonds."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "2346389", grams: 141, amount: "3 cups chopped romaine lettuce", buy: [1, "head"], shop: "romaine lettuce" },
+      { item: "171247", grams: 15, amount: "3 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" }
+    ]
+  },
+  {
+    id: "recipe-tuna-melt-rye",
+    name: "Tuna Melt on Rye",
+    mealType: "Lunch",
+    servings: 1,
+    timeMinutes: 12,
+    blurb: "A diner classic made lighter: tuna and Greek yogurt on rye with melted cheddar and tomato.",
+    steps: [
+      "Drain the tuna and mix it with the Greek yogurt, a pinch of salt and plenty of black pepper.",
+      "Spread the tuna over one slice of rye, top with the tomato slices and cheddar, and close the sandwich.",
+      "Toast in a dry skillet over medium heat for 2–3 minutes per side, until the bread is crisp and the cheese has melted."
+    ],
+    ingredients: [
+      { item: "334194", grams: 115, amount: "1 can (3 oz) tuna in water, drained", buy: [5, "oz can"], shop: "canned tuna in water" },
+      { item: "172684", grams: 64, amount: "2 slices rye bread", buy: [1, "package"], shop: "rye bread" },
+      { item: "328637", grams: 28, amount: "¼ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "330137", grams: 15, amount: "1 tbsp plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "170457", grams: 50, amount: "½ medium tomatoes", buy: [2, "each"], shop: "tomatoes" }
+    ]
+  },
+  {
+    id: "recipe-crunchy-chicken-salad-sandwich",
+    name: "Crunchy Chicken Salad Sandwich",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Shredded chicken tossed with yogurt, grapes, almonds and lemon, piled onto whole-wheat bread.",
+    steps: [
+      "Poach the chicken breast in gently simmering salted water for 12–14 minutes, until cooked through. Cool, then shred with two forks.",
+      "Mix the chicken with the Greek yogurt, lemon juice, halved grapes and chopped almonds. Season with salt and pepper.",
+      "Divide between two slices of bread, top with the remaining slices and cut in half."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "170567", grams: 18, amount: "2 tbsp chopped almonds", buy: [8, "oz"], shop: "almonds" },
+      { item: "174683", grams: 76, amount: "½ cups grapes", buy: [1, "lb"], shop: "grapes" },
+      { item: "172688", grams: 112, amount: "4 slices whole-wheat bread", buy: [1, "package"], shop: "whole wheat bread" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-egg-salad-sandwich",
+    name: "Egg Salad Sandwich",
+    mealType: "Lunch",
+    servings: 1,
+    timeMinutes: 15,
+    blurb: "Chopped hard-boiled eggs folded with Greek yogurt and piled onto whole-wheat toast.",
+    steps: [
+      "Put the eggs in a small pan of water, bring to a boil and simmer for 9 minutes. Cool in cold water, peel and chop.",
+      "Mix the eggs with the Greek yogurt, salt and pepper. Fold in the chopped spinach.",
+      "Toast the bread, pile the egg salad onto one slice, top with the tomato slices and the second slice of toast."
+    ],
+    ingredients: [
+      { item: "171287", grams: 100, amount: "2 large eggs", buy: [12, "large"], shop: "eggs" },
+      { item: "330137", grams: 30, amount: "2 tbsp plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "172688", grams: 56, amount: "2 slices whole-wheat bread", buy: [1, "package"], shop: "whole wheat bread" },
+      { item: "170457", grams: 50, amount: "½ medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "168462", grams: 15, amount: "½ cups baby spinach", buy: [5, "oz"], shop: "baby spinach" }
+    ]
+  },
+  {
+    id: "recipe-turkey-mozzarella-panini",
+    name: "Turkey & Mozzarella Panini",
+    mealType: "Lunch",
+    servings: 1,
+    timeMinutes: 12,
+    blurb: "A warm pressed sandwich with ground turkey, mozzarella, tomato and spinach.",
+    steps: [
+      "Shape the ground turkey into a thin patty, season with salt and pepper and cook in a non-stick pan for 3–4 minutes per side, until cooked through.",
+      "Layer one slice of bread with the turkey, mozzarella, tomato and spinach, then top with the second slice.",
+      "Brush the outside of the sandwich with the olive oil and press in the pan for 2 minutes per side, until golden and melty."
+    ],
+    ingredients: [
+      { item: "172850", grams: 85, amount: "3 oz ground turkey (93% lean)", buy: [1, "lb"], shop: "ground turkey" },
+      { item: "172688", grams: 56, amount: "2 slices whole-wheat bread", buy: [1, "package"], shop: "whole wheat bread" },
+      { item: "170847", grams: 28, amount: "¼ cups shredded mozzarella", buy: [8, "oz"], shop: "shredded mozzarella cheese" },
+      { item: "170457", grams: 50, amount: "½ medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "168462", grams: 15, amount: "½ cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "171413", grams: 4, amount: "1 tsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-chicken-burrito-bowl",
+    name: "Chicken Burrito Bowl",
+    mealType: "Lunch",
+    servings: 1,
+    timeMinutes: 20,
+    blurb: "Seared chicken, rice, black beans and corn with cheddar, tomato and a dollop of yogurt.",
+    steps: [
+      "Season the chicken with salt and pepper and cook in a non-stick pan over medium-high heat for 5–6 minutes per side. Rest, then slice.",
+      "Meanwhile, warm the rice, black beans and corn together in a small saucepan with 2 tbsp water.",
+      "Spoon into a bowl, top with the sliced chicken, tomato, cheddar and Greek yogurt, and finish with a squeeze of lime or lemon if you have it."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "168878", grams: 146, amount: "¾ cups cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "173735", grams: 86, amount: "½ cups canned black beans, drained", buy: [15, "oz can"], shop: "black beans" },
+      { item: "168398", grams: 41, amount: "½ cups frozen corn", buy: [16, "oz bag"], shop: "frozen corn" },
+      { item: "170457", grams: 50, amount: "½ medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "328637", grams: 28, amount: "¼ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "330137", grams: 30, amount: "2 tbsp plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" }
+    ]
+  },
+  {
+    id: "recipe-lentil-kale-chopped-salad",
+    name: "Lentil & Kale Chopped Salad",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Hearty lentils and massaged kale with cucumber, tomato and a lemon-olive oil dressing.",
+    steps: [
+      "Whisk the olive oil, lemon juice, salt and pepper in a large bowl.",
+      "Add the shredded kale and massage it with the dressing for 30 seconds, until glossy and slightly softened.",
+      "Fold in the lentils, cucumber and tomato, then divide between two plates."
+    ],
+    ingredients: [
+      { item: "172421", grams: 396, amount: "2 cups cooked lentils", buy: [1, "lb"], shop: "lentils" },
+      { item: "168421", grams: 134, amount: "2 cups chopped kale", buy: [1, "bunch"], shop: "kale" },
+      { item: "168409", grams: 100, amount: "½ medium cucumbers", buy: [1, "each"], shop: "cucumber" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" },
+      { item: "171413", grams: 27, amount: "2 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-hearty-black-bean-soup",
+    name: "Hearty Black Bean Soup with Cheddar",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 30,
+    blurb: "A thick, smoky-style black bean soup with corn, onion and a swirl of yogurt and cheddar.",
+    steps: [
+      "Warm the olive oil in a saucepan over medium heat and cook the diced onion for 4 minutes, until soft.",
+      "Add the black beans, tomato sauce, corn and 1 cup water. Simmer for 15 minutes, mashing some of the beans against the side of the pan to thicken the soup.",
+      "Season with salt, pepper and a pinch of smoked paprika if you have it. Ladle into bowls and top with the cheddar and Greek yogurt."
+    ],
+    ingredients: [
+      { item: "173735", grams: 344, amount: "2 cups canned black beans, drained", buy: [15, "oz can"], shop: "black beans" },
+      { item: "170054", grams: 368, amount: "1½ cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "168398", grams: 82, amount: "1 cup frozen corn", buy: [16, "oz bag"], shop: "frozen corn" },
+      { item: "328637", grams: 56, amount: "½ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" }
+    ]
+  },
+  {
+    id: "recipe-roasted-tomato-soup-parmesan-toasts",
+    name: "Roasted Tomato Soup with Parmesan Toasts",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 35,
+    blurb: "Roasted tomatoes and onion blended into a smooth soup, served with crisp parmesan whole-wheat toasts.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Toss the halved tomatoes and quartered onion with half the olive oil, salt and pepper on a sheet pan and roast for 20 minutes.",
+      "Blend the roasted vegetables with the tomato sauce and ½ cup water until smooth. Simmer in a saucepan for 5 minutes and season to taste.",
+      "Brush the bread with the remaining oil, scatter with parmesan and bake for 5 minutes, until golden. Serve alongside the soup."
+    ],
+    ingredients: [
+      { item: "170054", grams: 490, amount: "2 cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170457", grams: 200, amount: "2 medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "172688", grams: 56, amount: "2 slices whole-wheat bread", buy: [1, "package"], shop: "whole wheat bread" },
+      { item: "171247", grams: 15, amount: "3 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" }
+    ]
+  },
+  {
+    id: "recipe-crunchy-hummus-wrap",
+    name: "Crunchy Hummus Wrap",
+    mealType: "Lunch",
+    servings: 1,
+    timeMinutes: 10,
+    blurb: "A five-minute wrap packed with hummus, avocado, cucumber, carrot and spinach.",
+    steps: [
+      "Warm the tortilla in a dry pan for 20 seconds so it folds without cracking.",
+      "Spread the hummus over the tortilla, leaving a border, and mash the avocado over one half.",
+      "Pile the cucumber, grated carrot and spinach along the middle, roll up tightly and cut in half."
+    ],
+    ingredients: [
+      { item: "167535", grams: 42, amount: "1 medium flour tortilla (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "321358", grams: 82, amount: "⅓ cups hummus", buy: [10, "oz container"], shop: "hummus" },
+      { item: "171705", grams: 75, amount: "½ medium avocados", buy: [1, "each"], shop: "avocado" },
+      { item: "168409", grams: 52, amount: "½ cups diced cucumber", buy: [1, "each"], shop: "cucumber" },
+      { item: "170393", grams: 61, amount: "1 medium carrot", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" }
+    ]
+  },
+  {
+    id: "recipe-lemon-chicken-couscous-bowl",
+    name: "Lemon Chicken Couscous Bowl",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 25,
+    blurb: "Golden couscous with seared chicken, zucchini, bell pepper and a bright lemon dressing.",
+    steps: [
+      "Season the chicken with salt and pepper and cook in a non-stick pan over medium-high heat for 5–6 minutes per side. Rest and slice.",
+      "Add the olive oil, diced zucchini and bell pepper to the same pan and cook for 4–5 minutes, until tender. Stir in the couscous and tomato.",
+      "Divide between two bowls, top with the chicken and drizzle with the lemon juice."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "169700", grams: 314, amount: "2 cups cooked couscous", buy: [1, "lb"], shop: "couscous" },
+      { item: "169291", grams: 150, amount: "1 medium zucchini", buy: [1, "each"], shop: "zucchini" },
+      { item: "170427", grams: 119, amount: "1 medium green bell pepper", buy: [1, "each"], shop: "green bell pepper" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-chickpea-couscous-bowl",
+    name: "Chickpea Couscous Bowl with Yogurt Dressing",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Fluffy couscous with chickpeas and crunchy vegetables, drizzled with lemony yogurt.",
+    steps: [
+      "Whisk the Greek yogurt with the lemon juice and a pinch of salt to make the dressing.",
+      "Toss the couscous with the chickpeas, diced cucumber, chopped tomato and spinach.",
+      "Divide between two bowls and spoon the yogurt dressing over the top."
+    ],
+    ingredients: [
+      { item: "173757", grams: 328, amount: "2 cups canned chickpeas, drained", buy: [15, "oz can"], shop: "chickpeas" },
+      { item: "169700", grams: 314, amount: "2 cups cooked couscous", buy: [1, "lb"], shop: "couscous" },
+      { item: "168409", grams: 100, amount: "½ medium cucumbers", buy: [1, "each"], shop: "cucumber" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" },
+      { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-shrimp-avocado-lettuce-cups",
+    name: "Shrimp & Avocado Lettuce Cups",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Garlicky seared shrimp with avocado and tomato spooned into crisp romaine cups.",
+    steps: [
+      "Pat the shrimp dry and season with salt, pepper and a pinch of garlic powder or paprika if you have it.",
+      "Heat the olive oil in a skillet over medium-high heat and cook the shrimp for 2 minutes per side, until pink and opaque. Squeeze over the lemon juice.",
+      "Toss the chopped romaine, tomato and avocado and divide between four lettuce cups or two plates. Top with the shrimp."
+    ],
+    ingredients: [
+      { item: "174210", grams: 170, amount: "6 oz raw shrimp, peeled", buy: [1, "lb"], shop: "raw shrimp" },
+      { item: "171705", grams: 75, amount: "½ medium avocados", buy: [1, "each"], shop: "avocado" },
+      { item: "2346389", grams: 94, amount: "2 cups chopped romaine lettuce", buy: [1, "head"], shop: "romaine lettuce" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" }
+    ]
+  },
+  {
+    id: "recipe-beef-taco-lettuce-wraps",
+    name: "Beef Taco Lettuce Wraps",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Seasoned ground beef, corn, tomato and cheddar piled into cool romaine leaves with yogurt.",
+    steps: [
+      "Brown the ground beef in a skillet over medium-high heat for 5–6 minutes, breaking it up, then season with salt, pepper and a pinch of chili powder or cumin.",
+      "Stir in the corn and cook for 2 minutes more, until hot.",
+      "Fill the romaine leaves with the beef mixture, top with the tomato, cheddar and a spoonful of Greek yogurt, and serve."
+    ],
+    ingredients: [
+      { item: "173110", grams: 170, amount: "6 oz ground beef (93% lean)", buy: [1, "lb"], shop: "ground beef 93% lean" },
+      { item: "2346389", grams: 94, amount: "2 cups chopped romaine lettuce", buy: [1, "head"], shop: "romaine lettuce" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" },
+      { item: "168398", grams: 41, amount: "½ cups frozen corn", buy: [16, "oz bag"], shop: "frozen corn" },
+      { item: "328637", grams: 28, amount: "¼ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" }
+    ]
+  },
+  {
+    id: "recipe-tuna-kidney-bean-salad",
+    name: "Tuna & Kidney Bean Salad",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 10,
+    blurb: "A pantry lunch: tuna, kidney beans, spinach and tomato with a sharp lemon dressing.",
+    steps: [
+      "Drain the tuna and the kidney beans and add them to a large bowl.",
+      "Whisk the olive oil, lemon juice, salt and pepper, then pour over the beans and toss gently.",
+      "Fold in the spinach, tomato and finely chopped onion and divide between two plates."
+    ],
+    ingredients: [
+      { item: "334194", grams: 115, amount: "1 can (3 oz) tuna in water, drained", buy: [5, "oz can"], shop: "canned tuna in water" },
+      { item: "175194", grams: 177, amount: "1 cup canned kidney beans, drained", buy: [15, "oz can"], shop: "kidney beans" },
+      { item: "170000", grams: 28, amount: "¼ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" },
+      { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-salmon-rice-bowl-cucumber",
+    name: "Salmon Rice Bowl with Cucumber",
+    mealType: "Lunch",
+    servings: 1,
+    timeMinutes: 10,
+    blurb: "Canned salmon and cool cucumber over rice with avocado, tomato and lemon.",
+    steps: [
+      "Warm the rice in the microwave or a small pan with a splash of water.",
+      "Dice the cucumber, avocado and tomato, and flake the salmon.",
+      "Spoon the rice into a bowl and arrange the salmon, cucumber, avocado and tomato on top. Finish with the lemon juice, salt and pepper."
+    ],
+    ingredients: [
+      { item: "175175", grams: 145, amount: "1 can (5 oz) canned salmon, drained", buy: [6, "oz can"], shop: "canned salmon" },
+      { item: "168878", grams: 195, amount: "1 cup cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "168409", grams: 52, amount: "½ cups diced cucumber", buy: [1, "each"], shop: "cucumber" },
+      { item: "171705", grams: 75, amount: "½ medium avocados", buy: [1, "each"], shop: "avocado" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170457", grams: 50, amount: "½ medium tomatoes", buy: [2, "each"], shop: "tomatoes" }
+    ]
+  },
+  {
+    id: "recipe-crispy-tofu-slaw-wrap",
+    name: "Crispy Tofu Slaw Wrap",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Pan-crisped tofu with a crunchy cabbage-carrot slaw and lemony yogurt in warm tortillas.",
+    steps: [
+      "Pat the tofu dry, crumble it and season with salt and pepper. Heat the canola oil in a non-stick pan over medium-high heat and cook the tofu for 6–7 minutes, turning, until golden.",
+      "Toss the shredded cabbage and grated carrot with the lemon juice and a pinch of salt. Divide the yogurt between the tortillas and spread it over the middle.",
+      "Pile on the slaw and crispy tofu, roll up tightly and toast in a dry pan for 1 minute per side, if you like."
+    ],
+    ingredients: [
+      { item: "172475", grams: 227, amount: "8 oz firm tofu", buy: [16, "oz"], shop: "firm tofu" },
+      { item: "167535", grams: 84, amount: "2 medium flour tortillas (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "169975", grams: 178, amount: "2 cups shredded cabbage", buy: [1, "head"], shop: "cabbage" },
+      { item: "170393", grams: 122, amount: "2 medium carrots", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "172336", grams: 14, amount: "1 tbsp canola oil", buy: [24, "fl oz container"], shop: "canola oil" }
+    ]
+  },
+  {
+    id: "recipe-vegetable-barley-soup",
+    name: "Vegetable Barley Soup",
+    mealType: "Lunch",
+    servings: 4,
+    timeMinutes: 45,
+    blurb: "A big pot of comforting barley soup with mixed vegetables, peas and tomato.",
+    steps: [
+      "Melt the butter in a large pot over medium heat and cook the chopped onion and carrots for 5 minutes, until softened.",
+      "Add the tomato sauce, frozen mixed vegetables, barley and 5 cups water. Bring to a boil, then simmer for 25 minutes, until the barley is tender.",
+      "Stir in the peas and cook for 3 minutes more. Season with salt and pepper and ladle into bowls."
+    ],
+    ingredients: [
+      { item: "170285", grams: 471, amount: "3 cups cooked pearl barley", buy: [1, "lb"], shop: "pearl barley" },
+      { item: "170472", grams: 150, amount: "2 cups frozen mixed vegetables", buy: [16, "oz bag"], shop: "frozen mixed vegetables" },
+      { item: "170054", grams: 245, amount: "1 cup canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170393", grams: 122, amount: "2 medium carrots", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "173410", grams: 14, amount: "1 tbsp salted butter", buy: [16, "oz"], shop: "salted butter" },
+      { item: "170016", grams: 72, amount: "1 cup frozen peas", buy: [16, "oz bag"], shop: "frozen peas" }
+    ]
+  },
+  {
+    id: "recipe-turkey-spinach-meatballs",
+    name: "Turkey & Spinach Meatballs",
+    mealType: "Lunch",
+    servings: 4,
+    timeMinutes: 40,
+    blurb: "Tender ground turkey meatballs with spinach and onion, simmered in tomato sauce.",
+    steps: [
+      "Heat the oven to 400°F (200°C). Mix the ground turkey, finely chopped onion, half the parmesan, half the spinach, salt and pepper. Roll into 16 meatballs.",
+      "Brown the meatballs in an oven-safe skillet with the olive oil for 5 minutes, turning, then pour in the tomato sauce and scatter over the remaining spinach.",
+      "Bake for 18–20 minutes, until cooked through. Serve sprinkled with the remaining parmesan."
+    ],
+    ingredients: [
+      { item: "172850", grams: 681, amount: "1½ lb ground turkey (93% lean)", buy: [1, "lb"], shop: "ground turkey" },
+      { item: "168462", grams: 90, amount: "3 cups baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "170054", grams: 490, amount: "2 cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "171247", grams: 20, amount: "4 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-chicken-tortilla-soup",
+    name: "Chicken Tortilla Soup",
+    mealType: "Lunch",
+    servings: 4,
+    timeMinutes: 40,
+    blurb: "A brothy soup with shredded chicken, corn, black beans and tomato, topped with crisp tortilla strips and avocado.",
+    steps: [
+      "Cook the chicken breasts in a large pot of gently simmering salted water for 14–16 minutes, until cooked through. Shred with two forks and set aside; wipe the pot.",
+      "Warm the olive oil in the pot and cook the onion, black beans, corn, tomato sauce and 4 cups water for 15 minutes. Add the shredded chicken.",
+      "Meanwhile, toast the tortillas in a dry pan until crisp and slice into strips. Ladle the soup into bowls and top with the tortilla strips, avocado and a squeeze of lemon."
+    ],
+    ingredients: [
+      { item: "171077", grams: 340, amount: "2 boneless skinless chicken breasts (about 6 oz each)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "173735", grams: 172, amount: "1 cup canned black beans, drained", buy: [15, "oz can"], shop: "black beans" },
+      { item: "168398", grams: 82, amount: "1 cup frozen corn", buy: [16, "oz bag"], shop: "frozen corn" },
+      { item: "170054", grams: 245, amount: "1 cup canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170000", grams: 110, amount: "1 medium yellow onion", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "167535", grams: 84, amount: "2 medium flour tortillas (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "171705", grams: 150, amount: "1 medium avocado", buy: [1, "each"], shop: "avocado" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-tuna-rice-bowl-cucumber-tomato",
+    name: "Tuna Rice Bowl with Cucumber & Tomato",
+    mealType: "Lunch",
+    servings: 1,
+    timeMinutes: 10,
+    blurb: "Rice topped with tuna, cucumber, tomato and chickpeas with a spoonful of Greek yogurt.",
+    steps: [
+      "Warm the rice and spoon it into a bowl.",
+      "Drain the tuna and arrange it over the rice with the chickpeas, diced cucumber and chopped tomato.",
+      "Season with salt, pepper and a squeeze of lemon if you have it, and spoon the Greek yogurt over the top."
+    ],
+    ingredients: [
+      { item: "334194", grams: 115, amount: "1 can (3 oz) tuna in water, drained", buy: [5, "oz can"], shop: "canned tuna in water" },
+      { item: "168878", grams: 195, amount: "1 cup cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "173757", grams: 82, amount: "½ cups canned chickpeas, drained", buy: [15, "oz can"], shop: "chickpeas" },
+      { item: "168409", grams: 52, amount: "½ cups diced cucumber", buy: [1, "each"], shop: "cucumber" },
+      { item: "170457", grams: 50, amount: "½ medium tomatoes", buy: [2, "each"], shop: "tomatoes" },
+      { item: "330137", grams: 30, amount: "2 tbsp plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" }
+    ]
+  },
+  {
+    id: "recipe-crispy-bean-cheese-quesadilla",
+    name: "Crispy Bean & Cheese Quesadilla",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 15,
+    blurb: "Crisp tortillas filled with black beans, corn, cheddar and spinach, with cool yogurt for dipping.",
+    steps: [
+      "Mash the black beans lightly with a fork and season with salt and pepper. Stir in the corn and chopped spinach.",
+      "Spread the mixture over one half of each tortilla, scatter with cheddar, fold over and brush the outside with olive oil.",
+      "Toast in a skillet over medium heat for 2–3 minutes per side, until golden. Slice and serve with the Greek yogurt for dipping."
+    ],
+    ingredients: [
+      { item: "173735", grams: 172, amount: "1 cup canned black beans, drained", buy: [15, "oz can"], shop: "black beans" },
+      { item: "167535", grams: 84, amount: "2 medium flour tortillas (6-inch)", buy: [10, "package"], shop: "flour tortillas" },
+      { item: "168398", grams: 41, amount: "½ cups frozen corn", buy: [16, "oz bag"], shop: "frozen corn" },
+      { item: "328637", grams: 56, amount: "½ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-salmon-avocado-rice-cakes",
+    name: "Salmon & Avocado Rice Cakes",
+    mealType: "Lunch",
+    servings: 1,
+    timeMinutes: 10,
+    blurb: "Crisp rice cakes topped with canned salmon, smashed avocado, cucumber and lemon.",
+    steps: [
+      "Mash the avocado with the lemon juice and a pinch of salt.",
+      "Spread the avocado over the rice cakes and flake the salmon on top.",
+      "Finish with thin cucumber slices, a grind of black pepper and a pinch of hemp seeds."
+    ],
+    ingredients: [
+      { item: "170250", grams: 27, amount: "3 plain rice cakes", buy: [4, "oz bag"], shop: "rice cakes" },
+      { item: "175175", grams: 145, amount: "1 can (5 oz) canned salmon, drained", buy: [6, "oz can"], shop: "canned salmon" },
+      { item: "171705", grams: 75, amount: "½ medium avocados", buy: [1, "each"], shop: "avocado" },
+      { item: "168409", grams: 50, amount: "¼ medium cucumbers", buy: [1, "each"], shop: "cucumber" },
+      { item: "167746", grams: 15, amount: "¼ lemons", buy: [2, "lb bag"], shop: "lemons" },
+      { item: "170148", grams: 10, amount: "1 tbsp hemp seeds", buy: [8, "oz"], shop: "hemp seeds" }
+    ]
+  },
+  {
+    id: "recipe-chicken-fajita-rice-bowl",
+    name: "Chicken Fajita Rice Bowl",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 25,
+    blurb: "Sizzling chicken, bell pepper and onion over rice with cool Greek yogurt and fresh tomato.",
+    steps: [
+      "Slice the chicken breast into strips and season with salt, pepper and a pinch of chili powder or cumin.",
+      "Heat the olive oil in a skillet over medium-high heat and cook the chicken, sliced bell pepper and onion for 6–7 minutes, until the chicken is cooked through.",
+      "Spoon over the warm rice, then top with the chopped tomato and the Greek yogurt."
+    ],
+    ingredients: [
+      { item: "171077", grams: 170, amount: "1 boneless skinless chicken breast (about 6 oz)", buy: [1, "lb"], shop: "boneless skinless chicken breast" },
+      { item: "168878", grams: 390, amount: "2 cups cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "170427", grams: 119, amount: "1 medium green bell pepper", buy: [1, "each"], shop: "green bell pepper" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "330137", grams: 61, amount: "¼ cups plain nonfat Greek yogurt", buy: [32, "oz container"], shop: "plain nonfat greek yogurt" },
+      { item: "170457", grams: 100, amount: "1 medium tomato", buy: [2, "each"], shop: "tomatoes" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" }
+    ]
+  },
+  {
+    id: "recipe-pork-cabbage-rice-bowl",
+    name: "Pork & Cabbage Rice Bowl",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 20,
+    blurb: "Ground-style pork tenderloin sautéed with cabbage and carrot, served over rice.",
+    steps: [
+      "Cut the pork tenderloin into thin strips and season with salt and pepper.",
+      "Heat the olive oil in a skillet over medium-high heat and cook the pork for 4–5 minutes, until browned. Add the shredded cabbage and carrot and cook 4 minutes more.",
+      "Spoon the rice into two bowls, pile the pork and vegetables on top and add a squeeze of lemon and a pinch of red pepper flakes if you like."
+    ],
+    ingredients: [
+      { item: "168249", grams: 227, amount: "8 oz pork tenderloin", buy: [1, "lb"], shop: "pork tenderloin" },
+      { item: "168878", grams: 390, amount: "2 cups cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "169975", grams: 178, amount: "2 cups shredded cabbage", buy: [1, "head"], shop: "cabbage" },
+      { item: "170393", grams: 61, amount: "1 medium carrot", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 15, amount: "¼ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-chickpea-kale-pasta",
+    name: "Chickpea & Kale Pasta",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 25,
+    blurb: "Pasta tossed with chickpeas, kale and tomato sauce, finished with parmesan.",
+    steps: [
+      "Boil the pasta in salted water until al dente, adding the chopped kale for the last 2 minutes. Drain, keeping ½ cup of the pasta water.",
+      "Meanwhile, warm the olive oil in a skillet and cook the chickpeas and tomato sauce for 4 minutes. Season with salt, pepper and a pinch of red pepper flakes.",
+      "Toss the pasta and kale with the sauce, adding a splash of pasta water to loosen it. Finish with the parmesan and a squeeze of lemon."
+    ],
+    ingredients: [
+      { item: "169737", grams: 420, amount: "3 cups cooked pasta", buy: [1, "lb"], shop: "pasta" },
+      { item: "173757", grams: 164, amount: "1 cup canned chickpeas, drained", buy: [15, "oz can"], shop: "chickpeas" },
+      { item: "168421", grams: 134, amount: "2 cups chopped kale", buy: [1, "bunch"], shop: "kale" },
+      { item: "170054", grams: 245, amount: "1 cup canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "171247", grams: 15, amount: "3 tbsp grated parmesan", buy: [8, "oz"], shop: "grated parmesan cheese" },
+      { item: "171413", grams: 14, amount: "1 tbsp olive oil", buy: [17, "fl oz container"], shop: "olive oil" },
+      { item: "167746", grams: 30, amount: "½ lemons", buy: [2, "lb bag"], shop: "lemons" }
+    ]
+  },
+  {
+    id: "recipe-tofu-fried-rice",
+    name: "Tofu Fried Rice",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 25,
+    blurb: "Golden tofu, peas, carrot and rice tossed in a hot pan with sesame-style seeds.",
+    steps: [
+      "Press the tofu dry, cut it into cubes and season with salt and pepper. Heat half the canola oil in a large skillet over medium-high heat and fry the tofu for 6–8 minutes, turning, until golden. Set aside.",
+      "Add the remaining oil, the diced carrot and onion and cook for 3 minutes. Stir in the rice, peas and tofu and cook for 4 minutes more, stirring.",
+      "Season with salt, pepper and a dash of soy sauce or vinegar if you have it. Sprinkle with the sunflower seeds before serving."
+    ],
+    ingredients: [
+      { item: "172475", grams: 227, amount: "8 oz firm tofu", buy: [16, "oz"], shop: "firm tofu" },
+      { item: "168878", grams: 585, amount: "3 cups cooked white rice", buy: [1, "lb"], shop: "white rice" },
+      { item: "170016", grams: 72, amount: "1 cup frozen peas", buy: [16, "oz bag"], shop: "frozen peas" },
+      { item: "170393", grams: 122, amount: "2 medium carrots", buy: [1, "lb bag"], shop: "carrots" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "172336", grams: 14, amount: "1 tbsp canola oil", buy: [24, "fl oz container"], shop: "canola oil" },
+      { item: "170562", grams: 18, amount: "2 tbsp sunflower seeds", buy: [8, "oz"], shop: "sunflower seeds" }
+    ]
+  },
+  {
+    id: "recipe-turkey-couscous-stuffed-pepper",
+    name: "Turkey Couscous Stuffed Pepper",
+    mealType: "Lunch",
+    servings: 2,
+    timeMinutes: 45,
+    blurb: "Halved bell peppers stuffed with ground turkey, couscous, tomato and cheddar, then baked.",
+    steps: [
+      "Heat the oven to 375°F (190°C). Halve the bell peppers through the stem and scoop out the seeds.",
+      "Brown the ground turkey in a skillet for 5 minutes, breaking it up. Stir in the chopped onion, couscous, tomato sauce and half the cheddar; season with salt and pepper.",
+      "Pack the filling into the peppers, top with the remaining cheddar and bake for 25–30 minutes, until the peppers are tender."
+    ],
+    ingredients: [
+      { item: "170427", grams: 238, amount: "2 medium green bell peppers", buy: [1, "each"], shop: "green bell pepper" },
+      { item: "172850", grams: 227, amount: "8 oz ground turkey (93% lean)", buy: [1, "lb"], shop: "ground turkey" },
+      { item: "169700", grams: 157, amount: "1 cup cooked couscous", buy: [1, "lb"], shop: "couscous" },
+      { item: "170054", grams: 122, amount: "½ cups canned tomato sauce", buy: [15, "oz can"], shop: "canned tomato sauce" },
+      { item: "170000", grams: 55, amount: "½ medium yellow onions", buy: [2, "lb bag"], shop: "yellow onions" },
+      { item: "328637", grams: 28, amount: "¼ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" }
+    ]
+  },
+  {
+    id: "recipe-ham-style-egg-muffin-melt",
+    name: "Egg & Cheddar Rye Melt",
+    mealType: "Lunch",
+    servings: 1,
+    timeMinutes: 12,
+    blurb: "A knife-and-fork open melt: rye toast topped with spinach, tomato, egg and cheddar.",
+    steps: [
+      "Toast the rye bread. Wilt the spinach in a non-stick pan for 1 minute and set aside.",
+      "Fry the egg in the same pan to your liking, seasoning with salt and pepper.",
+      "Layer the toast with spinach, tomato and cheddar, slide the egg on top and return to the pan, covered, for 1 minute, until the cheese melts."
+    ],
+    ingredients: [
+      { item: "172684", grams: 64, amount: "2 slices rye bread", buy: [1, "package"], shop: "rye bread" },
+      { item: "171287", grams: 50, amount: "1 large egg", buy: [12, "large"], shop: "eggs" },
+      { item: "328637", grams: 28, amount: "¼ cups shredded cheddar", buy: [8, "oz"], shop: "cheddar cheese" },
+      { item: "168462", grams: 30, amount: "1 cup baby spinach", buy: [5, "oz"], shop: "baby spinach" },
+      { item: "170457", grams: 50, amount: "½ medium tomatoes", buy: [2, "each"], shop: "tomatoes" }
+    ]
+  },
 
   /* ================================ Dinner ================================ */
   {
