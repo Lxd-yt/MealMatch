@@ -55,6 +55,29 @@
       </div>
     </section>
 
+    <!-- Free sugar filter: works for everyone (restaurant items, takeout menus and homemade recipes) -->
+    <section class="card free-filter reveal reveal-delay-1" id="free-sugar-panel" aria-labelledby="free-sugar-title">
+      <div class="free-filter-row">
+        <div>
+          <h3 id="free-sugar-title">🥄 Sugar filter <span class="free-mark">FREE</span></h3>
+          <p class="section-sub" style="margin:4px 0 0">
+            Limit total sugars in grams per serving — on restaurant items, grocery items and homemade recipes. Only real items with a
+            published sugar value can pass; items where the source doesn’t publish sugar are hidden while a limit is on.
+          </p>
+        </div>
+        <form class="free-filter-controls" id="free-sugar-form" novalidate>
+          <label class="field free-sugar-field" for="free-max-sugar">
+            <span>Max sugar (g per serving)</span>
+            <input class="input" id="free-max-sugar" type="number" min="0" max="500" step="0.5" inputmode="decimal" placeholder="Any" />
+          </label>
+          <button class="btn btn-primary btn-sm" type="submit" id="free-sugar-apply">Apply</button>
+          <button class="btn btn-soft btn-sm" type="button" id="free-sugar-low" title="5 g of sugar or less per serving — the FDA “low” level">Low sugar (≤5 g)</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="free-sugar-reset">Clear</button>
+        </form>
+      </div>
+      <div class="free-filter-status section-sub" id="free-sugar-status" role="status" aria-live="polite"></div>
+    </section>
+
     <!-- NutriQuest Pro: advanced filters (unlocked with Pro, prompt for everyone else) -->
     <section class="card pro-panel reveal reveal-delay-1" id="pro-panel"></section>
 
@@ -182,6 +205,68 @@
 
     function hasActiveProFilters() {
       return proFilters.maxCarbs != null || proFilters.maxFat != null || proFilters.minDensity != null || proFilters.hideDislikes;
+    }
+
+    // ---------- Free sugar filter (not Pro) ----------
+    // Maximum grams of total sugars per serving; null = filter off. Works on every pool the
+    // page shows: restaurant menu items, Open Food Facts takeout items, grocery items and recipes.
+    const LOW_SUGAR_MAX = Number(NutriQuestAPI.LOW_SUGAR_MAX) || 5;
+    let freeMaxSugar = null;
+
+    // Grams of total sugars for a meal, or null when the source doesn't publish a value.
+    function mealSugar(meal) {
+      const s = meal ? meal.sugar : null;
+      return typeof s === "number" && Number.isFinite(s) && s >= 0 ? s : null;
+    }
+
+    function sugarText(value) {
+      return `${Math.round(value * 10) / 10}g`;
+    }
+
+    // The 5th macro box: sugars in grams per serving. When the source doesn't publish sugar the
+    // box shows a dash and says so — it is never filled in as 0 or guessed.
+    function sugarMacroBox(meal, forModal) {
+      const s = mealSugar(meal);
+      const label = forModal ? "Sugar" : "sugar";
+      if (s == null) {
+        return `<div class="macro-box sugar unknown" title="This source doesn’t publish a sugar value for this item"><strong>—</strong><span>${label} n/a</span></div>`;
+      }
+      return `<div class="macro-box sugar" title="Total sugars, grams per serving${forModal ? " (published value)" : ""}"><strong>${sugarText(s)}</strong><span>${label}</span></div>`;
+    }
+
+    function hasFreeSugarFilter() {
+      return freeMaxSugar != null;
+    }
+
+    function renderFreeSugarStatus() {
+      const status = document.getElementById("free-sugar-status");
+      if (status) {
+        status.textContent =
+          freeMaxSugar == null
+            ? ""
+            : `Sugar filter on: showing only real items with a published sugar value of ${sugarText(freeMaxSugar)} or less per serving.`;
+      }
+      const lowBtn = document.getElementById("free-sugar-low");
+      if (lowBtn) lowBtn.classList.toggle("selected-diet", freeMaxSugar === LOW_SUGAR_MAX);
+      const panel = document.getElementById("free-sugar-panel");
+      if (panel) panel.classList.toggle("active", freeMaxSugar != null);
+    }
+
+    // Sets (or clears, with null) the free sugar limit and redraws the list.
+    function setFreeMaxSugar(value) {
+      freeMaxSugar = value == null || !Number.isFinite(Number(value)) ? null : Math.max(0, Math.min(500, Number(value)));
+      const input = document.getElementById("free-max-sugar");
+      if (input) input.value = freeMaxSugar == null ? "" : String(freeMaxSugar);
+      renderFreeSugarStatus();
+      renderMeals();
+    }
+
+    function readFreeSugarInput() {
+      const input = document.getElementById("free-max-sugar");
+      const raw = input ? String(input.value).trim() : "";
+      if (raw === "") return null;
+      const n = Number(raw);
+      return Number.isFinite(n) && n >= 0 ? Math.min(n, 500) : null;
     }
 
     function renderProPanel() {
@@ -453,6 +538,14 @@
       if (currentCategory !== "All") {
         list = list.filter((m) => mealCategory(m) === currentCategory);
       }
+      // Free sugar filter: applies for everyone, Pro or not. Only items whose source publishes
+      // sugar (grams per serving) at or below the limit pass; unknown sugar never passes.
+      if (hasFreeSugarFilter()) {
+        list = list.filter((m) => {
+          const s = mealSugar(m);
+          return s != null && s <= freeMaxSugar + 1e-9;
+        });
+      }
       const proActive = NutriQuest.pro.isPro();
       // Pro filters only apply while Pro is active; anything else ignores them.
       if (proActive && hasActiveProFilters()) {
@@ -482,21 +575,41 @@
 
       if (!list.length) {
         countNote.style.display = "none";
-        if (lastFound && proActive && hasActiveProFilters()) {
+        const proFiltering = proActive && hasActiveProFilters();
+        if (lastFound && (hasFreeSugarFilter() || proFiltering)) {
+          const sugarOn = hasFreeSugarFilter();
+          const title = sugarOn
+            ? `No real items with published sugar fit ${sugarText(freeMaxSugar)} or less per serving`
+            : "No real items pass your Pro filters";
+          const tips = [];
+          if (sugarOn) {
+            tips.push("items where the source doesn’t publish sugar stay hidden while the sugar filter is on");
+          }
+          if (proFiltering) {
+            tips.push("raise the carb/fat limits, lower the protein-per-100-kcal minimum, or turn off “strictly hide dislikes”");
+          }
           mealsContainer.innerHTML = `
             <div class="empty-state">
-              <h3>No real items pass your Pro filters</h3>
-              <p style="margin-top:8px">Try raising the carb/fat limits, lowering the protein-per-100-kcal minimum, or turning off “strictly hide dislikes”.</p>
+              <h3>${title}</h3>
+              <p style="margin-top:8px">Try a higher sugar limit, or clear the sugar filter to see every item again${tips.length ? ` — and ${tips.join("; ")}` : ""}.</p>
               <div class="pill-group" style="justify-content:center;margin-top:16px">
-                <button class="btn btn-soft btn-sm" type="button" id="pro-empty-reset-btn">Reset Pro filters</button>
+                ${proFiltering ? `<button class="btn btn-soft btn-sm" type="button" id="pro-empty-reset-btn">Reset Pro filters</button>` : ""}
+                ${sugarOn ? `<button class="btn btn-primary btn-sm" type="button" id="sugar-empty-clear-btn">Clear sugar filter</button>` : ""}
               </div>
             </div>`;
-          const emptyReset = document.getElementById("pro-empty-reset-btn");
-          if (emptyReset) {
-            emptyReset.addEventListener("click", () => {
+          const emptyProReset = document.getElementById("pro-empty-reset-btn");
+          if (emptyProReset) {
+            emptyProReset.addEventListener("click", () => {
               proFilters = { maxCarbs: null, maxFat: null, minDensity: null, hideDislikes: false };
               renderProPanel();
               renderMeals();
+            });
+          }
+          const emptySugarClear = document.getElementById("sugar-empty-clear-btn");
+          if (emptySugarClear) {
+            emptySugarClear.addEventListener("click", () => {
+              setFreeMaxSugar(null);
+              NutriQuest.toast("Sugar filter cleared");
             });
           }
           return;
@@ -598,11 +711,12 @@
                   <div class="meal-restaurant">${NutriQuest.escapeHtml(m.chain || m.source)} · ${NutriQuest.escapeHtml(m.serving || "")}</div>
                   <h3 style="margin-top:3px;font-size:1.06rem">${NutriQuest.escapeHtml(m.name)}</h3>
                 </div>
-                <div class="macro-row">
+                <div class="macro-row five">
                   <div class="macro-box kcal"><strong>${m.kcal}</strong><span>kcal</span></div>
                   <div class="macro-box protein"><strong>${m.protein}g</strong><span>protein</span></div>
                   <div class="macro-box"><strong>${m.carbs}g</strong><span>carbs</span></div>
                   <div class="macro-box"><strong>${m.fat}g</strong><span>fat</span></div>
+                  ${sugarMacroBox(m, false)}
                 </div>
                 <div class="meal-ingredients-preview">
                   ${m.hasDislike ? `<span style="color:#be123c;font-weight:700">⚠ Contains ${NutriQuest.escapeHtml(m.dislikeHits[0])} · </span>` : ""}
@@ -694,15 +808,19 @@
 
       const tagsHtml = [
         ...(meal.reasons || []).map((r) => `<span class="tag like">${NutriQuest.escapeHtml(r)}</span>`),
-        ...(meal.tags || []).slice(0, 4).map((t) => `<span class="tag">${NutriQuest.escapeHtml(t)}</span>`)
+        // Show every tag (the tag list is capped at 6, with Low Sugar always kept when it applies).
+        ...(meal.tags || []).slice(0, 6).map((t) => `<span class="tag">${NutriQuest.escapeHtml(t)}</span>`)
       ].join("");
       document.getElementById("modal-tags").innerHTML = tagsHtml;
 
-      document.getElementById("modal-macros").innerHTML = `
+      const modalMacros = document.getElementById("modal-macros");
+      modalMacros.classList.add("five");
+      modalMacros.innerHTML = `
         <div class="macro-box kcal"><strong>${meal.kcal}</strong><span>Calories</span></div>
         <div class="macro-box protein"><strong>${meal.protein}g</strong><span>Protein</span></div>
         <div class="macro-box"><strong>${meal.carbs}g</strong><span>Carbs</span></div>
         <div class="macro-box"><strong>${meal.fat}g</strong><span>Fat</span></div>
+        ${sugarMacroBox(meal, true)}
       `;
 
       const ingBox = document.getElementById("modal-ingredients");
@@ -757,7 +875,7 @@
               lookupResult.innerHTML = `
               <div class="nutrition-lookup-box">
                 <strong>${NutriQuest.escapeHtml(info.product)}</strong> — per 100 g via Open Food Facts:
-                <strong>${info.kcal} kcal</strong> · ${info.protein}g protein · ${info.carbs}g carbs · ${info.fat}g fat
+                <strong>${info.kcal} kcal</strong> · ${info.protein}g protein · ${info.carbs}g carbs · ${info.fat}g fat · ${info.sugar == null ? "sugar not published" : `${info.sugar}g sugar`}
                 ${info.basis ? `<div class="section-sub" style="font-size:0.76rem;margin-top:4px">Matched product serving basis: ${NutriQuest.escapeHtml(info.basis)}</div>` : ""}
               </div>
             `;
@@ -908,6 +1026,8 @@
               protein: meal.protein,
               carbs: meal.carbs,
               fat: meal.fat,
+              // Grams of total sugars per serving, or null when the source doesn't publish it.
+              sugar: mealSugar(meal),
               source: meal.source || "",
               storeType: isGrocery ? "grocery" : "restaurant",
               // Grocery only: snapshot of the store the hand-off should use (null = no store picked).
@@ -992,6 +1112,33 @@
         }
       });
     });
+
+    // Free sugar filter: works for everyone whether or not Pro is active.
+    const freeSugarForm = document.getElementById("free-sugar-form");
+    if (freeSugarForm) {
+      freeSugarForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        setFreeMaxSugar(readFreeSugarInput());
+        NutriQuest.toast(hasFreeSugarFilter() ? `Showing items with ${sugarText(freeMaxSugar)} of sugar or less per serving` : "Sugar filter cleared");
+      });
+    }
+    const freeSugarLow = document.getElementById("free-sugar-low");
+    if (freeSugarLow) {
+      freeSugarLow.addEventListener("click", () => {
+        // Quick set "Low Sugar" (5 g or less per serving); pressing it again clears the filter.
+        const next = freeMaxSugar === LOW_SUGAR_MAX ? null : LOW_SUGAR_MAX;
+        setFreeMaxSugar(next);
+        NutriQuest.toast(next == null ? "Sugar filter cleared" : "Sugar filter: 5 g or less per serving");
+      });
+    }
+    const freeSugarReset = document.getElementById("free-sugar-reset");
+    if (freeSugarReset) {
+      freeSugarReset.addEventListener("click", () => {
+        setFreeMaxSugar(null);
+        NutriQuest.toast("Sugar filter cleared");
+      });
+    }
+    renderFreeSugarStatus();
 
     renderProPanel();
     // When the account's Pro row finishes loading (or changes), redraw the Pro UI.

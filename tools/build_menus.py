@@ -6,6 +6,10 @@
 - Applies tools/user_chains.json: tags already-known chains with a category, adds short-name
   aliases (e.g. "Rally's" -> Checkers) so they share the chain's keys and items, and appends
   new user-requested chains (matched with curated, non-generic brand keys; see apply_user_chains).
+- Writes `sugar` (grams of total sugars per serving, from Open Food Facts `nutriments.sugars_100g`
+  scaled to the item's serving basis) only when the product publishes it, plus a "Low Sugar" tag
+  at 5 g or less per serving. To add sugar to an existing menus-data.js without re-querying every
+  chain, run tools/refresh_menu_sugar.py.
 - Writes menus-data.js (workspace) + chain_final.json (labels + keys + categories, for CHAIN_DEFS).
 
 Usage:  python tools/build_menus.py [pilot]
@@ -18,6 +22,9 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 API = "https://search.openfoodfacts.org/search"
 FIELDS = "product_name,brands,nutriments,serving_size,quantity,ingredients_text,code"
 UA = {"User-Agent": "NutriQuestMenuBuilder/2.0 (educational demo)"}
+# "Low Sugar": 5 g or less of total sugars per serving (FDA "low" nutrient level), applied to
+# the item's serving basis. Items with no published sugars_100g never get the tag.
+LOW_SUGAR_MAX = 5.0
 HERE = os.path.dirname(os.path.abspath(__file__))
 CANDIDATES = os.path.join(HERE, "chain_candidates.json")
 USER_CHAINS = os.path.join(HERE, "user_chains.json")
@@ -253,7 +260,7 @@ def infer_category(name):
     return "Entrees"
 
 
-def infer_tags(name, kcal, protein, carbs, fat):
+def infer_tags(name, kcal, protein, carbs, fat, sugar=None):
     tags = []
     n = name.lower()
     if protein >= 25 and kcal > 0:
@@ -264,12 +271,15 @@ def infer_tags(name, kcal, protein, carbs, fat):
         tags.append("Keto")
     if 0 < kcal <= 400:
         tags.append("Low Calorie")
+    if sugar is not None and sugar <= LOW_SUGAR_MAX:
+        tags.append("Low Sugar")
     if not re.search(MEAT_WORDS, n) and not re.search(r"fish|shrimp|gelatin|lard|tallow", n):
         if not re.search(r"\b(cheese|milk|cream|butter|yogurt|egg|ranch|mayo|parmesan|cheddar|mozzarella)\b", n):
             tags.append("Vegan")
         if not re.search(r"\b(beef|chicken|pork|steak)\b", n):
             tags.append("Vegetarian")
-    return tags[:5]
+    # Keep "Low Sugar" when it is present (one extra slot), otherwise the historical 5-tag cap.
+    return tags[:6] if "Low Sugar" in tags else tags[:5]
 
 
 def normalize_hit(hit, chain):
@@ -287,6 +297,10 @@ def normalize_hit(hit, chain):
     protein = to_float(n.get("proteins_100g"))
     carbs = to_float(n.get("carbohydrates_100g"))
     fat = to_float(n.get("fat_100g"))
+    # Total sugars (g per 100 g) as published by Open Food Facts; None when absent (never 0 by default).
+    sugar = to_float(n.get("sugars_100g"))
+    if sugar is not None and not (0 <= sugar <= 100):
+        sugar = None
 
     if (protein or 0) > 100 or (carbs or 0) > 100 or (fat or 0) > 100 or (kcal or 0) > 950:
         if (kcal or 0) > 950 and (protein or 0) > 100:
@@ -329,6 +343,15 @@ def normalize_hit(hit, chain):
         carbs_s = int(carbs_s)
     if fat_s == int(fat_s):
         fat_s = int(fat_s)
+    sugar_s = None
+    if sugar is not None:
+        sugar_s = round(sugar * factor, 1)
+        if sugar_s == int(sugar_s):
+            sugar_s = int(sugar_s)
+        # Total sugars cannot exceed total carbohydrate; an OFF row that says so (beyond rounding)
+        # is inconsistent, so its sugar value is treated as not published.
+        if sugar_s > carbs_s + 1.0:
+            sugar_s = None
 
     ing_text = str(hit.get("ingredients_text") or "").strip()
     ingredients = []
@@ -341,11 +364,11 @@ def normalize_hit(hit, chain):
         ingredients = [{"name": name}]
 
     category = infer_category(name)
-    tags = infer_tags(name, kcal_s, protein_s, carbs_s, fat_s)
+    tags = infer_tags(name, kcal_s, protein_s, carbs_s, fat_s, sugar_s)
 
     code = str(hit.get("code") or "")
     slug = re.sub(r"[^a-z0-9]+", "-", chain.lower()).strip("-")
-    return {
+    item = {
         "id": f"off-{slug}-{code or abs(hash((chain, name.lower())))}",
         "chain": chain,
         "name": name,
@@ -360,6 +383,9 @@ def normalize_hit(hit, chain):
         "tags": tags,
         "source": "Open Food Facts",
     }
+    if sugar_s is not None:
+        item["sugar"] = sugar_s
+    return item
 
 
 def fetch_page(query, page, page_size=100):

@@ -30,8 +30,13 @@ FDC_URLS = [
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
 
 # USDA nutrient ids: 1008 energy kcal, 1003 protein, 1005 carbohydrate, 1004 fat, 1079 fiber,
-# 1062 energy kJ, 2047/2048 Atwater energy kcal. (All per 100 g.)
-WANT = {"1008", "1003", "1005", "1004", "1079", "1062", "2047", "2048"}
+# 1062 energy kJ, 2047/2048 Atwater energy kcal, 2000 total sugars incl. NLEA, 1063 total sugars.
+# (All per 100 g.)  Sugar is written only when USDA publishes a value — never assumed to be 0.
+WANT = {"1008", "1003", "1005", "1004", "1079", "1062", "2047", "2048", "2000", "1063"}
+
+# "Low Sugar" tag: 5 g or less of total sugars per serving — the FDA "low" nutrient level
+# (5 g or less per reference amount). Grocery items are shown per 100 g, so per 100 g here.
+LOW_SUGAR_MAX = 5.0
 
 # Curated list: (fdc_id, display name, hand-off search term, grocery category, diet flags, extra tags)
 # Diet flags: v=vegan, g=vegetarian (not vegan), f=gluten-free, d=dairy-free, n=contains nuts,
@@ -259,6 +264,13 @@ def build_item(entry, rec):
     carbs = float(rec.get("1005") or 0)
     fat = float(rec.get("1004") or 0)
     fiber = rec.get("1079")
+    # Total sugars (g per 100 g): "Sugars, total including NLEA" (2000) first, else "Sugars, Total" (1063).
+    # Missing in USDA → the item simply has no sugar value; it is never treated as 0.
+    sugar = rec.get("2000")
+    if sugar is None:
+        sugar = rec.get("1063")
+    if sugar is not None and not (0 <= float(sugar) <= 100):
+        sugar = None
 
     kcal_r = round1(kcal)
     protein_r, carbs_r, fat_r = round1(protein), round1(carbs), round1(fat)
@@ -277,6 +289,8 @@ def build_item(entry, rec):
         tags.append("Keto")
     if 0 < kcal_r <= 100:
         tags.append("Low Calorie")
+    if sugar is not None and round1(sugar) <= LOW_SUGAR_MAX:
+        tags.append("Low Sugar")
     if "s" in flags:
         tags.append("Seafood")
     if "p" in flags and "Pork" not in extras:
@@ -312,6 +326,8 @@ def build_item(entry, rec):
     }
     if fiber is not None:
         item["fiber"] = round1(fiber)
+    if sugar is not None:
+        item["sugar"] = round1(sugar)
     return item, None
 
 

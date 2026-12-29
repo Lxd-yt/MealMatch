@@ -22,7 +22,10 @@ window.NUTRIQUEST_OPTIONS = {
     "Vegan",
     "Gluten-Free",
     "Dairy-Free",
-    "Low Calorie"
+    "Low Calorie",
+    // Low Sugar = 5 g or less of total sugars per serving (FDA "low" level). Only meals whose
+    // source publishes sugar can match it; items without a published value don't.
+    "Low Sugar"
   ]
 };
 

@@ -4366,3 +4366,150 @@ select.input {
     transition: none;
   }
 }
+
+/* ============ Sugar: grams per serving on cards, modal, order + free sugar filter ============ */
+
+.macro-row.five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.macro-row.five .macro-box {
+  padding: 8px 3px;
+}
+
+.macro-row.five .macro-box strong {
+  font-size: 0.86rem;
+}
+
+.macro-row.five .macro-box span {
+  font-size: 0.63rem;
+  letter-spacing: 0.01em;
+}
+
+.macro-box.sugar {
+  background: #fdf2f8;
+}
+
+.macro-box.sugar strong {
+  color: #9d174d;
+}
+
+.macro-box.sugar.unknown strong {
+  color: var(--text-muted);
+}
+
+/* Free sugar filter (never Pro-gated) */
+.free-filter {
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  border-left: 4px solid #ec4899;
+}
+
+.free-filter.active {
+  border-left-color: #be185d;
+  box-shadow: 0 0 0 1px rgba(190, 24, 93, 0.18), var(--shadow-sm, 0 2px 8px rgba(15, 23, 42, 0.06));
+}
+
+.free-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.free-filter-row > div:first-child {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.free-filter-row h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.02rem;
+  margin: 0;
+}
+
+.free-mark {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #9d174d;
+  background: #fdf2f8;
+  border: 1px solid #fbcfe8;
+}
+
+.free-filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0;
+}
+
+.free-sugar-field {
+  margin-bottom: 0;
+  gap: 5px;
+}
+
+.free-sugar-field span {
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--text-muted);
+}
+
+.free-sugar-field .input {
+  width: 150px;
+  min-width: 0;
+}
+
+.free-filter-status {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #9d174d;
+}
+
+.free-filter-status:empty {
+  display: none;
+}
+
+#free-sugar-low.selected-diet {
+  background: #fdf2f8;
+  border-color: #ec4899;
+  color: #9d174d;
+}
+
+@media (max-width: 560px) {
+  .free-filter {
+    padding: 14px;
+  }
+
+  .free-filter-controls {
+    width: 100%;
+  }
+
+  .free-sugar-field {
+    flex: 1 1 100%;
+  }
+
+  .free-sugar-field .input {
+    width: 100%;
+  }
+
+  .macro-row.five {
+    gap: 4px;
+  }
+
+  .macro-row.five .macro-box strong {
+    font-size: 0.8rem;
+  }
+
+  .macro-row.five .macro-box span {
+    font-size: 0.58rem;
+  }
+}

@@ -119,7 +119,7 @@
       for (const orderKey of ["pendingOrder", "lastOrder"]) {
         const o = st[orderKey];
         if (o && o.mealId === id && o.name) {
-          return { id: o.mealId, name: o.name, chain: o.chain || "", serving: o.serving || "", kcal: o.kcal, protein: o.protein, carbs: o.carbs, fat: o.fat, source: o.source || "", category: o.category || "" };
+          return { id: o.mealId, name: o.name, chain: o.chain || "", serving: o.serving || "", kcal: o.kcal, protein: o.protein, carbs: o.carbs, fat: o.fat, sugar: typeof o.sugar === "number" ? o.sugar : null, source: o.source || "", category: o.category || "" };
         }
       }
       return null;
@@ -191,6 +191,7 @@
             .map((v, i) => {
               const isBest = i === row.bestIndex;
               const hint = row.best === "high" ? "Highest" : "Lowest";
+              if (v == null) return `<td class="unknown" title="This source doesn’t publish a sugar value for this item">Not published</td>`;
               return `<td class="${isBest ? "best" : ""}">${fmt(v)} ${esc(row.unit)}${isBest ? ` <span class="best-flag" title="Best in this row">✓ ${hint}</span>` : ""}</td>`;
             })
             .join("");
@@ -217,7 +218,7 @@
         <div class="card compare-summary reveal">
           <h3>Quick read</h3>
           <div class="summary-tags" style="margin-top:10px">${bestLines || `<span class="section-sub">Not enough data to pick winners — nutrition values are missing.</span>`}</div>
-          <p class="helper-note" style="margin:12px 0 0">“Best” means the highest protein / protein-per-100-kcal or the lowest calories / carbs / fat among the meals shown. It is not medical advice.</p>
+          <p class="helper-note" style="margin:12px 0 0">“Best” means the highest protein / protein-per-100-kcal or the lowest calories / carbs / fat among the meals shown; sugar is marked lowest only when every meal has a published sugar value. It is not medical advice.</p>
         </div>
         <div class="compare-table-wrap card reveal">
           <table class="compare-table">

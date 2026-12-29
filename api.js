@@ -15,6 +15,11 @@
   // and looked up again instead of being shown.
   const MENU_CACHE_VERSION = 2;
 
+  // "Low Sugar": 5 g or less of total sugars per serving — the FDA "low" nutrient level.
+  // Used for the Low Sugar tag (diet preference) and the free sugar filter's quick button.
+  // Items with no published sugar value never get the tag and never pass a sugar filter.
+  const LOW_SUGAR_MAX = 5;
+
   // All supported chain labels with normalized name match keys
   const CHAIN_DEFS = [
     { label: "McDonald's", keys: ["mcdonalds", "mcdonald"] },
@@ -1169,6 +1174,10 @@
     let protein = 0;
     let carbs = 0;
     let fat = 0;
+    // Total sugars are summed only when EVERY ingredient has a USDA sugar value. If any
+    // ingredient has no published value the recipe's sugar is unknown (null), never treated as 0.
+    let sugar = 0;
+    let sugarKnown = items.length > 0;
     for (const ing of items) {
       const it = index[ing.itemId];
       const f = ing.grams / 100;
@@ -1176,14 +1185,22 @@
       protein += Number(it.protein) * f;
       carbs += Number(it.carbs) * f;
       fat += Number(it.fat) * f;
+      if (hasSugar(it)) sugar += Number(it.sugar) * f;
+      else sugarKnown = false;
     }
     return {
       servings,
       kcal: Math.round(kcal / servings),
       protein: round1(protein / servings),
       carbs: round1(carbs / servings),
-      fat: round1(fat / servings)
+      fat: round1(fat / servings),
+      sugar: sugarKnown ? round1(sugar / servings) : null
     };
+  }
+
+  // True only when the item carries a real published sugar value in grams (0 is valid; missing is not).
+  function hasSugar(item) {
+    return Boolean(item) && typeof item.sugar === "number" && Number.isFinite(item.sugar) && item.sugar >= 0;
   }
 
   // Diet tags are true only when every ingredient qualifies; "Contains …" tags flag allergens
@@ -1204,6 +1221,7 @@
     if (totals.protein >= 20) tags.push("High Protein");
     if (totals.kcal <= 400) tags.push("Low Calorie");
     if (totals.carbs <= 20) tags.push("Low Carb");
+    if (totals.sugar != null && totals.sugar <= LOW_SUGAR_MAX) tags.push("Low Sugar");
     if (any("Nuts")) tags.push("Contains Nuts");
     if (any("Seafood")) tags.push("Contains Seafood");
     if (any("Pork")) tags.push("Contains Pork");
@@ -1229,6 +1247,8 @@
       protein: t.protein,
       carbs: t.carbs,
       fat: t.fat,
+      // Grams of total sugars per serving (null when an ingredient has no USDA sugar value).
+      sugar: t.sugar,
       tags: recipeTags(recipe),
       ingredients: items.map((i) => ({ name: i.name, measure: i.amount })),
       recipeIngredients: items,
@@ -1632,20 +1652,24 @@
     return "Entrees";
   }
 
-  function inferTagsJS(name, kcal, protein, carbs, fat) {
+  // `sugar` is grams of total sugars per serving, or null/undefined when the source doesn't publish it.
+  function inferTagsJS(name, kcal, protein, carbs, fat, sugar) {
     const tags = [];
     const n = String(name || "").toLowerCase();
     if (protein >= 25 && kcal > 0) tags.push("High Protein");
     if (protein >= 15 && carbs <= 15 && kcal > 0) tags.push("Low Carb");
     if (protein >= 15 && carbs <= 8 && fat >= 8) tags.push("Keto");
     if (kcal > 0 && kcal <= 400) tags.push("Low Calorie");
+    const sugarKnown = typeof sugar === "number" && Number.isFinite(sugar) && sugar >= 0;
+    if (sugarKnown && sugar <= LOW_SUGAR_MAX) tags.push("Low Sugar");
     if (!MEAT_RE.test(n) && !/fish|shrimp|gelatin|lard|tallow/.test(n)) {
       if (!/\b(cheese|milk|cream|butter|yogurt|egg|ranch|mayo|parmesan|cheddar|mozzarella)\b/.test(n)) {
         tags.push("Vegan");
       }
       if (!/\b(beef|chicken|pork|steak)\b/.test(n)) tags.push("Vegetarian");
     }
-    return tags.slice(0, 5);
+    // Keep "Low Sugar" when it applies (one extra slot), otherwise the historical 5-tag cap.
+    return tags.includes("Low Sugar") ? tags.slice(0, 6) : tags.slice(0, 5);
   }
 
   function cleanOFFName(name, chain) {
@@ -1683,6 +1707,9 @@
     let protein = offToFloat(n.proteins_100g) || 0;
     let carbs = offToFloat(n.carbohydrates_100g) || 0;
     let fat = offToFloat(n.fat_100g) || 0;
+    // Total sugars per 100 g as published by Open Food Facts; null when absent (never assumed 0).
+    let sugar = offToFloat(n.sugars_100g);
+    if (sugar != null && !(sugar >= 0 && sugar <= 100)) sugar = null;
 
     if (protein > 100 || carbs > 100 || fat > 100 || (kcal || 0) > 950) {
       if ((kcal || 0) > 950 && protein > 100) {
@@ -1690,6 +1717,7 @@
         protein /= 100;
         carbs /= 100;
         fat /= 100;
+        if (sugar != null) sugar /= 100;
       } else if ((kcal || 0) > 950) {
         kcal = kcal / 4.184;
       }
@@ -1717,6 +1745,10 @@
     const proteinS = Math.round(protein * factor * 10) / 10;
     const carbsS = Math.round(carbs * factor * 10) / 10;
     const fatS = Math.round(fat * factor * 10) / 10;
+    let sugarS = sugar == null ? null : Math.round(sugar * factor * 10) / 10;
+    // Total sugars cannot exceed total carbohydrate; an inconsistent crowd-sourced row (beyond
+    // rounding) is treated as not publishing sugar rather than showing a nonsense number.
+    if (sugarS != null && sugarS > carbsS + 1) sugarS = null;
     if (kcalS <= 0 || kcalS > 2000) return null;
 
     const ingText = String(hit.ingredients_text || "").trim();
@@ -1733,7 +1765,7 @@
 
     const category = inferCategoryJS(name);
     const slug = normText(chain).replace(/\s+/g, "-");
-    return {
+    const item = {
       id: `off-live-${slug}-${hit.code || Math.random().toString(36).slice(2, 9)}`,
       chain,
       name,
@@ -1746,9 +1778,11 @@
       protein: proteinS,
       carbs: carbsS,
       fat: fatS,
-      tags: inferTagsJS(name, kcalS, proteinS, carbsS, fatS),
+      tags: inferTagsJS(name, kcalS, proteinS, carbsS, fatS, sugarS),
       source: "Open Food Facts"
     };
+    if (sugarS != null) item.sugar = sugarS;
+    return item;
   }
 
   /* ============ Menu merging helpers ============ */
@@ -1886,6 +1920,9 @@
     handoffUrl,
     handoffQuery,
     HANDOFF_PROVIDERS,
+    // Sugar: 5 g or less of total sugars per serving counts as "Low Sugar".
+    LOW_SUGAR_MAX,
+    hasSugar,
     // Grocery mode
     GROCERY_HANDOFF_PROVIDERS,
     GROCERY_CHAINS,
@@ -2167,7 +2204,14 @@
           const protein = Math.round(get("Protein") * factor * 10) / 10;
           const carbs = Math.round(get("Carbohydrate, by difference") * factor * 10) / 10;
           const fat = Math.round(get("Total lipid (fat)") * factor * 10) / 10;
-          return {
+          // Total sugars only when the USDA record actually lists the nutrient (never defaulted to 0).
+          const sugarEntry = nutrients.find((n) =>
+            /^(total sugars|sugars,?\s*total(\s+including\s+nlea)?|sugars,\s*total)$/i.test(String(n.nutrientName || "").trim())
+          );
+          const sugarRaw = sugarEntry ? Number(sugarEntry.value) : NaN;
+          let sugar = Number.isFinite(sugarRaw) && sugarRaw >= 0 && sugarRaw <= 100 ? Math.round(sugarRaw * factor * 10) / 10 : null;
+          if (sugar != null && sugar > carbs + 1) sugar = null; // sugars can't exceed total carbohydrate
+          const item = {
             id: `usda-${f.fdcId}`,
             chain: brand ? formatTitle(brand) : "USDA FoodData Central",
             name,
@@ -2180,9 +2224,11 @@
             protein,
             carbs,
             fat,
-            tags: inferTagsJS(name, kcal, protein, carbs, fat),
+            tags: inferTagsJS(name, kcal, protein, carbs, fat, sugar),
             source: brand ? `USDA · ${formatTitle(brand)}` : "USDA FoodData Central"
           };
+          if (sugar != null) item.sugar = sugar;
+          return item;
         })
         .filter(Boolean);
     },
@@ -2270,12 +2316,18 @@
         const protein = offToFloat(n.proteins_100g);
         if (kcal == null && protein == null) continue;
         const item = normalizeOFFProduct(h, null);
+        const sugar100 = offToFloat(n.sugars_100g);
+        const carbs100 = offToFloat(n.carbohydrates_100g) || 0;
+        let sugar = sugar100 != null && sugar100 >= 0 && sugar100 <= 100 ? Math.round(sugar100 * 10) / 10 : null;
+        if (sugar != null && sugar > carbs100 + 1) sugar = null; // sugars can't exceed total carbohydrate
         return {
           product: formatTitle(h.product_name || ingredientName),
           kcal: Math.round(kcal || item?.kcal || 0),
           protein: Math.round((protein || 0) * 10) / 10,
-          carbs: Math.round((offToFloat(n.carbohydrates_100g) || 0) * 10) / 10,
+          carbs: Math.round(carbs100 * 10) / 10,
           fat: Math.round((offToFloat(n.fat_100g) || 0) * 10) / 10,
+          // Grams of total sugars per 100 g, or null when Open Food Facts doesn't publish it.
+          sugar,
           basis: item?.serving || "Per 100 g"
         };
       }

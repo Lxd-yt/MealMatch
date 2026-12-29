@@ -536,11 +536,16 @@
           <div style="flex:1;min-width:0">
             <div class="meal-restaurant">${esc(isGroceryOrder ? order.category || order.chain || order.source || "Grocery" : order.chain || order.source || "Meal")} · ${esc(order.serving || "")}</div>
             <h3 style="margin-top:3px;font-size:1.15rem">${esc(order.name)}</h3>
-            <div class="macro-row" style="margin-top:10px">
+            <div class="macro-row five" style="margin-top:10px">
               <div class="macro-box kcal"><strong>${esc(order.kcal)}</strong><span>kcal</span></div>
               <div class="macro-box protein"><strong>${esc(order.protein)}g</strong><span>protein</span></div>
               <div class="macro-box"><strong>${esc(order.carbs)}g</strong><span>carbs</span></div>
               <div class="macro-box"><strong>${esc(order.fat)}g</strong><span>fat</span></div>
+              ${
+                typeof order.sugar === "number" && Number.isFinite(order.sugar)
+                  ? `<div class="macro-box sugar" title="Total sugars, grams per serving"><strong>${esc(Math.round(order.sugar * 10) / 10)}g</strong><span>sugar</span></div>`
+                  : `<div class="macro-box sugar unknown" title="This source doesn’t publish a sugar value for this item"><strong>—</strong><span>sugar n/a</span></div>`
+              }
             </div>
           </div>
         </div>

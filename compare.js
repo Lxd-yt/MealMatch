@@ -44,7 +44,7 @@
   // Table rows for the comparison. `best` is "high", "low" or null.
   function rows(meals) {
     const list = (meals || []).filter(Boolean);
-    return [
+    const base = [
       { key: "kcal", label: "Calories", unit: "kcal", best: "low", value: (m) => Number(m.kcal) || 0 },
       { key: "protein", label: "Protein", unit: "g", best: "high", value: (m) => Number(m.protein) || 0 },
       { key: "density", label: "Protein per 100 kcal", unit: "g", best: "high", value: (m) => proteinPer100Kcal(m) },
@@ -68,6 +68,20 @@
       }
       return { key: row.key, label: row.label, unit: row.unit, best: row.best, values, bestIndex };
     });
+
+    // Sugar (grams per serving) is only shown for meals whose source publishes a value; a
+    // missing value is null (displayed as "Not published") and never counted as 0. A "lowest"
+    // winner is only marked when every compared meal has a published value.
+    const sugarValues = list.map((m) =>
+      typeof m.sugar === "number" && Number.isFinite(m.sugar) && m.sugar >= 0 ? m.sugar : null
+    );
+    let sugarBest = -1;
+    if (list.length >= 2 && sugarValues.every((v) => v != null)) {
+      const min = Math.min(...sugarValues);
+      if (sugarValues.filter((v) => v === min).length === 1) sugarBest = sugarValues.indexOf(min);
+    }
+    base.push({ key: "sugar", label: "Sugar", unit: "g", best: "low", values: sugarValues, bestIndex: sugarBest });
+    return base;
   }
 
   // Short "why this one wins" lines for the summary strip.
