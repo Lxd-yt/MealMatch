@@ -1,0 +1,17 @@
+{
+  "name": "nutriquest-mobile",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Android app wrapper for NutriQuest (Capacitor: copies the static site into www/ and builds an APK)",
+  "scripts": {
+    "copy:web": "node scripts/copy-web.js",
+    "sync": "node scripts/copy-web.js && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}

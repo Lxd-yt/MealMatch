@@ -1,0 +1,20 @@
+# Capacitor wrapper — generated / local-only files
+node_modules/
+www/
+.capacitor/
+# Signed release APK in dist/ is committed so it can be downloaded from the site; debug builds stay local
+dist/*-debug.apk
+
+# Android build output + machine-specific config
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/keystore.properties
+*.jks
+*.keystore
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/assets/native-bridge.js

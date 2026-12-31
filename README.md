@@ -220,6 +220,7 @@ The code is written and tested as far as possible offline, but **nothing can cha
 - `tools/refresh_menu_sugar.py` — adds `sugar` and the Low Sugar tag to the existing `menus-data.js` from a cached Open Food Facts response file (`%TEMP%\nutriquest_off_sugar_cache.json`, ~10,147 product codes) without rebuilding the chain data; applies the same `LOW_SUGAR_MAX = 5` g limit and the sugar-vs-carbs sanity rule
 - `tools/write_chain_defs.py` - writes `CHAIN_DEFS` (labels + match keys) and `CHAIN_CATEGORIES` from `tools/chain_final.json` into `api.js`
 - `server/partner_order.py` — optional placeholder server for future partner-API ordering (not used by the pages; places no real orders)
+- `mobile/` — the Android app wrapper (Capacitor 9): `capacitor.config.json`, `scripts/copy-web.js` (copies the site into `mobile/www` and injects the app-only `native-bridge.js`), `native/native-bridge.js` (sends external links to the phone's browser), the `android/` Gradle project and `dist/NutriQuest-1.2.0.apk` (signed release APK, committed so it can be downloaded) — see *Android app (APK)* below. `node_modules/`, `www/`, build outputs, `android/keystore.properties`, `*.jks` and the debug APK are gitignored
 
 ## Run Locally
 Open `index.html` directly, or serve the folder:
@@ -254,3 +255,30 @@ git push origin v1.2.0
 ```
 
 then on GitHub: **Releases → Draft a new release → choose the tag → write notes → Publish release**. A custom domain (e.g. `nutriquest.com`) is optional: buy it (Cloudflare Registrar sells `.com` at cost, about $11/year) and add it under Settings → Pages → Custom domain, then add the new address to Supabase's Site URL / Redirect URLs.
+
+## Android app (APK)
+NutriQuest also ships as an Android app: a small **Capacitor 9** wrapper (in `mobile/`) that bundles a copy of this site and shows it in a full-screen Android WebView. The app is package `io.github.lxdyt.nutriquest`, version **1.2.0**, and runs on **Android 8.0 or newer** (minSdk 26, target 37).
+
+- **Download:** [`mobile/dist/NutriQuest-1.2.0.apk`](mobile/dist/NutriQuest-1.2.0.apk) (~1.7 MB, signed release build), or on a phone from <https://lxd-yt.github.io/NutriQuest/mobile/dist/NutriQuest-1.2.0.apk>.
+- **Install:** open that link on the phone (or copy the APK over), tap the downloaded file, and allow installing from that app when Android asks (Settings → Apps → Special access → Install unknown apps). It is not on Google Play.
+- **What's inside:** the same 20 site files as the website (the 8 pages, scripts, menu/grocery/recipe data and the public `supabase-config.js`) plus an app-only `native-bridge.js`. `mobile/scripts/copy-web.js` copies the site into `mobile/www` and adds one `<script src="native-bridge.js">` tag to each page; the website files in the repo root are untouched. Inside the app the site is served from `https://localhost`.
+- **External links:** an Android WebView has no tabs, so `native-bridge.js` sends order hand-offs (DoorDash, Grubhub, Uber Eats, Instacart, the Kroger cart, grocery search links) and every other external link to the phone's browser or the matching app instead of loading them inside NutriQuest; the app stays on the page it was on. Relative links, accounts, preferences, location search, Find Meals, recipes, the sugar filter, Pro pages and the same Supabase project / Edge Functions all work as on the website.
+- **Limitations:**
+  - The APK bundles a **snapshot** of the website. Site changes pushed to `main` do not appear in the app until it is rebuilt (below).
+  - It needs internet for live features (accounts, OpenStreetMap nearby lists, live Open Food Facts / USDA lookups, Edge Functions); recipes, grocery foods and the local menu database work offline. The **email confirmation link** from sign-up opens the GitHub Pages site in the browser, not the app (signing in with an existing email + password works in the app). The **Kroger sign-in** return address is the website's `order.html`, so that round trip would continue in the browser rather than in the app — Kroger sign-in is not switched on yet in any case.
+  - **Not yet run on a phone or emulator.** The build, release signature, package details and bundled files were checked, but installing, the external-link hand-off and the Android back button have not been tried on a real device.
+  - Google Play distribution would need its own Play Console entry and upload key; this APK is for sideloading.
+- **Rebuilding after site changes** (Node.js, JDK 21 and an Android SDK with `platforms;android-37.0` + `build-tools;37.0.0`; the build was done in **WSL Ubuntu** with JDK 21 at `~/jdk21` and the SDK at `~/Android/Sdk`):
+
+```bash
+cd mobile
+npm install            # first time only
+npm run sync           # copies the site into www/ and syncs the Capacitor Android project
+export JAVA_HOME=~/jdk21 ANDROID_HOME=~/Android/Sdk
+cd android
+./gradlew assembleDebug assembleRelease
+```
+
+  The outputs are `mobile/android/app/build/outputs/apk/release/app-release.apk` and `.../debug/app-debug.apk`; copy the release one to `mobile/dist/NutriQuest-<version>.apk`. Bump `versionCode` / `versionName` in `mobile/android/app/build.gradle` for each release.
+- **Signing key:** the release build is signed with `~/Android/keystores/nutriquest-release.jks` inside WSL Ubuntu (certificate `CN=NutriQuest`, SHA-256 `79:00:CA:C1:…:1E:18:66:53`). Gradle reads its path and passwords from `mobile/android/keystore.properties`, which is **gitignored** and must never be committed or shared; the `.jks` and that file are not in this repo. Back both up — every future update has to be signed with the same key, or Android will refuse to install it over the existing app. Without `keystore.properties`, `assembleRelease` builds an unsigned APK.
+- **Debug build:** `mobile/dist/NutriQuest-1.2.0-debug.apk` is the larger debug build signed with the standard Android debug key — for testing only. It is gitignored and not pushed.

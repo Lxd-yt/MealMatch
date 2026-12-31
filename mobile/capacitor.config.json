@@ -1,0 +1,11 @@
+{
+  "appId": "io.github.lxdyt.nutriquest",
+  "appName": "NutriQuest",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
